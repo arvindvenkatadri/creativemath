@@ -2,6 +2,7 @@
 title: <iconify-icon icon="ph:vector-three" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Vector Spaces Whirlwind Tour
 subtitle: ""
 subject: "Shapes and Code"
+status: "Complete"   # In Progress or Complete / Stub / Draft / etc.
 abstract: ""
 date: 03/March/2025
 date-modified: today
@@ -28,6 +29,7 @@ library(ggarrow)
 ```
 
 ---
+
 ## Introduction
 
 What might these figures betoken??
@@ -488,6 +490,35 @@ where $\hat{n}$ is a unit vector perpendicular to the plane of the two vectors.
 In `p5.js` code the `p5.vector` class of data structures support the creating and manipulation of `vectors`. The beginning is the `origin`, and the end is a pair of `coordinate`-s $(x,y)$, that tells us how far along the X-axis and Y-axis the vector's tip lies. `p5.js` does not automatically `draw` lines and arrows, even for `p5.Vector` data. These need to be drawn separately. 
 
 We can use functions like `translate` to create  vectors from other initial points, and use the `p5.Vector` data structure, with its associated functions to accomplish all the operations above. `p5.js` has ready functions for `dot product` and `cross product` of vectors, as well as for `vector magnitude` and `normalization`.
+
+
+## Complex Numbers and Vectors, both?
+For those among us who are intrigued by the two systems:
+It would seem that we have *two* structures, `complex` numbers, and `vectors` to make similar things in maths. While these two kinds of *quantities* are similar in many ways, there are also important differences. 
+
+Complex numbers and 2D vectors are closely related: every complex number $x + \hat{i}y$ can be represented as the vector $(x,y)$, and their addition works identically. But complex numbers form a richer algebra because they can be multiplied and divided in a way ordinary 2D vectors cannot. A complex number $x + \hat{i}y$ corresponds to the point $(x,y)$ or the vector from the origin to c(x,y) in the plane. Its real part is the horizontal component and its imaginary part is the vertical component.
+
+Let us look at how the math works for each of the two systems:
+
+| Operation                | Complex numbers                 | 2D vectors                             |
+| ------------------------ | ------------------------------- | -------------------------------------- |
+| Addition                 | $(a+bi)+(c+di)=(a+c)+i(b+d)$    | $(a,b)+(c,d)=(a+c,b+d)$                |
+| Geometric addition       | Parallelogram rule              | Parallelogram rule                     |
+| Scaling by a real number | $k(a+bi)=ka+i(kb)$              | $k(a,b)=(ka,kb)$                       |
+| Magnitude	|$|z|=\sqrt{a^2+b^2}$	|$\|\mathbf v\|=\sqrt{a^2+b^2}$|
+| Angle                    | $\theta=\tan^{-1}(b/a)$       | $\theta=\tan^{-1}(b/a)$              |
+
+Thus, complex-number addition is literally vector addition: add real parts and imaginary parts componentwise. The key difference is in *multiplication*: Vectors have useful products—the `dot product`, which gives a `scalar`, and the `cross product` in 3D. [But there is no standard multiplication of two 2D vectors that produces another 2D vector while preserving all the usual algebraic rules]{style="background-color:yellow;"}. 
+
+Complex numbers do have such a product of course, [as we saw](../10-ComplexNumbers/index.qmd).
+
+Every nonzero complex number has a *multiplicative inverse*. This means with complex numbers form a *field*: you can add, subtract, multiply, and divide (except by zero), with familiar algebraic rules, and the results stay within the same kind of number. General 2D vectors do not form a field under a natural vector cross-product.
+
+In the end, these two systems have different roles in Math: Complex numbers are best understood as a *1D number system*, even though they are visualized in two real dimensions. They are especially powerful for *rotations, oscillations, roots of polynomials, and analytic functions*, phenomena with which we wish to make things, as artists and designers.
+
+`Vectors` are elements of a `vector space` and may have any number of components—2D, 3D, or n-dimensional. They are built for representing directions, displacements, forces, states, and linear transformations. 
+
+And data!
 
 ## Wait, But Why?
 

@@ -1,19 +1,20 @@
 ---
 title: "Applied Math for Makers and Artists"
 date: '2022-12-31'
+date-modified: today
 abstract: ""
 image: ""
 image-alt: ""
 listing:
-  type: grid
-  sort: "order"
-  sort-ui: false
-  filter-ui: false
-  contents: "Modules/*/*.qmd"
-  fields: [image, title,reading-time]
-  table-striped: true
-  table-hover: true
-  categories: numbered
+  - id: modules
+    type: grid
+    sort: "order"
+    sort-ui: false
+    filter-ui: false
+    contents: "Modules/*/*.qmd"
+    fields: [title,reading-time]
+    categories: numbered
+
 ---
 
 ::: {.content-hidden}
@@ -41,7 +42,15 @@ become reality!
 
 : Math Experiments with Code
 
+:::
+
+## Course Modules
+
+::: {#modules}
+:::
+
 ## References
+
 
 1.  [Course Abstract written by Arnold Schwarzenegger.](../../materials/pdfs/MathExperiments-Abstract.pdf).
 1.  [And how?](https://californiaglobe.com/fr/the-story-of-arnold-schwarzeneggers-infamous-hidden-expletive-veto/)
@@ -183,7 +192,3 @@ become reality!
 3.  Tim Cortina at Carnegie Mellon Univ2.
     <https://www.cs.cmu.edu/~tcortina/15104-f20/lectures/>
 
-:::
-
-
-## Learning Modules

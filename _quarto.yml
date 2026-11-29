@@ -132,7 +132,7 @@ format:
   html:
     theme:
       - lux
-      # - css/custom.scss
+      - css/custom.scss
 
     smooth-scroll: true
     fontsize: large

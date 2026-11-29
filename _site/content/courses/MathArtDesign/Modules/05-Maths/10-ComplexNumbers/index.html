@@ -48,11 +48,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-237ff50d47e81bb9e48d559a9c4572dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../../../site_libs/bootstrap/bootstrap-f435b9dc7b524d12ede98336e1dec763.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../../../site_libs/bootstrap/bootstrap-dark-f435b9dc7b524d12ede98336e1dec763.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../../../site_libs/bootstrap/bootstrap-f435b9dc7b524d12ede98336e1dec763.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-dark-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../../../../../site_libs/quarto-contrib/line-highlight-1.0.0/line-highlight.css" rel="stylesheet">
 <script src="../../../../../../site_libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
+<script src="../../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <link href="../../../../../../site_libs/quarto-contrib/tachyons-4.12.0/tachyons.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,10 +111,14 @@ window.Quarto = {
 </script>
 <meta property="og:title" content=" Complex Numbers – Applied Math for Makers and Artists">
 <meta property="og:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
+<meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/05-Maths/10-ComplexNumbers/index_files/figure-html/fig-complex-number-intuition-1.png">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
+<meta property="og:image:height" content="593">
+<meta property="og:image:width" content="960">
 <meta name="twitter:title" content=" Complex Numbers – Applied Math for Makers and Artists">
 <meta name="twitter:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/05-Maths/10-ComplexNumbers/index_files/figure-html/fig-complex-number-intuition-1.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
@@ -649,7 +656,14 @@ window.Quarto = {
   <ul>
 <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#complex-planes-what-am-i" id="toc-complex-planes-what-am-i" class="nav-link" data-scroll-target="#complex-planes-what-am-i">Complex Planes: What am <span class="math inline">\(i\)</span>?</a></li>
+  <li><a href="#discussion-1" id="toc-discussion-1" class="nav-link" data-scroll-target="#discussion-1">Discussion #1</a></li>
+  <li><a href="#discussion-2" id="toc-discussion-2" class="nav-link" data-scroll-target="#discussion-2">Discussion #2</a></li>
+  <li><a href="#a-complex-plane-interactive" id="toc-a-complex-plane-interactive" class="nav-link" data-scroll-target="#a-complex-plane-interactive">A Complex Plane Interactive</a></li>
+  <li><a href="#representation-of-a-complex-number" id="toc-representation-of-a-complex-number" class="nav-link" data-scroll-target="#representation-of-a-complex-number">Representation of a Complex Number</a></li>
+  <li><a href="#math-with-complex-numbers" id="toc-math-with-complex-numbers" class="nav-link" data-scroll-target="#math-with-complex-numbers">Math with Complex Numbers</a></li>
+  <li><a href="#complex-numbers-in-p5.js" id="toc-complex-numbers-in-p5.js" class="nav-link" data-scroll-target="#complex-numbers-in-p5.js">Complex Numbers in <code>p5.js</code></a></li>
   <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why"><iconify-icon inline="" icon="mingcute:thought-line" aria-label="Icon thought-line from mingcute Iconify.design set." title="Icon thought-line from mingcute Iconify.design set."></iconify-icon> Wait, But Why?</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references"><iconify-icon inline="" icon="ooui:references-ltr" aria-label="Icon references-ltr from ooui Iconify.design set." title="Icon references-ltr from ooui Iconify.design set."></iconify-icon> References</a></li>
   </ul></nav>
     </div>
@@ -683,7 +697,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 28, 2026</p>
+      <p class="date-modified">November 29, 2026</p>
     </div>
   </div>
     
@@ -694,23 +708,216 @@ window.Quarto = {
 </header><section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>One of the most basic kinds of numbers we will need are, of course, <em>Complex Numbers</em>. But what are they?</p>
 </section><section id="complex-planes-what-am-i" class="level2"><h2 class="anchored" data-anchor-id="complex-planes-what-am-i">Complex Planes: What am <span class="math inline">\(i\)</span>?</h2>
-<p>Dude, what’s the square root of -1?? 🙀 🙀 🙀!! And, what can you do repeatedly to arrive at <span class="math inline">\([-1, 0]\)</span>?</p>
-<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/DznD05F1DLI" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
-</section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why">
+<p>What can we use repeatedly, as a <code>multiplier</code>, to arrive at <span class="math inline">\([-1, 0]\)</span> from <span class="math inline">\([1,0]\)</span>?</p>
+<p>What’s the square root of -1?? 🙀 🙀 🙀!!</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-complex-number-intuition" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-complex-number-intuition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-complex-number-intuition-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Going from (1,0) to (-1,0)"><img src="index_files/figure-html/fig-complex-number-intuition-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-complex-number-intuition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Going from (1,0) to (-1,0)
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="discussion-1" class="level2"><h2 class="anchored" data-anchor-id="discussion-1">Discussion #1</h2>
+<ul>
+<li>Two rotations <em>applied consecutively</em> in the counter-clockwise direction get us from from <span class="math inline">\([1,0]\)</span> -&gt; <span class="math inline">\([-1, 0]\)</span>;</li>
+<li>There seems no other <code>operation</code> that we can apply <strong>twice</strong> to arrive from <span class="math inline">\([1,0]\)</span> -&gt; <span class="math inline">\([-1, 0]\)</span>;</li>
+<li>What does <em>apply</em> mean here? We cannot use <em>subtraction</em>, for instance; it’s got to be a <em>multiplicative</em> <em>factor</em> kind of thing.</li>
+<li>Two consecutive <em>applications</em> of the same operation is <em>like a multiplication</em>, a <code>squaring</code> or <span class="math inline">\(something^2\)</span> operation</li>
+<li>And we can go backwards on it too…to where?</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Trick Question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What is the “going backwards” <code>operation</code> on multiplication known as?</p>
+</div>
+</div>
+</section><section id="discussion-2" class="level2"><h2 class="anchored" data-anchor-id="discussion-2">Discussion #2</h2>
+<ul>
+<li>We need to be able to handle <strong>one rotation</strong> mathematically! Do we have a symbol for that operation?</li>
+<li>It would seem that an <code>operation</code> that is a “square root” of <span class="math inline">\([-1, 0]\)</span> would involve a <strong>single</strong> <code>rotation</code> by <span class="math inline">\(\theta = 90^\circ\)</span>;</li>
+<li>How do we <strong><em>represent</em></strong> a single <span class="math inline">\(\theta = 90^\circ\)</span> rotation in math??</li>
+<li>That is our <span class="math inline">\(\hat{i}\)</span> symbol!</li>
+<li>So…one rotation counter-clockwise from the X-axis is denoted by <span class="math inline">\(\hat{i}\)</span>. When we write <span class="math inline">\(\hat{i}\times 2\)</span>, we are referring to a quantity <span class="math inline">\(2\)</span> but rotated by<span class="math inline">\(90^\circ\)</span>.</li>
+<li>And by repeating this <code>operation</code> of rotation twice, we get <span class="math inline">\(-1\)</span> !! Hence we also say that:<span id="eq-isquare"><span class="math display">\[
+\hat{i} * \hat{i} = \hat{i}^2 == -1
+\tag{1}\]</span></span>
+</li>
+<li>And going backwards: <span id="eq-defn-i"><span class="math display">\[
+sqrt(-1) = \hat{i}
+\tag{2}\]</span></span>
+</li>
+<li>Any general <code>complex</code> number we can use can “contain rotated and non-rotated” <code>components</code>. So in general, we can write a <code>complex</code> number as:</li>
+</ul>
+<p><span id="eq-complex-number"><span class="math display">\[
+a = x + \hat{i}y
+\tag{3}\]</span></span></p>
+<p>We see that a <code>complex</code> number is a two-part number: each of the “parts” is plotted on a separate axis.</p>
+<div id="fig-complex-plane-def" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-complex-plane-def-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video"><iframe data-external="1" src="https://www.youtube.com/embed/DznD05F1DLI" width="680" height="480" title="Complex Plane Algebra" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-complex-plane-def-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Complex Plane Algebra
+</figcaption></figure>
+</div>
+</section><section id="a-complex-plane-interactive" class="level2"><h2 class="anchored" data-anchor-id="a-complex-plane-interactive">A Complex Plane Interactive</h2>
+<p>Let us play briefly with a few complex numbers.</p>
+<div id="fig-complex-plane-interactive" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-complex-plane-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<center>
+<iframe data-external="1" width="800" height="680" src="https://editor.p5js.org/arvindv/full/DnePrTGzM">
+</iframe>
+</center>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-complex-plane-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Complex Plane Interactive
+</figcaption></figure>
+</div>
+</section><section id="representation-of-a-complex-number" class="level2"><h2 class="anchored" data-anchor-id="representation-of-a-complex-number">Representation of a Complex Number</h2>
+<section id="rectangular-form-components" class="level6"><h6 class="anchored" data-anchor-id="rectangular-form-components">Rectangular Form: Components</h6>
+<p>The <span class="math inline">\(x\)</span> and the <span class="math inline">\(y\)</span> <code>components</code> are respectively called the <code>real</code> and <code>imaginary</code> <code>components</code> of the complex number. And the <em>form</em> <span class="math inline">\(a = x + \hat{i}y\)</span> is called the <em>Rectangular Form</em> of the <code>complex</code> number.</p>
+</section><section id="polar-form-magnitude-and-angle" class="level6"><h6 class="anchored" data-anchor-id="polar-form-magnitude-and-angle">Polar Form: Magnitude and Angle</h6>
+<p>Since the <code>components</code> of the <code>complex</code> number are at right angles, we can use the Pythagoras Theorem and basic trig to compute the <code>magnitude</code> of the <code>complex</code> number, and the angle of the <code>complex</code> number wrt to the X-axis:</p>
+<p><span id="eq-complex-magnitude"><span class="math display">\[
+|a| = sqrt(x^2 + y^2) = r\\
+\tag{4}\]</span></span> <span id="eq-complex-angle"><span class="math display">\[
+\theta = tan^{-1}(\frac{y}{x})
+\tag{5}\]</span></span></p>
+<p>and we can write the <code>complex</code> number in two ways (very common in Engg texts):</p>
+<p><span id="eq-rect-polar-form"><span class="math display">\[
+\begin{align}
+a &amp;= x + \hat{i}y\\
+\\
+&amp;= r\angle\theta
+\end{align}
+\tag{6}\]</span></span></p>
+</section></section><section id="math-with-complex-numbers" class="level2"><h2 class="anchored" data-anchor-id="math-with-complex-numbers">Math with Complex Numbers</h2>
+<p>Of course, we need to be able to perform math operations with <code>complex numbers</code>.</p>
+<section id="addition-and-subtraction" class="level5"><h5 class="anchored" data-anchor-id="addition-and-subtraction">Addition and Subtraction</h5>
+<p>We simply treat the <code>components</code> as separate numbers and add/subtract them:</p>
+<p><span id="eq-add-subtract"><span class="math display">\[
+a = x_1 +\hat{i}y_1\\
+b = x_2 +\hat{i}y_2\\
+\\
+a \pm b = (x_1 \pm x_2) + \hat{i}(y_1 \pm y_2)
+\tag{7}\]</span></span></p>
+</section><section id="multiplication" class="level5"><h5 class="anchored" data-anchor-id="multiplication">Multiplication</h5>
+<p><code>Complex</code> are <strong>numbers</strong> and it would seem appropriate that they can be multiplied (and divided!) just like we do with <em>real</em> numbers or <em>integers</em>. Of course, we need to be mindful of the <span class="math inline">\(\hat{i}\)</span> at all times.</p>
+<p>We can multiply a <code>complex</code> number by a <em>real</em> number ( i.e.&nbsp;a <code>scalar</code>) or by another <code>complex</code> number.</p>
+<section id="scalar-multiplication" class="level6"><h6 class="anchored" data-anchor-id="scalar-multiplication">Scalar Multiplication</h6>
+<p><span id="eq-real-complex-mult"><span class="math display">\[
+\begin{align}
+p \times {a} &amp;= p \times (x + \hat{i}y)\
+\\
+&amp;= px + \hat{i}py
+\end{align}\\
+\\
+\text{where p is a scalar}
+\tag{8}\]</span></span></p>
+</section><section id="complex-multiplication" class="level6"><h6 class="anchored" data-anchor-id="complex-multiplication">Complex Multiplication</h6>
+<p>Multiplying two <code>complex</code> numbers is straightforward:</p>
+<p><span id="eq-complex-prod"><span class="math display">\[
+\begin{align}
+(x + \hat{i}y) \times (u + \hat{i}v) &amp;= xu + \hat{i}yu + \hat{i}xv + \hat{i}^2yv\\
+\\
+&amp;= (xu - yv) + \hat{i}(yu + xv) \qquad (since ~ i^2 = -1)
+\end{align}
+\tag{9}\]</span></span></p>
+<p>Once we define <em>multiplication</em>, we need to be able to define division, which is the same as <em>multiplication by an <code>inverse</code></em>:</p>
+<p><span id="eq-inverse"><span class="math display">\[
+\begin{align}
+\frac{1}{x + iy} &amp;= \frac{(x - iy)}{(x + iy)(x-iy)}\\
+\\
+&amp;= \frac{(x - iy)}{x^2 - i^2y^2)}\\
+\\
+&amp;= \frac{x}{(x^2 + y^2)} - i \frac{y}{(x^2 + y^2)} \qquad (since ~ i^2 = -1)
+\end{align}
+\tag{10}\]</span></span></p>
+</section><section id="complex-division" class="level6"><h6 class="anchored" data-anchor-id="complex-division">Complex Division</h6>
+<p>We perform Division with two <code>complex</code> numbers by taking the inverse of one <code>complex</code> number and then proceeding with multiplication, as before.</p>
+</section><section id="complex-conjugate" class="level6"><h6 class="anchored" data-anchor-id="complex-conjugate">Complex Conjugate</h6>
+<p>The reflection of a <code>complex</code> number <span class="math inline">\(a\)</span> in the X-axis is called the conjugate of <span class="math inline">\(a\)</span>, written as follows:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{When}\\
+a &amp;= x + \hat{i}y\\
+&amp;= r\angle\theta\\
+&amp;\text{then,}
+\end{aligned}
+\]</span> <span id="eq-conjugate"><span class="math display">\[
+\begin{align}
+\bar{a} &amp;= x - \hat{i}y\\
+&amp;= r\angle{-\theta}
+\end{align}
+\tag{11}\]</span></span></p>
+<p>It has this important property:</p>
+<p><span class="math display">\[
+\begin{align}
+a \times \bar{a} &amp;= (x + \hat{i}y)(x - \hat{i}y)\\
+&amp;= (x^2 + y^2)\\
+&amp;= r^2
+\end{align}
+\]</span> Multiplying by the <code>conjugate</code> gives us the <code>scalar</code> <code>magnitude</code> of the <code>complex</code> number.</p>
+</section></section></section><section id="complex-numbers-in-p5.js" class="level2"><h2 class="anchored" data-anchor-id="complex-numbers-in-p5.js">Complex Numbers in <code>p5.js</code>
+</h2>
+<p>So how do we handle <code>Complex</code> numbers in <code>p5.js</code>?</p>
+<p><code>p5.js</code> does not have a built-in complex-number type or complex-arithmetic functions. We can work with complex numbers in JavaScript/p5.js by representing them—usually as a real part and imaginary part, or as a small custom class—and then use <code>p5.js</code> only to map and render the results on canvas.</p>
+<p>Another powerful method is to import the <code>math.js</code> JavaScript library into our <code>p5.js</code> environment, and use that instead. (See how to <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/20-AddingLibrariesToP5Js/index.html">import a library in p5.js</a>)</p>
+<p>Let us add a quick couple of sketches here to show how to use <code>math.js</code> to do some operations with <code>complex</code> numbers:</p>
+<section id="sketch1" class="level6"><h6 class="anchored" data-anchor-id="sketch1">Sketch#1</h6>
+<p>Note: Open up the code panel to appreciate what <code>math.js</code> is doing!</p>
+<div id="fig-complex-plane-interactive" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-complex-plane-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<center>
+<iframe data-external="1" width="840" height="720" src="https://editor.p5js.org/arvindv/full/HmqwIzoSa">
+</iframe>
+</center>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-complex-plane-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Using math.js
+</figcaption></figure>
+</div>
+<p>What it computes: it iterates <span class="math inline">\(w → w² + c\)</span> starting from w = 0, with <span class="math inline">\(c = −0.8 + 0.156i\)</span>, and stops early if <span class="math inline">\(|w| &gt;= 2\)</span>. The canvas shows how many iterations ran, the final w and its modulus, and the console prints the real and imaginary parts as in your code.</p>
+</section><section id="sketch2" class="level6"><h6 class="anchored" data-anchor-id="sketch2">Sketch#2</h6>
+<div id="fig-complex-plane-interactive" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-complex-plane-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<center>
+<iframe data-external="1" width="840" height="720" src="https://editor.p5js.org/arvindv/full/osxQtwfZZ">
+</iframe>
+</center>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-complex-plane-interactive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Using math.js and Plotting with p5.js
+</figcaption></figure>
+</div>
+<p>What it computes: The first mouse-click picks a <code>complex</code> point <span class="math inline">\(w\)</span>, and then the orbit of that point under the function <span class="math inline">\(w → w² + c\)</span> is plotted. The value of <span class="math inline">\(c = math.complex(-0.8, 0.156) = -0.8 + \hat{i}0.156\)</span>.</p>
+</section></section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why">
 <iconify-icon inline="" icon="mingcute:thought-line" aria-label="Icon thought-line from mingcute Iconify.design set." title="Icon thought-line from mingcute Iconify.design set."></iconify-icon> Wait, But Why?</h2>
 <ul>
 <li>Complex Numbers are very useful in handling “2D data” in a compact fashion</li>
 <li>Complex Numbers help us to intuitively visualize, and implement, ideas such as rotation, scaling, and shadows, and projections.</li>
 <li>The duality between rotating vectors and complex numbers is a very important concept.</li>
-</ul></section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references">
+</ul></section><section id="conclusion" class="level2"><h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+</section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references">
 <iconify-icon inline="" icon="ooui:references-ltr" aria-label="Icon references-ltr from ooui Iconify.design set." title="Icon references-ltr from ooui Iconify.design set."></iconify-icon> References</h2>
 <ol type="1">
-<li>Working with Shadows. <a href="https://www.wikiwand.com/en/Map_projection" class="uri">https://www.wikiwand.com/en/Map_projection</a>
-</li>
-<li>Working with Fourier Series and Epicyles <a href="http://www.jezzamon.com/fourier/index.html" class="uri">http://www.jezzamon.com/fourier/index.html</a> and <a href="https://alex.miller.im/posts/fourier-series-spinning-circles-visualization/" class="uri">https://alex.miller.im/posts/fourier-series-spinning-circles-visualization/</a>
-</li>
-<li>https://twitter.com/i/status/962449509782495232 <a href="https://codegolf.stackexchange.com/questions/36374/redraw-an-image-with-just-one-closed-curve" class="uri">https://codegolf.stackexchange.com/questions/36374/redraw-an-image-with-just-one-closed-curve</a>
-</li>
+<li><p>George K. Francis (2015). <em>Lesson on the Complex Plane</em>. <a href="https://new.math.uiuc.edu/public402/models/complexplane.html" class="uri">https://new.math.uiuc.edu/public402/models/complexplane.html</a></p></li>
+<li><p>Oleg Viro.(February 24, 2017). <em>Vector Geometry</em>. <a href="https://commack.math.stonybrook.edu/~oleg/courses/mat220-spr17/Vectors.pdf" class="uri">https://commack.math.stonybrook.edu/~oleg/courses/mat220-spr17/Vectors.pdf</a></p></li>
+<li><p>Working with Shadows. <a href="https://www.wikiwand.com/en/Map_projection" class="uri">https://www.wikiwand.com/en/Map_projection</a></p></li>
+<li><p>Working with Fourier Series and Epicyles <a href="http://www.jezzamon.com/fourier/index.html" class="uri">http://www.jezzamon.com/fourier/index.html</a> and <a href="https://alex.miller.im/posts/fourier-series-spinning-circles-visualization/" class="uri">https://alex.miller.im/posts/fourier-series-spinning-circles-visualization/</a></p></li>
+<li><p>https://twitter.com/i/status/962449509782495232 <a href="https://codegolf.stackexchange.com/questions/36374/redraw-an-image-with-just-one-closed-curve" class="uri">https://codegolf.stackexchange.com/questions/36374/redraw-an-image-with-just-one-closed-curve</a></p></li>
 </ol>
 
 
@@ -1237,7 +1444,38 @@ window.Quarto = {
 <p>Hosted by Netlify <a href="https://www.netlify.com"><iconify-icon inline="" icon="simple-icons:netlify" aria-label="Icon netlify from simple-icons Iconify.design set." title="Icon netlify from simple-icons Iconify.design set."></iconify-icon></a>.</p>
 </div>
   </div>
-</footer>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"right","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 <script src="../../../../../../site_libs/quarto-html/zenscroll-min.js"></script>

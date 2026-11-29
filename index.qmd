@@ -69,6 +69,7 @@ and\
 [We R Us: An R workshop](https://we-r-us.netlify.app/portfolio/);[Nikhita Purohit](https://nikhita-project-1.netlify.app/);[Diya Bijoy](https://diyadata.netlify.app/);[Rayna Singh](https://my-blog-rayna.netlify.app/);[Khushi Nagesh](https://khushinagesh.netlify.app/);\
 
 
+::: {.content-hidden}
 ## References
 
 1.  [Course Abstract written by Arnold Schwarzenegger...](../../materials/pdfs/MathExperiments-Abstract.pdf)
@@ -212,5 +213,8 @@ and\
 2.  Matthew Bardin. <https://pdm.lsupathways.org>
 3.  Tim Cortina at Carnegie Mellon Univ2.
     <https://www.cs.cmu.edu/~tcortina/15104-f20/lectures/>
+
+:::
+
 
 ## Learning Modules

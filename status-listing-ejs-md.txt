@@ -1,0 +1,22 @@
+```{=html}
+<div class="list">
+<% for (const item of items) { %>
+  <div <%= metadataAttrs(item) %> class="status-item">
+    <a href="<%= item.path %>" class="listing-title"><%= item.title %></a>
+    <div class="status-meta">
+      <%
+        const s = (item.status || "").toLowerCase();
+        let cls = "status-draft";
+        if (s.includes("complete")) cls = "status-complete";
+        else if (s.includes("progress") || s.includes("wip")) cls = "status-in-progress";
+        else if (s.includes("stub")) cls = "status-stub";
+      %>
+      <span class="status-badge <%= cls %>"><%= item.status || "—" %></span>
+      <% if (item["reading-time"]) { %>
+        <span class="reading-time"><%= item["reading-time"] %></span>
+      <% } %>
+    </div>
+  </div>
+<% } %>
+</div>
+```

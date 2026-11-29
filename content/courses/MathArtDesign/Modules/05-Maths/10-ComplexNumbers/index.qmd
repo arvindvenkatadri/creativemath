@@ -3,6 +3,7 @@ title: <iconify-icon icon="tabler:math-xy" width="1.2em" height="1.2em"></iconif
 subtitle: ""
 subject: "Shapes and Code"
 abstract: ""
+status: "In progress"   # or Complete / Stub / Draft / etc.
 date: 02/May/2024
 date-modified: today
 order: 20
@@ -19,27 +20,341 @@ categories:
 
 {{< include /_setup_claude_made.qmd >}}
 
-```{r setup, include=FALSE}
+```{r}
+#| label: setup
+#| include: false
+#| 
 library(tidyverse)
 library(ggformula)
 library(ggdiagram)
+library(ggarrow)
 
 ```
 
 
 ## Introduction
+
 One of the most basic kinds of numbers we will need are, of course, *Complex Numbers*. But what are they? 
 
 
 ## Complex Planes: What am $i$?
 
-Dude, what's the square root of -1?? `r emoji::emoji("scream_cat")`
-`r emoji::emoji("scream_cat")` `r emoji::emoji("scream_cat")`!! And,
-what can you do repeatedly to arrive at $[-1, 0]$?
+What can we use repeatedly, as a `multiplier`, to arrive at $[-1, 0]$ from $[1,0]$?
+
+What's the square root of -1?? `r emoji::emoji("scream_cat")`
+`r emoji::emoji("scream_cat")` `r emoji::emoji("scream_cat")`!!
 
 
-{{< video https://youtu.be/DznD05F1DLI >}}
+```{r}
+#| label: fig-complex-number-intuition
+#| fig-cap: "Going from (1,0) to (-1,0)"
+#| echo: false
+#| 
 
+origin <- ob_point(0, 0)
+p_start <- ob_point(1, 0, size = 4)
+p_end <- ob_point(-1, 0, size = 4)
+
+p_mid <- p_start |>
+  rotate(degree(110), origin = origin, size = 2)
+
+arc <- ob_arc(
+  center = origin,
+  radius = 1,
+  color = "black",
+  start = degree(0),
+  end = degree(180),
+  arrow_head = arrow_head_wings()
+)
+
+ggdiagram() +
+  arc +
+  ob_circle(
+    center = origin,
+    radius = 1,
+    color = "grey80",
+    fill = NA
+  ) +
+  ob_segment(
+    ob_point(-1.25, 0),
+    ob_point(1.25, 0),
+    color = "grey50"
+  ) +
+  ob_segment(
+    origin,
+    ob_point(0, 1.25),
+    color = "grey50"
+  ) +
+
+  # Start point and label
+  p_start +
+  place(
+    ob_label("(1, 0)"),
+    from = p_start,
+    where = "south",
+    sep = 0.2
+  ) +
+
+  # Intermediate point at 110 degrees
+  p_mid +
+  place(
+    ob_label("110°"),
+    from = p_mid,
+    where = "northwest",
+    sep = 0.25
+  ) +
+
+  # End point and label
+  p_end +
+  place(
+    ob_label("(-1, 0)"),
+    from = p_end,
+    where = "south",
+    sep = 0.2
+  ) +
+
+  # Radius lines
+  ob_segment(origin, p_start, color = "steelblue") +
+  ob_segment(origin, p_mid, color = "darkorange", linetype = "dashed") +
+  ob_segment(origin, p_end, color = "steelblue") +
+
+  ob_label(
+    "180° rotation",
+    center = ob_point(0, 0.35),
+    color = "steelblue"
+  ) +
+
+  xlim(-1.4, 1.4) +
+  ylim(-1.4, 1.4) +
+  theme_minimal()
+
+
+```
+
+## Discussion #1
+
+- Two rotations *applied consecutively* in the counter-clockwise direction get us from from $[1,0]$ -> $[-1, 0]$;
+- There seems no other `operation` that we can apply **twice** to arrive from $[1,0]$ -> $[-1, 0]$;
+- What does *apply* mean here? We cannot use *subtraction*, for instance; it's got to be a *multiplicative* *factor* kind of thing.
+- Two consecutive *applications* of the same operation is *like a multiplication*, a `squaring` or $something^2$ operation
+- And we can go backwards on it too...to where?
+
+::: callout-note
+## Trick Question
+What is the "going backwards" `operation` on multiplication known as?
+:::
+
+## Discussion #2
+
+- We need to be able to handle **one rotation** mathematically! Do we have a symbol for that operation? 
+- It would seem that an `operation` that is a "square root" of $[-1, 0]$ would involve a **single** `rotation` by $\theta = 90^\circ$;
+- How do we ***represent*** a single $\theta = 90^\circ$ rotation in math??
+- That is our $\hat{i}$ symbol!
+- So...one rotation counter-clockwise from the X-axis is denoted by $\hat{i}$. When we write $\hat{i}\times 2$, we are referring to a quantity $2$ but rotated by$90^\circ$.
+- And by repeating this `operation` of rotation twice, we get $-1$ !!
+Hence we also say that:$$
+\hat{i} * \hat{i} = \hat{i}^2 == -1
+$${#eq-isquare}
+- And going backwards:
+$$
+sqrt(-1) = \hat{i}
+$${#eq-defn-i}
+- Any general `complex` number we can use can "contain rotated and non-rotated" `components`. So in general, we can write a `complex` number as:
+
+$$
+a = x + \hat{i}y
+$${#eq-complex-number}
+
+We see that a `complex` number is a two-part number: each of the "parts" is plotted on a separate axis. 
+
+::: {#fig-complex-plane-def style="text-align: center;"}
+
+{{< video https://youtu.be/DznD05F1DLI width="680" height="480" title="Complex Plane Algebra" >}}
+
+Complex Plane Algebra
+:::
+
+
+
+## A Complex Plane Interactive
+
+Let us play briefly with a few complex numbers.
+
+::: {#fig-complex-plane-interactive}
+
+<center> 
+<iframe 
+data-external="1"
+width="800" height="680"
+src="https://editor.p5js.org/arvindv/full/DnePrTGzM">
+</iframe>
+</center>
+Complex Plane Interactive
+
+:::
+
+## Representation of a Complex Number
+
+###### Rectangular Form: Components
+
+The $x$ and the $y$ `components` are respectively called the `real` and `imaginary` `components` of the complex number. And the *form* $a = x + \hat{i}y$ is called the *Rectangular Form* of the `complex` number. 
+
+###### Polar Form: Magnitude and Angle
+
+Since the `components` of the `complex` number are at right angles, we can use the Pythagoras Theorem and basic trig to compute the `magnitude` of the `complex` number, and the angle of the `complex` number wrt to the X-axis:
+
+$$
+|a| = sqrt(x^2 + y^2) = r\\
+$${#eq-complex-magnitude}
+$$
+\theta = tan^{-1}(\frac{y}{x})
+$${#eq-complex-angle}
+
+
+and we can write the `complex` number in two ways (very common in Engg texts):
+
+
+$$
+\begin{align}
+a &= x + \hat{i}y\\
+\\
+&= r\angle\theta
+\end{align}
+$${#eq-rect-polar-form}
+
+
+## Math with Complex Numbers
+
+Of course, we need to be able to perform math operations with `complex numbers`. 
+
+##### Addition and Subtraction
+
+We simply treat the `components` as separate numbers and add/subtract them:
+
+$$
+a = x_1 +\hat{i}y_1\\
+b = x_2 +\hat{i}y_2\\
+\\
+a \pm b = (x_1 \pm x_2) + \hat{i}(y_1 \pm y_2)
+$${#eq-add-subtract}
+
+##### Multiplication
+
+`Complex` are **numbers** and it would seem appropriate that they can be multiplied (and divided!) just like we do with *real* numbers or  *integers*. Of course, we need to be mindful of the $\hat{i}$ at all times. 
+
+We can multiply a `complex` number by a *real* number ( i.e. a `scalar`) or by another `complex` number. 
+
+###### Scalar Multiplication
+
+$$
+\begin{align}
+p \times {a} &= p \times (x + \hat{i}y)\
+\\
+&= px + \hat{i}py
+\end{align}\\
+\\
+\text{where p is a scalar}
+$${#eq-real-complex-mult}
+
+
+###### Complex Multiplication
+
+Multiplying two `complex` numbers is straightforward:
+
+$$
+\begin{align}
+(x + \hat{i}y) \times (u + \hat{i}v) &= xu + \hat{i}yu + \hat{i}xv + \hat{i}^2yv\\
+\\
+&= (xu - yv) + \hat{i}(yu + xv) \qquad (since ~ i^2 = -1)
+\end{align}
+$${#eq-complex-prod}
+
+Once we define *multiplication*, we need to be able to define division, which is the same as *multiplication by an `inverse`*:
+
+$$
+\begin{align}
+\frac{1}{x + iy} &= \frac{(x - iy)}{(x + iy)(x-iy)}\\
+\\
+&= \frac{(x - iy)}{x^2 - i^2y^2)}\\
+\\
+&= \frac{x}{(x^2 + y^2)} - i \frac{y}{(x^2 + y^2)} \qquad (since ~ i^2 = -1)
+\end{align}
+$${#eq-inverse}
+
+###### Complex Division
+We perform Division with two `complex` numbers by taking the inverse of one `complex` number and then proceeding with multiplication, as before.
+
+###### Complex Conjugate
+The reflection of a `complex` number $a$ in the X-axis is called the conjugate of $a$, written as follows:
+
+$$
+\begin{aligned}
+&\text{When}\\
+a &= x + \hat{i}y\\
+&= r\angle\theta\\
+&\text{then,}
+\end{aligned}
+$$
+$$
+\begin{align}
+\bar{a} &= x - \hat{i}y\\
+&= r\angle{-\theta}
+\end{align}
+$${#eq-conjugate}
+
+It has this important property:
+
+$$
+\begin{align}
+a \times \bar{a} &= (x + \hat{i}y)(x - \hat{i}y)\\
+&= (x^2 + y^2)\\
+&= r^2
+\end{align}
+$$
+Multiplying by the `conjugate` gives us the `scalar` `magnitude` of the `complex` number. 
+
+## Complex Numbers in `p5.js`
+So how do we handle `Complex` numbers in `p5.js`?
+
+`p5.js` does not have a built-in complex-number type or complex-arithmetic functions. We can work with complex numbers in JavaScript/p5.js by representing them—usually as a real part and imaginary part, or as a small custom class—and then use `p5.js` only to map and render the results on canvas.
+
+Another powerful method is to import the `math.js` JavaScript library into our `p5.js` environment, and use that instead. (See how to [import a library in p5.js](../../500-Tech/20-AddingLibrariesToP5Js/index.qmd))
+
+Let us add a quick couple of sketches here to show how to use `math.js` to do some operations with `complex` numbers:
+
+###### Sketch#1
+
+Note: Open up the code panel to appreciate what `math.js` is doing!
+
+::: {#fig-complex-plane-interactive}
+
+<center> 
+<iframe 
+data-external="1"
+width="840" height="720"
+src="https://editor.p5js.org/arvindv/full/HmqwIzoSa"></iframe>
+</center>
+Using math.js
+
+:::
+
+What it computes: it iterates $w → w² + c$ starting from w = 0, with $c = −0.8 + 0.156i$, and stops early if $|w| >= 2$. The canvas shows how many iterations ran, the final w and its modulus, and the console prints the real and imaginary parts as in your code.
+
+###### Sketch#2
+
+::: {#fig-complex-plane-interactive}
+
+<center> 
+<iframe 
+data-external="1"
+width="840" height="720"
+src="https://editor.p5js.org/arvindv/full/osxQtwfZZ"></iframe>
+</center>
+Using math.js and Plotting with p5.js
+
+:::
+
+What it computes: The first mouse-click picks a `complex` point $w$, and then the orbit of that point under the function $w → w² + c$ is plotted. The value of $c = math.complex(-0.8, 0.156) = -0.8 + \hat{i}0.156$.
 
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
 
@@ -47,7 +362,13 @@ what can you do repeatedly to arrive at $[-1, 0]$?
 - Complex Numbers help us to intuitively visualize, and implement, ideas such as rotation, scaling, and shadows, and projections.
 - The duality between rotating vectors and complex numbers is a very important concept. 
 
+## Conclusion
+
 ## {{< iconify ooui references-ltr >}} References
+
+
+1. George K. Francis (2015). *Lesson on the Complex Plane*. <https://new.math.uiuc.edu/public402/models/complexplane.html>
+1. Oleg Viro.(February 24, 2017). *Vector Geometry*. <https://commack.math.stonybrook.edu/~oleg/courses/mat220-spr17/Vectors.pdf>
 
 
 1. Working with Shadows. <https://www.wikiwand.com/en/Map_projection>

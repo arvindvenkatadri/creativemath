@@ -9,10 +9,13 @@ listing:
   sort-ui: false
   filter-ui: false
   contents: "*/*.qmd"
-  fields: [title,reading-time]
+  fields: [title, reading-time]
+  field-display-names:
+    status: "Status"
+    reading-time: "Reading time"
   table-striped: true
   table-hover: true
   categories: numbered
-
+  
 ---
 

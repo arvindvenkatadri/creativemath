@@ -1,13 +1,3 @@
 /*-- scss:defaults --*/
-$body-color: black !default;
-
-/*-- scss:rules --*/
-body {
-  color: black;
-}
-.text-muted,
-.text-body-secondary,
-.text-body-tertiary {
-  color: black !important;
-}
-
+$font-weight-bold: 700;
+$font-weight-bolder: 700;

@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-237ff50d47e81bb9e48d559a9c4572dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../../../site_libs/bootstrap/bootstrap-f435b9dc7b524d12ede98336e1dec763.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../../../site_libs/bootstrap/bootstrap-dark-f435b9dc7b524d12ede98336e1dec763.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../../../site_libs/bootstrap/bootstrap-f435b9dc7b524d12ede98336e1dec763.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-dark-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../../../../../site_libs/quarto-contrib/line-highlight-1.0.0/line-highlight.css" rel="stylesheet">
 <script src="../../../../../../site_libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
 <script src="../../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
@@ -665,6 +665,7 @@ window.Quarto = {
 <li><a href="#vectors-and-vector-math-in-p5.js" id="toc-vectors-and-vector-math-in-p5.js" class="nav-link" data-scroll-target="#vectors-and-vector-math-in-p5.js">Vectors and Vector Math in <code>p5.js</code></a></li>
   </ul>
 </li>
+  <li><a href="#complex-numbers-and-vectors-both" id="toc-complex-numbers-and-vectors-both" class="nav-link" data-scroll-target="#complex-numbers-and-vectors-both">Complex Numbers and Vectors, both?</a></li>
   <li><a href="#wait-but-why" id="toc-wait-but-why" class="nav-link" data-scroll-target="#wait-but-why">Wait, But Why?</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></nav>
@@ -697,7 +698,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">November 28, 2026</p>
+      <p class="date-modified">November 29, 2026</p>
     </div>
   </div>
     
@@ -912,7 +913,56 @@ u \times v = |u| |v| \sin(\theta) \hat{n}
 </h3>
 <p>In <code>p5.js</code> code the <code>p5.vector</code> class of data structures support the creating and manipulation of <code>vectors</code>. The beginning is the <code>origin</code>, and the end is a pair of <code>coordinate</code>-s <span class="math inline">\((x,y)\)</span>, that tells us how far along the X-axis and Y-axis the vector’s tip lies. <code>p5.js</code> does not automatically <code>draw</code> lines and arrows, even for <code>p5.Vector</code> data. These need to be drawn separately.</p>
 <p>We can use functions like <code>translate</code> to create vectors from other initial points, and use the <code>p5.Vector</code> data structure, with its associated functions to accomplish all the operations above. <code>p5.js</code> has ready functions for <code>dot product</code> and <code>cross product</code> of vectors, as well as for <code>vector magnitude</code> and <code>normalization</code>.</p>
-</section></section><section id="wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="wait-but-why">Wait, But Why?</h2>
+</section></section><section id="complex-numbers-and-vectors-both" class="level2"><h2 class="anchored" data-anchor-id="complex-numbers-and-vectors-both">Complex Numbers and Vectors, both?</h2>
+<p>For those among us who are intrigued by the two systems: It would seem that we have <em>two</em> structures, <code>complex</code> numbers, and <code>vectors</code> to make similar things in maths. While these two kinds of <em>quantities</em> are similar in many ways, there are also important differences.</p>
+<p>Complex numbers and 2D vectors are closely related: every complex number <span class="math inline">\(x + \hat{i}y\)</span> can be represented as the vector <span class="math inline">\((x,y)\)</span>, and their addition works identically. But complex numbers form a richer algebra because they can be multiplied and divided in a way ordinary 2D vectors cannot. A complex number <span class="math inline">\(x + \hat{i}y\)</span> corresponds to the point <span class="math inline">\((x,y)\)</span> or the vector from the origin to c(x,y) in the plane. Its real part is the horizontal component and its imaginary part is the vertical component.</p>
+<p>Let us look at how the math works for each of the two systems:</p>
+<table class="table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 33%">
+<col style="width: 40%">
+</colgroup>
+<thead><tr class="header">
+<th>Operation</th>
+<th>Complex numbers</th>
+<th>2D vectors</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Addition</td>
+<td><span class="math inline">\((a+bi)+(c+di)=(a+c)+i(b+d)\)</span></td>
+<td><span class="math inline">\((a,b)+(c,d)=(a+c,b+d)\)</span></td>
+</tr>
+<tr class="even">
+<td>Geometric addition</td>
+<td>Parallelogram rule</td>
+<td>Parallelogram rule</td>
+</tr>
+<tr class="odd">
+<td>Scaling by a real number</td>
+<td><span class="math inline">\(k(a+bi)=ka+i(kb)\)</span></td>
+<td><span class="math inline">\(k(a,b)=(ka,kb)\)</span></td>
+</tr>
+<tr class="even">
+<td>Magnitude</td>
+<td><span class="math inline">\(|z|=\sqrt{a^2+b^2}\)</span></td>
+<td><span class="math inline">\(\|\mathbf v\|=\sqrt{a^2+b^2}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Angle</td>
+<td><span class="math inline">\(\theta=\tan^{-1}(b/a)\)</span></td>
+<td><span class="math inline">\(\theta=\tan^{-1}(b/a)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Thus, complex-number addition is literally vector addition: add real parts and imaginary parts componentwise. The key difference is in <em>multiplication</em>: Vectors have useful products—the <code>dot product</code>, which gives a <code>scalar</code>, and the <code>cross product</code> in 3D. <span style="background-color:yellow;">But there is no standard multiplication of two 2D vectors that produces another 2D vector while preserving all the usual algebraic rules</span>.</p>
+<p>Complex numbers do have such a product of course, <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/10-ComplexNumbers/index.html">as we saw</a>.</p>
+<p>Every nonzero complex number has a <em>multiplicative inverse</em>. This means with complex numbers form a <em>field</em>: you can add, subtract, multiply, and divide (except by zero), with familiar algebraic rules, and the results stay within the same kind of number. General 2D vectors do not form a field under a natural vector cross-product.</p>
+<p>In the end, these two systems have different roles in Math: Complex numbers are best understood as a <em>1D number system</em>, even though they are visualized in two real dimensions. They are especially powerful for <em>rotations, oscillations, roots of polynomials, and analytic functions</em>, phenomena with which we wish to make things, as artists and designers.</p>
+<p><code>Vectors</code> are elements of a <code>vector space</code> and may have any number of components—2D, 3D, or n-dimensional. They are built for representing directions, displacements, forces, states, and linear transformations.</p>
+<p>And data!</p>
+</section><section id="wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="wait-but-why">Wait, But Why?</h2>
 <ul>
 <li>We need Quantities that have both magnitude and direction, together at the same time. Think <code>force</code>, <code>velocity</code>, <code>acceleration</code>, <code>momentum</code>, <code>torque</code>, <code>magnetic field</code>, <code>electric field</code>, etc.</li>
 <li>A <code>vector</code> is such a quantity.</li>
