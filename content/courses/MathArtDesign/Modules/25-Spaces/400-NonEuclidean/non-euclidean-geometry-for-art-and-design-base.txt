@@ -1,0 +1,552 @@
+---
+title: "Bending the Rules: A Picture Guide to Non-Euclidean Geometry"
+subtitle: "An introduction for Art and Design students"
+format:
+  html:
+    theme: minty
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    code-summary: "Show the R code"
+    embed-resources: true
+    fig-align: center
+execute:
+  warning: false
+  message: false
+  error: true   # keeps the page rendering while you check each chunk; set to false when finished
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(PlaneGeometry)   # Circle, Triangle, Line, Inversion: the geometry toolkit
+
+pal <- c(flat = "#1b9e77", sphere = "#d95f02", hyper = "#7570b3")
+
+# ---- small drawing helpers (base R graphics) --------------------------------
+blank_plot <- function(xlim, ylim, main = "", sub = "") {
+  par(mar = c(1, 1, 3.2, 1))
+  plot(NULL, xlim = xlim, ylim = ylim, asp = 1, axes = FALSE, xlab = "", ylab = "")
+  title(main = main, cex.main = 1.5, line = 1.8)
+  mtext(sub, side = 3, line = 0.3, cex = 1.05)
+}
+
+circle_path <- function(cen, r, t0 = 0, t1 = 2 * pi, n = 200) {
+  a <- seq(t0, t1, length.out = n)
+  cbind(cen[1] + r * cos(a), cen[2] + r * sin(a))
+}
+
+unit  <- function(v) v / sqrt(sum(v^2))
+cross <- function(a, b) c(a[2] * b[3] - a[3] * b[2],
+                          a[3] * b[1] - a[1] * b[3],
+                          a[1] * b[2] - a[2] * b[1])
+tint  <- function(col, alpha = 0.5) adjustcolor(unname(col), alpha.f = alpha)
+```
+
+# 1. A very old set of rules
+
+Around 300 BCE, a Greek teacher called **Euclid** wrote down the rules of drawing on a flat surface, like a sheet of paper. From a few simple rules you can build almost everything: squares, circles, triangles, and the patterns on a tiled floor.
+
+One rule always felt slightly odd to people. It is called the **parallel postulate**:
+
+> If you have a straight line and a point *not* on it, there is **exactly one** straight line through that point that never meets the first line.
+
+For about 2000 years, mathematicians tried to prove this rule from the others. They failed, because it **isn't forced to be true**. If you change it, you get new, perfectly consistent worlds. These are the **non-Euclidean geometries**.
+
+We will visit three worlds:
+
+| World | Surface | Parallel lines through a point | Triangle angles add up to |
+|---|---|---|---|
+| **Flat** (Euclidean) | a sheet of paper | exactly one | exactly 180° |
+| **Spherical** | a ball (a globe) | none | more than 180° |
+| **Hyperbolic** | a saddle or ruffled surface | infinitely many | less than 180° |
+
+Keep this table in mind. Everything below is a picture of one of its rows.
+
+# 2. The flat world: Euclid's own playground
+
+Euclid's first construction makes a perfect triangle with a compass. Put the needle at point A and draw a circle through B. Put the needle at B and draw a circle through A. The circles cross at C, and A, B, C form an **equilateral triangle**.
+
+```{r}
+#| label: fig-euclid-triangle
+#| fig-cap: "Two circles of the same size build a perfect triangle. Its three angles are each 60°, so they add up to 180°."
+#| fig-width: 7
+#| fig-height: 5
+
+A <- c(0, 0); B <- c(1, 0); C <- c(0.5, sqrt(3) / 2)   # C is where the circles cross
+
+cA  <- Circle$new(A, 1)
+cB  <- Circle$new(B, 1)
+tri <- Triangle$new(A, B, C)
+
+blank_plot(c(-1.2, 2.2), c(-1.1, 1.4), "Flat world",
+           "Triangle angles: 60° + 60° + 60° = 180°")
+for (ci in list(cA, cB)) lines(circle_path(ci$center, ci$radius), col = "grey60", lwd = 2)
+polygon(rbind(tri$A, tri$B, tri$C), col = tint(pal["flat"], 0.6), border = "grey20", lwd = 3)
+text(c(0, 1, 0.5), c(-0.1, -0.1, 0.97), c("A", "B", "C"), cex = 1.6)
+```
+
+## Parallel lines on paper
+
+Draw a line, then pick a point above it. On a flat sheet there is exactly one line through your point that never touches the first one.
+
+```{r}
+#| label: fig-flat-parallel
+#| fig-cap: "Flat world: through the point P there is exactly one line (green) that never meets the black line. Every tilted line (grey) eventually crosses it."
+#| fig-width: 7
+#| fig-height: 4.5
+
+blank_plot(c(-3, 3), c(-1.5, 3.5), "Flat world", "One parallel line")
+for (s in c(-0.6, -0.3, 0.3, 0.6)) abline(a = 1, b = s, col = "grey70", lwd = 2)
+abline(h = 0, lwd = 4)
+abline(h = 1, col = pal["flat"], lwd = 4)
+points(0, 1, pch = 19, cex = 2); text(0.2, 1.2, "P", cex = 1.6)
+```
+
+# 3. The spherical world: geometry on a ball
+
+Now imagine drawing on a **globe**. A "straight line" here is the shortest path between two places, which is the path a pilot or a stretched piece of string follows. It is called a **great circle**. The equator is a great circle. So is every line of longitude, which passes through both poles.
+
+Because we can't spin a real globe on paper, the next code defines a way of photographing one from any direction.
+
+```{r}
+#| label: sphere-helpers
+# longitude/latitude (degrees) -> a point on the unit sphere
+sph <- function(lon, lat) {
+  lo <- lon * pi / 180; la <- lat * pi / 180
+  c(cos(la) * cos(lo), cos(la) * sin(lo), sin(la))
+}
+
+# points along the great-circle path between two points a and b
+slerp <- function(a, b, n = 100) {
+  w <- acos(max(-1, min(1, sum(a * b))))
+  do.call(rbind, lapply(seq(0, 1, length.out = n), function(s)
+    (sin((1 - s) * w) * a + sin(s * w) * b) / sin(w)))
+}
+
+# a full great circle, given the direction its plane is perpendicular to
+gc_pts <- function(nv, n = 300) {
+  nv <- unit(nv)
+  u  <- unit(cross(nv, c(0.3, 0.5, 0.8)))
+  w  <- cross(nv, u)
+  a  <- seq(0, 2 * pi, length.out = n)
+  cbind(cos(a) * u[1] + sin(a) * w[1],
+        cos(a) * u[2] + sin(a) * w[2],
+        cos(a) * u[3] + sin(a) * w[3])
+}
+
+# a "camera" looking at the globe from (lon0, lat0)
+make_view <- function(lon0, lat0) {
+  v0 <- sph(lon0, lat0)
+  e1 <- unit(c(-v0[2], v0[1], 0))     # to the right
+  e2 <- cross(v0, e1)                 # up
+  list(v0 = v0, e1 = e1, e2 = e2)
+}
+
+# 3D points -> flat picture (hidden side of the globe becomes NA)
+project <- function(P, view) {
+  P <- matrix(P, ncol = 3)
+  x <- as.vector(P %*% view$e1); y <- as.vector(P %*% view$e2)
+  hide <- as.vector(P %*% view$v0) <= 0
+  x[hide] <- NA; y[hide] <- NA
+  cbind(x, y)
+}
+
+draw_globe <- function(view, main = "", sub = "") {
+  blank_plot(c(-1.05, 1.05), c(-1.05, 1.05), main, sub)
+  polygon(circle_path(c(0, 0), 1), col = "grey96", border = "grey30", lwd = 2)
+  for (la in seq(-60, 60, 30))
+    lines(project(t(sapply(seq(-180, 180, length.out = 181), function(lo) sph(lo, la))), view),
+          col = "grey80")
+  for (lo in seq(-180, 150, 30))
+    lines(project(t(sapply(seq(-90, 90, length.out = 91), function(la) sph(lo, la))), view),
+          col = "grey80")
+}
+```
+
+## Great circles on a globe
+
+```{r}
+#| label: fig-great-circles
+#| fig-cap: "Three great circles on a sphere. Any two of them always cross, so no two 'straight lines' on a sphere are parallel. The white dots mark two of those crossings."
+#| fig-width: 6.5
+#| fig-height: 6.5
+
+view <- make_view(25, 25)
+ns   <- list(c(0, 0, 1), c(1, 0, 1), c(0, 1, 0.4))
+cols <- unname(pal[c("flat", "sphere", "hyper")])
+
+draw_globe(view, "Spherical world", "Great circles: the 'straight lines' of a globe")
+for (i in 1:3) lines(project(gc_pts(ns[[i]]), view), col = cols[i], lwd = 5)
+X <- unit(cross(ns[[1]], ns[[2]]))
+points(project(rbind(X, -X), view), pch = 21, bg = "white", cex = 2.2, lwd = 3)
+```
+
+## Straight lines look curved on a flat map
+
+Every flat map is a compromise. Below, three of the shortest routes between cities are drawn on a flat lat/long map. On a globe each route is as straight as it can be, yet on paper it bends. The map, not the path, is what is being distorted.
+
+```{r}
+#| label: fig-map-arcs
+#| fig-cap: "The shortest flight paths (great-circle arcs) bend on a flat map. Latitude and longitude grid lines are grey."
+#| fig-width: 8
+#| fig-height: 4.6
+
+cities <- list(Paris = c(2.35, 48.86), Tokyo = c(139.69, 35.69),
+               `New York` = c(-74.0, 40.71), `Cape Town` = c(18.42, -33.92))
+
+arc_lonlat <- function(from, to) {
+  P <- slerp(sph(from[1], from[2]), sph(to[1], to[2]), 200)
+  lon <- atan2(P[, 2], P[, 1]) * 180 / pi
+  lat <- asin(P[, 3]) * 180 / pi
+  jump <- which(abs(diff(lon)) > 180)       # break the line where it wraps the map edge
+  for (j in rev(jump)) { lon <- append(lon, NA, j); lat <- append(lat, NA, j) }
+  cbind(lon, lat)
+}
+
+routes <- list(c("Paris", "Tokyo"), c("New York", "Cape Town"), c("Paris", "New York"))
+
+par(mar = c(1, 1, 3, 1))
+plot(NULL, xlim = c(-180, 180), ylim = c(-90, 90), asp = 1, axes = FALSE, xlab = "", ylab = "")
+rect(-180, -90, 180, 90, col = "grey97", border = "grey40")
+abline(h = seq(-60, 60, 30), v = seq(-150, 150, 30), col = "grey85")
+for (i in seq_along(routes)) {
+  r <- routes[[i]]
+  lines(arc_lonlat(cities[[r[1]]], cities[[r[2]]]), col = cols[i], lwd = 4)
+}
+pts <- do.call(rbind, cities)
+points(pts, pch = 21, bg = "white", cex = 1.6, lwd = 2)
+text(pts[, 1], pts[, 2] + 9, names(cities), cex = 0.95, font = 2)
+title("Straight on a globe, curved on a map", cex.main = 1.4)
+```
+
+```{r}
+#| label: route-lengths
+km <- sapply(routes, function(r)
+  6371 * acos(sum(sph(cities[[r[1]]][1], cities[[r[1]]][2]) *
+                  sph(cities[[r[2]]][1], cities[[r[2]]][2]))))
+knitr::kable(data.frame(Route = sapply(routes, paste, collapse = " – "),
+                        `Shortest distance (km)` = round(km), check.names = FALSE))
+```
+
+## Triangles on a ball are "fat"
+
+Let's draw a triangle with great-circle sides and measure its three angles. At each corner, the angle is the one between the two paths leaving that corner.
+
+```{r}
+#| label: sphere-triangle
+sph_angle <- function(P, Q, R) {
+  tq <- unit(Q - sum(P * Q) * P)     # direction of the path from P towards Q
+  tr <- unit(R - sum(P * R) * P)
+  acos(sum(tq * tr)) * 180 / pi
+}
+
+sA <- sph(0, 0); sB <- sph(80, 10); sC <- sph(30, 70)
+
+angles_sphere <- c(A = sph_angle(sA, sB, sC),
+                   B = sph_angle(sB, sC, sA),
+                   C = sph_angle(sC, sA, sB))
+round(angles_sphere, 1)
+cat("Sum of angles:", round(sum(angles_sphere), 1), "degrees\n")
+cat("Excess over 180:", round(sum(angles_sphere) - 180, 1), "degrees\n")
+```
+
+The extra amount over 180° is called the **spherical excess**. It tells you how much of the globe's surface the triangle covers: bigger triangles have more excess.
+
+```{r}
+#| label: fig-sphere-triangle
+#| fig-cap: "A triangle drawn with great-circle sides, seen from above the globe. Its angles add up to more than 180°."
+#| fig-width: 6.5
+#| fig-height: 6.5
+
+view <- make_view(40, 35)
+edges <- rbind(slerp(sA, sB, 60), slerp(sB, sC, 60), slerp(sC, sA, 60))
+
+draw_globe(view, "Spherical world",
+           paste0("Angles add up to ", round(sum(angles_sphere)), "°"))
+polygon(project(edges, view), col = tint(pal["sphere"], 0.5), border = pal["sphere"], lwd = 4)
+corners <- project(rbind(sA, sB, sC), view)
+points(corners, pch = 19, cex = 1.6)
+text(corners[, 1], corners[, 2] + 0.07, paste0(round(angles_sphere), "°"), font = 2)
+```
+
+## A "triangle" with three right angles
+
+Start at the North Pole. Walk straight down to the equator. Turn 90° and walk a quarter of the way around the equator. Turn 90° again and walk straight back up to the pole. You have walked a triangle whose corners are **all** 90°, so the angles add up to **270°**. This is impossible on paper but easy on a ball.
+
+```{r}
+#| label: fig-three-right
+#| fig-cap: "A triangle with three right angles: one eighth of the globe."
+#| fig-width: 6.5
+#| fig-height: 6.5
+
+pole <- c(0, 0, 1); e0 <- c(1, 0, 0); e90 <- c(0, 1, 0)
+octant <- rbind(slerp(pole, e0, 50), slerp(e0, e90, 50), slerp(e90, pole, 50))
+
+view <- make_view(45, 30)
+draw_globe(view, "Spherical world", "Three corners, three right angles: 90° + 90° + 90° = 270°")
+polygon(project(octant, view), col = tint(pal["sphere"], 0.55), border = pal["sphere"], lwd = 4)
+cn <- project(rbind(pole, e0, e90), view)
+points(cn, pch = 19, cex = 1.6)
+text(cn[, 1] + c(0, -0.1, 0.1), cn[, 2] + c(0.08, -0.07, -0.07), "90°", font = 2, cex = 1.1)
+```
+
+## No parallel lines
+
+Take any two great circles in @fig-great-circles. They always cross, in two opposite points. On a sphere **there are no parallel lines**. Even lines of longitude, which look parallel near the equator, meet at the poles.
+
+# 4. The hyperbolic world: geometry on a saddle
+
+Now go the other way. The hyperbolic plane is a world with **more** room than a flat sheet. Think of the frilly edge of a kale leaf, a coral, or a crocheted ruffle: there is always extra fabric. Space grows so quickly that you could never lay it flat.
+
+We can't draw the whole hyperbolic plane on paper, so we use a trick called the **Poincaré disk**. The entire infinite world is squeezed inside a circle:
+
+- Things look **smaller** as they approach the edge, even though they are the same size in the hyperbolic world.
+- The edge itself is "infinitely far away" and never reached.
+- "Straight lines" are **arcs of circles that meet the edge at right angles** (or straight diameters through the centre).
+
+`PlaneGeometry` knows about circles, so we can build these lines. A hyperbolic line through two points is the circle through them that meets the edge at a right angle.
+
+```{r}
+#| label: hyper-helpers
+edge_pt <- function(a) c(cos(a), sin(a))
+
+# the circle (inside the disk) meeting the edge at right angles and through P and Q
+geod_circle <- function(P, Q) {
+  M <- rbind(P, Q)
+  if (abs(det(M)) < 1e-9) return(NULL)            # P, Q, centre in a line: a diameter
+  cen <- solve(M, c((sum(P^2) + 1) / 2, (sum(Q^2) + 1) / 2))
+  Circle$new(cen, sqrt(sum(cen^2) - 1))
+}
+
+# the hyperbolic "straight segment" from P to Q
+geod_arc <- function(P, Q, n = 100) {
+  ci <- geod_circle(P, Q)
+  if (is.null(ci))
+    return(cbind(seq(P[1], Q[1], length.out = n), seq(P[2], Q[2], length.out = n)))
+  cen <- ci$center
+  a1 <- atan2(P[2] - cen[2], P[1] - cen[1]); a2 <- atan2(Q[2] - cen[2], Q[1] - cen[1])
+  d  <- ((a2 - a1 + pi) %% (2 * pi)) - pi          # the short way round
+  circle_path(cen, ci$radius, a1, a1 + d, n)
+}
+
+# where the hyperbolic line through P and Q meets the edge of the disk
+geod_ends <- function(P, Q) {
+  ci <- geod_circle(P, Q)
+  if (is.null(ci)) { d <- unit(Q - P); return(list(d, -d)) }
+  cen <- ci$center; k <- sqrt(sum(cen^2)); ch <- cen / k; pp <- c(-ch[2], ch[1])
+  h <- sqrt(max(0, 1 - 1 / k^2))
+  list(ch / k + h * pp, ch / k - h * pp)
+}
+
+# the whole line, edge to edge
+geod_line <- function(P, Q, n = 200) {
+  e <- geod_ends(P, Q)
+  geod_arc(e[[1]], e[[2]], n)
+}
+
+draw_disk <- function(main = "", sub = "") {
+  blank_plot(c(-1.03, 1.03), c(-1.03, 1.03), main, sub)
+  polygon(circle_path(c(0, 0), 1, n = 400), col = "grey97", border = "grey30", lwd = 3)
+}
+```
+
+## Many parallels
+
+Pick a line (black) and a point P off it. In the hyperbolic world there are **infinitely many** lines through P that never touch the black line. In the picture, every purple line misses it. Only the orange ones, tilted so that they point towards it, cross it.
+
+```{r}
+#| label: fig-hyper-parallel
+#| fig-cap: "Hyperbolic world: through the point P there are many lines (purple) that never meet the black line. Only the orange lines cross it."
+#| fig-width: 6.5
+#| fig-height: 6.5
+
+P <- c(0, 0.35)
+base_ends <- c(-2.7, -0.45)                       # where the black line meets the edge
+base_line <- geod_arc(edge_pt(base_ends[1]), edge_pt(base_ends[2]), 200)
+
+crosses <- function(e, b) {                       # do the two lines' endpoints interleave?
+  inside <- function(x) ((x - b[1]) %% (2 * pi)) < ((b[2] - b[1]) %% (2 * pi))
+  inside(atan2(e[[1]][2], e[[1]][1])) != inside(atan2(e[[2]][2], e[[2]][1]))
+}
+
+angs <- seq(0, pi, length.out = 13)[-13]
+draw_disk("Hyperbolic world", "Infinitely many parallels through P")
+n_miss <- 0
+for (a in angs) {
+  Q <- P + 0.05 * c(cos(a), sin(a))
+  hit <- crosses(geod_ends(P, Q), base_ends)
+  if (!hit) n_miss <- n_miss + 1
+  lines(geod_line(P, Q), col = if (hit) pal["sphere"] else pal["hyper"], lwd = 2.5)
+}
+lines(base_line, lwd = 5)
+points(P[1], P[2], pch = 19, cex = 2)
+text(P[1] + 0.06, P[2] + 0.07, "P", cex = 1.5)
+```
+
+Of the `r length(angs)` lines we drew through P, **`r n_miss`** never meet the black line. Adding more lines would only add more misses.
+
+## A triangle that is "thin"
+
+A hyperbolic triangle looks bowed inward: its sides bend toward the middle, so its corners are sharper than they would be on a flat triangle. The angles add up to **less** than 180°. We calculate them with the standard Poincaré distance and the hyperbolic law of cosines.
+
+```{r}
+#| label: hyper-triangle
+pdist <- function(a, b)
+  acosh(1 + 2 * sum((a - b)^2) / ((1 - sum(a^2)) * (1 - sum(b^2))))
+
+hyper_angles <- function(A, B, C) {
+  a <- pdist(B, C); b <- pdist(A, C); c <- pdist(A, B)
+  ang <- function(x, y, z) acos((cosh(y) * cosh(z) - cosh(x)) / (sinh(y) * sinh(z)))
+  c(A = ang(a, b, c), B = ang(b, a, c), C = ang(c, a, b)) * 180 / pi
+}
+
+hA <- c(-0.55, -0.3); hB <- c(0.6, -0.25); hC <- c(0.05, 0.65)
+angles_hyper <- hyper_angles(hA, hB, hC)
+
+round(angles_hyper, 1)
+cat("Sum of angles:", round(sum(angles_hyper), 1), "degrees\n")
+cat("Shortfall from 180:", round(180 - sum(angles_hyper), 1), "degrees\n")
+```
+
+The shortfall is the **angle defect**. In the hyperbolic world, the bigger the triangle, the thinner its angles become.
+
+```{r}
+#| label: fig-hyper-triangle
+#| fig-cap: "A hyperbolic triangle in the Poincaré disk. Its sides are 'straight' in the hyperbolic world and its angles add up to less than 180°."
+#| fig-width: 6.5
+#| fig-height: 6.5
+
+edges <- rbind(geod_arc(hA, hB), geod_arc(hB, hC), geod_arc(hC, hA))
+draw_disk("Hyperbolic world", paste0("Angles add up to ", round(sum(angles_hyper)), "°"))
+polygon(edges, col = tint(pal["hyper"], 0.5), border = pal["hyper"], lwd = 4)
+V <- rbind(hA, hB, hC)
+points(V, pch = 19, cex = 1.6)
+text(V[, 1] + c(-0.08, 0.08, 0), V[, 2] + c(-0.06, -0.06, 0.08),
+     paste0(round(angles_hyper), "°"), font = 2)
+```
+
+## Tiles and Escher
+
+Artists have long loved this disk. The Dutch artist **M. C. Escher** made his *Circle Limit* prints by filling the Poincaré disk with fish, angels and devils. Every creature in them is exactly the same size in the hyperbolic world. They only *look* smaller towards the edge because of how the disk squeezes space.
+
+We can build a similar picture with `PlaneGeometry`'s **inversion**. Flipping the disk "inside out" across a hyperbolic line copies a shape into a mirror image on the other side. We start with a single five-sided tile in the centre, flip it across each of its sides, flip those copies across their sides, and so on. Four tiles meet at every corner, and the pattern never needs to stop.
+
+```{r}
+#| label: hyper-tiling-code
+p <- 5; q <- 4                                           # pentagons, four at each corner
+R   <- acosh(1 / (tan(pi / p) * tan(pi / q)))            # centre-to-corner distance
+rad <- tanh(R / 2)                                       # same, as seen in the disk
+centre_tile <- t(sapply(0:(p - 1), function(k) rad * c(cos(2 * pi * k / p), sin(2 * pi * k / p))))
+
+# mirror a tile across the hyperbolic line through P and Q
+mirror_tile <- function(V, P, Q) {
+  ci <- geod_circle(P, Q)
+  if (is.null(ci)) {                                      # mirror line is a diameter
+    d <- unit(Q - P)
+    return(t(apply(V, 1, function(z) 2 * sum(z * d) * d - z)))
+  }
+  inv <- Inversion$new(ci)
+  t(apply(V, 1, function(z) inv$invert(z)))
+}
+
+tile_key <- function(V)
+  paste(sort(apply(round(V, 4), 1, paste, collapse = ",")), collapse = "|")
+
+tiles <- list(list(V = centre_tile, depth = 0))
+seen  <- tile_key(centre_tile)
+frontier <- list(centre_tile)
+
+for (depth in 1:3) {
+  new <- list()
+  for (V in frontier) {
+    for (k in 1:p) {
+      W <- mirror_tile(V, V[k, ], V[if (k == p) 1 else k + 1, ])
+      key <- tile_key(W)
+      if (!(key %in% seen)) {
+        seen <- c(seen, key)
+        new[[length(new) + 1]] <- W
+        tiles[[length(tiles) + 1]] <- list(V = W, depth = depth)
+      }
+    }
+  }
+  frontier <- new
+}
+length(tiles)
+```
+
+```{r}
+#| label: fig-hyper-tiling
+#| fig-cap: "A hyperbolic tiling by pentagons, four at every corner. Every tile is the same size and shape in the hyperbolic world. Colours show how many flips from the centre tile each one is."
+#| fig-width: 7
+#| fig-height: 7
+
+tile_cols <- c("#f2e394", "#7570b3", "#1b9e77", "#d95f02")
+draw_disk("Hyperbolic world", "The same pentagon, over and over")
+for (tl in tiles) {
+  V <- tl$V
+  outline <- do.call(rbind, lapply(1:p, function(k)
+    geod_arc(V[k, ], V[if (k == p) 1 else k + 1, ], 40)))
+  polygon(outline, col = tint(tile_cols[tl$depth + 1], 0.75), border = "grey20", lwd = 1.5)
+}
+```
+
+## A starburst of straight lines
+
+Here is a more abstract picture: lines joining evenly spaced points on the edge of the disk.
+
+```{r}
+#| label: fig-hyper-burst
+#| fig-cap: "A hyperbolic starburst. Every curve is a 'straight line' of the hyperbolic world."
+#| fig-width: 6.5
+#| fig-height: 6.5
+
+k <- 18
+gaps <- c(4, 5, 6)
+burst_cols <- c("#7570b3", "#1b9e77", "#d95f02")
+
+draw_disk("Hyperbolic world", "Every curve is a straight line")
+for (g in seq_along(gaps))
+  for (i in 0:(k - 1)) {
+    a1 <- 2 * pi * i / k; a2 <- 2 * pi * (i + gaps[g]) / k
+    lines(geod_arc(edge_pt(a1), edge_pt(a2), 150), col = burst_cols[g], lwd = 1.8)
+  }
+```
+
+# 5. The three worlds side by side
+
+The same questions have three different answers, depending on the world you live in.
+
+```{r}
+#| label: summary-table
+knitr::kable(data.frame(
+  World = c("Flat (Euclidean)", "Spherical", "Hyperbolic"),
+  `Triangle angle sum` = c("180°",
+                           paste0(round(sum(angles_sphere)), "° (our example)"),
+                           paste0(round(sum(angles_hyper)), "° (our example)")),
+  `Parallels through P` = c("1", "0", "infinitely many"),
+  `Everyday example` = c("A sheet of paper", "A globe, a beach ball",
+                         "Kale, coral, a crocheted ruffle"),
+  check.names = FALSE), align = "llll")
+```
+
+::: {.callout-note}
+## One idea to take away
+The only thing that changes between these worlds is the **curvature** of the surface: zero for flat, positive for the sphere, negative for the hyperbolic plane. A triangle's angles tell you which kind of surface you are on.
+:::
+
+# 6. Try it yourself
+
+1. **Draw on a ball.** Take an orange or a ball and a marker. Draw a triangle using a string pulled tight for each side. Measure the angles with a flexible protractor and add them up. Is it more than 180°?
+2. **Crochet or paper-fold hyperbolic space.** Search for "hyperbolic crochet coral" or "hyperbolic paper pseudosphere". Count the stitches in each row: how fast does the fabric grow?
+3. **Change the code.** In the spherical triangle chunk, move the corners `sA`, `sB`, `sC` closer together. What happens to the angle sum? What about when they are very far apart?
+4. **Make your own tiling.** In the tiling chunk, change `p` and `q` (try `p <- 7; q <- 3` or `p <- 4; q <- 5`). Which combinations give a pattern that fills the disk?
+5. **Colour an Escher.** Change `tile_cols` to your own palette, or draw a small motif inside the centre tile and mirror it with `mirror_tile()`.
+6. **Explore a map.** Find a flight route between two distant cities (for example Sydney to Santiago). Add it to the `cities` list and plot its great circle. Why isn't a straight line on the flat map the shortest route?
+
+# 7. Where to look next
+
+- **M. C. Escher**, *Circle Limit I–IV* (hyperbolic tilings).
+- **Daina Taimina**, hyperbolic crochet. She made the first knitted/crocheted models of the hyperbolic plane.
+- **Margaret Wertheim**, the *Crochet Coral Reef* project.
+- **Henri Poincaré**, who introduced the disk we used above.

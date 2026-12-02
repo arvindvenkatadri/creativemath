@@ -1,0 +1,18 @@
+---
+title: "Spaces"
+subtitle: "Walking with Euclid, Lobachevsky, Bolyai, Riemann, and of course Gauss"
+date: '2026-12-01'
+date-modified: today
+order: 25
+listing:
+  type: table
+  sort: "order"
+  sort-ui: false
+  filter-ui: false
+  contents: "*/*.qmd"
+  fields: [title,reading-time]
+  table-striped: true
+  table-hover: true
+  categories: numbered
+---
+

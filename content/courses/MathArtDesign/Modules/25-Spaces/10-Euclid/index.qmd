@@ -1,0 +1,661 @@
+---
+title: "Here's Looking at Euclid"
+subtitle: ""
+subject: "The Five Capitals of Greece"
+abstract: ""
+date: 02/May/2024
+date-modified: today
+order: 10
+categories:
+- Euclid
+- Propositions
+---
+
+{{< include /_setup_claude_made.qmd >}}
+
+---
+```{r}
+#| echo: false
+#| message: false
+#| eval: false
+library(despair)
+despair::motivate()
+```
+
+:::: {.pa4}
+::: {.athelas .ml0 .mt0 .pl4 .black-90 .bl .bw2 .b--blue}
+[ ‘O God, I could be bounded in a nutshell and count myself a king of infinite space, were it not that I have bad dreams.’]{.f5 .f4-m .f3-l .lh-copy .measure .mt0}
+
+[ --- William Shakespeare. (Hamlet Act 2, Scene 2).]{.f6 .ttu .tracked .fs-normal}
+:::
+::::
+
+.
+ 
+
+```{r}
+#| label: setup
+#| include: false
+#| 
+library(tidyverse)
+library(plotly)
+
+```
+
+
+```{r}
+#| label: all-figures
+#| include: false
+#| 
+# =============================================================================
+# Recreating the figures of "Geometrias Nao Euclidianas" (Univesp) with
+# tidyverse + plotly.
+#
+# Every figure is stored in the list `figs`. Print one with, e.g.   figs$disk_triangle
+# See names(figs) for the full list.
+#
+# NOTE: these are rebuilt from the page's text and image descriptions, so they
+# follow the same ideas and layout but are not pixel copies of the originals.
+# =============================================================================
+
+figs <- list()
+pal  <- list(blue = "#1f78b4", orange = "#d95f02", green = "#1b9e77",
+             purple = "#7570b3", ink = "grey15", pale = "#cfe3f5")
+
+# ---- General helpers ----------------------------------------------------------
+unit  <- function(v) v / sqrt(sum(v^2))
+cross <- function(a, b) c(a[2] * b[3] - a[3] * b[2],
+                          a[3] * b[1] - a[1] * b[3],
+                          a[1] * b[2] - a[2] * b[1])
+rgba  <- function(hex, a) { m <- col2rgb(hex); sprintf("rgba(%d,%d,%d,%.2f)", m[1], m[2], m[3], a) }
+
+circ <- function(cx, cy, r, t0 = 0, t1 = 2 * pi, n = 200) {
+  a <- seq(t0, t1, length.out = n)
+  tibble(x = cx + r * cos(a), y = cy + r * sin(a))
+}
+
+# ---- 2D plotly helpers ----------------------------------------------------------
+base2d <- function(xlim, ylim, title, sub = NULL) {
+  ttl <- if (is.null(sub)) title else str_c(title, "<br><sup>", sub, "</sup>")
+  plot_ly() |>
+    layout(title = list(text = ttl),
+           xaxis = list(range = xlim, visible = FALSE, scaleanchor = "y", scaleratio = 1),
+           yaxis = list(range = ylim, visible = FALSE),
+           plot_bgcolor = "white", showlegend = FALSE)
+}
+
+add_path <- function(p, x, y, color = pal$ink, width = 3, dash = "solid",
+                     fill = "none", fillcolor = NULL)
+  add_trace(p, x = x, y = y, type = "scatter", mode = "lines",
+            line = list(color = color, width = width, dash = dash),
+            fill = fill, fillcolor = fillcolor, hoverinfo = "none", showlegend = FALSE)
+
+add_pts <- function(p, x, y, color = pal$ink, size = 10)
+  add_trace(p, x = x, y = y, type = "scatter", mode = "markers",
+            marker = list(color = color, size = size, line = list(color = "white", width = 1)),
+            hoverinfo = "none", showlegend = FALSE)
+
+add_label <- function(p, x, y, text, size = 18, color = pal$ink)
+  add_trace(p, x = x, y = y, text = text, type = "scatter", mode = "text",
+            textfont = list(size = size, color = color), hoverinfo = "none", showlegend = FALSE)
+
+add_arrow <- function(p, x0, y0, x1, y1, color = pal$ink, width = 3)
+  add_annotations(p, x = x1, y = y1, ax = x0, ay = y0,
+                  xref = "x", yref = "y", axref = "x", ayref = "y", text = "",
+                  showarrow = TRUE, arrowhead = 2, arrowsize = 1.2,
+                  arrowwidth = width, arrowcolor = color)
+
+right_angle <- function(v, d1, d2, s = 0.35)
+  tibble(x = c(v[1] + s * d1[1], v[1] + s * (d1[1] + d2[1]), v[1] + s * d2[1]),
+         y = c(v[2] + s * d1[2], v[2] + s * (d1[2] + d2[2]), v[2] + s * d2[2]))
+
+# =============================================================================
+# PART 1 - Euclid's five postulates (the five animations, as still pictures)
+# =============================================================================
+
+A <- c(0, 0); B <- c(4, 1.5); d <- B - A
+
+figs$postulate1 <- base2d(c(-1, 5), c(-1, 3), "1st postulate",
+                          "One straight line joins two distinct points") |>
+  add_path(c(A[1], B[1]), c(A[2], B[2]), pal$blue, 5) |>
+  add_pts(c(A[1], B[1]), c(A[2], B[2])) |>
+  add_label(c(-0.3, 4.3), c(-0.3, 1.8), c("A", "B"))
+
+ext <- 1.2
+figs$postulate2 <- base2d(c(-5, 9), c(-3, 5), "2nd postulate",
+                          "A straight line can be extended indefinitely") |>
+  add_path(A[1] + c(-ext, 0) * d[1], A[2] + c(-ext, 0) * d[2], pal$blue, 5, "dash") |>
+  add_path(c(A[1], B[1]), c(A[2], B[2]), pal$blue, 5) |>
+  add_path(B[1] + c(0, ext) * d[1], B[2] + c(0, ext) * d[2], pal$blue, 5, "dash") |>
+  add_arrow(B[1] + 1.0 * d[1], B[2] + 1.0 * d[2], B[1] + ext * d[1], B[2] + ext * d[2], pal$blue) |>
+  add_arrow(A[1] - 1.0 * d[1], A[2] - 1.0 * d[2], A[1] - ext * d[1], A[2] - ext * d[2], pal$blue) |>
+  add_pts(c(A[1], B[1]), c(A[2], B[2])) |>
+  add_label(c(-0.3, 4.3), c(-0.4, 1.9), c("A", "B"))
+
+cc <- circ(0, 0, 2)
+figs$postulate3 <- base2d(c(-3, 3), c(-3, 3), "3rd postulate",
+                          "A circle can be drawn with any centre and any radius") |>
+  add_path(cc$x, cc$y, pal$green, 5, fill = "toself", fillcolor = rgba(pal$green, 0.15)) |>
+  add_path(c(0, 2), c(0, 0), pal$ink, 3) |>
+  add_pts(0, 0) |>
+  add_label(c(-0.25, 1), c(-0.3, 0.3), c("P", "r"))
+
+big   <- tibble(x = c(0, 4, 0, 0),   y = c(0, 0, 3, 0))
+small <- tibble(x = c(6, 8, 6, 6),   y = c(0, 0, 1.5, 0))
+ghost <- tibble(x = c(0, 2, 0, 0),   y = c(0, 0, 1.5, 0))
+ra1 <- right_angle(c(0, 0), c(1, 0), c(0, 1), 0.4)
+ra2 <- right_angle(c(6, 0), c(1, 0), c(0, 1), 0.4)
+
+figs$postulate4 <- base2d(c(-1, 9), c(-1, 4), "4th postulate",
+                          "All right angles are equal (slide one onto the other)") |>
+  add_path(big$x, big$y, pal$blue, 4, fill = "toself", fillcolor = rgba(pal$blue, 0.15)) |>
+  add_path(small$x, small$y, pal$orange, 4, fill = "toself", fillcolor = rgba(pal$orange, 0.15)) |>
+  add_path(ghost$x, ghost$y, pal$orange, 3, "dash") |>
+  add_path(ra1$x, ra1$y, pal$ink, 2) |>
+  add_path(ra2$x, ra2$y, pal$ink, 2) |>
+  add_arrow(5.8, 0.9, 2.4, 0.9, pal$orange, 2) |>
+  add_label(c(-0.35, 5.65), c(-0.3, -0.3), c("A1", "A2"))
+
+a_r <- 20 * pi / 180; a_s <- -15 * pi / 180
+xA  <- 3 / (tan(a_r) + tan(-a_s)); yA <- tan(a_r) * xA
+rl  <- \(x) tan(a_r) * x
+sl  <- \(x) 3 + tan(a_s) * x
+
+figs$postulate5 <- base2d(c(-1, 6), c(-1, 4.2), "5th postulate (parallel postulate)",
+                          "α + β < 180°, so r and s meet on that side") |>
+  add_path(c(0, 0), c(-0.8, 3.8), pal$ink, 3) |>
+  add_path(c(0, 3.3), rl(c(0, 3.3)), pal$blue, 4) |>
+  add_path(c(3.3, xA), rl(c(3.3, xA)), pal$blue, 4, "dash") |>
+  add_path(c(0, 3.3), sl(c(0, 3.3)), pal$orange, 4) |>
+  add_path(c(3.3, xA), sl(c(3.3, xA)), pal$orange, 4, "dash") |>
+  add_pts(xA, yA, pal$green, 12) |>
+  add_label(c(xA + 0.3, 3.6, 3.6, 0.45, 0.45), c(yA + 0.3, rl(3.6) - 0.3, sl(3.6) + 0.3, 0.6, 2.45),
+            c("A", "r", "s", "α", "β"))
+
+# =============================================================================
+# PART 2 - Curvature: flat, negative (saddle), positive (sphere)
+# =============================================================================
+
+surf_fig <- function(xs, ys, f, title, colorscale, lon = 35, lat = 30) {
+  z <- outer(ys, xs, \(yy, xx) f(xx, yy))
+  plot_ly() |>
+    add_surface(x = xs, y = ys, z = z, colorscale = colorscale,
+                showscale = FALSE, hoverinfo = "none") |>
+    layout(title = title,
+           scene = list(aspectmode = "data",
+                        xaxis = list(visible = FALSE), yaxis = list(visible = FALSE),
+                        zaxis = list(visible = FALSE),
+                        camera = list(eye = list(x = 1.7, y = -1.7, z = 1.1))))
+}
+
+xs <- seq(-1.5, 1.5, length.out = 60)
+figs$curvature_zero     <- surf_fig(xs, xs, \(x, y) 0 * x,
+                                    "Curvature = 0 (plane)", list(c(0, 1), c("#9ecae1", "#9ecae1")))
+figs$curvature_negative <- surf_fig(xs, xs, \(x, y) (x^2 - y^2) / 2,
+                                    "Curvature < 0 (saddle)", "YlOrRd")
+xc <- seq(-1, 1, length.out = 60)
+figs$curvature_positive <- surf_fig(xc, xc, \(x, y) sqrt(2.2 - x^2 - y^2),
+                                    "Curvature > 0 (sphere)", "Greens")
+
+# =============================================================================
+# PART 3 - Hyperbolic geometry
+# =============================================================================
+
+# ---- Poincare half-plane (Figure 1) ----
+semi <- \(r) circ(0, 0, r, 0, pi)
+n_arc <- semi(1); m_arc <- semi(2)
+
+figs$half_plane <- base2d(c(-3, 3), c(-0.4, 2.8), "Figure 1: Poincaré half-plane",
+                          "Two lines (semicircles) that never meet") |>
+  add_path(c(-3, 3, 3, -3, -3), c(0, 0, 2.8, 2.8, 0), "rgba(0,0,0,0)", 0,
+           fill = "toself", fillcolor = rgba(pal$pale, 0.4)) |>
+  add_path(c(-3, 3), c(0, 0), pal$ink, 5) |>
+  add_path(c(0, 0), c(0, 2.7), pal$ink, 2, "dash") |>
+  add_path(n_arc$x, n_arc$y, pal$blue, 5) |>
+  add_path(m_arc$x, m_arc$y, pal$orange, 5) |>
+  add_arrow(-0.7, 1, 0.7, 1, pal$blue) |>
+  add_arrow(-0.7, 2, 0.7, 2, pal$orange) |>
+  add_pts(c(0, 0), c(1, 2), pal$ink, 9) |>
+  add_label(c(0.95, 1.85), c(0.95, 1.85), c("n", "m"), 22)
+
+# ---- Helpers for the Poincare disk (lines are circles meeting the edge at 90 degrees) ----
+edge_pt  <- \(a) c(cos(a), sin(a))
+disk_rim <- circ(0, 0, 1, n = 400)
+
+base_disk <- function(title, sub = NULL)
+  base2d(c(-1.05, 1.05), c(-1.05, 1.05), title, sub) |>
+  add_path(disk_rim$x, disk_rim$y, pal$ink, 4, fill = "toself",
+           fillcolor = rgba(pal$pale, 0.35))
+
+geod_circle <- function(P, Q) {
+  M <- rbind(P, Q)
+  if (abs(det(M)) < 1e-9) return(NULL)                  # on a diameter
+  cen <- solve(M, c((sum(P^2) + 1) / 2, (sum(Q^2) + 1) / 2))
+  list(center = unname(cen), radius = sqrt(sum(cen^2) - 1))
+}
+
+geod_arc <- function(P, Q, n = 100) {                   # straight segment from P to Q
+  ci <- geod_circle(P, Q)
+  if (is.null(ci)) return(tibble(x = seq(P[1], Q[1], length.out = n),
+                                 y = seq(P[2], Q[2], length.out = n)))
+  cen <- ci$center
+  a1 <- atan2(P[2] - cen[2], P[1] - cen[1]); a2 <- atan2(Q[2] - cen[2], Q[1] - cen[1])
+  dd <- ((a2 - a1 + pi) %% (2 * pi)) - pi
+  circ(cen[1], cen[2], ci$radius, a1, a1 + dd, n)
+}
+
+geod_ends <- function(P, Q) {                           # where the whole line meets the edge
+  ci <- geod_circle(P, Q)
+  if (is.null(ci)) { dd <- unit(Q - P); return(list(dd, -dd)) }
+  cen <- ci$center; k <- sqrt(sum(cen^2)); ch <- cen / k; pp <- c(-ch[2], ch[1])
+  h <- sqrt(max(0, 1 - 1 / k^2))
+  list(ch / k + h * pp, ch / k - h * pp)
+}
+geod_line <- function(P, Q, n = 200) { e <- geod_ends(P, Q); geod_arc(e[[1]], e[[2]], n) }
+
+# ---- Poincare disk: many lines "parallel" to r through a point (Figure 1 of the hyperbolic section) ----
+Pt <- c(0, 0.35)
+base_ends <- c(-2.7, -0.45)
+base_arc  <- geod_arc(edge_pt(base_ends[1]), edge_pt(base_ends[2]), 200)
+
+crosses <- function(e, b) {
+  inside <- \(x) ((x - b[1]) %% (2 * pi)) < ((b[2] - b[1]) %% (2 * pi))
+  inside(atan2(e[[1]][2], e[[1]][1])) != inside(atan2(e[[2]][2], e[[2]][1]))
+}
+
+angs <- seq(0, pi, length.out = 41)[-41]
+lines_P <- map_dfr(angs, \(a) {
+  Q <- Pt + 0.05 * c(cos(a), sin(a))
+  geod_line(Pt, Q) |> mutate(id = round(a, 4), hit = crosses(geod_ends(Pt, Q), base_ends))
+})
+
+figs$disk_parallels <- reduce(split(lines_P, lines_P$id),
+    \(p, dd) add_path(p, dd$x, dd$y,
+                      if (dd$hit[1]) "grey80" else pal$green,
+                      if (dd$hit[1]) 1 else 3),
+    .init = base_disk("Poincaré disk: the parallel postulate",
+                      "Green lines through P never meet r (grey ones do)")) |>
+  add_path(base_arc$x, base_arc$y, pal$ink, 6) |>
+  add_pts(Pt[1], Pt[2], pal$orange, 13) |>
+  add_label(c(0.07, 0.35), c(0.43, -0.62), c("P", "r"), 22)
+
+# ---- Poincare disk: triangle ABC with angles alpha, beta, gamma (Figure 2) ----
+pdist <- \(a, b) acosh(1 + 2 * sum((a - b)^2) / ((1 - sum(a^2)) * (1 - sum(b^2))))
+hyper_angles <- function(A, B, C) {
+  a <- pdist(B, C); b <- pdist(A, C); c <- pdist(A, B)
+  ang <- \(x, y, z) acos((cosh(y) * cosh(z) - cosh(x)) / (sinh(y) * sinh(z)))
+  c(ang(a, b, c), ang(b, a, c), ang(c, a, b)) * 180 / pi
+}
+
+V   <- rbind(c(-0.55, -0.3), c(0.6, -0.25), c(0.05, 0.65))
+ang <- hyper_angles(V[1, ], V[2, ], V[3, ])
+cen <- colMeans(V)
+outside <- t(apply(V, 1, \(v) v + 0.10 * unit(v - cen)))
+inside  <- t(apply(V, 1, \(v) v + 0.14 * unit(cen - v)))
+tri_edges <- bind_rows(geod_arc(V[1, ], V[2, ]), geod_arc(V[2, ], V[3, ]), geod_arc(V[3, ], V[1, ]))
+
+figs$disk_triangle <- base_disk("Figure 2: Poincaré disk",
+                                str_c("Triangle ABC: α + β + γ = ", round(sum(ang)), "° (< 180°)")) |>
+  add_path(tri_edges$x, tri_edges$y, pal$purple, 5, fill = "toself",
+           fillcolor = rgba(pal$purple, 0.25)) |>
+  add_pts(V[, 1], V[, 2], pal$ink, 10) |>
+  add_label(outside[, 1], outside[, 2], c("A", "B", "C"), 22) |>
+  add_label(inside[, 1], inside[, 2], c("α", "β", "γ"), 18, pal$purple)
+
+# ---- Triangle on the saddle, edges bending inwards ----
+saddle <- \(x, y) (x^2 - y^2) / 2
+
+lift_seg <- function(a, b, n = 60)
+  tibble(t = seq(0, 1, length.out = n)) |>
+  mutate(x = a[1] + t * (b[1] - a[1]), y = a[2] + t * (b[2] - a[2]),
+         z = saddle(x, y) + 0.03)
+
+add_path3d <- function(p, x, y, z, color = pal$ink, width = 6, dash = "solid")
+  add_trace(p, x = x, y = y, z = z, type = "scatter3d", mode = "lines",
+            line = list(color = color, width = width, dash = dash),
+            showlegend = FALSE, hoverinfo = "none")
+add_pts3d <- function(p, x, y, z, color = pal$ink, size = 5)
+  add_trace(p, x = x, y = y, z = z, type = "scatter3d", mode = "markers",
+            marker = list(color = color, size = size), showlegend = FALSE, hoverinfo = "none")
+add_label3d <- function(p, x, y, z, text, size = 16, color = pal$ink)
+  add_trace(p, x = x, y = y, z = z, text = text, type = "scatter3d", mode = "text",
+            textfont = list(size = size, color = color), showlegend = FALSE, hoverinfo = "none")
+
+scene3d <- function(p, title, eye = list(x = 1.7, y = -1.7, z = 1.1), axes = FALSE) {
+  ax <- list(visible = axes)
+  layout(p, title = title,
+         scene = list(aspectmode = "data", xaxis = ax, yaxis = ax, zaxis = ax,
+                      camera = list(eye = eye)))
+}
+eye_from <- function(lon, lat, d = 1.9) { v <- sph(lon, lat) * d; list(x = v[1], y = v[2], z = v[3]) }
+
+saddle_base <- function() {
+  xs <- seq(-1.6, 1.6, length.out = 60)
+  plot_ly() |>
+    add_surface(x = xs, y = xs, z = outer(xs, xs, \(yy, xx) saddle(xx, yy)),
+                colorscale = "YlOrRd", opacity = 0.75, showscale = FALSE, hoverinfo = "none")
+}
+
+tA <- c(-1.2, -0.9); tB <- c(1.2, -0.9); tC <- c(0, 1.2)
+ts <- bind_rows(lift_seg(tA, tB), lift_seg(tB, tC), lift_seg(tC, tA))
+tv <- tibble(x = c(tA[1], tB[1], tC[1]), y = c(tA[2], tB[2], tC[2])) |> mutate(z = saddle(x, y) + 0.03)
+
+figs$saddle_triangle <- saddle_base() |>
+  add_path3d(ts$x, ts$y, ts$z, pal$purple, 8) |>
+  add_pts3d(tv$x, tv$y, tv$z, pal$ink, 6) |>
+  add_label3d(tv$x, tv$y, tv$z + 0.25, c("A", "B", "C"), 20) |>
+  scene3d("Triangle on a saddle: angles add up to less than 180°")
+
+# ---- Saddle with lines that never meet a third line (illustration of the hyperbolic case) ----
+line_y <- \(c0) lift_seg(c(-1.6, c0), c(1.6, c0), 80)
+figs$saddle_parallels <- saddle_base() |>
+  add_path3d(line_y(0)$x,  line_y(0)$y,  line_y(0)$z,  pal$ink, 8) |>
+  add_path3d(line_y(-1)$x, line_y(-1)$y, line_y(-1)$z, pal$blue, 8) |>
+  add_path3d(line_y(1)$x,  line_y(1)$y,  line_y(1)$z,  pal$green, 8) |>
+  scene3d("Saddle: lines that stay apart (hyperbolic geometry)")
+
+# ---- Escher-style tiling of the disk (the fish engraving, drawn with plain tiles) ----
+mirror_tile <- function(V, P, Q) {                       # flip a tile across the line through P and Q
+  ci <- geod_circle(P, Q)
+  if (is.null(ci)) {
+    dd <- unit(Q - P)
+    return(t(apply(V, 1, \(z) 2 * sum(z * dd) * dd - z)))
+  }
+  t(apply(V, 1, \(z) { w <- z - ci$center; ci$center + ci$radius^2 * w / sum(w^2) }))
+}
+tile_key <- \(V) paste(sort(apply(round(V, 4), 1, paste, collapse = ",")), collapse = "|")
+
+p_sides <- 6; q_meet <- 4
+rad <- tanh(acosh(1 / (tan(pi / p_sides) * tan(pi / q_meet))) / 2)
+centre_tile <- t(sapply(0:(p_sides - 1), \(k) rad * c(cos(2 * pi * k / p_sides), sin(2 * pi * k / p_sides))))
+
+tiles <- list(list(V = centre_tile, depth = 0))
+seen  <- tile_key(centre_tile)
+frontier <- list(centre_tile)
+for (depth in 1:3) {
+  new <- list()
+  for (Vt in frontier) for (k in 1:p_sides) {
+    W <- mirror_tile(Vt, Vt[k, ], Vt[k %% p_sides + 1, ])
+    key <- tile_key(W)
+    if (!(key %in% seen)) {
+      seen <- c(seen, key)
+      new[[length(new) + 1]] <- W
+      tiles[[length(tiles) + 1]] <- list(V = W, depth = depth)
+    }
+  }
+  frontier <- new
+}
+
+tile_cols <- c("#f2e394", "#1f78b4", "#d95f02", "#1b9e77")
+figs$disk_tiling <- reduce(tiles, \(p, tl) {
+    outline <- map_dfr(1:p_sides, \(k) geod_arc(tl$V[k, ], tl$V[k %% p_sides + 1, ], 40))
+    add_path(p, outline$x, outline$y, pal$ink, 1.2, fill = "toself",
+             fillcolor = rgba(tile_cols[tl$depth + 1], 0.8))
+  }, .init = base_disk("Hyperbolic tiling of the Poincaré disk (Escher-style)",
+                       "Every tile has the same size and shape; they only look smaller near the edge"))
+
+# =============================================================================
+# PART 4 - Elliptic (spherical) geometry
+# =============================================================================
+
+sph <- function(lon, lat) {
+  lo <- lon * pi / 180; la <- lat * pi / 180
+  c(cos(la) * cos(lo), cos(la) * sin(lo), sin(la))
+}
+sph_path <- \(lon, lat) t(mapply(sph, lon, lat))          # n x 3 matrix
+
+slerp <- function(a, b, n = 100) {
+  w <- acos(max(-1, min(1, sum(a * b))))
+  do.call(rbind, lapply(seq(0, 1, length.out = n), \(s) (sin((1 - s) * w) * a + sin(s * w) * b) / sin(w)))
+}
+
+gc_pts <- function(nv, n = 300) {
+  nv <- unit(nv)
+  u  <- unit(cross(nv, c(0.3, 0.5, 0.8))); w <- cross(nv, u)
+  a  <- seq(0, 2 * pi, length.out = n)
+  cbind(cos(a) * u[1] + sin(a) * w[1], cos(a) * u[2] + sin(a) * w[2], cos(a) * u[3] + sin(a) * w[3])
+}
+
+sphere_surface <- function(p, r = 1, alpha = 0.35, color = pal$pale) {
+  th <- seq(0, 2 * pi, length.out = 60); ph <- seq(0, pi, length.out = 40)
+  add_surface(p, x = r * outer(sin(ph), cos(th)), y = r * outer(sin(ph), sin(th)),
+              z = r * outer(cos(ph), rep(1, length(th))),
+              opacity = alpha, colorscale = list(c(0, 1), c(color, color)),
+              showscale = FALSE, hoverinfo = "none")
+}
+
+add_graticule <- function(p, color = "grey70") {
+  p <- reduce(seq(-60, 60, 30), \(p, la) {
+    m <- sph_path(seq(-180, 180, length.out = 121), la)
+    add_path3d(p, m[, 1], m[, 2], m[, 3], color, 2) }, .init = p)
+  reduce(seq(-150, 180, 30), \(p, lo) {
+    m <- sph_path(lo, seq(-90, 90, length.out = 61))
+    add_path3d(p, m[, 1], m[, 2], m[, 3], color, 2) }, .init = p)
+}
+
+# ---- The bear riddle: the flat sketch ----
+figs$bear_flat <- base2d(c(-1, 3), c(-2.2, 1), "Riddle: 10 km south, 10 km east, 10 km north",
+                         "On a flat map you do not come back to the start") |>
+  add_arrow(0, 0, 0, -1.8, pal$blue, 4) |>
+  add_arrow(0, -1.8, 1.8, -1.8, pal$orange, 4) |>
+  add_arrow(1.8, -1.8, 1.8, 0, pal$green, 4) |>
+  add_pts(c(0, 1.8), c(0, 0), c(pal$ink, "grey60"), 12) |>
+  add_label(c(0, 1.8, -0.35, 0.9, 2.15), c(0.25, 0.25, -0.9, -2.05, -0.9),
+            c("X (start)", "end?", "South", "East", "North"), 16)
+
+# ---- ...and on the globe: start at the North Pole ----
+lat0 <- 50
+s1 <- sph_path(0, seq(90, lat0, length.out = 40))             # south along a meridian
+s2 <- sph_path(seq(0, 70, length.out = 60), lat0)             # east along a parallel
+s3 <- sph_path(70, seq(lat0, 90, length.out = 40))            # north along another meridian
+
+figs$bear_globe <- plot_ly() |>
+  sphere_surface() |>
+  add_graticule() |>
+  add_path3d(s1[, 1], s1[, 2], s1[, 3], pal$blue, 9) |>
+  add_path3d(s2[, 1], s2[, 2], s2[, 3], pal$orange, 9) |>
+  add_path3d(s3[, 1], s3[, 2], s3[, 3], pal$green, 9) |>
+  add_pts3d(0, 0, 1, pal$ink, 7) |>
+  add_label3d(0, 0, 1.12, "X: North Pole (polar bear!)", 16) |>
+  scene3d("On the globe the walk returns to the start", eye = eye_from(35, 50))
+
+# ---- Parallel postulate: two great circles always meet in two points ----
+n1 <- c(0, 0, 1); n2 <- c(1, 0, 0.35)
+gc1 <- gc_pts(n1); gc2 <- gc_pts(n2)
+X12 <- unit(cross(unit(n1), unit(n2)))
+
+figs$sphere_great_circles <- plot_ly() |>
+  sphere_surface() |>
+  add_graticule() |>
+  add_path3d(gc1[, 1], gc1[, 2], gc1[, 3], pal$blue, 8) |>
+  add_path3d(gc2[, 1], gc2[, 2], gc2[, 3], pal$orange, 8) |>
+  add_pts3d(c(X12[1], -X12[1]), c(X12[2], -X12[2]), c(X12[3], -X12[3]), pal$ink, 8) |>
+  scene3d("Elliptic geometry: two 'straight lines' meet in two points",
+          eye = eye_from(20, 20))
+
+# ---- Triangle on the sphere (angles add up to more than 180 degrees) ----
+sA <- sph(0, 0); sB <- sph(80, 10); sC <- sph(30, 70)
+edges <- rbind(slerp(sA, sB, 50), slerp(sB, sC, 50), slerp(sC, sA, 50))
+cent  <- unit(sA + sB + sC)
+fan   <- 1.004 * rbind(cent, edges)                         # row 1 = centre, then boundary
+m     <- nrow(edges)
+
+sph_angle <- function(P, Q, R) {
+  tq <- unit(Q - sum(P * Q) * P); tr <- unit(R - sum(P * R) * P)
+  acos(sum(tq * tr)) * 180 / pi
+}
+ang_s <- c(sph_angle(sA, sB, sC), sph_angle(sB, sC, sA), sph_angle(sC, sA, sB))
+
+figs$sphere_triangle <- plot_ly() |>
+  sphere_surface() |>
+  add_graticule() |>
+  add_trace(type = "mesh3d", x = fan[, 1], y = fan[, 2], z = fan[, 3],
+            i = rep(0, m), j = seq_len(m), k = c(seq_len(m)[-1], 1),
+            facecolor = rep(pal$orange, m), opacity = 0.75,
+            showlegend = FALSE, hoverinfo = "none") |>
+  add_path3d(edges[, 1], edges[, 2], edges[, 3], pal$orange, 8) |>
+  add_pts3d(c(sA[1], sB[1], sC[1]), c(sA[2], sB[2], sC[2]), c(sA[3], sB[3], sC[3]), pal$ink, 7) |>
+  scene3d(str_c("Triangle on a sphere: angles add up to ", round(sum(ang_s)), "° (> 180°)"),
+          eye = eye_from(40, 35))
+
+# ---- Earth with flight routes (great-circle arcs lifted off the globe) ----
+cities <- tribble(~name,        ~lon,    ~lat,
+                  "São Paulo",  -46.63, -23.55,
+                  "Lisbon",      -9.14,  38.72,
+                  "New York",   -74.00,  40.71,
+                  "Tokyo",      139.69,  35.69)
+routes <- tribble(~from,        ~to,
+                  "São Paulo",  "Lisbon",
+                  "São Paulo",  "New York",
+                  "Lisbon",     "Tokyo",
+                  "New York",   "Tokyo")
+cpt <- \(nm) sph(cities$lon[cities$name == nm], cities$lat[cities$name == nm])
+
+earth <- plot_ly() |> sphere_surface(alpha = 0.6, color = "#a6cee3") |> add_graticule("grey60")
+earth <- reduce(seq_len(nrow(routes)), \(p, i) {
+  s   <- seq(0, 1, length.out = 80)
+  arc <- slerp(cpt(routes$from[i]), cpt(routes$to[i]), 80) * (1 + 0.18 * sin(pi * s))
+  add_path3d(p, arc[, 1], arc[, 2], arc[, 3], pal$orange, 6)
+}, .init = earth)
+
+cp <- sph_path(cities$lon, cities$lat)
+figs$earth_routes <- earth |>
+  add_pts3d(cp[, 1], cp[, 2], cp[, 3], pal$ink, 6) |>
+  add_label3d(1.12 * cp[, 1], 1.12 * cp[, 2], 1.12 * cp[, 3], cities$name, 14) |>
+  scene3d("Flight routes follow great-circle arcs, not straight lines",
+          eye = eye_from(-20, 25))
+
+# ---- Sphere with a point P = (x, y, z) at distance r from the origin ----
+Pp <- sph(50, 35)
+ax_len <- 1.5
+figs$sphere_coordinates <- plot_ly() |>
+  sphere_surface(alpha = 0.25) |>
+  add_path3d(c(0, ax_len), c(0, 0), c(0, 0), pal$ink, 4) |>
+  add_path3d(c(0, 0), c(0, ax_len), c(0, 0), pal$ink, 4) |>
+  add_path3d(c(0, 0), c(0, 0), c(0, ax_len), pal$ink, 4) |>
+  add_label3d(c(ax_len + 0.1, 0, 0), c(0, ax_len + 0.1, 0), c(0, 0, ax_len + 0.1), c("x", "y", "z"), 20) |>
+  add_path3d(c(0, Pp[1]), c(0, Pp[2]), c(0, Pp[3]), pal$orange, 8) |>
+  add_path3d(c(Pp[1], Pp[1]), c(Pp[2], Pp[2]), c(Pp[3], 0), pal$blue, 3, "dash") |>
+  add_path3d(c(Pp[1], Pp[1]), c(Pp[2], 0), c(0, 0), pal$blue, 3, "dash") |>
+  add_path3d(c(Pp[1], 0), c(Pp[2], Pp[2]), c(0, 0), pal$blue, 3, "dash") |>
+  add_pts3d(Pp[1], Pp[2], Pp[3], pal$orange, 8) |>
+  add_label3d(Pp[1], Pp[2], Pp[3] + 0.18, "P = (x, y, z)", 16, pal$orange) |>
+  add_label3d(Pp[1] / 2 - 0.1, Pp[2] / 2, Pp[3] / 2 + 0.08, "r", 18, pal$orange) |>
+  scene3d("A point on the sphere: coordinates and distance r from the centre",
+          eye = list(x = 1.6, y = -1.6, z = 1))
+
+names(figs)
+
+
+```
+
+::: {.content-hidden}
+The script stores 19 figures in a list called figs. Print one with figs$disk_triangle, and run names(figs) to see them all.
+
+What the script draws
+
+Euclid's five postulates (5 figures):
+1st postulate: one line through two points.
+2nd postulate: the line extended in both directions.
+3rd postulate: a circle with centre P and radius r.
+4th postulate: two right angles slid onto each other.
+5th postulate: two lines r and s with a transversal, where α + β < 180° and the lines meet at A.
+Curvature (3 figures): a plane, a saddle and a sphere cap, for curvature equal to, below and above zero.
+Hyperbolic geometry (6 figures):
+the Poincaré half-plane, with the two semicircles n and m;
+the Poincaré disk with triangle ABC and angles α, β, γ;
+the disk with many lines through P that never meet r;
+a saddle with a triangle;
+a saddle with lines that stay apart;
+an Escher-style tiling of the disk.
+Elliptic geometry (5 figures):
+two great circles meeting in two points;
+a triangle on a sphere;
+the Earth with flight routes lifted off the surface;
+a sphere with a point P = (x, y, z) and distance r;
+the polar-bear riddle, as a flat sketch and as a path on the globe.
+
+Where I took liberties
+
+Saddle figures: the lines and triangle are straight in the (x, y) plane and then lifted onto the saddle. They are not true geodesics of the saddle, so treat them as illustrations.
+Escher engraving: I can't redraw the fish, so I used a regular tiling (hexagons, four meeting at each corner) that shows the same shrink-toward-the-edge effect.
+Half-plane figure: the description was ambiguous. I read it as two concentric semicircles with a horizontal arrow at the top of each.
+
+The disk and tiling figures use the same geometry as my earlier hyperbolic-shapes script. The only other thing worth checking on a first run is the sphere-triangle fill, which uses plotly's mesh3d type.
+
+:::
+
+
+## Euclid's Propositions
+
+TBWU.
+
+```{r}
+#| layout-ncol: 2
+#| echo: false
+#| 
+figs$postulate1
+figs$postulate2
+figs$postulate3
+figs$postulate4
+figs$postulate5
+```
+
+### Contesting Euclid
+
+Four people decided that Euclid's fifth proposition was not a proposition at all, but something that had to be **proved** using the earlier four. Appropriately, they set out to *prove by contradiction* ( aka *Reduction as Absurdum*: remember the textbook phrase, "which is absurd"?)
+
+Lobachevsky and Bolyai decided to take the route of *there are an infinity of parallel lines through a point, given a line r*. Gauss and Riemann decided to take the route of *there are no parallel lines through a point, given a line r*.
+
+What was astounding is that they found that both of these routes were consistent with the first four postulates. In other words, they found that Euclid's fifth postulate was **independent** of the first four. They found two worlds that were capable of being justified in their own right. The worlds are called **hyperbolic** and **elliptic** geometry.
+
+What did they have to do? In a very [TRIZ-like intellectual move](https://teaching-triz.netlify.app/), they had to *change the definition of what *parallel lines* meant. They decided that the definition of a straight line was not what Euclid had defined it to be. They decided that a straight line was not a line that was the shortest distance between two points, but rather a line that was the longest distance between two points. 
+
+
+In hyperbolic geometry, a straight line is a curve that is the shortest distance between two points. In elliptic geometry, a straight line is a curve that is the longest distance between two points.)
+
+```{r}
+#| layout-nrow: 3
+figs$curvature_zero
+figs$curvature_negative
+figs$curvature_positive
+```
+
+
+## New Geometries
+```{r}
+#| layout-ncol: 2
+figs$saddle_triangle
+figs$saddle_parallels
+figs$saddle_triangle
+```
+
+
+```{r}
+#| layout-ncol: 3
+figs$sphere_coordinates
+figs$sphere_triangle
+figs$sphere_great_circles
+
+```
+
+```{r}
+#| layout-ncol: 2
+#| 
+figs$half_plane
+figs$disk_parallels
+figs$disk_triangle
+figs$disk_tiling
+
+```
+
+
+
+
+
+
+
+
+
+
+

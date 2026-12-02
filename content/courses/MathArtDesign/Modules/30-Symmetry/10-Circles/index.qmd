@@ -59,12 +59,19 @@ data %>%
 
 ```
 
+::: {#fig-mystery-curve}
+
 <center> 
 <iframe 
-width = 680 height = 680
+data-external="1"
+width="840" height="720"
 src="https://editor.p5js.org/arvindv/full/lEqfT1GBq"> 
 </iframe>
 </center>
+Using Parametric Equations to plot the Mystery Curve
+
+:::
+
 
 ## What is a Parametric Equation?
 
@@ -106,18 +113,17 @@ function*:
 
 $$
 \gamma(t) = (cos(t), sin(t))
-$$ 
+$${#eq-vector-equation}
 
 for the unit circle and
 
 $$
 𝛾(𝑡) = (h + 𝑅 cos(𝑡), k + 𝑅 sin(𝑡))
-$$ 
+$${#eq-general-circle}
 
 for a more general one.
 
-Now, if we were to use *complex numbers* as our notation, then the
-function for our circle becomes:
+Now, if we were to use [*complex numbers*](../../05-Maths/10-ComplexNumbers/index.qmd) as our notation, then the function for our circle becomes:
 
 $$
 \Large
@@ -208,6 +214,7 @@ Sigh.
 
 Do think of what might happen when the amplitude has an **overall negative sign**, like $-2*e^{-3it}$ or $-2i*e^{-3it}$! (Gasp!! Swoon...). Just flip the vector on its head and rotate the same way as stated. 
 
+::: {.content-hidden}
 ### Plotting with Complex Exponentials in R
 
 We can use the rules in the above table to directly plot using complex vectors in R:
@@ -230,6 +237,8 @@ data_mystery_1 %>%
   gf_theme(theme_void())
 
 ```
+:::
+
 
 ## Rotational Symmetry
 
@@ -277,23 +286,36 @@ $n_j$, $j={1..M}$ in the finite sum:
 
 $$
 f(t) = \sum_{i=1}^M(a_1*e^{in_1t} + a_2*e^{in_2t}...+ a_M*e^{in_Mt})
-$$ have $n_j = k(mod~𝑚)$.
+$$ 
+
+have $n_j = k(mod~𝑚)$.
 
 Then, for any choice of the [**complex**]{.bg-pink .black} coefficients
 $a_j$, $f(t)$ satisfies the symmetry condition:
 
 $$
-f(t + \frac{2\pi}{m}) = e{\frac{2k*\pi*i}{m}} * f(t)\\
-for~ all~ t
-$$
+\boxed{
+\begin{aligned}
+\LARGE f\!\left(t+\frac{2\pi}{m}\right)
+&=
+\LARGE e^{2\pi i k/m}f(t)
+\\[6pt]
+&\qquad\text{\Large for all }t,
+\qquad\gcd(k,m)=1.
+\end{aligned}
+}
+$${#eq-symmetry-condition}
 
 What a mouthful! What does that mean?
 
-If we take a set of $M$ integer frequencies, such that they have the
-**same remainder** $k$ when divided by another integer $m$, then these
-frequencies when attached to rotating circles will give us $m$-fold
-symmetry. E.g: M = 5, m = 7, k = 1 implies the frequencies are -14+1,
--7+1, 1, 7+1, 14+1.
+On the left-hand side, we shift time by $2\pi/m$. On the right-hand side, that same time shift produces a rotation of the complex output by $2\pi k/m$, where $k$ is the common remainder of the frequencies modulo $m$. If a set of $M$ integer frequencies $n_j$ all satisfy:
+
+$$
+n_j = k(mod~𝑚)
+$${#eq-modulo}
+
+then the corresponding rotating-circle terms combine to give a curve with m-fold rotational symmetry. For example, with $𝑚= 7$ and $k = 1$, the frequencies $n_j = (-14+1, -7+1, 1, 7+1, 14+1) = −13,−6,1,8, 15$ all leave remainder 1 when divided by 7, so they produce 7-fold symmetry.
+
 
 ::: callout-note
 ### Complex Coefficients?
@@ -333,9 +355,11 @@ $m=9$: what happens? Find out!
 How do we capture all of the above in a set of design principles for
 symmetric rotation-based patterns? The *design parameters* for us are:
 
--   Number of frequencies / rolling circles: M
--   The Frequency values for each rolling circle: $n_j$, $j={1..M}$
--   The (complex) Amplitudes $a_j$, $j={1..M}$
+-   Number of frequencies / rolling circles: $M$
+-   The $M$ Frequency values for each rolling circle: $n_j$, $j={1..M}$
+-   The $M$ (complex) Amplitudes $a_j$, $j={1..M}$
+-   The order of symmetry $m$, a prime number (usually)
+-   The *type* of symmetry, the remainder of $n_j = k~mod(m)$
 
 Larger values of $M$ give a more fine grain structure to the pattern,
 especially when combined with *diminishing amplitudes* of $a_j$, an idea
@@ -345,8 +369,8 @@ Noise](../../70-Media/70-MakingNoise/index.qmd#d.-fractal-overlay-and-combining)
 Let us [randomly create an equation](<https://mathlesstraveled.wordpress.com/2015/06/04/random-cyclic-curves-5/>), using the following parameters:
 
 -   M = 5 (Number of rotating circles)
--   m = 7 (Prime Modulus) i.e. **Order** of Symmetry
--   k = 2 (The remainder of $n*m~mod~k$) i.e. **Type** of Symmetry
+-   m = 7 (Prime Modulus) (i.e. **Order** of Symmetry)
+-   k = 2 ( i.e. **Type** of Symmetry )
 
 So, here is the method we follow:
 
@@ -400,15 +424,16 @@ circles %>%
   gf_point(rep(0, length(prime_multiple)) ~ prime_multiple,
            colour = "red", size = 3) %>% 
   gf_point(rep(0, length(prime_multiple)) ~ frequency,
-           xlab = "Frequency Component", 
+           xlab = "Frequency", 
            ylab = "Amplitude", data = circles) %>% 
   gf_labs(title = "Rotating Vectors: Frequencies and Amplitudes",
           subtitle = "Negative Frequency components rotate counterclockwise", caption = "Red Dots: Prime Modulus Multiples") %>% 
-  gf_refine(annotate(x = circles$frequency + 2, 
-                     y = circles$amplitude, 
+  gf_refine(annotate(x = circles$frequency, 
+                     y = circles$amplitude + 
+                            sign(circles$amplitude) * 0.1, 
                      geom = "text", 
                      label = as.character(round(circles$amplitude, 4), nsmall = 3), size = 3.5)) %>% 
-  gf_refine(scale_x_continuous(breaks = c(-28, -21,-14, -7, -5, 0, 2, 7, 9, 14, 16))) 
+  gf_refine(scale_x_continuous(breaks = c(-28, -21,-14, -12, -7, -5, 0, 2, 7, 9, 14, 16))) 
 
 
 ```

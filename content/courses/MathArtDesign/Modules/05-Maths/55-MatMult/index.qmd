@@ -34,7 +34,7 @@ This post lists three ways to interpret matrix multiplication. For each of these
 - Why does this work?: How does this interpretation arise from the definition of matrix multiplication?
 - Check your intuition: A list of facts that you can use to check your intuition for the interpretation we are considering.
 
-I occasionally mention the concepts of linear combination, linear dependence, linear independence, dot product. If you would like to quickly refresh your memory on these topics then see my article 3 basic concepts in linear algebra.
+(I occasionally mention the concepts of linear combination, linear dependence, linear independence, dot product. If you would like to quickly refresh your memory on these topics then see my article 3 basic concepts in linear algebra.)
 
 Example: Say we have three barflies: Lars, Fatima, and Georgia. On a night out Lars bought 2 beers 1 cocktail, Fatima bought 1 beer 2 cocktails, and Georgia had 4 beers and no cocktails. Beers cost $7 and cocktails cost $10. We can model their spending for the night with matrix multiplication.
 
@@ -242,7 +242,12 @@ Check your intuition: Once again let’s list some facts about rows that lead fr
 - If A has a row of zeros then AB has a row of zeros.
 - The the span of the rows of B contains the span the rows of C.
 - If E is an invertible n×n matrix and B is any n×m matrix. Then EB has the same row space as E. In particular, elementary row operations preserve the row space.
-- We can use the row and column interpretations the help sketch a proof of an interesting result about the dimension of the row space and column space of an m×n matrix. The dimension of the span of the columns of a matrix is called its rank. The dimension of the span of the rows is called the rowrank.
+- We can use the row and column interpretations the help sketch a proof of an interesting result about the dimension of the row space and column space of an m×n matrix. 
+
+::: callout-important
+### Ranks of a Matrix
+*The dimension of the `span` of the columns of a matrix is called its rank. The dimension of the span of the rows is called the rowrank*.
+:::
 
 Claim: The rank and rowrank of an m×n matrix C are equal.
 

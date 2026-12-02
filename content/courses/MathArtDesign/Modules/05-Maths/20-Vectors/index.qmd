@@ -57,7 +57,7 @@ Each figure[^1] shows a bunch of `arrows`, centered at different locations on a 
 
 Clearly the arrows' `size` and their `direction` has something to do with how they represent some underlying phenomena. 
 
-Could @fig-flow-field-1 represent say wind flow over a region? Yes the air is quite still around (0, 0), but picks up in force and also angle as we move rightwards. If you were going to fly a kite with this wind pattern, where would you stand, and where would you point your kite at?
+Could @fig-flow-field-1 represent say wind flow over a region? Yes, the air is quite still around (0, 0), but picks up in force and also angle as we move rightwards. If you were going to fly a kite with this wind pattern, where would you stand, and where would you point your kite at?
 
 And could @fig-flow-field-2 represent say the flow of water in a whirlpool? Can you swim?
 
@@ -82,7 +82,7 @@ From the Questions in the previous section, we may have realized that we need so
 - The most common frame of reference is the `Euclidean` space, of geometry, which gives us three immutable axes: X, Y, and Z.
 - An origin, $(0,0,0)$, something we unwittingly used in the introduction earlier!
 
-In the @fig-flow-field-1 and fig-flow-field-2 we have the `X-axis` running left to right, and the `Y-axis` running bottom to top. The `origin` is at the bottom left corner of the figure.
+In the @fig-flow-field-1 and @fig-flow-field-2 we have the `X-axis` running left to right, and the `Y-axis` running bottom to top. The `origin` is at the bottom left corner of the figure.
 
 We state that all vectors of interest to us *lie within this space*. Where can that lead us?
 
@@ -130,6 +130,8 @@ $${#eq-vector-basis}
 The vectors $\hat{i}$ and $\hat{j}$ are therefore called a `basis` of the `vector space`. This idea will be immensely useful when we get to [Matrices](../50-Matrices/index.qmd) and learn how to [`transform` vectors in a space.](../65-LinTrans/index.qmd).
 
 The `basis vectors` $\hat{i}$ and $\hat{j}$ are like the `alphabet` of the `vector space`. Just as we can write any word in English using the 26 letters of the alphabet, we can express any vector in the 2D space using the basis vectors $\hat{i}$ and $\hat{j}$.
+
+We will find other *alphabets* for other `spaces` soon. 
 :::
 
 
@@ -372,7 +374,7 @@ The `dot product` is something we have already encountered, but in disguise: it 
 
 Of course we can shine a light whose rays are perpendicular to the second vector, and then measure the shadow of the first vector on the second. The curious thing is that this shadow also depends upon the second `vector`: rather like a distorting mirror in which we appear shorter or taller, like Alice in Wonderland. The shadow is not just a function of the first vector, but also of the second vector.
 
-This is reasonable in one way: if the second `vector` is very small, then the shadow of the first one on it should be barely visible. What may be counter-intuitive is that if the second `vector` is very long, then the shadow of the first one on it should be very long too. It is as if the shadow of one is measured in **units of the other**. 
+This is reasonable in one way: if the second `vector` is very small, then the shadow of the first one on it should be barely visible. What may be counter-intuitive is that if the second `vector` is very long, then the shadow of the first one on it should be very long too. [It is as if the shadow of one is measured in *units of the other*]{style="background-color:yellow;"}. 
 
 We are, in the end, interested here only in the *size* of the shadow, and not its direction. Hence, the `dot product` is a number, **not a `vector`**. It is a `scalar`.
 
@@ -484,10 +486,14 @@ $${#eq-vector-product}
 
 where $\hat{n}$ is a unit vector perpendicular to the plane of the two vectors.
 
+::: callout-note
+## A Fourth Kind of Multiplication?
+Inspite of having *three* kinds of multiplication, `vectors` seem to lack one that we are perhaps we are familiar with! Which one?
+:::
 
-### Vectors and Vector Math in `p5.js`
+## Vectors and Vector Math in `p5.js`
 
-In `p5.js` code the `p5.vector` class of data structures support the creating and manipulation of `vectors`. The beginning is the `origin`, and the end is a pair of `coordinate`-s $(x,y)$, that tells us how far along the X-axis and Y-axis the vector's tip lies. `p5.js` does not automatically `draw` lines and arrows, even for `p5.Vector` data. These need to be drawn separately. 
+In `p5.js` code the `p5.vector` class of data structures support the creating and manipulation of `vectors`. The beginning is the `origin`, and the end is a pair of `coordinate`-s $(x,y)$, that tells us how far along the X-axis and Y-axis the vector's tip lies. `p5.js` does not automatically `draw` lines and arrows, even for `p5.Vector` data. These need to be drawn separately, which may feel strange at first. 
 
 We can use functions like `translate` to create  vectors from other initial points, and use the `p5.Vector` data structure, with its associated functions to accomplish all the operations above. `p5.js` has ready functions for `dot product` and `cross product` of vectors, as well as for `vector magnitude` and `normalization`.
 
@@ -508,7 +514,7 @@ Let us look at how the math works for each of the two systems:
 | Magnitude	|$|z|=\sqrt{a^2+b^2}$	|$\|\mathbf v\|=\sqrt{a^2+b^2}$|
 | Angle                    | $\theta=\tan^{-1}(b/a)$       | $\theta=\tan^{-1}(b/a)$              |
 
-Thus, complex-number addition is literally vector addition: add real parts and imaginary parts componentwise. The key difference is in *multiplication*: Vectors have useful products—the `dot product`, which gives a `scalar`, and the `cross product` in 3D. [But there is no standard multiplication of two 2D vectors that produces another 2D vector while preserving all the usual algebraic rules]{style="background-color:yellow;"}. 
+Thus, complex-number addition is literally vector addition: add real parts and imaginary parts componentwise. The key difference is in *multiplication*: Vectors have useful products: simple `scaling`, the `dot product`, which gives a `scalar`, and the `cross product` in 3D. [But there is no standard multiplication of two 2D vectors that produces another 2D vector while preserving all the usual algebraic rules]{style="background-color:yellow;"}. 
 
 Complex numbers do have such a product of course, [as we saw](../10-ComplexNumbers/index.qmd).
 

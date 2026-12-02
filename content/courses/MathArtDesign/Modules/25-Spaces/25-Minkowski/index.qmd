@@ -1,0 +1,265 @@
+---
+title: "Minkowski's Distances"
+subtitle: ""
+subject: ""
+abstract: ""
+date: 02/Dec/2026
+date-modified: today
+order: 25
+categories:
+- Non-Euclidean
+- Distances
+---
+
+
+{{< include /_setup_claude_made.qmd >}}
+
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+
+```
+
+## Introduction
+
+```{r}
+#| label: fig-minkowski
+#| echo: false
+#| fig-cap: ""
+#| fig-subcap: 
+#| - "A"
+#| - "B"
+
+# Minkowski distance of order p between two points a and b:
+#   d_p(a, b) = ( sum_i |a_i - b_i|^p )^(1/p)
+minkowski <- function(a, b, p) {
+  if (is.infinite(p)) max(abs(a - b)) else sum(abs(a - b)^p)^(1 / p)
+}
+
+# ---- Chart 1: the "unit circle" of each distance (all points at distance 1 from the origin) ----
+ps <- c(0.5, 1, 2, 4, Inf)
+
+balls <- expand_grid(p = ps, ang = seq(0, 2 * pi, length.out = 800)) |>
+  mutate(x = sign(cos(ang)) * abs(cos(ang))^(2 / p),
+         y = sign(sin(ang)) * abs(sin(ang))^(2 / p),
+         shape = factor(p, levels = ps,
+                        labels = c("p = 0.5 (not a true distance)", "p = 1 (Manhattan)",
+                                   "p = 2 (Euclidean)", "p = 4", "p = ∞ (Chebyshev)")))
+
+ggplot(balls, aes(x, y, colour = shape)) +
+  geom_path(linewidth = 1.4) +
+  scale_colour_viridis_d(end = 0.9, name = NULL) +
+  coord_equal() +
+  labs(title = "Everything at distance 1 from the centre",
+       subtitle = "Changing p changes what 'round' means",
+       x = NULL, y = NULL) 
+
+# +
+#   theme_minimal(base_size = 10) +
+#   theme(plot.title = element_text(face = "bold"), legend.position = "right")
+
+# ---- Chart 2: one pair of points, measured with different p ----
+a <- c(0, 0); b <- c(3, 4)
+
+curve <- tibble(p = seq(1, 20, length.out = 200)) |>
+  mutate(distance = map_dbl(p, \(pp) minkowski(a, b, pp)))
+
+marks <- tibble(p = c(1, 2), label = c("p = 1: walk along the grid = 7",
+                                       "p = 2: straight line = 5")) |>
+  mutate(distance = map_dbl(p, \(pp) minkowski(a, b, pp)))
+
+ggplot(curve, aes(p, distance)) +
+  geom_hline(yintercept = 4, linetype = "dashed", colour = "grey50") +
+  geom_line(linewidth = 1.5, colour = "#7570b3") +
+  geom_point(data = marks, size = 4, colour = "#d95f02") +
+  geom_text(data = marks, aes(label = label), hjust = -0.1, vjust = 0.6, colour = "#d95f02") +
+  annotate("text", x = 20, y = 4.35, label = "p → ∞: largest single difference = 4",
+           hjust = 1, vjust = 1.6, colour = "grey30") +
+  labs(title = "Distance from (0, 0) to (3, 4) for different p",
+       x = "p", y = "Minkowski distance") 
+
+# +
+#   theme_minimal(base_size = 10) +
+#   theme(plot.title = element_text(face = "bold"))
+
+```
+
+### Minkowski Distance
+
+```{r}
+#| label: fig-minkowski-distance
+#| code-fold: true
+#| 
+
+# =============================================================================
+# Euclidean vs Minkowski "distance" (the rule behind the hyperboloid model)
+#
+# We use a 2D slice with a space axis x and a "time-like" axis t (this t is the
+# Z direction of the hyperboloid).
+#
+#   Euclidean:  d^2 = dx^2 + dt^2      (always >= 0, zero only for the same point)
+#   Minkowski:  d^2 = dx^2 - dt^2      (can be positive, negative, or zero!)
+#
+# The minus sign is the whole story: it is what bends the plane into hyperbolas.
+# =============================================================================
+
+# ---- 1. The two rules as functions ----------------------------------------------
+euclid_d2 <- function(x1, t1, x2, t2) (x2 - x1)^2 + (t2 - t1)^2
+mink_d2   <- function(x1, t1, x2, t2) (x2 - x1)^2 - (t2 - t1)^2
+
+# ---- 2. Chart 1: "distance from the origin" at every point of the plane -----------
+# We colour each point by a signed distance: sign(d2) * sqrt(|d2|).
+#   Green  = positive d2 (further in space than in time)
+#   Orange = negative d2 (further in time than in space) -- impossible in Euclid's world
+#   White  = zero (on the dashed diagonals, the "light cone")
+
+lim <- 2
+field <- expand_grid(x = seq(-lim, lim, length.out = 201),
+                     t = seq(-lim, lim, length.out = 201)) |>
+  mutate(Euclidean = euclid_d2(0, 0, x, t),
+         Minkowski = mink_d2(0, 0, x, t)) |>
+  pivot_longer(c(Euclidean, Minkowski), 
+               names_to = "geometry", values_to = "d2") |>
+  mutate(signed_d = sign(d2) * sqrt(abs(d2)))
+
+cone <- tibble(geometry = "Minkowski", slope = c(1, -1))     # the light cone: t = x and t = -x
+
+p1 <- ggplot(field, aes(x, t)) +
+  geom_raster(aes(fill = signed_d)) +
+  geom_contour(aes(z = signed_d), breaks = c(-2, -1, 1, 2),
+               colour = "grey20", linewidth = 0.5) +
+  geom_abline(data = cone, aes(slope = slope, intercept = 0),
+              linetype = "dashed", colour = "black", linewidth = 0.8) +
+  scale_fill_gradient2(low = "#d95f02", mid = "white", high = "#1b9e77", midpoint = 0,
+                       name = "signed distance\nfrom the origin") +
+  facet_wrap(~ geometry) +
+  coord_equal(expand = FALSE) +
+  labs(title = "Distance from the origin, two ways",
+       subtitle = "Black curves mark distance 1 and 2.", caption =  "Euclid: circles. Minkowski: hyperbolas.",
+       x = "x (space)", y = "t (time-like direction)") 
+# +
+#   theme_minimal(base_size = 13) +
+#   theme(plot.title = element_text(face = "bold"),
+#         strip.text = element_text(face = "bold"))
+p1
+
+# ---- 3. Chart 2: the "unit circles" of each rule -----------------------------------
+# Everything at distance exactly 1 from the origin.
+s <- seq(-1.5, 1.5, length.out = 200)
+a <- seq(0, 2 * pi, length.out = 300)
+
+lab_circle <- "Euclid: x² + t² = 1  (a circle)"
+lab_space  <- "Minkowski: x² − t² = 1  (spacelike)"
+lab_time   <- "Minkowski: x² − t² = −1  (timelike)"
+
+unit_shapes <- bind_rows(
+  tibble(a) |> transmute(curve = lab_circle, piece = "circle", x = cos(a), t = sin(a)),
+  tibble(s) |> transmute(curve = lab_space,  piece = "right",  x =  cosh(s), t = sinh(s)),
+  tibble(s) |> transmute(curve = lab_space,  piece = "left",   x = -cosh(s), t = sinh(s)),
+  tibble(s) |> transmute(curve = lab_time,   piece = "upper",  x = sinh(s),  t =  cosh(s)),
+  tibble(s) |> transmute(curve = lab_time,   piece = "lower",  x = sinh(s),  t = -cosh(s))
+)
+
+p2 <- ggplot(unit_shapes, aes(x, t, group = piece, colour = curve)) +
+  geom_abline(slope = c(1, -1), intercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_path(linewidth = 1.6) +
+  annotate("text", x = c(-2.2, 2.2), y = 0, label = "spacelike\nregion", colour = "#1f78b4") +
+  annotate("text", x = 0, y = c(-2.2, 2.2), label = "timelike\nregion", colour = "#d95f02") +
+  scale_colour_manual(values = setNames(c("#1b9e77", "#1f78b4", "#d95f02"), c(lab_circle, lab_space, lab_time)), name = NULL) +
+  coord_equal(xlim = c(-2.6, 2.6), ylim = c(-2.6, 2.6)) +
+  labs(title = "All points at 'distance 1' from the origin",
+       subtitle = "Dashed lines: distance zero between different points (the light cone)",
+       x = "x (space)", y = "t (time-like direction)") 
+# +
+#   theme_minimal(base_size = 13) +
+#   theme(plot.title = element_text(face = "bold"), legend.position = "bottom",
+#         legend.direction = "vertical")
+p2
+
+# ---- 4. Chart 3: the link to the hyperboloid ---------------------------------------
+# The upper timelike hyperbola t = sqrt(1 + x²) is the hyperboloid seen edge-on.
+# Walk along it in equal HYPERBOLIC steps and see what a Euclidean ruler says.
+#   hyperbolic distance between P and Q:  cosh(d) = -<P, Q>,  <P,Q> = xP*xQ - tP*tQ
+
+steps <- tibble(s = seq(-2, 2, by = 0.5)) |>
+  mutate(x = sinh(s), t = cosh(s))
+
+pairs <- steps |>
+  mutate(x_next = lead(x), t_next = lead(t), s_next = lead(s)) |>
+  drop_na() |>
+  mutate(euclidean  = sqrt(euclid_d2(x, t, x_next, t_next)),
+         hyperbolic = acosh(-(x * x_next - t * t_next)),
+         s_mid      = (s + s_next) / 2)
+
+curve <- tibble(s = seq(-2.2, 2.2, length.out = 200)) |>
+  mutate(x = sinh(s), t = cosh(s))
+
+p3 <- ggplot() +
+  geom_abline(slope = c(1, -1), intercept = 0, linetype = "dashed", colour = "grey60") +
+  geom_path(data = curve, aes(x, t), colour = "grey40", linewidth = 0.8) +
+  geom_segment(data = pairs, aes(x, t, xend = x_next, yend = t_next, colour = euclidean),
+               linewidth = 3, lineend = "round") +
+  geom_point(data = steps, aes(x, t), size = 3) +
+  scale_colour_viridis_c(name = "Euclidean\nlength of step", option = "plasma", end = 0.9) +
+  coord_equal() +
+  labs(title = "Equal steps along the hyperboloid",
+       subtitle = "Every step is exactly 0.5 in hyperbolic distance,\n yet the ruler length grows",
+       x = "x (space)", y = "t (time-like direction)") 
+# +
+#   theme_minimal(base_size = 13) +
+#   theme(plot.title = element_text(face = "bold"))
+p3
+
+p4 <- pairs |>
+  pivot_longer(c(euclidean, hyperbolic), names_to = "ruler", values_to = "length") |>
+  mutate(ruler = recode(ruler, euclidean = "Euclidean ruler",
+                               hyperbolic = "Hyperbolic (Minkowski-based) distance")) |>
+  ggplot(aes(s_mid, length, colour = ruler)) +
+  geom_line(linewidth = 1.4) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = c("Euclidean ruler" = "#d95f02",
+                                 "Hyperbolic (Minkowski-based) distance" = "#1b9e77"),
+                      name = NULL) +
+  labs(title = "Same steps, two rulers",
+       x = "position along the hyperboloid \n(hyperbolic distance from the bottom)",
+       y = "length of one step") 
+# +
+#   theme_minimal(base_size = 13) +
+#   theme(plot.title = element_text(face = "bold"), legend.position = "bottom")
+p4
+
+# ---- 5. A few sample points, measured from the origin O = (0, 0) --------------------
+tribble(~point,                          ~x, ~t,
+        "A: more sideways than forward",  1, 0.5,
+        "B: more forward than sideways", 0.5,  1,
+        "C: exactly on the light cone",    1,  1) |>
+  mutate(euclidean_distance = sqrt(euclid_d2(0, 0, x, t)),
+         minkowski_d2       = mink_d2(0, 0, x, t),
+         kind = case_when(minkowski_d2 > 0 ~ "spacelike (d² > 0)",
+                          minkowski_d2 < 0 ~ "timelike (d² < 0)",
+                          TRUE             ~ "lightlike (d² = 0)"))
+
+```
+
+I took "Minkowski distance" to mean the hyperboloid's rule, with a minus sign on the last coordinate (d² = dx² − dt²). That is different from the Minkowski distance in data science (the Lp family: Manhattan, Euclidean and so on). If you meant that one, I can write a version for it.
+
+The charts
+
+Distance from the origin, two ways: two heatmaps side by side. Euclid gives round contours, and distance is always positive. Minkowski gives hyperbola contours, and distance can be positive (green), negative (orange), or zero along the dashed diagonals (the "light cone").
+The unit circles of each rule: the Euclidean circle next to the Minkowski hyperbolas. The spacelike pair opens left and right, and the timelike pair opens up and down.
+Equal steps along the hyperboloid: the upper hyperbola (the hyperboloid seen edge-on), cut into steps that are all 0.5 in hyperbolic distance. The steps are coloured by their Euclidean ruler length, which grows outward.
+Same steps, two rulers: a line chart. The hyperbolic distance stays flat at 0.5, while the Euclidean ruler length keeps rising.
+
+A small table at the end measures three sample points from the origin. It shows the Euclidean distance, the Minkowski d², and whether each point is spacelike, timelike or lightlike. For example, the point (1, 1) is a different place from the origin but has Minkowski distance zero.
+
+How this ties to the earlier work
+
+The hyperboloid X² + Y² − Z² = −1 is simply the set of points at Minkowski d² = −1 from the origin. That is chart 2's orange branch, and the same shape as chart 3's curve.
+The hyperbolic distance in chart 3 uses cosh(d) = −⟨P, Q⟩. That is the same rule geo_segment() used in the shapes script.
+
+
+

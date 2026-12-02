@@ -18,6 +18,12 @@ categories:
   - Groups
 ---
 
+---
+
+<center>
+<a href="https://commons.wikimedia.org/wiki/File:The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg" title="See page for author, Public domain, via Wikimedia Commons"><img width="330" height="236" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg/330px-The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg/330px-The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 330w" sizes="auto" loading="lazy" alt="The Pandavas&#039; nephew Abhimanyu battles the Kauravas and their allies"></a>
+</center>
+
 {{< include /_setup_claude_made.qmd >}}
 
 ```{r}
@@ -31,7 +37,7 @@ library(ggdiagram)
 
 ## Introduction
 
-Assume we have a plane 2D geomtric shape on the table. How would we rotate it with our hand? Two fingers: the thumb to **anchor** the rotation, and one other finger to rotate the object. 
+Assume we have a plane 2D geometric shape on the table. How would we rotate it with our hand? Two fingers: the thumb to **anchor** the rotation, and one other finger to rotate the object. 
 
 Where would you place your thumb? On the point where you imagine the **axis of rotation** to be; an imaginary line rising *vertically* from the surface. And the other finger would be placed *on the periphery* of the object. This is your repeatable **canonical movement** in this instance.
 
@@ -54,11 +60,10 @@ where:
 
 ::: {#fig-rotational-symmetry}
 
-
 <center> 
 <iframe 
 data-external="1"
-width = 400 height = 450
+width="840" height="720"
 src="https://editor.p5js.org/arvindv/full/WPMK_tHGi">
 </iframe>
 </center>

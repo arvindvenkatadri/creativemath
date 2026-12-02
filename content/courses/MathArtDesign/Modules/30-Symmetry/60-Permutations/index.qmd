@@ -1,0 +1,23 @@
+---
+title: "Permutations and Symmetry"
+date: 26/July/2026
+date-modified: today
+order: 60
+categories:
+  - Counting the Ways
+  - Anagrams
+  - Elizabeth Barett Browning
+---
+
+{{< include /_setup_claude_made.qmd >}}
+
+## Introduction
+
+TBWU!!
+
+- Use Elizabeth Barett Browning's poem to introduce Permutations. 
+- Use Internet Anagram Server to motivate fun Permutations / ( e.g. imaginary Insta Handles)
+- The Math of Permutation and how it relates to Symmetry
+- Cayley Matrices
+
+

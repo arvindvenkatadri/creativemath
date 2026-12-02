@@ -294,17 +294,17 @@ ggplot() +
 
 ::::
 
-What hath God wrought?[^1] It should be immediately apparent that we have *morphed* the vector $\overrightarrow{a}$ into a new vector $\overrightarrow{a_2}$, which is twice as long in the $x$-direction, but unchanged in the $y$-direction. 
+*What hath God wrought?*[^1] It should be immediately apparent that we have *morphed* the vector $\overrightarrow{a}$ into a new vector $\overrightarrow{a_2}$, (*not* $2\overrightarrow{a}$ !!) which is twice as long in the $x$-direction, but unchanged in the $y$-direction. 
 
 [AND: we have a new `vector space` where the `basis vectors` have been transformed from $\hat{i}$ and $\hat{j}$ to $\hat{i_2}$ and $\hat{j_2}$ !!]{style="background-color:yellow;"}. **We have morphed and transformed space itself**!
 
 ::: callout-important
 ## Morphed Identity Matrices morph Space itself
-This is serious business and an undeniable super-power! A matrix represents in concise form a `transformation`, a `function`, that takes `vector`s as input and gives us new `vectors`. 
+This is serious business, and an undeniable super-power! A matrix represents in concise form a `transformation` *and* a `function`, that takes `vectors` as input and gives us new `vectors`. 
 It does so by changing the `basis vectors`. We have changed the [`alphabet`](../20-Vectors/index.qmd#vector-spaces) of the `vector space` itself, and hence the `coordinates` of the `vectors` in that space.
 :::
 
-Let us see what other `identity matrices` we can create, and what they mean and do:
+Let us see what other kinds of "`identity matrices`" we can create, and what they mean and do:
 
 ```{r}
 #| echo: false
@@ -427,9 +427,9 @@ Linear transformations using matrices.
 
 - Matrices are a representation of *linear transformations*.
 - *Linear Transformations* are functions that take `vectors` as input and give us new `vectors` as output.
-- The matrix is a compact representation of the `transformation``, and it tells us how the `basis vectors` are transformed.
+- The matrix is a compact representation of the `transformation`, and it tells us how the `basis vectors` are transformed.
 - When we multiply a vector by a matrix, we are applying the `transformation` to that `vector`, which results in a new `vector` in the transformed space.
-- A `transformation` is a `matrix` that contains *transformed* `basis vectors`. These guys change first, and then chamge everything else. 
+- A `transformation` is a `matrix` that contains *transformed* `basis vectors`. These guys change first, and then change everything else. 
 - This is a powerful concept because it allows us to manipulate and understand geometric transformations in a linear algebraic framework.
 - Algebra and Geometry are not that far apart!!
 

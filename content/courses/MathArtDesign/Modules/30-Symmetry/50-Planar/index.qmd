@@ -1,0 +1,25 @@
+---
+title: "Symmetries in a Plane"
+date: 26/July/2026
+date-modified: today
+order: 50
+categories:
+  - Canonical Movements
+  - Friezes
+  - Thresholds
+---
+
+{{< include /_setup_claude_made.qmd >}}
+
+## Introduction
+
+TBWU!!
+
+## 1D Symmetries
+
+- Friezes
+- Symmetries on a Frieze
+
+
+## 2D Symmetries
+- 17 Symmetry types

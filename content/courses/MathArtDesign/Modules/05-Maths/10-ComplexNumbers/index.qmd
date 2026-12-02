@@ -8,13 +8,9 @@ date: 02/May/2024
 date-modified: today
 order: 20
 categories:
-- Iterated Functions
-- Fractals
-- L-Systems
-- Mandelbrot
-- Julia
-- Algorithmic Patterns
-- Symmetry
+  - Number System
+  - Math Operations
+  - Iterated Functions
 
 ---
 
@@ -64,7 +60,8 @@ arc <- ob_arc(
   color = "black",
   start = degree(0),
   end = degree(180),
-  arrow_head = arrow_head_wings()
+  arrow_head = arrow_head_wings(),
+  arrowhead_length = 10
 )
 
 ggdiagram() +
@@ -215,11 +212,13 @@ and we can write the `complex` number in two ways (very common in Engg texts):
 
 
 $$
-\begin{align}
-a &= x + \hat{i}y\\
+\boxed{
+\begin{aligned}
+\Large a &= x + \hat{i}y \\
 \\
-&= r\angle\theta
-\end{align}
+\Large &= r\angle\theta
+\end{aligned}
+}
 $${#eq-rect-polar-form}
 
 
@@ -287,6 +286,8 @@ We perform Division with two `complex` numbers by taking the inverse of one `com
 ###### Complex Conjugate
 The reflection of a `complex` number $a$ in the X-axis is called the conjugate of $a$, written as follows:
 
+:::: {.columns}
+::: {.column width="45%"}
 $$
 \begin{aligned}
 &\text{When}\\
@@ -295,12 +296,113 @@ a &= x + \hat{i}y\\
 &\text{then,}
 \end{aligned}
 $$
+
 $$
 \begin{align}
 \bar{a} &= x - \hat{i}y\\
 &= r\angle{-\theta}
 \end{align}
 $${#eq-conjugate}
+
+:::
+
+::: {.column width="10%"}
+:::
+
+::: {.column width="45%"}
+
+```{r}
+#| label: fig-conjugate
+#| fig-cap: Complex Conjugate
+#| echo: false
+
+# Complex number: z = 3 + 2i
+a <- 3
+b <- 2
+
+# Angle in degrees
+theta <- atan2(b, a) * 180 / pi
+
+# Points
+origin <- ob_point(0, 0)
+z <- ob_point(a, b)
+zbar <- ob_point(a, -b)
+
+ggdiagram(
+  theme_function = theme_minimal,
+  font_size = 16
+) +
+  
+  # Vector for z = 3 + 2i
+  ob_segment(
+    origin,
+    z,
+    color = "steelblue",
+    linewidth = 1.2,
+    arrow_head = arrow_head_wings(),
+    arrowhead_length = 10,
+    label = ob_label(
+      label = "z = 3 + 2i",
+      color = "steelblue",
+      size = 16
+    )
+  ) +
+  
+  # Vector for conjugate: z-bar = 3 - 2i
+  ob_segment(
+    origin,
+    zbar,
+    color = "firebrick",
+    linewidth = 1.2,
+    arrow_head = arrow_head_wings(),
+    arrowhead_length = 10,
+    label = ob_label(
+      label = "z\u0304 = 3 \u2212 2i",
+      color = "firebrick",
+      size = 16
+    )
+  ) +
+  
+  # Angle arc for +theta
+  ob_arc(
+    center = origin,
+    radius = 1.2,
+    start = degree(0),
+    end = degree(theta),
+    color = "steelblue",
+    linewidth = 0.8,
+    label = ob_label(
+      label = "+\u03b8",
+      color = "steelblue",
+      size = 16
+    )
+  ) +
+  
+  # Angle arc for -theta
+  ob_arc(
+    center = origin,
+    radius = 1.2,
+    start = degree(-theta),
+    end = degree(0),
+    color = "firebrick",
+    linewidth = 0.8,
+    label = ob_label(
+      label = "\u2212\u03b8",
+      color = "firebrick",
+      size = 16
+    )
+  ) +
+  
+  # Endpoint markers
+  z +
+  zbar
+
+
+
+```
+:::
+
+::::
 
 It has this important property:
 
@@ -311,6 +413,7 @@ a \times \bar{a} &= (x + \hat{i}y)(x - \hat{i}y)\\
 &= r^2
 \end{align}
 $$
+
 Multiplying by the `conjugate` gives us the `scalar` `magnitude` of the `complex` number. 
 
 ## Complex Numbers in `p5.js`
@@ -359,17 +462,23 @@ What it computes: The first mouse-click picks a `complex` point $w$, and then th
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
 
 - Complex Numbers are very useful in handling "2D data" in a compact fashion
-- Complex Numbers help us to intuitively visualize, and implement, ideas such as rotation, scaling, and shadows, and projections.
+- Complex Numbers help us to intuitively visualize, and implement, ideas such as *rotation, scaling, and shadows, and projections*.
 - The duality between rotating vectors and complex numbers is a very important concept. 
 
 ## Conclusion
 
-## {{< iconify ooui references-ltr >}} References
+- We have understood the basic idea behind `complex` numbers
+- `Complex` numbers allow very similar math operations as "normal"
+ numbers
+- We will need these numbers to implement geometries using [iterated functions](../../40-Iteration/100-IteratedFunctions/index.qmd)
 
+## {{< iconify ooui references-ltr >}} References
 
 1. George K. Francis (2015). *Lesson on the Complex Plane*. <https://new.math.uiuc.edu/public402/models/complexplane.html>
 1. Oleg Viro.(February 24, 2017). *Vector Geometry*. <https://commack.math.stonybrook.edu/~oleg/courses/mat220-spr17/Vectors.pdf>
+1. Math Notepad. <https://mathnotepad.com/> Online visual scratchpad for `math.js`. 
 
+## Additional Readings
 
 1. Working with Shadows. <https://www.wikiwand.com/en/Map_projection>
 1. Working with Fourier Series and Epicyles

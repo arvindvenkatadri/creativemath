@@ -1,0 +1,328 @@
+---
+title: "Basics of Non-Euclidean Space"
+subtitle: ""
+subject: "Shapes and Code"
+abstract: ""
+date: 02/May/2024
+date-modified: today
+order: 20
+categories:
+- Non-Euclidean
+---
+
+```{r}
+library(tidyverse)
+library(plotly)
+
+```
+
+
+
+```{r}
+#| label: fig-poincare-disk
+#| fig-cap: "Tranforming the Plane to Hyperbolic"
+#| echo: false
+# --- 1. A polar grid, described by hyperbolic distance (rho) and direction (theta) ---
+rho_max <- 2
+theta   <- seq(0, 2 * pi, length.out = 200)
+
+rings <- expand_grid(rho = seq(0.5, rho_max, by = 0.5), theta = theta) |>
+  mutate(id = str_c("ring", rho))
+
+spokes <- expand_grid(theta = seq(0, 2 * pi, length.out = 13)[-13],
+                      rho   = seq(0, rho_max, length.out = 100)) |>
+  mutate(id = str_c("spoke", round(theta, 3)))
+
+grid <- bind_rows(rings, spokes) |>
+  mutate(
+    # Hyperboloid model: points with X^2 + Y^2 - Z^2 = -1 and Z > 0
+    X = sinh(rho) * cos(theta),
+    Y = sinh(rho) * sin(theta),
+    Z = cosh(rho),
+    # Poincare disk: project from the south point (0, 0, -1) onto the plane Z = 0
+    u = X / (1 + Z),
+    v = Y / (1 + Z),
+    w = 0
+  )
+
+# --- 2. A few projection rays, to show how the sheet is flattened into the disk ---
+rays <- expand_grid(theta = seq(0, 2 * pi, length.out = 9)[-9], end = c("south", "sheet")) |>
+  mutate(rho = 2,
+         id  = str_c("ray", round(theta, 3)),
+         x   = if_else(end == "south", 0,  sinh(rho) * cos(theta)),
+         y   = if_else(end == "south", 0,  sinh(rho) * sin(theta)),
+         z   = if_else(end == "south", -1, cosh(rho)))
+
+# --- 3. Surfaces for context: the hyperboloid sheet and the flat disk ---
+rr <- seq(0, rho_max, length.out = 40)
+tt <- seq(0, 2 * pi, length.out = 60)
+
+sheet_X <- outer(sinh(rr), cos(tt))
+sheet_Y <- outer(sinh(rr), sin(tt))
+sheet_Z <- outer(cosh(rr), rep(1, length(tt)))
+
+disk_u <- outer(tanh(rr / 2), cos(tt))
+disk_v <- outer(tanh(rr / 2), sin(tt))
+disk_w <- matrix(0, length(rr), length(tt))
+
+grey <- list(c(0, 1), c("#d9d9d9", "#d9d9d9"))
+
+# --- 4. Plot ---
+plot_ly() |>
+  add_surface(x = sheet_X, y = sheet_Y, z = sheet_Z, opacity = 0.35,
+              colorscale = grey, showscale = FALSE, hoverinfo = "none") |>
+  add_surface(x = disk_u, y = disk_v, z = disk_w, opacity = 0.35,
+              colorscale = grey, showscale = FALSE, hoverinfo = "none") |>
+  add_trace(data = grid, x = ~X, y = ~Y, z = ~Z, split = ~id,
+            type = "scatter3d", mode = "lines",
+            line = list(color = "#d95f02", width = 4), showlegend = FALSE) |>
+  add_trace(data = grid, x = ~u, y = ~v, z = ~w, split = ~id,
+            type = "scatter3d", mode = "lines",
+            line = list(color = "#7570b3", width = 4), showlegend = FALSE) |>
+  add_trace(data = rays, x = ~x, y = ~y, z = ~z, split = ~id,
+            type = "scatter3d", mode = "lines",
+            line = list(color = "grey40", width = 2, dash = "dash"),
+            showlegend = FALSE) |>
+  layout(title = "Hyperboloid (orange) projected onto the Poincaré disk (purple)",
+         scene = list(aspectmode = "data",
+                      xaxis = list(title = "X"), yaxis = list(title = "Y"),
+                      zaxis = list(title = "Z")))
+```
+
+The upper orange-couloured sheet of the hyperboloid X² + Y² − Z² = −1 is an exact model of the hyperbolic plane. Projecting that sheet from the point (0, 0, −1) onto the flat plane Z = 0 gives exactly the Poincaré disk. A polar grid is lifted onto the hyperboloid (orange), then projected down onto the disk (purple). Dashed rays show each projection.
+You can rotate the 3D plot to see the sheet being flattened into the disk.
+
+### Lines and Shapes in Hyperbolic Geometry
+
+
+```{r}
+#| label: fig-familiar-shapes
+#| echo: false
+#| fig-cap: "Familiar shapes on the hyperboloid, and where they land in the Poincaré disk"
+# =============================================================================
+# Familiar shapes on the hyperboloid, and where they land in the Poincare disk
+#
+# Hyperboloid model: points (X, Y, Z) with X^2 + Y^2 - Z^2 = -1 and Z > 0.
+#   * "Distance" uses  <P, Q> = Xp*Xq + Yp*Yq - Zp*Zq   (cosh d = -<P, Q>).
+#   * A straight line (geodesic) is a slice of the sheet by a plane through (0,0,0).
+#   * Poincare disk: project from (0, 0, -1) onto Z = 0, i.e. (u, v) = (X, Y) / (1 + Z).
+# =============================================================================
+
+# ---- 1. Geometry helpers -----------------------------------------------------
+
+mink <- function(P, Q) P[1] * Q[1] + P[2] * Q[2] - P[3] * Q[3]
+
+# straight segment between two points of the sheet
+geo_segment <- function(P, Q, n = 60) {
+  P <- unname(P); Q <- unname(Q)
+  d  <- acosh(max(1, -mink(P, Q)))                 # hyperbolic distance
+  Tn <- (Q + mink(P, Q) * P) / sinh(d)             # unit direction at P towards Q
+  s  <- seq(0, d, length.out = n)
+  tibble(X = cosh(s) * P[1] + sinh(s) * Tn[1],
+         Y = cosh(s) * P[2] + sinh(s) * Tn[2],
+         Z = cosh(s) * P[3] + sinh(s) * Tn[3])
+}
+
+# closed polygon: straight segments joining consecutive rows of V (n x 3 matrix)
+polygon_path <- function(V, n = 60) {
+  k <- nrow(V)
+  map_dfr(seq_len(k), \(i) geo_segment(V[i, ], V[i %% k + 1, ], n))
+}
+
+# slide a shape around the sheet without changing its size or shape:
+# move the origin a distance `a` along the sheet, in direction `phi`
+place <- function(df, a, phi) {
+  df |>
+    mutate(Z1 = X * sinh(a) + Z * cosh(a),
+           X1 = X * cosh(a) + Z * sinh(a),
+           X  = X1 * cos(phi) - Y * sin(phi),
+           Y  = X1 * sin(phi) + Y * cos(phi),
+           Z  = Z1) |>
+    select(-X1, -Z1)
+}
+
+# ---- 2. Build the shapes -----------------------------------------------------
+# Every shape ends up in one tidy table: shape | id | col | closed | X | Y | Z
+
+# 2a. "Railway tracks": lines that are all perpendicular to one base line.
+#     On a flat sheet they would stay a fixed distance apart; here they never meet
+#     and drift further and further apart.
+s0     <- c(-1, -0.5, 0, 0.5, 1)
+s_seq  <- seq(-1.5, 1.5, length.out = 100)
+nm_trk <- "Parallels: railway tracks"
+
+base_line <- tibble(s = seq(-1.6, 1.6, length.out = 100)) |>
+  transmute(shape = nm_trk, id = "base", col = "grey20", closed = FALSE,
+            X = sinh(s), Y = 0, Z = cosh(s))
+
+tracks <- map2_dfr(s0, hcl.colors(length(s0), "Zissou 1"), \(b, clr)
+  tibble(s = s_seq) |>
+    transmute(shape = nm_trk, id = str_c("track", b), col = clr, closed = FALSE,
+              X = cosh(s) * sinh(b), Y = sinh(s), Z = cosh(s) * cosh(b)))
+
+# 2b. Lines through one point P above the base line.
+#     Green lines never meet the base line; orange lines do (somewhere).
+nm_thr <- "Parallels: lines through a point"
+P  <- c(0, sinh(1), cosh(1))
+e1 <- c(1, 0, 0)
+e2 <- c(0, cosh(1), sinh(1))                    # e1, e2: two directions at P
+phis <- seq(0, pi, length.out = 13)[-13]
+
+through <- map_dfr(phis, function(phi) {
+  Tv   <- cos(phi) * e1 + sin(phi) * e2
+  V    <- Tv[2] * P - P[2] * Tv                 # where the line's plane meets the base line's plane
+  hits <- mink(V, V) < 0                        # inside the sheet -> the lines really cross
+  tibble(s = seq(-1.6, 1.6, length.out = 100)) |>
+    transmute(shape = nm_thr, id = str_c("thru", round(phi, 3)),
+              col = if (hits) "#d95f02" else "#1b9e77", closed = FALSE,
+              X = cosh(s) * P[1] + sinh(s) * Tv[1],
+              Y = cosh(s) * P[2] + sinh(s) * Tv[2],
+              Z = cosh(s) * P[3] + sinh(s) * Tv[3])
+})
+base_line2 <- mutate(base_line, shape = nm_thr)
+
+# 2c. Circles: five circles of exactly the same hyperbolic radius.
+circle_rho <- 0.6
+circle_centres <- tibble(
+  a   = c(0, rep(1.5, 4)),
+  phi = c(0, pi / 4 + (0:3) * pi / 2),
+  clr = c("#d95f02", "#1b9e77", "#7570b3", "#e7298a", "#66a61e"))
+
+circles <- pmap_dfr(circle_centres, \(a, phi, clr) {
+  theta <- seq(0, 2 * pi, length.out = 200)
+  tibble(X = sinh(circle_rho) * cos(theta),
+         Y = sinh(circle_rho) * sin(theta),
+         Z = cosh(circle_rho)) |>
+    place(a, phi) |>
+    mutate(shape = "Circles", id = str_c("circle", round(phi, 2)),
+           col = clr, closed = TRUE)
+})
+
+# 2d. Triangles: one equilateral triangle, copied to three places.
+tri_R <- 0.9
+tri_base <- tibble(ang = pi / 2 + c(0, 2 * pi / 3, 4 * pi / 3)) |>
+  transmute(X = sinh(tri_R) * cos(ang), Y = sinh(tri_R) * sin(ang), Z = cosh(tri_R))
+
+tri_copies <- tibble(a   = c(0, 1.4, 1.4),
+                     phi = c(0, pi / 6, pi + pi / 6),
+                     clr = c("#d95f02", "#1b9e77", "#7570b3"))
+
+triangles <- pmap_dfr(tri_copies, \(a, phi, clr)
+  tri_base |>
+    place(a, phi) |>
+    as.matrix() |>
+    polygon_path() |>
+    mutate(shape = "Triangles", id = str_c("tri", round(phi, 2)), col = clr, closed = TRUE))
+
+# 2e. "Squares": four equal sides and four equal angles, nested at four sizes.
+sq_R <- c(2, 1.5, 1, 0.5)                       # biggest first, so small ones sit on top
+squares <- map2_dfr(sq_R, hcl.colors(length(sq_R), "Plasma"), \(R, clr) {
+  ang <- (0:3) * pi / 2
+  cbind(sinh(R) * cos(ang), sinh(R) * sin(ang), cosh(R)) |>
+    polygon_path() |>
+    mutate(shape = "Squares", id = str_c("sq", R), col = clr, closed = TRUE)
+})
+
+shapes <- bind_rows(base_line, tracks, base_line2, through, circles, triangles, squares) |>
+  mutate(shape = fct_inorder(shape),
+         u = X / (1 + Z), v = Y / (1 + Z))      # position in the Poincare disk
+
+# ---- 3. Chart type A: 3D, hyperboloid (above) + its shadow in the disk (Z = 0) ----
+
+# The disk is drawn enlarged by `disk_scale` so it is about as wide as the shape above it
+# (the true disk has radius 1, which looks tiny next to a sheet that reaches out to ~5).
+# Set disk_scale = 1 to see it at its true size.
+plot_hyperboloid <- function(d, title, disk_scale = NULL) {
+  reach <- max(sqrt(d$X^2 + d$Y^2))
+  k <- disk_scale %||% max(1, 0.9 * reach)
+  d <- mutate(d, uu = k * u, vv = k * v, w = 0)
+
+  rho_max <- acosh(max(d$Z)) + 0.15
+  rr <- seq(0, rho_max, length.out = 40)
+  ur <- seq(0, k, length.out = 25)
+  tt <- seq(0, 2 * pi, length.out = 80)
+
+  sheet_col <- list(c(0, 1), c("#e5e5e5", "#e5e5e5"))
+  disk_col  <- list(c(0, 1), c("#cfe3f5", "#cfe3f5"))      # pale blue disk
+
+  add_line <- function(p, di, x, y, z, width)
+    add_trace(p, data = di, x = x, y = y, z = z, type = "scatter3d", mode = "lines",
+              line = list(color = di$col[1], width = width),
+              showlegend = FALSE, hoverinfo = "none")
+
+  rim <- tibble(x = k * cos(tt), y = k * sin(tt), z = 0)
+
+  plot_ly() |>
+    add_surface(x = outer(sinh(rr), cos(tt)), y = outer(sinh(rr), sin(tt)),
+                z = outer(cosh(rr), rep(1, length(tt))),
+                opacity = 0.25, colorscale = sheet_col, showscale = FALSE, hoverinfo = "none") |>
+    add_surface(x = outer(ur, cos(tt)), y = outer(ur, sin(tt)),
+                z = matrix(0, length(ur), length(tt)),
+                opacity = 0.55, colorscale = disk_col, showscale = FALSE, hoverinfo = "none") |>
+    add_trace(data = rim, x = ~x, y = ~y, z = ~z, type = "scatter3d", mode = "lines",
+              line = list(color = "grey25", width = 8), showlegend = FALSE, hoverinfo = "none") |>
+    (\(p) reduce(split(d, d$id), \(p, di) add_line(p, di, ~X, ~Y, ~Z, 6), .init = p))() |>
+    (\(p) reduce(split(d, d$id), \(p, di) add_line(p, di, ~uu, ~vv, ~w, 9), .init = p))() |>
+    layout(title = list(text = str_c(title, "<br><sup>Poincaré disk drawn enlarged \u00d7",
+                                     round(k, 1), " for visibility</sup>")),
+           scene = list(aspectmode = "data",
+                        camera = list(eye = list(x = 1.5, y = -1.7, z = 1.1))))
+}
+
+charts <- imap(split(shapes, shapes$shape), \(d, nm) plot_hyperboloid(d, nm))
+
+charts[[1]]   # railway tracks: perpendicular to the dark base line, they never meet
+charts[[2]]   # lines through a point: green never meets the base line, orange does
+charts[[3]]   # five circles of identical size
+charts[[4]]   # one triangle, copied to three places
+charts[[5]]   # nested "squares"
+
+# ---- 4. Chart type B: all five shapes in the Poincare disk, side by side ----------
+
+disk_edge <- tibble(a = seq(0, 2 * pi, length.out = 300)) |>
+  mutate(x = cos(a), y = sin(a))
+
+ggplot(shapes, aes(u, v, group = id)) +
+  geom_polygon(data = ~ filter(.x, closed), aes(fill = col), alpha = 0.3, colour = NA) +
+  geom_path(aes(colour = col), linewidth = 1.1) +
+  geom_path(data = disk_edge, aes(x, y), inherit.aes = FALSE,
+            colour = "grey25", linewidth = 0.8) +
+  scale_colour_identity() +
+  scale_fill_identity() +
+  facet_wrap(~ shape, ncol = 3) +
+  coord_equal() +
+  labs(title = "Familiar shapes in the Poincaré disk") +
+  theme_void(base_size = 13) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5),
+        strip.text = element_text(face = "bold", margin = margin(b = 4)))
+
+# ---- 5. Numbers behind the pictures -------------------------------------------
+
+# Triangle: the bigger it is, the smaller its angle sum (a flat triangle is always 180)
+tibble(R = c(0.3, 0.6, 1, 1.5, 2)) |>
+  mutate(cosh_side  = cosh(R)^2 + 0.5 * sinh(R)^2,
+         angle      = acos(cosh_side / (1 + cosh_side)) * 180 / pi,
+         angle_sum  = 3 * angle) |>
+  select(R, angle, angle_sum)
+
+# Square: four equal sides and four equal angles exist, but the angles are never 90 degrees
+tibble(R = sq_R) |>
+  mutate(corner_angle = 2 * atan(1 / cosh(R)) * 180 / pi,
+         angle_sum    = 4 * corner_angle) |>
+  arrange(R) |>
+  select(R, corner_angle, angle_sum)
+
+```
+
+#### Why the circles look like ellipses
+
+The hyperboloid is only a true model of the hyperbolic plane if you measure distance with its own rule (the Minkowski one). Plotly draws it in ordinary Euclidean 3D and measures distance the ordinary way.
+A hyperbolic circle is every point at the same hyperbolic distance from a centre. In the code this is a flat slice through the sheet.
+A circle at the bottom of the sheet is sliced horizontally, so it looks round. A circle further out is sliced at a tilt, so it looks like an ellipse. It also looks bigger than the centre circle, because the sheet flares outward.
+The five circles have exactly the same hyperbolic radius. The ellipses are not a bug in the shapes. They are what a tilted slice looks like in Euclidean 3D.
+
+
+## References
+
+1. <https://apps.univesp.br/geometrias-nao-euclidianas/>
+1. 

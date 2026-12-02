@@ -85,6 +85,11 @@ website:
             href: content/courses/MathArtDesign/Modules/05-Maths/listing.qmd
             contents:
               - auto: "content/courses/MathArtDesign/Modules/05-Maths/*/index.qmd"
+            
+          - section: "Spaces"
+            href: content/courses/MathArtDesign/Modules/25-Spaces/listing.qmd
+            contents:
+              - auto: "content/courses/MathArtDesign/Modules/25-Spaces/*/index.qmd"
 
           - section: "Symmetry"
             href: content/courses/MathArtDesign/Modules/30-Symmetry/listing.qmd
@@ -105,7 +110,6 @@ website:
             href: content/courses/MathArtDesign/Modules/20-Systems/listing.qmd
             contents:
               - auto: "content/courses/MathArtDesign/Modules/20-Systems/*/index.qmd"
-
 
           - section: "Sound and Media"
             href: content/courses/MathArtDesign/Modules/70-Media/listing.qmd
