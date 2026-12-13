@@ -1,0 +1,13 @@
+name: GuitaR
+title:
+username: arvind-venkatadri
+account: arvind-venkatadri
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18633740
+appGuid:
+bundleId: 12938092
+url: https://arvind-venkatadri.shinyapps.io/GuitaR/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

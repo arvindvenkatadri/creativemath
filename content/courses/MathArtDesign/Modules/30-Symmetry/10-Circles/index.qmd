@@ -765,6 +765,7 @@ Can you reverse engineer these curves, in R or in p5.js?
 
 ## {{< iconify ooui references-ltr >}} References
 
+1. Baryon.(April 27, 2026 · Updated October 27, 2026).*Who Was Leonhard Euler? Man Behind the Most Beautiful Equation in Mathematics*.<https://webnewsforus.com/leonhard-euler-mathematician-genius/>
 1. Frank Farris. *Creating Symmetry: The Artful Mathematics of Wallpaper Patterns*. Princeton University Press (2 June 2015).
 1. Doga Kurkcuoglu. <https://bilimneguzellan.net/en/follow-up-to-fourier-series-2/>. Look at some very cool animations here!
 1.  Gorilla Sun Blog.

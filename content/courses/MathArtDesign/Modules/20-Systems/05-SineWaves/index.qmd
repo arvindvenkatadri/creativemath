@@ -63,11 +63,6 @@ These two ways of looking at the same signal are called the **Time Domain** and 
 ## How are these Useful?
 
 
-
-## Your Turn
-
-
-
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
 
 

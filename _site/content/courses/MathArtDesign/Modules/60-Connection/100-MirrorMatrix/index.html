@@ -118,7 +118,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -355,14 +369,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -714,6 +734,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -784,7 +818,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -847,7 +881,7 @@ window.Quarto = {
 </tbody>
 </table>
 <p>Here is an example matrix, showing pulli-s and mirrors:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 M = \boxed{
 \begin{matrix}
 &amp;\\
@@ -859,8 +893,8 @@ M = \boxed{
 &amp;
 \end{matrix}
 }
-\]</span></p>
-<p>According to the table above, every <span class="math inline">\(|\)</span> means a <strong>vertical</strong> mirror and every <span class="math inline">\(−-\)</span> means a <strong>horizontal</strong> mirror. The matrix here contains both, so it places four mirrors. The light-ray path that results is still a single closed curve embracing all nine dots. Because the pattern of 1s looks the same after a 90° rotation of the matrix, the drawing inherits a corresponding rotational symmetry. The symmetry is already visible in the numbers; we do not have to impose it afterwards on the curve.</p>
+</span></p>
+<p>According to the table above, every <span class="math inline">|</span> means a <strong>vertical</strong> mirror and every <span class="math inline">−-</span> means a <strong>horizontal</strong> mirror. The matrix here contains both, so it places four mirrors. The light-ray path that results is still a single closed curve embracing all nine dots. Because the pattern of 1s looks the same after a 90° rotation of the matrix, the drawing inherits a corresponding rotational symmetry. The symmetry is already visible in the numbers; we do not have to impose it afterwards on the curve.</p>
 <iframe class="centered-iframe" src="https://editor.p5js.org/arvindv/full/cjSPWAdZa" width="560" height="560" title="Example">
 </iframe>
 <div class="column-screen-inset">
@@ -948,10 +982,10 @@ M = \boxed{
 <span><span class="co">#   4 mirrors            -&gt; O</span></span>
 <span></span>
 <span><span class="va">configuration_to_shape</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">mirror_code</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">has_top</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">"t"</span><span class="op">)</span></span>
-<span>  <span class="va">has_right</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">"r"</span><span class="op">)</span></span>
-<span>  <span class="va">has_bottom</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">"b"</span><span class="op">)</span></span>
-<span>  <span class="va">has_left</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">"l"</span><span class="op">)</span></span>
+<span>  <span class="va">has_top</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/stringr/man/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">"t"</span><span class="op">)</span></span>
+<span>  <span class="va">has_right</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/stringr/man/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">"r"</span><span class="op">)</span></span>
+<span>  <span class="va">has_bottom</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/stringr/man/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">"b"</span><span class="op">)</span></span>
+<span>  <span class="va">has_left</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/stringr/man/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">"l"</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="va">number_of_mirrors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nchar.html">nchar</a></span><span class="op">(</span><span class="va">mirror_code</span><span class="op">)</span></span>
 <span></span>
@@ -1202,7 +1236,7 @@ M = \boxed{
 <span>      <span class="va">current_node</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">row</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="va">n</span> <span class="op">+</span> <span class="va">column</span></span>
 <span>      <span class="va">mirror_code</span> <span class="op">&lt;-</span> <span class="va">mirror_matrix</span><span class="op">[</span><span class="va">row</span>, <span class="va">column</span><span class="op">]</span></span>
 <span></span>
-<span>      <span class="va">mirror_directions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_split.html">str_split</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">""</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span>      <span class="va">mirror_directions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/stringr/man/str_split.html">str_split</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">""</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
 <span></span>
 <span>      <span class="kw">for</span> <span class="op">(</span><span class="va">direction</span> <span class="kw">in</span> <span class="va">mirror_directions</span><span class="op">)</span> <span class="op">{</span></span>
 <span>        <span class="va">target_row</span> <span class="op">&lt;-</span> <span class="va">row</span></span>
@@ -1260,7 +1294,7 @@ M = \boxed{
 <span></span>
 <span>  <span class="va">edge_data</span> <span class="op">&lt;-</span> <span class="va">edge_data</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>      edge <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_split.html">str_split</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">""</span><span class="op">)</span></span>
+<span>      edge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/stringr/man/str_split.html">str_split</a></span><span class="op">(</span><span class="va">mirror_code</span>, <span class="st">""</span><span class="op">)</span></span>
 <span>    <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unnest.html">unnest</a></span><span class="op">(</span><span class="va">edge</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">edge</span> <span class="op">!=</span> <span class="st">""</span><span class="op">)</span></span>
@@ -1447,7 +1481,7 @@ M = \boxed{
 <span><span class="co"># ggsave("shape_draw_matrix.png", shape_draw_plot, width = 10, height = 7, dpi = 300)</span></span>
 <span><span class="co"># write.csv(adjacency_matrix, "adjacency_matrix.csv", row.names = FALSE)</span></span>
 <span><span class="co">#</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell quarto-layout-panel" data-layout-ncol="3" data-layout-align="center">
+</details><div class="cell quarto-layout-panel" data-layout-align="center" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
 <div id="fig-getting-close-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -1618,26 +1652,26 @@ Figure&nbsp;3: Composite Mirror Curve with shapes
 <p>If instead we had chosen dimensions that share a common factor — say 4-by-2 — the empty matrix would have produced two separate components. The greatest common divisor of the dimensions tells you, in the mirror-free case, how many closed curves you will need.</p>
 </section><section id="example-2-vertical-mirrors-in-a-cross-pattern" class="level3"><h3 class="anchored" data-anchor-id="example-2-vertical-mirrors-in-a-cross-pattern">Example 2 – Vertical mirrors in a cross pattern</h3>
 <p>Return to the 3-by-3 matrix shown earlier:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 M = \begin{bmatrix}
 0 &amp; 1 &amp; 0 \\
 1 &amp; 0 &amp; 1 \\
 0 &amp; 1 &amp; 0
 \end{bmatrix}
-\]</span></p>
+</span></p>
 <p>All four non-zero entries are 1s, so we place only vertical mirrors. Their positions form a cross. The resulting curve is still a single closed loop. Because the pattern of 1s is unchanged under a 90-degree rotation of the matrix, the drawing itself shows the corresponding rotational symmetry. You can see that symmetry in the numbers before you draw the curve.</p>
 </section><section id="example-3-chessboard-mirrors-and-a-lunda-design" class="level3"><h3 class="anchored" data-anchor-id="example-3-chessboard-mirrors-and-a-lunda-design">Example 3 – Chessboard mirrors and a Lunda design</h3>
 <p>Consider a slightly larger grid and zero every entry for which the sum of the row index and column index is even. The non-zero entries then sit only on the “black” squares of a chessboard colouring (or only on the “white” squares, depending on how you start the count). When the light-ray curve is drawn and the unit squares it passes through are coloured alternately black and white, one obtains precisely the kind of high-contrast Lunda design that Gerdes extracted from the mirror-curve construction. The chessboard condition on the matrix is doing the design work.</p>
 </section><section id="example-4-imposing-vertical-symmetry-by-hand" class="level3"><h3 class="anchored" data-anchor-id="example-4-imposing-vertical-symmetry-by-hand">Example 4 – Imposing vertical symmetry by hand</h3>
 <p>Take any small matrix and replace each row by a palindrome (the row reads the same forwards and backwards). For instance, starting from a 4-by-5 grid you might arrive at</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{bmatrix}
 1 &amp; 0 &amp; -1 &amp; 0 &amp; 1 \\
 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\
 -1 &amp; 0 &amp; 1 &amp; 0 &amp; -1 \\
 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0
 \end{bmatrix}
-\]</span></p>
+</span></p>
 <p>Every row is a palindrome, so the finished kolam must have a vertical axis of mirror symmetry. This is a reliable, low-effort way to guarantee symmetry while you experiment with different densities of mirrors.</p>
 </section></section><section id="r-code-proper-45-ray-between-the-pulli" class="level2"><h2 class="anchored" data-anchor-id="r-code-proper-45-ray-between-the-pulli">R code: proper 45° ray between the pulli</h2>
 <p>The code below places the dots on the integer lattice and the mirrors <em>midway between</em> neighbouring dots (at half-integer coordinates), exactly as in the figures on the Kolams and Lusona page. The light ray travels at 45° so that it always stays in the channels <em>between</em> the dots; when it meets a mirror it reflects by reversing the appropriate component of its direction.</p>

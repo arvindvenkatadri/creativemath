@@ -83,7 +83,21 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -113,8 +127,8 @@ window.Quarto = {
 <meta property="og:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
 <meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/70-Media/60-FMSynth/index_files/figure-html/fig-fm-mod-1.png">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
-<meta property="og:image:height" content="593">
-<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="830">
+<meta property="og:image:width" content="1344">
 <meta name="twitter:title" content=" FM based Sound Synthesis – Applied Math for Makers and Artists">
 <meta name="twitter:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
 <meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/70-Media/60-FMSynth/index_files/figure-html/fig-fm-mod-1.png">
@@ -320,14 +334,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -679,6 +699,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -751,7 +785,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -768,24 +802,24 @@ window.Quarto = {
 </section><section id="what-is-frequency-modulation" class="level2"><h2 class="anchored" data-anchor-id="what-is-frequency-modulation">What is Frequency Modulation?</h2>
 <p>What if the <strong>frequency</strong> of a waveform was itself a function of time?</p>
 <p>Let us write out such a <code>carrier</code> wave:</p>
-<p><span id="eq-fm-time-variable-freq"><span class="math display">\[
+<p><span id="eq-fm-time-variable-freq"><span class="math display">
 \Large{x_{fm}(t) = A_c \cos \left({\color{blue}{\omega_i(t)}} \right)}\Large
-\tag{1}\]</span></span></p>
-<p><span class="math inline">\(\color{blue}{\omega_i(t)}\)</span> is the Instantaneous Frequency of the <code>carrier</code> wave.</p>
+\tag{1}</span></span></p>
+<p><span class="math inline">\color{blue}{\omega_i(t)}</span> is the Instantaneous Frequency of the <code>carrier</code> wave.</p>
 <p>In <strong><em>Frequency Modulation</em></strong>, we take a <em>carrier</em> oscillator and change its <code>frequency</code> in accordance with <em>another</em> signal called the <em>modulation</em> signal. There is no change in amplitude, just the instantaneous frequency.</p>
 <p>We write this change as:</p>
-<p><span id="eq-fm-freq"><span class="math display">\[
+<p><span id="eq-fm-freq"><span class="math display">
 \Large{{\color{blue}{\omega_i(t)}}} = \omega_c + \Delta_{\omega}\
 cos(\omega_mt)\Large
-\tag{2}\]</span></span></p>
+\tag{2}</span></span></p>
 <p>where</p>
 <ul>
 <li>
-<span class="math inline">\(\omega_c\)</span> is the <em>center</em> (undeviated) Frequency of the <code>carrier</code> wave</li>
+<span class="math inline">\omega_c</span> is the <em>center</em> (undeviated) Frequency of the <code>carrier</code> wave</li>
 <li>
-<span class="math inline">\(\color{red}{\omega_m}\)</span> is the Frequency of the <code>modulation</code> wave, the <code>rate</code> at which FM changes the <code>carrier's</code> frequency</li>
+<span class="math inline">\color{red}{\omega_m}</span> is the Frequency of the <code>modulation</code> wave, the <code>rate</code> at which FM changes the <code>carrier's</code> frequency</li>
 <li>
-<span class="math inline">\(\Delta_{\omega}\)</span> is an amplitude-like parameter, which controls the <code>amount</code> of frequency deviation.</li>
+<span class="math inline">\Delta_{\omega}</span> is an amplitude-like parameter, which controls the <code>amount</code> of frequency deviation.</li>
 </ul>
 <p>Here is a Block Diagram for FM:</p>
 <div class="cell" data-layout-align="center">
@@ -835,28 +869,28 @@ Figure&nbsp;2: FM Waveforms
 <div class="grid">
 <div class="g-col-6">
 <p>As we know, we need the instantaneous phase of the carrier wave to write out the equation for the FM wave, and analyze it further. The instantaneous phase is the <span style="background-color: yellow;"><em>integral of the instantaneous frequency</em></span></p>
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{align}
 \theta_i(t) &amp;= \int_0^t \omega_i(\tau) d\tau\\
 &amp;= \int_0^t \left[ \omega_c + \Delta_{\omega}\
 cos(\omega_m \tau) \right] d\tau\\
 &amp;= \omega_c t + \frac{\Delta_{\omega}}{\color{red}{{\omega_m}}} {\color{red}{\sin}}(\omega_m t)
 \end{align}
-\]</span></p>
+</span></p>
 <p>Writing out the equation for the resulting FM-wave, we have:</p>
-<p><span id="eq-fm-1"><span class="math display">\[
+<p><span id="eq-fm-1"><span class="math display">
 \begin{align}
 x_{fm}(t) &amp;= A_c \cos \left(\omega_c t + \frac{\Delta_{\omega}}{\omega_m} \sin(\omega_m t) \right)\\
 \\
 &amp;= A_c \cos \left(\omega_c t + I \cdot \sin(\omega_m t) \right)\\
 \end{align}
-\tag{3}\]</span></span></p>
+\tag{3}</span></span></p>
 <p>where</p>
 <ul>
 <li>
-<span class="math inline">\(A_c\)</span> is the Amplitude of the carrier wave</li>
+<span class="math inline">A_c</span> is the Amplitude of the carrier wave</li>
 <li>
-<span class="math inline">\(I =  \large{\frac{\Delta_{\omega}}{\omega_m}}\)</span> is the <code>Modulation Index</code>, or <code>Peak Phase Deviation</code>.</li>
+<span class="math inline">I =  \large{\frac{\Delta_{\omega}}{\omega_m}}</span> is the <code>Modulation Index</code>, or <code>Peak Phase Deviation</code>.</li>
 </ul>
 </div>
 <div class="g-col-6">
@@ -873,7 +907,7 @@ Figure&nbsp;3: FM Wave Instantaneous Phase
 </div>
 </div>
 </div>
-<p>There is a linear portion from the original unmodulated carrier (slope = <span class="math inline">\(\omega_c\)</span>) with an added-on <strong><em>sine wave</em></strong> that tends to increase and reduce the phase periodically.</p>
+<p>There is a linear portion from the original unmodulated carrier (slope = <span class="math inline">\omega_c</span>) with an added-on <strong><em>sine wave</em></strong> that tends to increase and reduce the phase periodically.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -892,62 +926,64 @@ Figure&nbsp;3: FM Wave Instantaneous Phase
 </section><section id="fm-spectrum" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="fm-spectrum">FM Spectrum</h2>
 <p>So much for time waveforms.</p>
 <p>What we <em>hear</em> is more easily understood using the frequency spectrum. To understand the spectrum of the FM wave, we need to expand the <a href="#eq-fm-1" class="quarto-xref">Equation&nbsp;3</a>. Doing so, we would obtain a rather intimidating, but ultimately rewarding expansion:</p>
-<p><span id="eq-simple-trig-expansion"><span class="math display">\[
-\begin{flalign*}
-x_{\mathrm{fm}}(t) &amp;= A_c \Bigg[
+<p><span id="eq-simple-trig-expansion"><span class="math display">
+x_{\mathrm{fm}}(t) = A_c \Bigg[
 \cos(\omega_c t)\cdot
 {\color{orange}{\cos\!\big(I\sin(\omega_m t)\big)}}
 -
 {\color{red}{\sin\!\big(I\sin(\omega_m t)\big)}}
 \sin(\omega_c t)
-\Bigg] &amp;&amp;
-\end{flalign*}
-\tag{4}\]</span></span></p>
-<p><span style="background-color: yellow;">A <span class="math inline">\(sin\)</span> and a <span class="math inline">\(cos\)</span> <strong><em>inside</em></strong> a <span class="math inline">\(sin\)</span> and a <span class="math inline">\(cos\)</span></span> ??!! How do we expand that??</p>
+\Bigg]
+\tag{4}</span></span></p>
+<p><span style="background-color: yellow;">A <span class="math inline">sin</span> and a <span class="math inline">cos</span> <strong><em>inside</em></strong> a <span class="math inline">sin</span> and a <span class="math inline">cos</span></span> ??!! How do we expand that??</p>
 <p>Well, we have two identities:</p>
-<p><span id="eq-bessel-expansion-1"><span class="math display">\[
+<p><span id="eq-bessel-expansion-1"><span class="math display">
 \boxed{\Large\color{orange}{cos(Isin(\omega_mt))} = {J_0(I) + 2 \sum_{n=1}^{\infty} J_{2n}(I)~ * ~ cos(2n \omega_m t)}\Large}
-\tag{5}\]</span></span></p>
+\tag{5}</span></span></p>
 <p>and</p>
-<p><span id="eq-bessel-expansion-2"><span class="math display">\[
+<p><span id="eq-bessel-expansion-2"><span class="math display">
 \boxed{\Large\color{red}{sin(Isin(\omega_mt))} = {2 \sum_{n=0}^{\infty} J_{2n+1}(I)~ * ~ sin((2n+1) \omega_m t)}\Large}
-\tag{6}\]</span></span></p>
-<p>where the <span class="math inline">\(\color{blue}{J_n(I)}\)</span> are the <span style="background-color: yellow;">Bessel functions of the first kind of order n.</span> (More on these beautiful creatures shortly!)</p>
+\tag{6}</span></span></p>
+<p>where the <span class="math inline">\color{blue}{J_n(I)}</span> are the <span style="background-color: yellow;">Bessel functions of the first kind of order n.</span> (More on these beautiful creatures shortly!)</p>
 <p>Plugging these into the <a href="#eq-simple-trig-expansion" class="quarto-xref">Equation&nbsp;4</a>, we get:</p>
 <div class="column-page-right">
-<p><span class="math display">\[
-\begin{flalign}
+<p><span class="math display">
+\begin{align}
 x_{fm}(t) &amp;= A_c \Bigg[\cos(\omega_ct) \Bigg( J_0(I) + 2 \sum_{n=1}^{\infty} J_{2n}(I) cos(2n \omega_m t) \Bigg) -
 sin(\omega_ct) \Bigg( 2 \sum_{n=0}^{\infty} J_{2n+1}(I) sin((2n+1) \omega_m t) \Bigg) \Bigg]\\
 &amp;= A_c \Bigg[ J_0(I) cos(\omega_ct) +
 2 \sum_{n=1}^{\infty} J_{2n}(I) {\color{red}{cos(\omega_ct) cos(2n \omega_m t)}} {\color{green}{~\pmb{---}~}}
 2 \sum_{n=0}^{\infty} J_{2n+1}(I) {\color{blue}{sin(\omega_ct) sin((2n+1) \omega_m t)}} \Bigg]\\
-\end{flalign}
-\]</span></p>
+\end{align}
+</span></p>
 </div>
-<p>And using the <em>much-loved-and-much-feared</em> <span class="math inline">\(\color{red}{cosAcosB}\)</span> and <span class="math inline">\(\color{blue}{sinAsinB}\)</span> expansions:</p>
-<p><span class="math display">\[
-\begin{flalign}
+<p>And using the <em>much-loved-and-much-feared</em> <span class="math inline">\color{red}{cosAcosB}</span> and <span class="math inline">\color{blue}{sinAsinB}</span> expansions: <span class="math display">
+\begin{aligned}
 x_{\mathrm{fm}}(t) &amp;= A_c \Bigg[ J_0(I)\cos(\omega_c t)
-{\color{green}{\pmb{+++}}} \notag \\
+{\color{green}{\pmb{+++}}} \\
 &amp;\quad + \sum_{n=1}^{\infty} J_{2n}(I)
 {\color{red}{\Big(\cos((\omega_c + 2n\omega_m)t)
 + \cos((\omega_c - 2n\omega_m)t)\Big)}}
-{\color{green}{\pmb{+++}}} \notag \\
+{\color{green}{\pmb{+++}}} \\
 &amp;\quad + \sum_{n=0}^{\infty} J_{2n+1}(I)
 {\color{blue}{\Big(\cos((\omega_c + (2n+1)\omega_m)t)
 - \cos((\omega_c - (2n+1)\omega_m)t)\Big)}}
-\Bigg] \notag \\
-&amp;= A_c \Bigg[ J_0(I)\cos(\omega_c t)
+\Bigg]
+\end{aligned}
+</span></p>
+<p>And so: <span id="eq-bessel-expansion"><span class="math display">
+x_{\mathrm{fm}}(t) = A_c \Bigg[ J_0(I)\cos(\omega_c t)
 + \sum_{n=1}^{\infty} J_n(I)
 \Big(\cos((\omega_c + n\omega_m)t)
 + (-1)^n\cos((\omega_c - n\omega_m)t)\Big)
-\Bigg]  //What?? How??? Where?? When??
-\end{flalign}
-\]</span></p>
+\Bigg]
+\tag{7}</span></span></p>
+<p><span class="math display">
+\text{(What?? How??? Where?? When??)}
+</span></p>
 <div class="column-page">
 <p>And so finally:</p>
-<p><span id="eq-fm-2"><span class="math display">\[
+<p><span id="eq-fm-2"><span class="math display">
 \boxed{
 \begin{aligned}
 x_{\mathrm{fm}}(t) = A_c \Bigg[&amp;
@@ -969,7 +1005,7 @@ J_0(I)\cos(\omega_c t)
 \Bigg]
 \end{aligned}
 }
-\tag{7}\]</span></span></p>
+\tag{8}</span></span></p>
 </div>
 <p>We can plot a graph of FM carrier + sideband amplitudes vs frequency. What does this look like?</p>
 <div class="cell" data-layout-align="center">
@@ -988,21 +1024,21 @@ Figure&nbsp;4: FM Spectrum
 <ul>
 <li>
 <span style="background-color:yellow;">The modulation process takes power from the carrier and distributes it into the sidebands</span>.</li>
-<li>We have a <code>carrier</code> component (weighted by <span class="math inline">\(\color{red}{J_0(I)}\)</span>). The carrier <strong>disappears</strong> for certain values of <span class="math inline">\(I\)</span> when <span class="math inline">\(\color{red}{J_0(I)} = 0\)</span>; the carrier therefore not necessarily the highest component, as expected.</li>
-<li>Pairs of <code>sidebands</code> around the carrier at a separation of n-multiples of <span class="math inline">\(\omega_m\)</span>, weighted by <span class="math inline">\(\color{red}{J_n(I)}\)</span>. In like fashion these pairs can also disappear at the zeroes of <span class="math inline">\(\color{red}{J_n(I)}\)</span>.</li>
-<li>In general, the larger the <code>order</code> <span class="math inline">\(n\)</span>, the larger the <span class="math inline">\(I\)</span> needed to produce sidebands of that <code>order</code>, since <span class="math inline">\(\color{red}{J_n(I)}\)</span> are <em>slow starters</em> when <span class="math inline">\(n\)</span> is large.</li>
+<li>We have a <code>carrier</code> component (weighted by <span class="math inline">\color{red}{J_0(I)}</span>). The carrier <strong>disappears</strong> for certain values of <span class="math inline">I</span> when <span class="math inline">\color{red}{J_0(I)} = 0</span>; the carrier therefore not necessarily the highest component, as expected.</li>
+<li>Pairs of <code>sidebands</code> around the carrier at a separation of n-multiples of <span class="math inline">\omega_m</span>, weighted by <span class="math inline">\color{red}{J_n(I)}</span>. In like fashion these pairs can also disappear at the zeroes of <span class="math inline">\color{red}{J_n(I)}</span>.</li>
+<li>In general, the larger the <code>order</code> <span class="math inline">n</span>, the larger the <span class="math inline">I</span> needed to produce sidebands of that <code>order</code>, since <span class="math inline">\color{red}{J_n(I)}</span> are <em>slow starters</em> when <span class="math inline">n</span> is large.</li>
 </ul>
 <p>So…there are <code>sidebands</code> that go into <em>negative frequency territory</em>…what could that mean?? That is where Chowning’s insight must have come from!</p>
 </section><section id="what-is-chownings-method-for-fm-based-synthesis" class="level2"><h2 class="anchored" data-anchor-id="what-is-chownings-method-for-fm-based-synthesis">What is Chowning’s Method for FM-based Synthesis?</h2>
 <p>John Chowning, in 1973, proposed a method of sound synthesis using Frequency Modulation. The method is based on the following ideas:</p>
 <ol type="1">
-<li>The carrier frequency <span class="math inline">\(\omega_c\)</span> is chosen to be the <em>fundamental frequency</em> of the desired sound.</li>
+<li>The carrier frequency <span class="math inline">\omega_c</span> is chosen to be the <em>fundamental frequency</em> of the desired sound.</li>
 <li>
 <span style="background-color: yellow;">The carrier frequency and the modulation frequency are both in the <em>audio band </em></span>! As opposed to <em>conventional FM transmission</em> where carriers are in the MHz range, with audio-range modulation signals.</li>
-<li>The modulation index <span class="math inline">\(I\)</span> is chosen to control the <em>timbre</em> of the sound, i.e., the relative amplitudes of the sidebands.</li>
-<li>The amplitude <span class="math inline">\(A_c\)</span> of the carrier wave is chosen to control the <em>loudness</em> of the sound.</li>
+<li>The modulation index <span class="math inline">I</span> is chosen to control the <em>timbre</em> of the sound, i.e., the relative amplitudes of the sidebands.</li>
+<li>The amplitude <span class="math inline">A_c</span> of the carrier wave is chosen to control the <em>loudness</em> of the sound.</li>
 </ol>
-<p>Consider what happens when we choose different values of <span class="math inline">\(k\)</span>, with these ideas in mind: We will first choose <span class="math inline">\(\omega_c\)</span> and <span class="math inline">\(\omega_m\)</span> that have an <em>integer ratio</em>, and then later an <em>irrational ratio</em> (e.g.&nbsp;<span class="math inline">\(\sqrt(2)\)</span>) to see the effect on the <code>harmonicity</code> of the resulting sound spectrum.</p>
+<p>Consider what happens when we choose different values of <span class="math inline">k</span>, with these ideas in mind: We will first choose <span class="math inline">\omega_c</span> and <span class="math inline">\omega_m</span> that have an <em>integer ratio</em>, and then later an <em>irrational ratio</em> (e.g.&nbsp;<span class="math inline">\sqrt(2)</span>) to see the effect on the <code>harmonicity</code> of the resulting sound spectrum.</p>
 <div id="fig-chowning-1" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-chowning-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
@@ -1077,7 +1113,7 @@ Figure&nbsp;5: FM synthesis harmonic sidebands for modulation indices from 0 to 
 </figcaption></figure>
 </div>
 <section id="dealing-with-negative-frequency-sidebands" class="level3"><h3 class="anchored" data-anchor-id="dealing-with-negative-frequency-sidebands">Dealing with <code>negative frequency</code> sidebands</h3>
-<p>Note that several sidebands go past <span class="math inline">\(0\)</span> Hz into negative frequency territory! How do we understand these??</p>
+<p>Note that several sidebands go past <span class="math inline">0</span> Hz into negative frequency territory! How do we understand these??</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1090,11 +1126,11 @@ Figure&nbsp;5: FM synthesis harmonic sidebands for modulation indices from 0 to 
 <div class="callout-body-container callout-body">
 <p>What could a negative frequency sideband mean?? In reality, negative frequencies are a mathematical construct that arise from the Fourier Transform and complex exponentials. A negative frequency component can be interpreted as a positive frequency component with a phase inversion. In the context of FM synthesis, negative frequency sidebands can be thought of as contributing to the overall waveform in a way that affects its shape and timbre, but they do not correspond to physically realizable sound waves. Instead, they influence the constructive and destructive interference patterns that shape the audible spectrum.</p>
 <p>We can imagine these negative-frequency sidebands as phasors with <strong>opposite rotation direction</strong>, which when combined with positive-frequency components, yield the final time-domain signal.</p>
-<p>So we <strong><em>reflect</em></strong> them at <span class="math inline">\(0\)</span> with a phase inversion. Here they might combine with spectral components at positive frequencies, either constructively or destructively, depending on their relative phases and amplitudes.</p>
+<p>So we <strong><em>reflect</em></strong> them at <span class="math inline">0</span> with a phase inversion. Here they might combine with spectral components at positive frequencies, either constructively or destructively, depending on their relative phases and amplitudes.</p>
 <p>This generates the final sound with its final <em>timbre</em>.</p>
 </div>
 </div>
-<p>Let us take one example from the graphs above, say <span class="math inline">\(I=2\)</span> and see what the final spectrum looks like. Then we will code this in <code>p5.js</code> and <code>R</code> and make some noise!!</p>
+<p>Let us take one example from the graphs above, say <span class="math inline">I=2</span> and see what the final spectrum looks like. Then we will code this in <code>p5.js</code> and <code>R</code> and make some noise!!</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-chowning-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -1128,55 +1164,55 @@ Figure&nbsp;7: Reflecting negative frequency sidebands
 </ul>
 <section id="core-fm-steps" class="level3"><h3 class="anchored" data-anchor-id="core-fm-steps">Core FM steps</h3>
 <ul>
-<li>Choose target pitch (fundamental) in the audible range, and set the <strong>carrier</strong> frequency <span class="math inline">\(f_c\)</span> to that or a related harmonic. For example, for the note A3 choose <span class="math inline">\(f_c = 220~Hz\)</span>.[2]</li>
-<li>Choose a <strong>modulator</strong> frequency <span class="math inline">\(f_m\)</span>. Its value and its ratio <span class="math inline">\(f_c/f_m\)</span> determine the spacing and harmonic/inharmonic character of the sidebands at <span class="math inline">\(f_c \pm k * f_m\)</span>.[1][2]</li>
-<li>Choose a peak <strong>frequency deviation</strong> <span class="math inline">\(\Delta\)</span> and modulation <strong>index</strong> <span class="math inline">\(I = \Delta/f_m\)</span>; this controls how far the instantaneous frequency swings and how many sidebands have significant amplitude.[2][1]</li>
-<li>Compute or intuit the approximate bandwidth using <span style="background-color:yellow;"><strong><em>Carson’s rule</em></strong> <span class="math inline">\(B \approx 2(f_m*(I+1))\)</span></span> to ensure audible components stay within the desired spectrum and avoid aliasing for given sample rate.[1]</li>
+<li>Choose target pitch (fundamental) in the audible range, and set the <strong>carrier</strong> frequency <span class="math inline">f_c</span> to that or a related harmonic. For example, for the note A3 choose <span class="math inline">f_c = 220~Hz</span>.[2]</li>
+<li>Choose a <strong>modulator</strong> frequency <span class="math inline">f_m</span>. Its value and its ratio <span class="math inline">f_c/f_m</span> determine the spacing and harmonic/inharmonic character of the sidebands at <span class="math inline">f_c \pm k * f_m</span>.[1][2]</li>
+<li>Choose a peak <strong>frequency deviation</strong> <span class="math inline">\Delta</span> and modulation <strong>index</strong> <span class="math inline">I = \Delta/f_m</span>; this controls how far the instantaneous frequency swings and how many sidebands have significant amplitude.[2][1]</li>
+<li>Compute or intuit the approximate bandwidth using <span style="background-color:yellow;"><strong><em>Carson’s rule</em></strong> <span class="math inline">B \approx 2(f_m*(I+1))</span></span> to ensure audible components stay within the desired spectrum and avoid aliasing for given sample rate.[1]</li>
 <li>Design amplitude and index <strong>envelopes</strong> so that loudness and brightness evolve together (e.g., high index at attack, decaying over time), yielding dynamic spectra that resemble many natural sounds.[4][2]</li>
-<li>Implement the FM signal as <span class="math inline">\(x(t) = A \sin(2\pi f_c*t + I \sin(2\pi f_m*t))\)</span>, optionally making <span class="math inline">\(A\)</span> and <span class="math inline">\(I\)</span> time‑varying through envelopes, <span style="background-color:yellow;">or based on human input!!</span> [2][1]</li>
+<li>Implement the FM signal as <span class="math inline">x(t) = A \sin(2\pi f_c*t + I \sin(2\pi f_m*t))</span>, optionally making <span class="math inline">A</span> and <span class="math inline">I</span> time‑varying through envelopes, <span style="background-color:yellow;">or based on human input!!</span> [2][1]</li>
 </ul></section></section><section id="design-parameters-and-how-to-set-them" class="level2"><h2 class="anchored" data-anchor-id="design-parameters-and-how-to-set-them">Design parameters and how to set them</h2>
 <ul>
 <li>
-<strong>Carrier frequency <span class="math inline">\(f_c\)</span></strong>
+<strong>Carrier frequency <span class="math inline">f_c</span></strong>
 <ul>
 <li>Meaning: Average frequency and perceived pitch if the spectrum is harmonic.[2]</li>
 <li>How to set:
 <ul>
-<li>For harmonic tones, set <span class="math inline">\(f_c\)</span> equal to the desired fundamental (e.g., 440 Hz) or an integer multiple if the ear will still infer the missing fundamental.[2]</li>
-<li>For inharmonic “pitched noise” or bells, <span class="math inline">\(f_c\)</span> need not match a musical pitch exactly; it sets a central region of energy.[3]</li>
+<li>For harmonic tones, set <span class="math inline">f_c</span> equal to the desired fundamental (e.g., 440 Hz) or an integer multiple if the ear will still infer the missing fundamental.[2]</li>
+<li>For inharmonic “pitched noise” or bells, <span class="math inline">f_c</span> need not match a musical pitch exactly; it sets a central region of energy.[3]</li>
 </ul>
 </li>
 </ul>
 </li>
 <li>
-<strong>Modulator frequency <span class="math inline">\(f_m\)</span></strong>
+<strong>Modulator frequency <span class="math inline">f_m</span></strong>
 <ul>
-<li>Meaning: Spacing between sidebands <span class="math inline">\(f_c \pm k*f_m\)</span> and, through <span class="math inline">\(f_c/f_m\)</span>, the harmonic or inharmonic pattern.[1][2]</li>
+<li>Meaning: Spacing between sidebands <span class="math inline">f_c \pm k*f_m</span> and, through <span class="math inline">f_c/f_m</span>, the harmonic or inharmonic pattern.[1][2]</li>
 <li>How to set:
 <ul>
-<li>Harmonic: choose a rational ratio <span class="math inline">\(f_c/f_m = p/q\)</span> (often integers, like <span class="math inline">\(1:1, ~ 2:1, ~ 3:2\)</span>), so sidebands fall on a harmonic series of some fundamental.[1][2]</li>
-<li>Inharmonic: choose irrational or “odd” ratios such as <span class="math inline">\(f_c/f_m = \sqrt{2}\)</span> or similar non‑integer relations so sidebands fall <strong><em>between</em></strong> harmonic positions.[3][1]</li>
+<li>Harmonic: choose a rational ratio <span class="math inline">f_c/f_m = p/q</span> (often integers, like <span class="math inline">1:1, ~ 2:1, ~ 3:2</span>), so sidebands fall on a harmonic series of some fundamental.[1][2]</li>
+<li>Inharmonic: choose irrational or “odd” ratios such as <span class="math inline">f_c/f_m = \sqrt{2}</span> or similar non‑integer relations so sidebands fall <strong><em>between</em></strong> harmonic positions.[3][1]</li>
 </ul>
 </li>
 </ul>
 </li>
 <li>
-<strong>Modulation index <span class="math inline">\(I = \Delta/f_m\)</span></strong>
+<strong>Modulation index <span class="math inline">I = \Delta/f_m</span></strong>
 <ul>
-<li>Meaning: Ratio of peak deviation <span class="math inline">\(\Delta\)</span> to modulator frequency; determines number and relative amplitude of significant sidebands.[1][2]</li>
+<li>Meaning: Ratio of peak deviation <span class="math inline">\Delta</span> to modulator frequency; determines number and relative amplitude of significant sidebands.[1][2]</li>
 <li>How to set:
 <ul>
-<li>Small <span class="math inline">\(I\)</span> (near 0) yields almost **pure sine tones with very few sidebands (soft timbre).[2]</li>
-<li>Moderate <span class="math inline">\(I\)</span> gives a few strong sidebands (clarinet‑like or brass‑like spectra). Practical musical values often lie roughly between 1 and 10 for simple single‑operator examples.[1][2]</li>
-<li>Larger <span class="math inline">\(I\)</span> produces many sidebands and brighter, more complex or noisy timbres until <strong>aliasing</strong> or excessive roughness appears.[1]</li>
+<li>Small <span class="math inline">I</span> (near 0) yields almost **pure sine tones with very few sidebands (soft timbre).[2]</li>
+<li>Moderate <span class="math inline">I</span> gives a few strong sidebands (clarinet‑like or brass‑like spectra). Practical musical values often lie roughly between 1 and 10 for simple single‑operator examples.[1][2]</li>
+<li>Larger <span class="math inline">I</span> produces many sidebands and brighter, more complex or noisy timbres until <strong>aliasing</strong> or excessive roughness appears.[1]</li>
 </ul>
 </li>
 </ul>
 </li>
 <li>
-<strong>Amplitude <span class="math inline">\(A_c\)</span> and envelopes</strong>
+<strong>Amplitude <span class="math inline">A_c</span> and envelopes</strong>
 <ul>
-<li>Meaning: Overall loudness and time evolution of loudness and brightness, since <strong>ADSR envelopes can modulate both <span class="math inline">\(A_c(t)\)</span> and <span class="math inline">\(I(t)\)</span></strong>.[4][2]. This means that in most instruments, the ADSR not only sets the <em>amplitude</em> but also the <em>FM frequency variation</em>.</li>
+<li>Meaning: Overall loudness and time evolution of loudness and brightness, since <strong>ADSR envelopes can modulate both <span class="math inline">A_c(t)</span> and <span class="math inline">I(t)</span></strong>.[4][2]. This means that in most instruments, the ADSR not only sets the <em>amplitude</em> but also the <em>FM frequency variation</em>.</li>
 <li>How to set:
 <ul>
 <li>Use an amplitude envelope with ADSR (attack, decay, sustain, and release) appropriate to the instrument (e.g., fast attack/decay for percussive sounds, slower for pads).[4]</li>
@@ -1186,13 +1222,13 @@ Figure&nbsp;7: Reflecting negative frequency sidebands
 </ul>
 </li>
 <li>
-<strong>Carrier–modulator ratio <span class="math inline">\(f_c/f_m\)</span></strong>
+<strong>Carrier–modulator ratio <span class="math inline">f_c/f_m</span></strong>
 <ul>
 <li>Meaning: Positions of spectral components; with reflection from negative frequencies, this ratio still controls whether the pattern is harmonic or inharmonic.[3][2]</li>
 <li>How to set:
 <ul>
 <li>Choose low integer ratios (e.g., 1:1, 2:1, 3:1) for clear, consonant harmonic spectra.[2][1]</li>
-<li>Use more complex ratios (e.g., 5:2, 7:3) for richer but still roughly harmonic tones, or irrational ratios (e.g., 1:<span class="math inline">\(\sqrt{2}\)</span>) for bell‑like inharmonic spectra.[3]</li>
+<li>Use more complex ratios (e.g., 5:2, 7:3) for richer but still roughly harmonic tones, or irrational ratios (e.g., 1:<span class="math inline">\sqrt{2}</span>) for bell‑like inharmonic spectra.[3]</li>
 </ul>
 </li>
 </ul>
@@ -1200,14 +1236,14 @@ Figure&nbsp;7: Reflecting negative frequency sidebands
 </ul></section><section id="example-harmonic-fm-tone" class="level2"><h2 class="anchored" data-anchor-id="example-harmonic-fm-tone">Example: harmonic FM tone</h2>
 <p>Design a harmonic spectrum centered on A4 with clearly related overtones, all within audible range.</p>
 <ul>
-<li>Choose <strong>fundamental and carrier</strong>: Target pitch A4, fundamental 440 Hz; use <span class="math inline">\(f_c = 440\)</span> Hz so the carrier itself is the fundamental.[2]</li>
-<li>Choose <strong>modulator</strong> with harmonic ratio: Take <span class="math inline">\(f_c/f_m = 2/1\)</span>, so set <span class="math inline">\(f_m = 220\)</span> Hz. This yields sidebands at <span class="math inline">\(440 \pm k\cdot 220\)</span> Hz: 220, 440, 660, 880, 1100 Hz, etc., which lie on the harmonic series of 220 Hz (harmonics 1, 2, 3, 4, 5…).[1][2]</li>
-<li>Choose <strong>index</strong>: Let <span class="math inline">\(I = 4\)</span>; this provides several strong sidebands before amplitudes taper, giving a bright harmonic timbre without extreme spectral width.[2][1]</li>
-<li>Check <strong>bandwidth</strong>: With <span class="math inline">\(f_m = 220~Hz\)</span> and <span class="math inline">\(I = 4\)</span>, Carson’s rule gives <span class="math inline">\(B \approx 2(f_m(I+1)) = 2 \cdot 220 \cdot 5 = 2200~Hz\)</span>, so significant components lie roughly between about 0 and 2600 Hz, safely inside the audible band.[1]</li>
+<li>Choose <strong>fundamental and carrier</strong>: Target pitch A4, fundamental 440 Hz; use <span class="math inline">f_c = 440</span> Hz so the carrier itself is the fundamental.[2]</li>
+<li>Choose <strong>modulator</strong> with harmonic ratio: Take <span class="math inline">f_c/f_m = 2/1</span>, so set <span class="math inline">f_m = 220</span> Hz. This yields sidebands at <span class="math inline">440 \pm k\cdot 220</span> Hz: 220, 440, 660, 880, 1100 Hz, etc., which lie on the harmonic series of 220 Hz (harmonics 1, 2, 3, 4, 5…).[1][2]</li>
+<li>Choose <strong>index</strong>: Let <span class="math inline">I = 4</span>; this provides several strong sidebands before amplitudes taper, giving a bright harmonic timbre without extreme spectral width.[2][1]</li>
+<li>Check <strong>bandwidth</strong>: With <span class="math inline">f_m = 220~Hz</span> and <span class="math inline">I = 4</span>, Carson’s rule gives <span class="math inline">B \approx 2(f_m(I+1)) = 2 \cdot 220 \cdot 5 = 2200~Hz</span>, so significant components lie roughly between about 0 and 2600 Hz, safely inside the audible band.[1]</li>
 <li>Define <strong>signal and envelopes</strong>:
 <ul>
-<li>Audio formula: <span class="math inline">\(x(t) = A(t)\,\sin(2\pi\cdot 440\, t + I(t)\,\sin(2\pi\cdot 220\, t))\)</span>.[2][1]</li>
-<li>Set <span class="math inline">\(A(t)\)</span> with fast attack (5–10 ms), moderate decay, small sustain, and short release for a plucked‑string‑like sound; let <span class="math inline">\(I(t)\)</span> start near 4 at attack and decay toward 1 or 0.5 to mimic natural bright‑then‑dull behavior.[4][2]</li>
+<li>Audio formula: <span class="math inline">x(t) = A(t)\,\sin(2\pi\cdot 440\, t + I(t)\,\sin(2\pi\cdot 220\, t))</span>.[2][1]</li>
+<li>Set <span class="math inline">A(t)</span> with fast attack (5–10 ms), moderate decay, small sustain, and short release for a plucked‑string‑like sound; let <span class="math inline">I(t)</span> start near 4 at attack and decay toward 1 or 0.5 to mimic natural bright‑then‑dull behavior.[4][2]</li>
 </ul>
 </li>
 </ul>
@@ -1215,17 +1251,17 @@ Figure&nbsp;7: Reflecting negative frequency sidebands
 </section><section id="example-inharmonic-fm-tone" class="level2"><h2 class="anchored" data-anchor-id="example-inharmonic-fm-tone">Example: inharmonic FM tone</h2>
 <p>Design a bell‑like inharmonic sound centered in the midrange, with components still clearly audible.</p>
 <ul>
-<li>Choose <strong>central carrier</strong>: Use <span class="math inline">\(f_c = 600~ Hz\)</span> to keep energy in the middle of the spectrum.[3]</li>
-<li>Choose <strong>modulator</strong> with inharmonic ratio: Let <span class="math inline">\(f_c/f_m = \sqrt{2}\)</span>; solve <span class="math inline">\(f_m = f_c/\sqrt{2} \approx 600/1.414 \approx 424.3~Hz\)</span>.[3]
+<li>Choose <strong>central carrier</strong>: Use <span class="math inline">f_c = 600~ Hz</span> to keep energy in the middle of the spectrum.[3]</li>
+<li>Choose <strong>modulator</strong> with inharmonic ratio: Let <span class="math inline">f_c/f_m = \sqrt{2}</span>; solve <span class="math inline">f_m = f_c/\sqrt{2} \approx 600/1.414 \approx 424.3~Hz</span>.[3]
 <ul>
-<li>Sidebands appear at <span class="math inline">\(600 \pm k\cdot 424.3~Hz\)</span>, giving components such as about 176, 1024, 1448 Hz, etc., which do not align with any simple harmonic series, creating an inharmonic spectrum.[3][1]</li>
+<li>Sidebands appear at <span class="math inline">600 \pm k\cdot 424.3~Hz</span>, giving components such as about 176, 1024, 1448 Hz, etc., which do not align with any simple harmonic series, creating an inharmonic spectrum.[3][1]</li>
 </ul>
 </li>
-<li>Choose <strong>index</strong>: Set <span class="math inline">\(I = 6\)</span> for a dense, bright spectrum typical of struck metal, with many lateral components before amplitudes fade.[2][1]</li>
-<li>Check <strong>bandwidth</strong>: With <span class="math inline">\((f_m \approx 424 ~ Hz\)</span> and <span class="math inline">\(I = 6\)</span>, Carson’s estimate gives <span class="math inline">\(B \approx 2\cdot 424\cdot(6+1) \approx 5936~Hz\)</span>, so important components range roughly from near 0 up to around 6500 Hz, entirely in the audible band.[1]</li>
+<li>Choose <strong>index</strong>: Set <span class="math inline">I = 6</span> for a dense, bright spectrum typical of struck metal, with many lateral components before amplitudes fade.[2][1]</li>
+<li>Check <strong>bandwidth</strong>: With <span class="math inline">(f_m \approx 424 ~ Hz</span> and <span class="math inline">I = 6</span>, Carson’s estimate gives <span class="math inline">B \approx 2\cdot 424\cdot(6+1) \approx 5936~Hz</span>, so important components range roughly from near 0 up to around 6500 Hz, entirely in the audible band.[1]</li>
 <li>Define <strong>signal and envelopes</strong>:
 <ul>
-<li>Audio formula: <span class="math inline">\(x(t) = A(t)\,\sin(2\pi\cdot 600\, t + I(t)\,\sin(2\pi\cdot 424.3\, t))\)</span>.[2][1]</li>
+<li>Audio formula: <span class="math inline">x(t) = A(t)\,\sin(2\pi\cdot 600\, t + I(t)\,\sin(2\pi\cdot 424.3\, t))</span>.[2][1]</li>
 <li>Use a percussive envelope: very fast attack, no real sustain, and a long exponential decay on both amplitude and index so the sound starts bright and metallic then gradually loses high‑frequency content like a bell.[3][2]</li>
 </ul>
 </li>
@@ -1282,12 +1318,12 @@ Figure&nbsp;7: Reflecting negative frequency sidebands
 </li>
 </ol></section><section id="appendices" class="level2"><h2 class="anchored" data-anchor-id="appendices">Appendices</h2>
 <section id="why-is-modulation-index-inversely-proportional-to-modulation-frequency" class="level3"><h3 class="anchored" data-anchor-id="why-is-modulation-index-inversely-proportional-to-modulation-frequency">Why is Modulation Index inversely proportional to modulation frequency?</h3>
-<p>From equation {eq-fm-freq}, we see that the instantaneous frequency deviation is given by <span class="math inline">\(\Delta \sin(2 \pi f_m t)\)</span>. The maximum deviation is <span class="math inline">\(\Delta\)</span>.</p>
+<p>From equation {eq-fm-freq}, we see that the instantaneous frequency deviation is given by <span class="math inline">\Delta \sin(2 \pi f_m t)</span>. The maximum deviation is <span class="math inline">\Delta</span>.</p>
 <p>Consider two cars running along parallel race tracks. And that they are at the same speed and running neck-and-neck. Now, one car starts to <code>speed up and slow down</code> repeatedly. If it speeds up and slows down very <code>quickly</code>, then the <code>distance</code> gained or lost by this car in front is small. If it speeds up and slows down slowly, then the distance gained or lost by the car in front is large.</p>
-<p>So, for a given frequency deviation <span class="math inline">\(\Delta\)</span> , if the modulation frequency <span class="math inline">\(f_m\)</span> is high, then the distance gained or lost (i.e the effect of modulation) is small. If the modulation frequency <span class="math inline">\(f_m\)</span> is low, then the distance gained or lost (i.e the effect of modulation) is large.</p>
+<p>So, for a given frequency deviation <span class="math inline">\Delta</span> , if the modulation frequency <span class="math inline">f_m</span> is high, then the distance gained or lost (i.e the effect of modulation) is small. If the modulation frequency <span class="math inline">f_m</span> is low, then the distance gained or lost (i.e the effect of modulation) is large.</p>
 <p>Hence the FM modulation index is <em>inversely proportional</em> to the modulation frequency.</p>
 </section><section id="what-are-bessel-functions" class="level3"><h3 class="anchored" data-anchor-id="what-are-bessel-functions">What are Bessel Functions?</h3>
-<p>Let us plot them: Bessel functions ( the ones we want anyway ) are written as <span class="math inline">\(J_{order}(parameter)\)</span>. So for the <code>carrier</code> we need <span class="math inline">\(J_0(I)\)</span> and for any <code>n-order</code> sidebands at spacing <span class="math inline">\(n*\omega_m\)</span> we need <span class="math inline">\(J_n(I)\)</span>. In the <a href="#fig-bessel-functions" class="quarto-xref">Figure&nbsp;8</a> below, we plot Bessel function <em>amplitude</em> vs <em>modulation index</em>, for orders 0 to 6. The vertical black line shows the <em>chosen</em> modulation index <span class="math inline">\(I = 2\)</span> in <a href="#fig-fm-spectrum" class="quarto-xref">Figure&nbsp;4</a>. We can read off the values of the different Bessel functions at this value of <span class="math inline">\(I\)</span> to obtain the sideband amplitudes. Note here that these are all positive; if <span class="math inline">\(I\)</span> were larger, then the amplitudes can go to <span class="math inline">\(0\)</span> or even <span class="math inline">\(negative\)</span>. What would that mean??</p>
+<p>Let us plot them: Bessel functions ( the ones we want anyway ) are written as <span class="math inline">J_{order}(parameter)</span>. So for the <code>carrier</code> we need <span class="math inline">J_0(I)</span> and for any <code>n-order</code> sidebands at spacing <span class="math inline">n*\omega_m</span> we need <span class="math inline">J_n(I)</span>. In the <a href="#fig-bessel-functions" class="quarto-xref">Figure&nbsp;8</a> below, we plot Bessel function <em>amplitude</em> vs <em>modulation index</em>, for orders 0 to 6. The vertical black line shows the <em>chosen</em> modulation index <span class="math inline">I = 2</span> in <a href="#fig-fm-spectrum" class="quarto-xref">Figure&nbsp;4</a>. We can read off the values of the different Bessel functions at this value of <span class="math inline">I</span> to obtain the sideband amplitudes. Note here that these are all positive; if <span class="math inline">I</span> were larger, then the amplitudes can go to <span class="math inline">0</span> or even <span class="math inline">negative</span>. What would that mean??</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-bessel-functions" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">

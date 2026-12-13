@@ -83,7 +83,21 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -322,14 +336,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -681,6 +701,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -717,7 +751,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -728,9 +762,9 @@ window.Quarto = {
 </header><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e73382069646561203e7d7d-what-is-a-multilayer-perceptron" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e73382069646561203e7d7d-what-is-a-multilayer-perceptron">
 <iconify-icon inline="" icon="icons8:idea" aria-label="Icon idea from icons8 Iconify.design set." title="Icon idea from icons8 Iconify.design set."></iconify-icon> What is a Multilayer Perceptron?</h2>
 <p>This was our bare bones Perceptron, or neuron as we will refer to it henceforth:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 y_k = sign~(~\sum_{k=1}^n W_k*x_k + b~)
-\]</span></p>
+</span></p>
 <div class="cell" data-layout-align="center">
 <div>
 <!--?xml version="1.0" encoding="utf-8"?--><svg xmlns="http://www.w3.org/2000/svg" data-d2-version="v0.10.1" preserveaspectratio="xMinYMin meet" viewbox="0 0 867 822"><svg class="d2-585503554 d2-svg" width="867" height="822" viewbox="-89 -147 867 822"><rect x="-89" y="-147" width="867" height="822" fill="#FFFFFF" class=" fill-N7" stroke-width="0"></rect><style>.d2-585503554 .text-bold{font-family:d2-585503554-font-bold}@font-face{font-family:d2-585503554-font-bold;src:url(data:font/woff2;base64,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)}.d2-585503554 .text-italic{font-family:d2-585503554-font-italic}@font-face{font-family:d2-585503554-font-italic;src:url(data:font/woff2;base64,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)}.shape{shape-rendering:geometricPrecision;stroke-linejoin:round}.connection{stroke-linecap:round;stroke-linejoin:round}.d2-585503554 .fill-N1{fill:#0A0F25}.d2-585503554 .fill-N2{fill:#676C7E}.d2-585503554 .fill-N7{fill:#FFFFFF}.d2-585503554 .fill-B1{fill:#000536}.d2-585503554 .fill-B6{fill:#E5F3FF}.d2-585503554 .stroke-B1{stroke:#000536}.d2-585503554 .stroke-B2{stroke:#0F66B7}.appendix text.text{fill:#0A0F25}.sketch-overlay-B6{fill:url(#streaks-bright-d2-585503554);mix-blend-mode:darken}</style>
@@ -796,7 +830,7 @@ Figure&nbsp;2: From <a href="https://colah.github.io/posts/2014-03-NN-Manifolds-
 </ul>
 <p>So how do we implement this nonlinear Activation Block?</p>
 <ul>
-<li>One of the popular functions used in the Activation Block is a function based on the exponential function <span class="math inline">\(e^x\)</span>.</li>
+<li>One of the popular functions used in the Activation Block is a function based on the exponential function <span class="math inline">e^x</span>.</li>
 <li>Why? Because this function retains is identity when differentiated! This is a very convenient property!</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
@@ -827,7 +861,7 @@ Figure&nbsp;2: From <a href="https://colah.github.io/posts/2014-03-NN-Manifolds-
 </div>
 <div class="callout-body-container callout-body">
 <p>Because <a href="https://math.stackexchange.com/questions/78575/derivative-of-sigmoid-function-sigma-x-frac11e-x">the Sigmoid function is differentiable</a>. And linear in the mid ranges. Oh, and remember the <a href="https://en.wikipedia.org/wiki/Derivative#Rules_for_basic_functions">Chain Rule</a>?</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{align}
 \frac{df(x)}{dx}
 &amp;= \frac{d}{dx} * \frac{1}{1 + e^{-x}} \\\
@@ -839,7 +873,7 @@ Figure&nbsp;2: From <a href="https://colah.github.io/posts/2014-03-NN-Manifolds-
 &amp;\text{ and therefore}\\\
 \Large{\frac{df(x)}{dx}} &amp;= \Large{f(x) * (1 - f(x))}\\
 \end{align}
-\]</span></p>
+</span></p>
 </div>
 </div>
 </section><section id="what-are-hidden-layers" class="level4"><h4 class="anchored" data-anchor-id="what-are-hidden-layers">What are Hidden Layers?</h4>
@@ -860,15 +894,15 @@ Figure&nbsp;2: From <a href="https://colah.github.io/posts/2014-03-NN-Manifolds-
 <p>How do we mathematically, and concisely, express the operation of the MLP? Let us setup a notation for the MLP weights.</p>
 <ul>
 <li>
-<span class="math inline">\(l\)</span> : layer index;</li>
+<span class="math inline">l</span> : layer index;</li>
 <li>
-<span class="math inline">\(j\)</span>, <span class="math inline">\(k\)</span> : neuron index in two adjacent layers</li>
+<span class="math inline">j</span>, <span class="math inline">k</span> : neuron index in two adjacent layers</li>
 <li>
-<span class="math inline">\(W^l_{jk}\)</span> (i.e.&nbsp;<span class="math inline">\(W^{layer}_{{source}~{destn}}\)</span>) : weight from <span class="math inline">\(j\)</span>th neuron / <span class="math inline">\((l−1)\)</span>th layer to <span class="math inline">\(k\)</span>th neuron / <span class="math inline">\(l\)</span>th layer;</li>
+<span class="math inline">W^l_{jk}</span> (i.e.&nbsp;<span class="math inline">W^{layer}_{{source}~{destn}}</span>) : weight from <span class="math inline">j</span>th neuron / <span class="math inline">(l−1)</span>th layer to <span class="math inline">k</span>th neuron / <span class="math inline">l</span>th layer;</li>
 <li>
-<span class="math inline">\(b^l_k\)</span> : <em>bias</em> of the <span class="math inline">\(k\)</span>th neuron in the <span class="math inline">\(l\)</span>th layer.</li>
+<span class="math inline">b^l_k</span> : <em>bias</em> of the <span class="math inline">k</span>th neuron in the <span class="math inline">l</span>th layer.</li>
 <li>
-<span class="math inline">\(a^l_k\)</span> : activation (output) of <span class="math inline">\(k\)</span>th neuron / <span class="math inline">\(l\)</span>th layer.</li>
+<span class="math inline">a^l_k</span> : activation (output) of <span class="math inline">k</span>th neuron / <span class="math inline">l</span>th layer.</li>
 </ul>
 <div class="cell" data-layout-align="center">
 <div>
@@ -877,15 +911,15 @@ Figure&nbsp;2: From <a href="https://colah.github.io/posts/2014-03-NN-Manifolds-
 </div>
 </div>
 <p><br> We can write the outputs of the <code>layer-2</code> as:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{align}
 (k = 1): ~ a_{12} = sigmoid~(~\color{red}{W^2_{11}*a_{11}} + \color{skyblue}{W^2_{21}*a_{21}} + \color{forestgreen}{W^2_{31}*a_{31}} ~ + b_{12})\\
 (k = 2): ~ a_{22} = sigmoid~(~W^2_{12}*a_{11} + W^2_{22}*a_{21} + W^2_{32}*a_{31}~ + b_{22} )\\
 (k = 3): ~ a_{32} = sigmoid~(~W^2_{13}*a_{11} + W^2_{23}*a_{21} + W^2_{33}*a_{31}~ + b_{32})\\
 \end{align}
-\]</span></p>
+</span></p>
 <p>In (dreaded?) matrix notation :</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{bmatrix}
 a_{12}\\
 a_{22}\\
@@ -908,14 +942,14 @@ b_{22}\\
 b_{32}\\
 \end{bmatrix}
 \Bigg)
-\]</span></p>
+</span></p>
 <p>In compact notation we write, in general:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 A^l = \sigma\Bigg(W^lA^{l-1} + B^l\Bigg)
-\]</span></p>
-<p><span id="eq-forward-prop"><span class="math display">\[
+</span></p>
+<p><span id="eq-forward-prop"><span class="math display">
 a^l_j=σ(\sum_kW^l_{jk} * a^{l−1}_k+b^l_j)
-\tag{1}\]</span></span></p>
+\tag{1}</span></span></p>
 </section></section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why">
 <iconify-icon inline="" icon="mingcute:thought-line" aria-label="Icon thought-line from mingcute Iconify.design set." title="Icon thought-line from mingcute Iconify.design set."></iconify-icon> Wait, But Why?</h2>
 <ul>

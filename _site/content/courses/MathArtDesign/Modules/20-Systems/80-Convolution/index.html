@@ -59,26 +59,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 <script src="../../../../../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../../../../../site_libs/quarto-nav/headroom.min.js"></script>
@@ -137,7 +118,21 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -374,14 +369,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -733,6 +734,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -770,7 +785,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -846,11 +861,11 @@ Figure&nbsp;1: Convolution
 </figcaption></figure>
 </div>
 <p>We see that impulses in the <em>input waveform</em> that arrive <strong><em>later</em></strong> undergo weighting by the <strong><em>earliest</em></strong> of path-delays and path-weightings. This should give you the intuition, that mathematically, this is like taking a <strong><em>weighted average</em></strong> but with the sequence of weights <strong><em>inverted in time</em></strong>!!! (This will become more obvious when we speak of the Wedding Lunch Metaphor below!)</p>
-<p>If <span class="math inline">\(in(t)\)</span> is the emitted sound waveform, and <span class="math inline">\(f(t)\)</span> is the channel impulse response, we write the output of the channel as:</p>
-<p><span id="eq-convolution"><span class="math display">\[
+<p>If <span class="math inline">in(t)</span> is the emitted sound waveform, and <span class="math inline">f(t)</span> is the channel impulse response, we write the output of the channel as:</p>
+<p><span id="eq-convolution"><span class="math display">
 \Large{out(t) = \int_{-\infty}^{\infty} in(t) * f(t-\tau) *d\tau}
-\tag{1}\]</span></span></p>
-<p>Note that we are integrating wrt <strong><em>delay</em></strong> <span class="math inline">\(\tau\)</span>; and <span class="math inline">\(f\)</span> uses negative <span class="math inline">\(\tau\)</span> as its variable. Hence it is hence inverted in time, as shown in the bottom left of the <a href="#fig-convolution" class="quarto-xref">Figure&nbsp;1</a>.</p>
+\tag{1}</span></span></p>
+<p>Note that we are integrating wrt <strong><em>delay</em></strong> <span class="math inline">\tau</span>; and <span class="math inline">f</span> uses negative <span class="math inline">\tau</span> as its variable. Hence it is hence inverted in time, as shown in the bottom left of the <a href="#fig-convolution" class="quarto-xref">Figure&nbsp;1</a>.</p>
 </div>
 </div>
 </section></section><section id="a-wedding-lunch-metaphor" class="level2"><h2 class="anchored" data-anchor-id="a-wedding-lunch-metaphor">A Wedding Lunch Metaphor</h2>
@@ -967,17 +982,6 @@ Figure&nbsp;4: Input and Output
 </ul></section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references">
 <iconify-icon inline="" icon="ooui:references-ltr" aria-label="Icon references-ltr from ooui Iconify.design set." title="Icon references-ltr from ooui Iconify.design set."></iconify-icon> References</h2>
 <p>To be Written Up.</p>
-<div id="refs" style="font-size: 60%;" role="list">
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206c7563696465207061636b6167652d636865636b203e7d7d-r-package-citations" class="level6"><h6 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206c7563696465207061636b6167652d636865636b203e7d7d-r-package-citations">
-<iconify-icon inline="" icon="lucide:package-check" aria-label="Icon package-check from lucide Iconify.design set." title="Icon package-check from lucide Iconify.design set."></iconify-icon> R Package Citations</h6>
-<div class="cell" data-layout-align="center">
-<div class="cell-output cell-output-error">
-<pre data-code-line-numbers=""><code>Error in `cite_packages()`:
-! could not find function "cite_packages"</code></pre>
-</div>
-</div>
-</section>
-</div>
 
 
 </section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">

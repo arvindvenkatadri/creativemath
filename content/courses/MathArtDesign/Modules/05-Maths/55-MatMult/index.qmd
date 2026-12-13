@@ -39,21 +39,21 @@ This post lists three ways to interpret matrix multiplication. For each of these
 Example: Say we have three barflies: Lars, Fatima, and Georgia. On a night out Lars bought 2 beers 1 cocktail, Fatima bought 1 beer 2 cocktails, and Georgia had 4 beers and no cocktails. Beers cost $7 and cocktails cost $10. We can model their spending for the night with matrix multiplication.
 
 $$
-\begin{pmatrix}
+\begin{bmatrix}
 2 & 1 \\
 1 & 2 \\
 4 & 0
-\end{pmatrix}
-\begin{pmatrix}
+\end{bmatrix}
+\begin{bmatrix}
 7 \\
 10
-\end{pmatrix}
+\end{bmatrix}
 =
-\begin{pmatrix}
+\begin{bmatrix}
 24 \\
 27 \\
 28
-\end{pmatrix}
+\end{bmatrix}
 $${#eq-barflies}
 
 How were the numbers on the right computed?
@@ -62,24 +62,24 @@ Our goal is to understand the properties of matrix multiplication with more gene
 
 $$
 \overset{A}{
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11} & a_{12} & a_{13} \\
   a_{21} & a_{22} & a_{23} \\
   a_{31} & a_{32} & a_{33}
-\end{pmatrix}}
+\end{bmatrix}}
 \overset{B}{
-\begin{pmatrix}
+\begin{bmatrix}
   b_{11} & b_{12} \\
   b_{21} & b_{22} \\
   b_{31} & b_{32}
-\end{pmatrix}}
+\end{bmatrix}}
 =
 \overset{C}{
-\begin{pmatrix}
+\begin{bmatrix}
   c_{11} & c_{12} \\
   c_{21} & c_{22} \\
   c_{31} & c_{32}
-\end{pmatrix}}
+\end{bmatrix}}
 $$
 
 ## The "Usual" Method
@@ -102,16 +102,16 @@ $${#eq-matmult-dotprod-2}
 Example. Find the third row and second column of the product C.
 
 $$
-\begin{pmatrix}
+\begin{bmatrix}
   1 & 0 & -2 \\
   -1 & 4 & 3 \\
   1 & 2 & 3
-\end{pmatrix}
-\begin{pmatrix}
+\end{bmatrix}
+\begin{bmatrix}
   4 & 1 \\
   0 & 2 \\
   1 & 1
-\end{pmatrix}
+\end{bmatrix}
 $$
 
 The answer is $c_{32} = (1)(1)+(2)(2) +(3)(1) = 8$. Try using the definition to find the rest of entries of C.
@@ -134,44 +134,44 @@ Interpretation:
 Each of the column of C is the matrix A multiplied by a column of B. The effect of this is that the *columns of C* are linear combinations of the *columns of A* with *weights given by columns of B*.
 
 $$
-\left(
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix}
   a_{11} & a_{12} & a_{13} \\
   a_{21} & a_{22} & a_{23} \\
   a_{31} & a_{32} & a_{33}
 \end{matrix}}}}
-\right)
-\left(
+\right]
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix} b_{11} \\ b_{21} \\ b_{31} \end{matrix}}}}
 \begin{matrix} b_{12} \\ b_{22} \\ b_{32} \end{matrix}
-\right)
+\right]
 =
-\left(
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix} c_{11} \\ c_{21} \\ c_{31} \end{matrix}}}}
 \begin{matrix} c_{12} \\ c_{22} \\ c_{32} \end{matrix}
-\right)
+\right]
 $${#eq-column-view}
 
 
 Why does this work? To see why the columns of C are linear combinations of the columns of A let’s take a close look at how we calculate the first column of C.
 
 $$
-\begin{pmatrix} c_{11} \\ c_{21} \\ c_{31} \end{pmatrix}
+\begin{bmatrix} c_{11} \\ c_{21} \\ c_{31} \end{bmatrix}
 =
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11}b_{11} + a_{12}b_{21} + a_{13}b_{31} \\
   a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31} \\
   a_{31}b_{11} + a_{32}b_{21} + a_{33}b_{31}
-\end{pmatrix}
+\end{bmatrix}
 =
-\begin{pmatrix} a_{11} \\ a_{21} \\ a_{31} \end{pmatrix} b_{11}
+\begin{bmatrix} a_{11} \\ a_{21} \\ a_{31} \end{bmatrix} b_{11}
 +
-\begin{pmatrix} a_{12} \\ a_{22} \\ a_{32} \end{pmatrix} b_{21}
+\begin{bmatrix} a_{12} \\ a_{22} \\ a_{32} \end{bmatrix} b_{21}
 +
-\begin{pmatrix} a_{13} \\ a_{23} \\ a_{33} \end{pmatrix} b_{31}
+\begin{bmatrix} a_{13} \\ a_{23} \\ a_{33} \end{bmatrix} b_{31}
 $${#eq-linear-comb-columns}
 
 
@@ -193,48 +193,48 @@ Interpretation:
 The rows of C are rows of A multiplied by the matrix B. Therefore, the rows of C are linear combinations of the *rows of B* with *weights given by rows of A*.
 
 $$
-\left(
+\left[
 \begin{matrix}
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} a_{11} & a_{12} & a_{13} \end{matrix}}}} \\
   \begin{matrix} a_{21} & a_{22} & a_{23} \end{matrix} \\
   \begin{matrix} a_{31} & a_{32} & a_{33} \end{matrix}
 \end{matrix}
-\right)
-\left(
+\right]
+\left[
 \begin{matrix}
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} b_{11} & b_{12} \end{matrix}}}} \\
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} b_{21} & b_{22} \end{matrix}}}} \\
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} b_{31} & b_{32} \end{matrix}}}}
 \end{matrix}
-\right)
+\right]
 =
-\left(
+\left[
 \begin{matrix}
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} c_{11} & c_{12} \end{matrix}}}} \\
   \begin{matrix} c_{21} & c_{22} \end{matrix} \\
   \begin{matrix} c_{31} & c_{32} \end{matrix}
 \end{matrix}
-\right)
+\right]
 $$
 
 Why does this work? To see why the rows of C are linear combinations of the rows of B let’s take a close look at how we calculate the first row of C using the definition of matrix multiplication.
 
 $$
 \begin{aligned}
-\begin{pmatrix} c_{11} & c_{12} \end{pmatrix}
+\begin{bmatrix} c_{11} & c_{12} \end{bmatrix}
 &=
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11}b_{11} + a_{12}b_{21} + a_{13}b_{31} & a_{11}b_{12} + a_{12}b_{22} + a_{13}b_{32}
-\end{pmatrix}
-= \\
-&\quad
-\begin{pmatrix} b_{11} & b_{12} \end{pmatrix} a_{11}
+\end{bmatrix} \\[1ex]
+&=
+\begin{bmatrix} b_{11} & b_{12} \end{bmatrix} a_{11}
 +
-\begin{pmatrix} b_{21} & b_{22} \end{pmatrix} a_{12}
+\begin{bmatrix} b_{21} & b_{22} \end{bmatrix} a_{12}
 +
-\begin{pmatrix} b_{31} & b_{32} \end{pmatrix} a_{13}
+\begin{bmatrix} b_{31} & b_{32} \end{bmatrix} a_{13}
 \end{aligned}
-$$
+$${#eq-row-view}
+
 
 Check your intuition: Once again let’s list some facts about rows that lead from this interpretation of matrix multiplication.
 
@@ -265,7 +265,7 @@ Interpretation:
 The matrix C is the sum of matrices that are columns of A multiplied by rows of B. The matrices that make up the sum have columns that are scalar multiples of a column of A.
 
 $$
-\left(
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix} a_{11} \\ a_{21} \\ a_{31} \end{matrix}}}}
 \begin{matrix}
@@ -273,23 +273,23 @@ $$
   a_{22} & a_{23} \\
   a_{32} & a_{33}
 \end{matrix}
-\right)
-\left(
+\right]
+\left[
 \begin{matrix}
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} b_{11} & b_{12} \end{matrix}}}} \\
   \begin{matrix} b_{21} & b_{22} \end{matrix} \\
   \begin{matrix} b_{31} & b_{32} \end{matrix}
 \end{matrix}
-\right)
+\right]
 =
-\left(
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix}
   a_{11}b_{11} & a_{11}b_{12} \\
   a_{21}b_{11} & a_{21}b_{12} \\
   a_{31}b_{11} & a_{31}b_{12}
 \end{matrix}}}}
-\right)
+\right]
 + \textcolor{red}{\cdots}
 $${#eq-distributed-matrix-mult}
 
@@ -298,29 +298,29 @@ Why does this work? To see why this is true consider what happens when you write
 distributing B.
 
 $$
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11} & a_{12} & a_{13} \\
   a_{21} & a_{22} & a_{23} \\
   a_{31} & a_{32} & a_{33}
-\end{pmatrix}
+\end{bmatrix}
 =
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11} & 0 & 0 \\
   a_{21} & 0 & 0 \\
   a_{31} & 0 & 0
-\end{pmatrix}
+\end{bmatrix}
 +
-\begin{pmatrix}
+\begin{bmatrix}
   0 & a_{12} & 0 \\
   0 & a_{22} & 0 \\
   0 & a_{32} & 0
-\end{pmatrix}
+\end{bmatrix}
 +
-\begin{pmatrix}
+\begin{bmatrix}
   0 & 0 & a_{13} \\
   0 & 0 & a_{23} \\
   0 & 0 & a_{33}
-\end{pmatrix}
+\end{bmatrix}
 $$
 
 Check your intuition:

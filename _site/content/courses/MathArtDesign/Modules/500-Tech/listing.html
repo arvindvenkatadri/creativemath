@@ -112,8 +112,22 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -360,14 +374,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -719,6 +739,20 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+  </li>
       </ul>
   </li>
     </ul>
@@ -753,7 +787,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -785,7 +819,7 @@ Reading Time
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-categories="cDUuanM=" data-listing-date-sort="1733250600000" data-listing-file-modified-sort="1793765393992" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="5" data-listing-word-count-sort="804" data-listing-title-sort="Tools and Installation" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="0" data-categories="cDUuanM=" data-listing-date-sort="1733250600000" data-listing-file-modified-sort="1793765393992" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="5" data-listing-word-count-sort="804" data-listing-title-sort="Tools and Installation" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html" class="title listing-title">Tools and Installation</a>
@@ -796,7 +830,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="1" data-categories="cDUuanM=" data-listing-date-sort="1772217000000" data-listing-file-modified-sort="1785024805098" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="2" data-listing-word-count-sort="261" data-listing-title-sort="Movement and Animation" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="1" data-categories="cDUuanM=" data-listing-date-sort="1772217000000" data-listing-file-modified-sort="1785024805098" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="2" data-listing-word-count-sort="261" data-listing-title-sort="Movement and Animation" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/500-Tech/05-Rotation/index.html" class="title listing-title">Movement and Animation</a>

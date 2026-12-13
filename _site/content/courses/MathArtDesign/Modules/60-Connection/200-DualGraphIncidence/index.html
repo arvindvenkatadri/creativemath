@@ -118,7 +118,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -355,14 +369,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -714,6 +734,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -859,21 +893,21 @@ Figure&nbsp;1: 45° stepping on the graph mid-edges
 </div>
 </section><section id="incidence-matrix-of-the-step-graph" class="level2"><h2 class="anchored" data-anchor-id="incidence-matrix-of-the-step-graph">Incidence matrix of the step graph</h2>
 The (oriented) incidence matrix (B) of a directed graph has one row per vertex, one column per edge, and [ B_{v,e} =
-<span class="math display">\[\begin{cases}
+<span class="math display">\begin{cases}
 -1 &amp; \text{if edge \(e\) leaves \(v\)},\\
 +1 &amp; \text{if edge \(e\) enters \(v\)},\\
 0 &amp; \text{otherwise}.
-\end{cases}\]</span>
+\end{cases}</span>
 <p>]</p>
 <p>For a tiny fragment of the step graph on a 3×3 pulli grid we may display the unoriented incidence matrix explicitly. Label four mid-edge vertices (v_1,v_2,v_3,v_4) and four possible 45° steps (e_1,e_2,e_3,e_4). Then</p>
-<p><span class="math display">\[
+<p><span class="math display">
 B = \begin{bmatrix}
 1 &amp; 0 &amp; 0 &amp; 0 \\
 1 &amp; 1 &amp; 0 &amp; 0 \\
 0 &amp; 1 &amp; 1 &amp; 0 \\
 0 &amp; 0 &amp; 1 &amp; 1
 \end{bmatrix}.
-\]</span></p>
+</span></p>
 <p>(The precise numerical entries depend on the chosen orientation and labelling; the pattern of two 1s per column is universal for an ordinary graph.)</p>
 <section id="building-the-matrix-in-r" class="level3"><h3 class="anchored" data-anchor-id="building-the-matrix-in-r">Building the matrix in R</h3>
 <div class="cell" data-layout-align="center">
@@ -905,27 +939,27 @@ v4  0  0  1  1</code></pre>
 <p>The kernel of a signed version of (B) consists of the circulations—precisely the closed light-ray paths.</p>
 </section></section><section id="how-the-mirror-indicator-matrix-modifies-the-graph" class="level2"><h2 class="anchored" data-anchor-id="how-the-mirror-indicator-matrix-modifies-the-graph">How the Mirror Indicator Matrix modifies the graph</h2>
 <p>Recall a typical Mirror Indicator Matrix from the companion module:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 M = \begin{bmatrix}
 0 &amp; 1 &amp; 0 \\
 1 &amp; 0 &amp; 1 \\
 0 &amp; 1 &amp; 0
 \end{bmatrix}.
-\]</span></p>
+</span></p>
 <p>Each non-zero entry imposes a linear constraint on the edge flows. For a vertical mirror that forces two opposite steps (e_i) and (e_j) to be paired we add the row</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{bmatrix}
 \cdots &amp; 1 &amp; \cdots &amp; -1 &amp; \cdots
 \end{bmatrix}
-\]</span></p>
+</span></p>
 <p>to the incidence matrix, equating the two flow variables. The constrained matrix (B_M) therefore looks, in block form,</p>
-<p><span class="math display">\[
+<p><span class="math display">
 B_M = \begin{bmatrix}
 B \\
 \hline
 C_M
 \end{bmatrix},
-\]</span></p>
+</span></p>
 <p>where the extra rows in (C_M) are read off directly from the 1s and 2s of (M).</p>
 <div class="cell" data-layout-align="center">
 <details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Example constraint row for one vertical mirror</span></span>

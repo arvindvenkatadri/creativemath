@@ -1,7 +1,15 @@
 ---
 title: "Working with Text"
+order: 400
 draft: true
 ---
+
+{{< include /_setup_claude_made.qmd >}}
+
+---
+
+[Extreme Work in Progress]{style="background-color:yellow"}: This module is under construction.
+
 
 ## Introduction
 Topics that may be covered here:
@@ -9,6 +17,7 @@ Topics that may be covered here:
 - Text Analysis for Authenticity
 - Detection of Authorship
 - Sentiment Analysis
+
 
 
 ## Resources

@@ -83,7 +83,21 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -110,13 +124,13 @@ window.Quarto = {
 };
 </script>
 <meta property="og:title" content="🕹 I am Insta Famous – Applied Math for Makers and Artists">
-<meta property="og:description" content="Am I a virus?">
+<meta property="og:description" content="Am I a bridge? Or a virus?">
 <meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/60-Connection/10-GraphNetworks/featured.jpg">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
 <meta property="og:image:height" content="2295">
 <meta property="og:image:width" content="3500">
 <meta name="twitter:title" content="🕹 I am Insta Famous – Applied Math for Makers and Artists">
-<meta name="twitter:description" content="Am I a virus?">
+<meta name="twitter:description" content="Am I a bridge? Or a virus?">
 <meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/60-Connection/10-GraphNetworks/featured.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -320,14 +334,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -679,6 +699,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -689,9 +723,16 @@ window.Quarto = {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-<li><a href="#inspiration" id="toc-inspiration" class="nav-link active" data-scroll-target="#inspiration">Inspiration</a></li>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+<li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#inspiration" id="toc-inspiration" class="nav-link" data-scroll-target="#inspiration">Inspiration</a></li>
+  <li><a href="#ggsavekonigsberg_static.png-p-width-8-height-6-dpi-300-bg-white" id="toc-ggsavekonigsberg_static.png-p-width-8-height-6-dpi-300-bg-white" class="nav-link" data-scroll-target="#ggsavekonigsberg_static.png-p-width-8-height-6-dpi-300-bg-white">ggsave(“konigsberg_static.png”, p, width = 8, height = 6, dpi = 300, bg = “white”)</a></li>
+  <li><a href="#interactive-version-with-visnetwork" id="toc-interactive-version-with-visnetwork" class="nav-link" data-scroll-target="#interactive-version-with-visnetwork">—- 4. Interactive version with visNetwork ————————</a></li>
+  <li><a href="#parallel-bridges-same-pair-of-lands-get-opposite-curvature" id="toc-parallel-bridges-same-pair-of-lands-get-opposite-curvature" class="nav-link" data-scroll-target="#parallel-bridges-same-pair-of-lands-get-opposite-curvature">Parallel bridges (same pair of lands) get opposite curvature</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">|&gt;</a></li>
   <li>
+<a href="#vislegendusegroups-true-position-right" id="toc-vislegendusegroups-true-position-right" class="nav-link" data-scroll-target="#vislegendusegroups-true-position-right">visLegend(useGroups = TRUE, position = “right”)</a>
+  <ul class="collapse">
+<li>
 <a href="#activities" id="toc-activities" class="nav-link" data-scroll-target="#activities">Activities</a>
   <ul class="collapse">
 <li><a href="#activity-1-secret-santa-game" id="toc-activity-1-secret-santa-game" class="nav-link" data-scroll-target="#activity-1-secret-santa-game">Activity-1: Secret Santa Game</a></li>
@@ -708,12 +749,14 @@ window.Quarto = {
 <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix">Appendix</a></li>
   </ul>
 </li>
+  </ul>
+</li>
   </ul></nav>
     </div>
 <!-- main -->
 <main class="content column-body" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/60-Connection/listing.html">Connection</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/60-Connection/10-GraphNetworks/index.html">🕹 I am Insta Famous</a></li></ol></nav><div class="quarto-title">
 <h1 class="title">🕹 I am Insta Famous</h1>
-<p class="subtitle lead">Am I a virus?</p>
+<p class="subtitle lead">Am I a bridge? Or a virus?</p>
   <div class="quarto-categories">
     <div class="quarto-category">Networks</div>
     <div class="quarto-category">Structure and Processes on Networks</div>
@@ -737,7 +780,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -753,12 +796,234 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<section id="inspiration" class="level2"><h2 class="anchored" data-anchor-id="inspiration">Inspiration</h2>
-<p>TBWU</p>
-</section><section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Do you think your friends have more friends than you have? Do you think that you are <strong>outside the herd</strong>, and that what you think or do is from your own mind?</p>
 <p>How can you possibly be friends with someone who <strong>does not say</strong> <code>anyways</code> or <code>my bad</code>…</p>
-</section><section id="activities" class="level2"><h2 class="anchored" data-anchor-id="activities">Activities</h2>
+</section><section id="inspiration" class="level2"><h2 class="anchored" data-anchor-id="inspiration">Inspiration</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="../../../../../materials/images/Image-Koenigsberg,_Map_by_Merian-Erben_1652.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../../../../../materials/images/Image-Koenigsberg,_Map_by_Merian-Erben_1652.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="../../../../../materials/images/Bridges_of_Konigsberg.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../../../../../materials/images/Bridges_of_Konigsberg.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="tbl-bridges" class="quarto-layout-panel anchored">
+<figure class="quarto-float quarto-float-tbl figure"><div aria-describedby="tbl-bridges-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
+      // Create table-specific functions using external factory
+      const tableFns_x1i8g3vkytgtukw6xylb = TinyTable.createTableFunctions("tinytable_x1i8g3vkytgtukw6xylb");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '4', j: 1 }, { i: '4', j: 2 }, { i: '4', j: 3 }, { i: '4', j: 4 }, { i: '4', j: 5 }, { i: '4', j: 6 }, { i: '4', j: 7 }, { i: '4', j: 8 } ], css_id: 'tinytable_css_13dqu9zgoulh1hxe52hp',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 } ], css_id: 'tinytable_css_t14jdyvfrd0dnvcc1yy7',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_x1i8g3vkytgtukw6xylb.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+<style>
+    /* tinytable css entries after */
+    #tinytable_x1i8g3vkytgtukw6xylb td.tinytable_css_13dqu9zgoulh1hxe52hp, #tinytable_x1i8g3vkytgtukw6xylb th.tinytable_css_13dqu9zgoulh1hxe52hp {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_x1i8g3vkytgtukw6xylb td.tinytable_css_t14jdyvfrd0dnvcc1yy7, #tinytable_x1i8g3vkytgtukw6xylb th.tinytable_css_t14jdyvfrd0dnvcc1yy7 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    </style>
+<div class="container">
+      <table class="tinytable" id="tinytable_x1i8g3vkytgtukw6xylb" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+<thead><tr>
+<th scope="col" data-row="0" data-col="1">name</th>
+                <th scope="col" data-row="0" data-col="2">land</th>
+                <th scope="col" data-row="0" data-col="3">x</th>
+                <th scope="col" data-row="0" data-col="4">y</th>
+                <th scope="col" data-row="0" data-col="5">dx</th>
+                <th scope="col" data-row="0" data-col="6">dy</th>
+                <th scope="col" data-row="0" data-col="7">degree</th>
+                <th scope="col" data-row="0" data-col="8">parity</th>
+              </tr></thead>
+<tbody>
+<tr>
+<td data-row="1" data-col="1">A</td>
+                  <td data-row="1" data-col="2">Kneiphof
+(island)</td>
+                  <td data-row="1" data-col="3">0</td>
+                  <td data-row="1" data-col="4">0</td>
+                  <td data-row="1" data-col="5">-3</td>
+                  <td data-row="1" data-col="6">0</td>
+                  <td data-row="1" data-col="7">5</td>
+                  <td data-row="1" data-col="8">odd degree</td>
+                </tr>
+<tr>
+<td data-row="2" data-col="1">B</td>
+                  <td data-row="2" data-col="2">North bank</td>
+                  <td data-row="2" data-col="3">0</td>
+                  <td data-row="2" data-col="4">10</td>
+                  <td data-row="2" data-col="5">0</td>
+                  <td data-row="2" data-col="6">6</td>
+                  <td data-row="2" data-col="7">3</td>
+                  <td data-row="2" data-col="8">odd degree</td>
+                </tr>
+<tr>
+<td data-row="3" data-col="1">C</td>
+                  <td data-row="3" data-col="2">South bank</td>
+                  <td data-row="3" data-col="3">0</td>
+                  <td data-row="3" data-col="4">-10</td>
+                  <td data-row="3" data-col="5">0</td>
+                  <td data-row="3" data-col="6">-6</td>
+                  <td data-row="3" data-col="7">3</td>
+                  <td data-row="3" data-col="8">odd degree</td>
+                </tr>
+<tr>
+<td data-row="4" data-col="1">D</td>
+                  <td data-row="4" data-col="2">Lomse
+(east)</td>
+                  <td data-row="4" data-col="3">15</td>
+                  <td data-row="4" data-col="4">0</td>
+                  <td data-row="4" data-col="5">2</td>
+                  <td data-row="4" data-col="6">0</td>
+                  <td data-row="4" data-col="7">3</td>
+                  <td data-row="4" data-col="8">odd degree</td>
+                </tr>
+</tbody>
+</table>
+</div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="index_files/figure-html/tbl-bridges-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Table&nbsp;1: "><img src="index_files/figure-html/tbl-bridges-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-bridges-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1
+</figcaption></figure>
+</div>
+<ul>
+<li>geom_node_text(aes(label = paste0(land, “=”, degree))) + scale_fill_manual(values = pal, name = NULL) + scale_size_continuous(range = c(4, 8), guide = “none”) + coord_equal() + labs( title = “The Seven Bridges of Königsberg as a graph”, subtitle = “Land masses become nodes, bridges become edges (a-g)”, caption = paste0(“Degrees: A = 5, B = C = D = 3 -&gt; four odd nodes.”, “Euler (1736): a walk using every edge exactly once needs 0 or 2 odd nodes.”)) + theme_graph(base_family = “sans”) + theme(legend.position = “bottom”, plot.title = element_text(face = “bold”, size = 16))</li>
+</ul></section><section id="ggsavekonigsberg_static.png-p-width-8-height-6-dpi-300-bg-white" class="level1"><h1>ggsave(“konigsberg_static.png”, p, width = 8, height = 6, dpi = 300, bg = “white”)</h1>
+</section><section id="interactive-version-with-visnetwork" class="level1"><h1>—- 4. Interactive version with visNetwork ————————</h1>
+<p>vis_nodes &lt;- g |&gt; activate(nodes) |&gt; as_tibble() |&gt; transmute( id = name, label = paste0(name, “(deg”, degree, “)”), group = parity, value = degree, x = x * 220, y = -y * 220, # vis.js y-axis points DOWN title = paste0(“<b>”, gsub(“”, ” “, land),”</b><br>“,”Bridges touching it: “, degree,”<br>“,”Parity: “, parity) )</p>
+</section><section id="parallel-bridges-same-pair-of-lands-get-opposite-curvature" class="level1"><h1>Parallel bridges (same pair of lands) get opposite curvature</h1>
+<p>vis_edges &lt;- g |&gt; activate(edges) |&gt; as_tibble() |&gt; mutate(from = nodes<span class="math inline">name[from], to = nodes</span>name[to]) |&gt; group_by(from, to) |&gt; mutate(k = row_number(), n = n()) |&gt; ungroup() |&gt; transmute( from, to, label = bridge, title = paste0(“Bridge <b>”, bridge, “</b>:”, from, ” 194 “, to), smooth.enabled = TRUE, smooth.type = case_when(n == 1 ~”continuous”, k == 1 ~ “curvedCW”, TRUE ~ “curvedCCW”), smooth.roundness = if_else(n == 1, 0, 0.25), width = 4 )</p>
+<p>vn &lt;- visNetwork( vis_nodes, vis_edges, main = “Can you cross every bridge exactly once?”, submain = “Drag nodes, hover for details, click a node to light up its bridges”, footer = euler_status(g) ) |&gt; visGroups(groupname = “odd degree”, color = list(background = “#d1495b”, border = “#7a1f2b”), font = list(color = “white”)) |&gt;</p>
+<p>visGroups(groupname = “even degree”, color = list(background = “#66a182”, border = “#2f5d46”), font = list(color = “white”)) |&gt;</p>
+<p>visNodes(shape = “dot”, scaling = list(min = 28, max = 50), font = list(size = 18, vadjust = 0, face = “sans-serif”)) |&gt;</p>
+<p>visEdges(color = list(color = “grey40”, highlight = “#edae49”, width = 40), font = list(size = 18, color = “white”, align = “top”), selectionWidth = 3) |&gt; visPhysics(enabled = FALSE) |&gt; # keep the map-like layout visInteraction(hover = TRUE, dragNodes = TRUE, tooltipDelay = 100) |&gt; visOptions(highlightNearest = list(enabled = TRUE, degree = 1, hover = FALSE), nodesIdSelection = list(enabled = TRUE, main = “Pick a land mass”))</p>
+</section><section id="section" class="level1"><h1>|&gt;</h1>
+</section><section id="vislegendusegroups-true-position-right" class="level1"><h1>visLegend(useGroups = TRUE, position = “right”)</h1>
+<p>vn # htmlwidgets::saveWidget(vn, “konigsberg_interactive.html”, selfcontained = TRUE)</p>
+<pre data-code-line-numbers=""><code>
+
+
+
+
+
+
+
+
+::: {.cell layout-align="center"}
+
+```{.r .cell-code}
+# ---- 5. Classroom extension: "Which bridge would you add?" ----------
+# Add an 8th bridge B-C and ask students what changes.
+g8 &lt;- g |&gt;
+  activate(edges) |&gt;
+  bind_edges(tibble(
+    from = which(nodes$name == "B"),
+    to = which(nodes$name == "C"),
+    bridge = "h"
+  )) |&gt;
+  activate(nodes) |&gt;
+  mutate(
+    degree = centrality_degree(),
+    parity = if_else(degree %% 2 == 1, "odd degree", "even degree")
+  )
+
+ggraph(g8, layout = "manual", x = x, y = y) +
+  geom_edge_fan(aes(label = bridge),
+    colour = "grey30",
+    edge_width = 1.1,
+    strength = 1.2, angle_calc = "along", label_dodge = unit(2.5, "mm"),
+    label_size = 4, fontface = "bold"
+  ) +
+  geom_node_point(aes(fill = parity, size = degree),
+    shape = 21, colour = "black", stroke = 1.2
+  ) +
+  geom_node_text(aes(label = name),
+    colour = "white",
+    fontface = "bold", size = 6
+  ) +
+  scale_fill_manual(values = pal, name = NULL) +
+  scale_size_continuous(range = c(10, 17), guide = "none") +
+
+
+  # +
+  #   coord_equal(
+  #       clip = "off",
+  #               xlim = c(-6, 12), ylim = c(-20, 20)
+  #             ) +
+  labs(
+    title = "The Seven Bridges of Königsberg with an added bridge B-C",
+    subtitle = "Now only A and D are odd-degree nodes: a walk exists from A to D (or D to A)",
+    caption = paste0(
+      "Degrees: A=5, B=4, C=4, D=3 -&gt; two odd nodes.\n",
+      "Euler (1736): a walk using every edge exactly once needs 0 or 2 odd nodes."
+    )
+  ) +
+  theme_void(base_family = "Roboto Condensed", base_size = 12) + theme(plot.title.position = "plot")
+
+#   theme(legend.position = "bottom",
+#         plot.title   = element_text(face="bold", size=16))
+
+# cat("\nWith a bridge B-C added:", euler_status(g8), "\n")
+# -&gt; Now A and D are the only odd nodes: a walk exists, but only from A to D (or D to A).
+
+# ---- 6. Bridge to Kolam / Lusona (teaser) --------------------------
+# Kolam and Lusona are single-stroke drawings around a lattice of dots.
+# Same question, new picture: dots + lines = a graph; does a one-stroke
+# tracing exist? Start students here:
+# lattice &lt;- create_lattice(c(3, 3), directed = FALSE) |&gt;
+#   mutate(degree = centrality_degree())
+# lattice |&gt; as_tibble() |&gt; count(degree, name = "n_nodes")
+# cat("Odd nodes in a 3x3 dot-grid graph:",
+#     sum(as_tibble(lattice)$degree %% 2 == 1), "\n")</code></pre>
+<div class="cell-output-display">
+<div id="fig-teaser" class="quarto-float quarto-figure quarto-figure-center anchored" width="75%" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-teaser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-teaser-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;1: "><img src="index_files/figure-html/fig-teaser-1.png" id="fig-teaser" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" style="width:75.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-teaser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption></figure>
+</div>
+</div>
+<p>:::</p>
+<section id="activities" class="level2"><h2 class="anchored" data-anchor-id="activities">Activities</h2>
 <section id="activity-1-secret-santa-game" class="level3"><h3 class="anchored" data-anchor-id="activity-1-secret-santa-game">Activity-1: Secret Santa Game</h3>
 <p>Let us play this in the vanilla way: Paper chits with names in a bin and drawing them in turn. What can go wrong with this? Ask <a href="https://www.linkedin.com/in/avni-gupta-551014267/">Avni Gupta</a>.</p>
 <p>Should we use this instead? <a href="https://www.drawnames.in/secret-santa-generator" class="uri">https://www.drawnames.in/secret-santa-generator</a></p>
@@ -784,7 +1049,7 @@ window.Quarto = {
 <li>Each of us will now look at each surname and recollect how many people they know with that surname.</li>
 <li>Write down the score for each surname.</li>
 <li>Let’s plot this on (yet another) network!!</li>
-<li>AND: let us plot a count of tallies for each one of us, and see who knows the most number of surnamed-people! 😹</li>
+<li>AND: let us plot a count of tallies for each one of us, and see who knows the most number of surnamed-people! 😀</li>
 </ol>
 <p>Discussion: <code>Node Degree</code>, <code>Degree Distribution</code>, <code>Heavy Tail/Scale Free</code>, <code>(Network) Configuration Model</code></p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -808,7 +1073,7 @@ window.Quarto = {
 <div class="quarto-video"><iframe data-external="1" src="https://www.youtube.com/embed/TcxZSmzPw8k" width="560" height="400" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-six-degrees-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Veritasium: Six Degrees of Separation
+Figure&nbsp;2: Veritasium: Six Degrees of Separation
 </figcaption></figure>
 </div>
 </center>
@@ -818,7 +1083,7 @@ Figure&nbsp;1: Veritasium: Six Degrees of Separation
 <div class="quarto-video"><iframe data-external="1" src="https://www.youtube.com/embed/-8w-3oe1uJo" width="560" height="400" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-six-degrees-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: BBC Documentary: Six Degrees of Separation
+Figure&nbsp;3: BBC Documentary: Six Degrees of Separation
 </figcaption></figure>
 </div>
 </center>
@@ -833,7 +1098,7 @@ Figure&nbsp;2: BBC Documentary: Six Degrees of Separation
 <div class="quarto-video"><iframe data-external="1" src="https://player.vimeo.com/video/191074419" width="560" height="400" frameborder="0" title="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen=""></iframe></div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-connect-the-dots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Connect the Dots
+Figure&nbsp;4: Connect the Dots
 </figcaption></figure>
 </div>
 </center>
@@ -998,12 +1263,12 @@ Figure&nbsp;3: Connect the Dots
 </tr>
 <tr class="odd">
 <td>Power law</td>
-<td>A pattern where small values are very common and large values are rare, often written as <span class="math inline">\(P(k)∼k−γP(k) \sim k^{-\gamma}P(k)∼k−γ\)</span> .</td>
+<td>A pattern where small values are very common and large values are rare, often written as <span class="math inline">P(k)∼k−γP(k) \sim k^{-\gamma}P(k)∼k−γ</span> .</td>
 <td>A network where a few nodes have extremely many links and most have very few links can show a power-law degree distribution wikipedia+1.</td>
 </tr>
 <tr class="even">
 <td>Erdős-Rényi network</td>
-<td>A random network model where each possible edge is included independently with the same probability <span class="math inline">\(p\)</span>.</td>
+<td>A random network model where each possible edge is included independently with the same probability <span class="math inline">p</span>.</td>
 <td>If you generate a graph with 100 nodes and connect each pair with probability 0.05, that is an Erdős-Rényi network.</td>
 </tr>
 </tbody>
@@ -1030,9 +1295,14 @@ Figure&nbsp;3: Connect the Dots
 </div></blockquote>
 <script async="" src="//www.instagram.com/embed.js"></script>
 </center>
+    <p><a href="https://www.slideserve.com/cruz/the-age-of-euler-powerpoint-ppt-presentation" target="_blank">View webpage in full screen</a></p>
+       <div>
+      <iframe src="https://www.slideserve.com/cruz/the-age-of-euler-powerpoint-ppt-presentation" height="475px"></iframe>
+    </div>
+  
 
 
-</section></section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></section></section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();

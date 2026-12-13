@@ -480,6 +480,7 @@ What it computes: The first mouse-click picks a `complex` point $w$, and then th
 
 ## Additional Readings
 
+1. Artur Ekert.*Complex and unpredictable Cardano*. <https://arxiv.org/html/0806.0485v1> A fun read about Girolamo Cardano!
 1. Working with Shadows. <https://www.wikiwand.com/en/Map_projection>
 1. Working with Fourier Series and Epicyles
 <http://www.jezzamon.com/fourier/index.html> and <https://alex.miller.im/posts/fourier-series-spinning-circles-visualization/>

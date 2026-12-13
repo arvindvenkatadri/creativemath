@@ -85,6 +85,7 @@ where
     `amount` of frequency deviation.
     
 Here is a Block Diagram for FM:
+
 ```{r}
 #| label: fig-fm-mod
 #| echo: false
@@ -94,7 +95,7 @@ Here is a Block Diagram for FM:
 #| 
 
 my_font <- "Roboto Condensed"
-my_font_size <- 20
+my_font_size <- 32
 my_point_size <- 2
 
 # my_colors <- viridis::viridis(2, begin = .25, end = .5)
@@ -128,26 +129,26 @@ bp <- ggdiagram(
 
 # Modulation oscillator
 mod_osc <- ob_circle(
-  ob_point(-8, 0), radius = 2,
-  label = ob_label("Modulation<br>Oscillator<br>*f*~m~, *A*~m~", size = 8)
+  ob_point(-25, 0), radius = 5,
+  label = ob_label("Modulation<br>Oscillator<br>*f*~m~, *A*~m~", size = 10)
 )
 
 # Summing junction (circle with + inside)
 summer <- ob_circle(
-  ob_point(0, 0), radius = 1, 
-  label = ob_label(label = "\\+", size = 16))
+  ob_point(0, 0), radius = 1.5, 
+  label = ob_label(label = "\\+", size = 14))
 
 # Carrier oscillator
 car_osc <- ob_circle(
-  ob_point(8, 0), radius = 2, 
-  label = ob_label("Carrier<br>Oscillator<br>*f*~i~, *A*~c~", size = 8)
+  ob_point(25, 0), radius = 5, 
+  label = ob_label("Carrier<br>Oscillator<br>*f*~i~, *A*~c~", size = 10)
 )
 
 # f_c input node (comes in from above the summer)
-fc_point <- ob_point(0, 5)
+fc_point <- ob_point(0, 15)
 
 # FM output label (to the right of carrier oscillator)
-output_point <- ob_point(12, 0)
+output_point <- ob_point(35, 0)
 
 # --- Plot ---
 bp +
@@ -158,24 +159,24 @@ bp +
   # Arrow: modulation oscillator -> summer
   connect(mod_osc, summer,
     label = ob_label("*x*~m~(*t*) = *A*~m~ cos(*w*~m~*t*)", 
-                     vjust = -1.2, size = 7)) +
+                     vjust = -1.2, size = 12)) +
 
   # Arrow: f_c input from top -> summer
   connect(fc_point, summer,
-  label = ob_label("*w*~c~", hjust = 0.5, vjust = - 2, 
-                   size = 9, angle = 0)) +
+  label = ob_label("*w*~c~", hjust = 0.5, vjust = - 2.5, 
+                   size = 12, angle = 0)) +
 
   # Arrow: summer -> carrier oscillator
   # Label shows the net frequency expression
   connect(summer, car_osc,
     label = ob_label("*w*~i~(*t*) = *w*~c~ + *Δ*~w~ cos(*w*~m~*t*)",
-                     vjust = -1.2, size = 7)) +
+                     vjust = -1.2, size = 12)) +
 
   # Arrow: carrier oscillator -> output
   connect(
     car_osc@east, output_point,
-    label = ob_label("FM Output<br>*x*~fm~(*t*) = *A*~c~ cos[*w*~c~*t* + I *sin(*w*~m~t)]",
-                     vjust = -0.8, hjust = +0.2, size = 9)
+    label = ob_label("FM Output  *x*~fm~(*t*) = <br>*A*~c~ cos[*w*~c~*t* + I *sin(*w*~m~t)]",
+                     vjust = -0.8, hjust = +0.2, size = 12)
   ) +
   
   coord_equal(clip = "off") +
@@ -183,6 +184,8 @@ bp +
   theme(plot.margin = margin(20, 80, 20, 20))
 
 ```
+
+
 
 So what does an FM signal look like?
 
@@ -287,16 +290,15 @@ So much for time waveforms.
 What we *hear* is more easily understood using the frequency spectrum. To understand the spectrum of the FM wave, we need to expand the @eq-fm-1. Doing so, we would obtain a rather intimidating, but ultimately rewarding expansion:
 
 $$
-\begin{flalign*}
-x_{\mathrm{fm}}(t) &= A_c \Bigg[
+x_{\mathrm{fm}}(t) = A_c \Bigg[
 \cos(\omega_c t)\cdot
 {\color{orange}{\cos\!\big(I\sin(\omega_m t)\big)}}
 -
 {\color{red}{\sin\!\big(I\sin(\omega_m t)\big)}}
 \sin(\omega_c t)
-\Bigg] &&
-\end{flalign*}
+\Bigg]
 $${#eq-simple-trig-expansion}
+
 
 
 [A $sin$ and a $cos$ ***inside*** a $sin$ and a $cos$]{style="background-color: yellow;"} ??!! How do we expand that??
@@ -320,41 +322,46 @@ Plugging these into the @eq-simple-trig-expansion, we get:
 ::: column-page-right
 
 $$
-\begin{flalign}
+\begin{align}
 x_{fm}(t) &= A_c \Bigg[\cos(\omega_ct) \Bigg( J_0(I) + 2 \sum_{n=1}^{\infty} J_{2n}(I) cos(2n \omega_m t) \Bigg) - 
 sin(\omega_ct) \Bigg( 2 \sum_{n=0}^{\infty} J_{2n+1}(I) sin((2n+1) \omega_m t) \Bigg) \Bigg]\\
 &= A_c \Bigg[ J_0(I) cos(\omega_ct) +
 2 \sum_{n=1}^{\infty} J_{2n}(I) {\color{red}{cos(\omega_ct) cos(2n \omega_m t)}} {\color{green}{~\pmb{---}~}}
 2 \sum_{n=0}^{\infty} J_{2n+1}(I) {\color{blue}{sin(\omega_ct) sin((2n+1) \omega_m t)}} \Bigg]\\
-\end{flalign}
+\end{align}
 $$
 
 :::
 
 
 And using the *much-loved-and-much-feared* $\color{red}{cosAcosB}$ and $\color{blue}{sinAsinB}$ expansions:
-
 $$
-\begin{flalign}
+\begin{aligned}
 x_{\mathrm{fm}}(t) &= A_c \Bigg[ J_0(I)\cos(\omega_c t)
-{\color{green}{\pmb{+++}}} \notag \\
+{\color{green}{\pmb{+++}}} \\
 &\quad + \sum_{n=1}^{\infty} J_{2n}(I)
 {\color{red}{\Big(\cos((\omega_c + 2n\omega_m)t)
 + \cos((\omega_c - 2n\omega_m)t)\Big)}}
-{\color{green}{\pmb{+++}}} \notag \\
+{\color{green}{\pmb{+++}}} \\
 &\quad + \sum_{n=0}^{\infty} J_{2n+1}(I)
 {\color{blue}{\Big(\cos((\omega_c + (2n+1)\omega_m)t)
 - \cos((\omega_c - (2n+1)\omega_m)t)\Big)}}
-\Bigg] \notag \\
-&= A_c \Bigg[ J_0(I)\cos(\omega_c t)
+\Bigg]
+\end{aligned}
+$$
+
+And so:
+$$
+x_{\mathrm{fm}}(t) = A_c \Bigg[ J_0(I)\cos(\omega_c t)
 + \sum_{n=1}^{\infty} J_n(I)
 \Big(\cos((\omega_c + n\omega_m)t)
 + (-1)^n\cos((\omega_c - n\omega_m)t)\Big)
-\Bigg]  //What?? How??? Where?? When??
-\end{flalign}
+\Bigg]
+$${#eq-bessel-expansion}
+
 $$
-
-
+\text{(What?? How??? Where?? When??)}
+$$
 
 ::: column-page
 

@@ -118,7 +118,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -355,14 +369,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -714,6 +734,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -771,7 +805,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -797,42 +831,42 @@ window.Quarto = {
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><span class="math inline">\(4mm_d\)</span></td>
+<td><span class="math inline">4mm_d</span></td>
 <td>4-fold rotation + edge-parallel mirrors + diagonal mirrors</td>
 <td>Highest possible; any two of the three operations generate the third</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">4</span></td>
 <td>4-fold rotation only</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">\(2mm\)</span></td>
+<td><span class="math inline">2mm</span></td>
 <td>2-fold rotation + two orthogonal edge-parallel mirrors</td>
 <td></td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(2m_{d}m_{d}\)</span></td>
+<td><span class="math inline">2m_{d}m_{d}</span></td>
 <td>2-fold rotation + two orthogonal diagonal mirrors</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">2</span></td>
 <td>2-fold rotation only</td>
 <td></td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(m\)</span></td>
+<td><span class="math inline">m</span></td>
 <td>Single edge-parallel mirror</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">\(m_d\)</span></td>
+<td><span class="math inline">m_d</span></td>
 <td>Single diagonal mirror</td>
 <td>Distinguished from for artistic reasons</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">1</span></td>
 <td>Identity only</td>
 <td>No non-trivial symmetry</td>
 </tr>
@@ -858,7 +892,7 @@ window.Quarto = {
   </object>
   
 </section><section id="wallpaper-groups-and-infinite-or-repeating-kolams" class="level3"><h3 class="anchored" data-anchor-id="wallpaper-groups-and-infinite-or-repeating-kolams">Wallpaper groups and infinite or repeating kolams</h3>
-<p>When kolam-like motifs are repeated across the plane (or when infinite “endless” kolams are considered), the possible symmetries fall among the 17 wallpaper groups. Because of the square (or sometimes hexagonal) lattice underlying most pulli grids, the groups that appear most naturally are those compatible with 2-fold and 4-fold rotations and with orthogonal or diagonal mirrors: principally <span class="math inline">\(p2\)</span>, <span class="math inline">\(pmm\)</span>, <span class="math inline">\(p4\)</span>, <span class="math inline">\(p4m\)</span>, <span class="math inline">\(p4g\)</span>, and occasionally hexagonal groups when the underlying lattice allows it. The crystallographic restriction (only 2-, 3-, 4- or 6-fold rotations) is automatically satisfied by the grid.</p>
+<p>When kolam-like motifs are repeated across the plane (or when infinite “endless” kolams are considered), the possible symmetries fall among the 17 wallpaper groups. Because of the square (or sometimes hexagonal) lattice underlying most pulli grids, the groups that appear most naturally are those compatible with 2-fold and 4-fold rotations and with orthogonal or diagonal mirrors: principally <span class="math inline">p2</span>, <span class="math inline">pmm</span>, <span class="math inline">p4</span>, <span class="math inline">p4m</span>, <span class="math inline">p4g</span>, and occasionally hexagonal groups when the underlying lattice allows it. The crystallographic restriction (only 2-, 3-, 4- or 6-fold rotations) is automatically satisfied by the grid.</p>
 </section><section id="knot-theoretic-approaches" class="level3"><h3 class="anchored" data-anchor-id="knot-theoretic-approaches">Knot-Theoretic Approaches</h3>
 <p>Knot-theoretic and Temperley-Lieb approaches (Ishimoto, Jablan et al.) capture the topological monolinearity and crossing structure but do not by themselves classify the geometric symmetry group; the point-group or wallpaper analysis is independent of, and complementary to, the knot invariants.</p>
 <p>We will follow the <em>Lunda Geometry</em> treatment of Gerdes here, and also briefly( Ha! Briefly!!) touch upon the S. Jablan’s treatment based on <em>Knot Theory</em>.</p>
@@ -1026,7 +1060,7 @@ new p5(sonaSketch);
 </div>
 </div>
 </section><section id="practical-implications-for-design" class="level2"><h2 class="anchored" data-anchor-id="practical-implications-for-design">Practical implications for design</h2>
-<p>Highest visual regularity is achieved by the group <span class="math inline">\(4mm_d\)</span>. Imposing a non-trivial point group dramatically reduces the number of free choices when assembling tiles or placing mirrors (exactly the content of Gopalan’s enumeration formulae). Lunda shading adds a second, independent layer of two-colour symmetry that can be present even when the underlying curve has lower geometric symmetry. For generative work the same constraints translate directly into rules on the Mirror Indicator Matrix or on the adjacency matrix of the step graph: the matrix (or its colouring) must be invariant under the desired group action.</p>
+<p>Highest visual regularity is achieved by the group <span class="math inline">4mm_d</span>. Imposing a non-trivial point group dramatically reduces the number of free choices when assembling tiles or placing mirrors (exactly the content of Gopalan’s enumeration formulae). Lunda shading adds a second, independent layer of two-colour symmetry that can be present even when the underlying curve has lower geometric symmetry. For generative work the same constraints translate directly into rules on the Mirror Indicator Matrix or on the adjacency matrix of the step graph: the matrix (or its colouring) must be invariant under the desired group action.</p>
 <p>These results give a complete, computationally usable catalogue of the symmetries that square-grid kolams and their Lunda colourings can possess.</p>
 </section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why">
 <iconify-icon inline="" icon="mingcute:thought-line" aria-label="Icon thought-line from mingcute Iconify.design set." title="Icon thought-line from mingcute Iconify.design set."></iconify-icon> Wait, But Why?</h2>

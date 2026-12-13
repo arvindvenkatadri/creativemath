@@ -83,7 +83,21 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -316,14 +330,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -675,6 +695,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -738,7 +772,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -771,7 +805,7 @@ Important
 <p>A Fourier Series is a way of composing/decomposing a continuous complex waveform into a set of harmonically related sine Oscillations, which are summed up to create the original waveform.</p>
 </div>
 </div>
-<p>In <a href="../../25-Geometry/10-Circles/index.qmd">Circles</a>, we saw how we could make symmetric patterns from rotating circles. We did not have a pattern in mind, except for the symmetry order. So, when we <em>chose</em> number of circles <span class="math inline">\(M\)</span> and their complex amplitudes <span class="math inline">\(a_j\)</span>, <span class="math inline">\(j={1..M}\)</span> relying on our (hopefully growing) intuition, we could systematically generate symmetric patterns based on the idea of rolling circles. By trial and error, we can design both the value of <span class="math inline">\(M\)</span> and the values for <span class="math inline">\(a_j\)</span>, <span class="math inline">\(j={1..M}\)</span>. So far, so good.</p>
+<p>In <a href="../../25-Geometry/10-Circles/index.qmd">Circles</a>, we saw how we could make symmetric patterns from rotating circles. We did not have a pattern in mind, except for the symmetry order. So, when we <em>chose</em> number of circles <span class="math inline">M</span> and their complex amplitudes <span class="math inline">a_j</span>, <span class="math inline">j={1..M}</span> relying on our (hopefully growing) intuition, we could systematically generate symmetric patterns based on the idea of rolling circles. By trial and error, we can design both the value of <span class="math inline">M</span> and the values for <span class="math inline">a_j</span>, <span class="math inline">j={1..M}</span>. So far, so good.</p>
 <p>But how about the other way around? What if we had a <strong>pattern</strong> in mind, and wanted to compute the circles, their number and amplitudes, that would generate that pattern? This is where the Fourier Series comes in.</p>
 <section id="fourier-series-intuitive" class="level3"><h3 class="anchored" data-anchor-id="fourier-series-intuitive">Fourier Series: Intuitive</h3>
 <p>Take a look at this picture below:</p>
@@ -797,28 +831,28 @@ Figure&nbsp;1: Fourier Series as a Smoothie Recipe. Source: <a href="https://bet
 <section id="a.correlation-of-time-waveforms" class="level6"><h6 class="anchored" data-anchor-id="a.correlation-of-time-waveforms">A.Correlation of Time waveforms:</h6>
 <p>We adjusted the slider on each sine wave when the selected sine Oscillation that you were manipulating had the <strong><em>best possible correlation</em></strong> with the target waveform!! But how does this correlation work here, with <em>waveforms</em>, instead of data variables?</p>
 <p>We all know what <a href="https://madhatterguide.netlify.app/content/courses/analytics/10-descriptive/modules/30-change/#pearson-correlation-coefficient">Pearson Correlations</a> are: we take the <em>product</em> of two (scaled and centered) quantitative variables, value by value, and take the average of these products. With waveforms, we can intuitively do the same thing to determine the <strong>coefficient</strong> of each <em>component</em> of the Fourier Series:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 Fourier~coeff~for~sin(\omega_c*t) = \\
-\]</span> <span id="eq-fourier-coeff-intuitive"><span class="math display">\[
+</span> <span id="eq-fourier-coeff-intuitive"><span class="math display">
 \begin{align*}
 \\&amp;= Average\Big(sin(\omega_c*t) \times target~waveform\Big)\\
 \\&amp;= \frac{1}{Waveform~Period} * \displaystyle{\int}_{0}^{Waveform~Period} sin(\omega_c*t) \times target~waveform * dt
 \end{align*}
-\tag{1}\]</span></span></p>
+\tag{1}</span></span></p>
 <p>OK, but how does one make use of these <em>time-waveform correlations</em>? By using many of them!</p>
 </section><section id="b.orthogonal-waveforms" class="level6"><h6 class="anchored" data-anchor-id="b.orthogonal-waveforms">B.Orthogonal Waveforms:</h6>
 <p>We need one more concept here: that of an “orthogonal family of waveforms”: these are waveforms whose mutual correlations, as defined above, are zero! But which are these? Our good old sine and cosine waves!!</p>
 <p>When we take sine/cosine waves whose frequencies are <strong>integer multiples</strong> of some base frequency, then <strong>all</strong> such waveforms are orthogonal.</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \frac{1}{Waveform~Period} * \int sin(m*\omega_c*t) \times sin(n*\omega_c*t)* dt = 0\\
-\]</span> <span id="eq-orthogonal-functions"><span class="math display">\[
+</span> <span id="eq-orthogonal-functions"><span class="math display">
 \text{where m and n are multiples of some base frequency}
-\tag{2}\]</span></span></p>
+\tag{2}</span></span></p>
 </section><section id="c.base-frequency" class="level5"><h5 class="anchored" data-anchor-id="c.base-frequency">C.”Base Frequency”:</h5>
 <p>So what is this <span class="bg-gold black">base frequency</span> we have been assuming? It is determined by the target waveform:</p>
-<p><span id="eq-base-frequency"><span class="math display">\[
+<p><span id="eq-base-frequency"><span class="math display">
 Base~ Frequency = \frac{1}{Period~of~Target~Waveform}
-\tag{3}\]</span></span></p>
+\tag{3}</span></span></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -835,14 +869,14 @@ Base~ Frequency = \frac{1}{Period~of~Target~Waveform}
 </section></section><section id="how-does-the-fourier-series-compute" class="level2"><h2 class="anchored" data-anchor-id="how-does-the-fourier-series-compute">How does the Fourier Series Compute?</h2>
 <p>So now we are ready to define the steps in computing the Fourier Series:</p>
 <ol type="1">
-<li><p>Compute the <code>base-time-period</code> <span class="math inline">\(T\)</span> of the target waveform, and calculate the <code>base frequency</code> <span class="math inline">\(f_c = \frac{1}{T}\)</span> using <a href="#eq-base-frequency" class="quarto-xref">Equation&nbsp;3</a>.</p></li>
-<li><p>Take say <span class="math inline">\(M\)</span> integer multiples of this <code>base frequency</code> (<span class="math inline">\(n = 1.....M\)</span>) and create sine/cosine waves with these. These are called <strong><em>harmonics</em></strong>.</p></li>
-<li><p>Compute the <em>correlations</em> of each harmonic with the target waveform, as indicated in <a href="#eq-fourier-coeff-intuitive" class="quarto-xref">Equation&nbsp;1</a>. These are the coefficients (i.e.&nbsp;amplitudes) for each of these harmonics. Let’s call these <span class="math inline">\(corr(i)\)</span> for the <span class="math inline">\(i^{th}\)</span> harmonic.</p></li>
+<li><p>Compute the <code>base-time-period</code> <span class="math inline">T</span> of the target waveform, and calculate the <code>base frequency</code> <span class="math inline">f_c = \frac{1}{T}</span> using <a href="#eq-base-frequency" class="quarto-xref">Equation&nbsp;3</a>.</p></li>
+<li><p>Take say <span class="math inline">M</span> integer multiples of this <code>base frequency</code> (<span class="math inline">n = 1.....M</span>) and create sine/cosine waves with these. These are called <strong><em>harmonics</em></strong>.</p></li>
+<li><p>Compute the <em>correlations</em> of each harmonic with the target waveform, as indicated in <a href="#eq-fourier-coeff-intuitive" class="quarto-xref">Equation&nbsp;1</a>. These are the coefficients (i.e.&nbsp;amplitudes) for each of these harmonics. Let’s call these <span class="math inline">corr(i)</span> for the <span class="math inline">i^{th}</span> harmonic.</p></li>
 <li><p>Write the Fourier Series for the target waveform as:</p></li>
 </ol>
-<p><span class="math display">\[
+<p><span class="math display">
 target~waveform \sim \sum_{i=1}^{M} corr(i) \times sin/cos(2\pi*i*f_c*t)
-\]</span></p>
+</span></p>
 </section><section id="videos" class="level2"><h2 class="anchored" data-anchor-id="videos">Videos</h2>
 <p>Let us now hear from Dan Schiffman, and also from 3Blue1Brown!</p>
 <p></p>
@@ -864,7 +898,7 @@ target~waveform \sim \sum_{i=1}^{M} corr(i) \times sin/cos(2\pi*i*f_c*t)
 </div>
 </div>
 </section><section id="and-what-of-the-fourier-transform" class="level2"><h2 class="anchored" data-anchor-id="and-what-of-the-fourier-transform">And what of the Fourier <strong>Transform</strong>?</h2>
-<p>In short layman’s terms, a Fourier Transform is what we compute when our waveform is <strong>not periodic</strong>. Since the input waveform <strong>is</strong> aperiodic, or has <strong>infinite period</strong> effectively, the base frequency <span class="math inline">\(f_c\)</span> becomes infinitesimally small, and the harmonics become a <strong>continuous spectrum</strong> of frequencies.</p>
+<p>In short layman’s terms, a Fourier Transform is what we compute when our waveform is <strong>not periodic</strong>. Since the input waveform <strong>is</strong> aperiodic, or has <strong>infinite period</strong> effectively, the base frequency <span class="math inline">f_c</span> becomes infinitesimally small, and the harmonics become a <strong>continuous spectrum</strong> of frequencies.</p>
 <p>How should we understand the two?</p>
 <section id="an-analogy" class="level3"><h3 class="anchored" data-anchor-id="an-analogy">An Analogy</h3>
 <p>An analogy may help here: Recall <a href="https://madhatterguide.netlify.app/content/courses/analytics/10-descriptive/modules/26-distributions/#what-is-a-density-plot">this discussion on Frequency Density Plots</a>. There we said that a Frequency Density Plot was like a Histogram with infinitely small frequency bins. In a similar fashion, we could say that a Fourier Transform is a Fourier Series with “infinitely small bins”, and hence is a <strong>continuous function</strong> of frequency and not discrete like the Fourier Series.</p>
@@ -891,9 +925,9 @@ target~waveform \sim \sum_{i=1}^{M} corr(i) \times sin/cos(2\pi*i*f_c*t)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="math display">\[
+<p><span class="math display">
 Histogram \sim Frequency~Density &lt;=&gt; Fourier~Series \sim Fourier~Transform
-\]</span></p>
+</span></p>
 </div>
 </div>
 <p>What is done in practice is the take the sample <em>aperiodic</em> input waveform and pretend that we can <strong>repeat it</strong> over and over again. Then we compute the Fourier Transform in a similar way as the Fourier Series, using a fine <strong>comb</strong> of sine/cosines: anything between 64 to 2048 is not uncommon.</p>

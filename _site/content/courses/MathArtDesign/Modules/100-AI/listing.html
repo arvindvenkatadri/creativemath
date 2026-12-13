@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../../../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../../../../">
 <link href="../../../../../content/courses/MathArtDesign/Modules/100-AI/10-NeuralNets/index.html" rel="next">
-<link href="../../../../../content/courses/MathArtDesign/Modules/70-Media/400-Text/index.html" rel="prev">
+<link href="../../../../../content/courses/MathArtDesign/Modules/70-Media/1000-SoundGlossary/index.html" rel="prev">
 <link href="../../../../../content/materials/icon-park-twotone--concept-sharing.svg" rel="icon" type="image/svg+xml">
 <script src="../../../../../site_libs/quarto-listing/list.min.js"></script>
 <script src="../../../../../site_libs/quarto-listing/quarto-listing.js"></script>
@@ -112,8 +112,22 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -360,14 +374,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -719,6 +739,20 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+  </li>
       </ul>
   </li>
     </ul>
@@ -753,7 +787,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -785,7 +819,7 @@ Reading Time
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-categories="Q2xhc3NpZmljYXRpb24lMkNDTk4lMkNNTCUyQ0RM" data-listing-date-sort="1733164200000" data-listing-file-modified-sort="1778375023275" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1778" data-listing-title-sort="<iconify-icon icon=&quot;lucide:person-standing&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;mdi:human-female-dance&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Working with Neural Nets" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="0" data-categories="Q2xhc3NpZmljYXRpb24lMkNDTk4lMkNNTCUyQ0RM" data-listing-date-sort="1733164200000" data-listing-file-modified-sort="1778375023275" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1778" data-listing-title-sort="<iconify-icon icon=&quot;lucide:person-standing&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;mdi:human-female-dance&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Working with Neural Nets" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/10-NeuralNets/index.html" class="title listing-title"><iconify-icon icon="lucide:person-standing" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="mdi:human-female-dance" width="1.2em" height="1.2em"></iconify-icon> Working with Neural Nets</a>
@@ -796,7 +830,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="1" data-listing-date-sort="1732041000000" data-listing-file-modified-sort="1779925083681" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="11" data-listing-word-count-sort="2191" data-listing-title-sort="The Perceptron" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="1" data-listing-date-sort="1732041000000" data-listing-file-modified-sort="1779925083681" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="11" data-listing-word-count-sort="2191" data-listing-title-sort="The Perceptron" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/20-Perceptron/index.html" class="title listing-title">The Perceptron</a>
@@ -807,7 +841,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="2" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1778376415684" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="17" data-listing-word-count-sort="3289" data-listing-title-sort="The Multilayer Perceptron" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="2" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1778376415684" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="17" data-listing-word-count-sort="3289" data-listing-title-sort="The Multilayer Perceptron" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/30-MLP/index.html" class="title listing-title">The Multilayer Perceptron</a>
@@ -818,7 +852,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="3" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1778376223190" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="16" data-listing-word-count-sort="3092" data-listing-title-sort="MLPs and Backpropagation" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="3" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1778376223190" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="16" data-listing-word-count-sort="3092" data-listing-title-sort="MLPs and Backpropagation" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/40-BackProp/index.html" class="title listing-title">MLPs and Backpropagation</a>
@@ -829,7 +863,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="4" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1795319584870" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1322" data-listing-title-sort="Gradient Descent" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="4" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1795319584870" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1322" data-listing-title-sort="Gradient Descent" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/50-GradientDescent/index.html" class="title listing-title">Gradient Descent</a>
@@ -840,7 +874,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="5" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1778376355921" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2220" data-listing-title-sort="AI by Hand" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="5" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1778376355921" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2220" data-listing-title-sort="AI by Hand" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/55-HandCalculation/index.html" class="title listing-title">AI by Hand</a>
@@ -851,7 +885,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="6" data-listing-date-sort="1732041000000" data-listing-file-modified-sort="1795319903623" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="4" data-listing-word-count-sort="632" data-listing-title-sort="Convolutional Neural Nets" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="6" data-listing-date-sort="1732041000000" data-listing-file-modified-sort="1795319903623" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="4" data-listing-word-count-sort="632" data-listing-title-sort="Convolutional Neural Nets" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/60-Convnet/index.html" class="title listing-title">Convolutional Neural Nets</a>
@@ -862,7 +896,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="7" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1779924964296" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1268" data-listing-title-sort="Large Language Models" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="7" data-listing-date-sort="1732300200000" data-listing-file-modified-sort="1779924964296" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="7" data-listing-word-count-sort="1268" data-listing-title-sort="Large Language Models" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/200-LLMs/index.html" class="title listing-title">Large Language Models</a>
@@ -1381,8 +1415,8 @@ Reading Time
   </script>
 <nav class="page-navigation column-body" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../../../../../content/courses/MathArtDesign/Modules/70-Media/400-Text/index.html" class="pagination-link" aria-label="Working with Text">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Working with Text</span>
+      <a href="../../../../../content/courses/MathArtDesign/Modules/70-Media/1000-SoundGlossary/index.html" class="pagination-link" aria-label="A Sound Glossary">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">A Sound Glossary</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

@@ -54,7 +54,7 @@ Shubha's Halumi with a kebab stick to illustrate 3D Gaussian Distributions for p
 1. bzarg blog. *How a Kalman Filter Works, in Pictures.* <https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/> 
 
 1. Ramsey Faragher. *Understanding the Basis of the Kalman Filter
-Via a Simple and Intuitive Derivation*.{{< pdf ../../../../../materials/pdfs/UnderstandingtheBasisoftheKalmanFilter.pdf >}}
+Via a Simple and Intuitive Derivation*.{{< pdf ../../../../../materials/pdfs/Systems/UnderstandingtheBasisoftheKalmanFilter.pdf >}}
 
 1. Tim Babb.*The Kalman Filter in Pictures*.<https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/>
 1. The Kalman Filter Website for Students. <https://thekalmanfilter.com/>

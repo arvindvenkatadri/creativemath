@@ -1,0 +1,15 @@
+{
+  "hash": "d6e15c545a78daee564ccb0498fda15e",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Working With Video\"\ndate: 2024-11-19\ndate-modified: today\norder: 160\nsummary: \ntags:\n- hydra\ndraft: true\n---\n\n---\n# Course-wide knitr / Quarto defaults.\n# Pages should include this file and then load only the packages that lesson needs.\nknitr:\n  opts_chunk:\n    echo: true\n    warning: false\n    message: false\n    fig-align: center\n    # fig-width: 5\n    # fig-asp: 0.618\n    # dpi: 96\n    # out-width: \"75%\"\n    # ragg is fine for points/lines; fonts are registered with systemfonts below\n    # so ggrepel can see the same families. Do not pair ragg with showtext-only fonts.\n    dev: \"ragg_png\"\n---\n\n\n::: {.cell layout-align=\"center\"}\n\n:::\n\n\n\n\n---\n\n[Extreme Work in Progress]{style=\"background-color:yellow\"}: This module is under construction. The content is not yet complete and may change significantly. Or we can also use [TouchDesigner](https://derivative.ca/), a *Photoshop-like, point-and-click tool*, which allows media input and also allows embedding of(external `p5.js` sketches. )\n\n\n## Introduction\n\nWe will integrate p5.js with the [hydra](https://hydra.ojack.xyz/docs) library to be able to use webcams, add shapes, noise and a whole lot of other things to make our sketches interact with the external world.\n\n\n\n\n## References\n\n1. hydra video synth. <https://hydra.ojack.xyz/docs/>\n1. Tidal Cycles: Live coding music with Algorithmic patterns. <https://tidalcycles.org>.\n   - Uses Supercollider\n1. TouchDesigner. <https://derivative.ca/>\n1. \n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

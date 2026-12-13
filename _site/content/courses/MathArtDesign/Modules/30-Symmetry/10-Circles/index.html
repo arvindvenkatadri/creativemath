@@ -118,7 +118,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -355,14 +369,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -714,6 +734,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -770,7 +804,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -823,44 +857,44 @@ Figure&nbsp;2: Using Parametric Equations to plot the Mystery Curve
 </figcaption></figure>
 </div>
 </section><section id="what-is-a-parametric-equation" class="level2"><h2 class="anchored" data-anchor-id="what-is-a-parametric-equation">What is a Parametric Equation?</h2>
-<p>How was this curve created? The equation for the curve is given by a pair of <strong>parametric equations</strong>, one for <span class="math inline">\(x\)</span> and one for <span class="math inline">\(y\)</span>:</p>
-<p><span id="eq-parametric"><span class="math display">\[
+<p>How was this curve created? The equation for the curve is given by a pair of <strong>parametric equations</strong>, one for <span class="math inline">x</span> and one for <span class="math inline">y</span>:</p>
+<p><span id="eq-parametric"><span class="math display">
 \begin{eqnarray}
 x &amp;= cos(t) + cos(6t)/2 + sin(14t)/3\\
 y &amp;= sin(t) + sin(6t)/2 + cos(14t)/3
 \end{eqnarray}
-\tag{1}\]</span></span></p>
-<p>This form is especially suited for a <em>computational depiction</em> of the curve, since we can have the parameter <span class="math inline">\(t\)</span> go from <span class="math inline">\(0~ -&gt;\infty\)</span> and let the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> be computed and plotted. So this is really a <em>scatter plot</em> of points whose coordinates are generated using the two equations above.</p>
+\tag{1}</span></span></p>
+<p>This form is especially suited for a <em>computational depiction</em> of the curve, since we can have the parameter <span class="math inline">t</span> go from <span class="math inline">0~ -&gt;\infty</span> and let the <span class="math inline">x</span> and <span class="math inline">y</span> be computed and plotted. So this is really a <em>scatter plot</em> of points whose coordinates are generated using the two equations above.</p>
 <p>All right, whatever…but what does this have to do with circles?? For that we need to turn to the famous Euler formula relating complex vectors and circles.</p>
 </section><section id="how-about-the-euler-formula" class="level2"><h2 class="anchored" data-anchor-id="how-about-the-euler-formula">How about the Euler Formula?</h2>
 <p>What is the equation of a circle? Most likely you will say:</p>
-<p><span id="eq-circle"><span class="math display">\[
+<p><span id="eq-circle"><span class="math display">
 \begin{eqnarray}
 x^2 + y^2 &amp;= 1\\
 or ~ perhaps\\
 (𝑥 − ℎ)^2 + (𝑦 − 𝑘)^2 &amp;= 𝑅^2\\
 \end{eqnarray}
-\tag{2}\]</span></span></p>
-<p>for a circle with center <span class="math inline">\(C(h,k)\)</span> and radius R.</p>
+\tag{2}</span></span></p>
+<p>for a circle with center <span class="math inline">C(h,k)</span> and radius R.</p>
 <p>As Frank Farris says, this is fine, but it represents a static view of a circle, which is not the simplest way to direct the drawing of one. The simplest way to <strong>instruct a machine</strong> to draw a circle uses a <strong>parametric form</strong> discussed above, also known as a <em>vector-valued function</em>:</p>
-<p><span id="eq-vector-equation"><span class="math display">\[
+<p><span id="eq-vector-equation"><span class="math display">
 \gamma(t) = (cos(t), sin(t))
-\tag{3}\]</span></span></p>
+\tag{3}</span></span></p>
 <p>for the unit circle and</p>
-<p><span id="eq-general-circle"><span class="math display">\[
+<p><span id="eq-general-circle"><span class="math display">
 𝛾(𝑡) = (h + 𝑅 cos(𝑡), k + 𝑅 sin(𝑡))
-\tag{4}\]</span></span></p>
+\tag{4}</span></span></p>
 <p>for a more general one.</p>
 <p>Now, if we were to use <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/10-ComplexNumbers/index.html"><em>complex numbers</em></a> as our notation, then the function for our circle becomes:</p>
-<p><span id="eq-euler"><span class="math display">\[
+<p><span id="eq-euler"><span class="math display">
 \Large
 \begin{aligned}
 \gamma(t) &amp;= (\cos t, \sin t) \\
           &amp;= e^{it}
 \end{aligned}
 \Large
-\tag{5}\]</span></span></p>
-<p>where of course, <span class="math inline">\(i = \sqrt{-1}\)</span>.</p>
+\tag{5}</span></span></p>
+<p>where of course, <span class="math inline">i = \sqrt{-1}</span>.</p>
 <p>This is the famous Euler Formula that connects complex numbers with trigonometry.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -876,36 +910,36 @@ or ~ perhaps\\
 </div>
 </div>
 </section><section id="the-mystery-curve" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="the-mystery-curve">The Mystery Curve</h2>
-<p>Using this formula, our parametric function <span class="math inline">\(\mu(t)\)</span> for our mystery curve becomes a family of three circles, of <span class="bg-pink black"><strong>different sizes</strong></span> and rotating at <span class="bg-blue black"><strong>different speeds</strong></span>:</p>
-<p><span class="math display">\[
+<p>Using this formula, our parametric function <span class="math inline">\mu(t)</span> for our mystery curve becomes a family of three circles, of <span class="bg-pink black"><strong>different sizes</strong></span> and rotating at <span class="bg-blue black"><strong>different speeds</strong></span>:</p>
+<p><span class="math display">
 \begin{eqnarray}
 x &amp;= cos(t) + cos(6t)/2 + sin(14t)/3\\
 y &amp;= sin(t) + sin(6t)/2 + cos(14t)/3\\
 \end{eqnarray}
-\]</span></p>
+</span></p>
 <p>and</p>
-<p><span id="eq-mystery-curve"><span class="math display">\[
+<p><span id="eq-mystery-curve"><span class="math display">
 \mu(t) = {\large{\color{hotpink}{1}} * {e^{\color{Blue}{\Large\pmb{1it}}}}} +
 {\large{\color{hotpink}{\frac{1}{2}}} * {e^{\color{Blue}{\Large{\pmb{6it}}}}}} +
 {\large{\color{hotpink}{\frac{i}{3}}} * {e^{\color{Blue}{\Large{\pmb{-14it}}}}}}
-\tag{6}\]</span></span></p>
-<p>which gives us three <em>rotating vectors</em> with amplitudes given by {1, 1/2, 1/3} and with rotation speeds in the ratio {1 : 6: -14}. The first two rotate counter-clockwise; the third vector rotates in the clockwise direction since we have a negative coefficient for <span class="math inline">\(t\)</span>). The tips of these rotating vectors course trace out the individual circles. We can picture the pattern as the <em>vector sum</em> of the vectors, or as three circles where each subsequent circle rotates and rolls on the circumference of the earlier one, like meshed gears.</p>
+\tag{6}</span></span></p>
+<p>which gives us three <em>rotating vectors</em> with amplitudes given by {1, 1/2, 1/3} and with rotation speeds in the ratio {1 : 6: -14}. The first two rotate counter-clockwise; the third vector rotates in the clockwise direction since we have a negative coefficient for <span class="math inline">t</span>). The tips of these rotating vectors course trace out the individual circles. We can picture the pattern as the <em>vector sum</em> of the vectors, or as three circles where each subsequent circle rotates and rolls on the circumference of the earlier one, like meshed gears.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure"><p><a href="../../../../../materials/images/mystery-curve.gif" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="From The Math Less Travelled Blog"><img src="../../../../../materials/images/mystery-curve.gif" class="img-fluid figure-img" alt="From The Math Less Travelled Blog"></a></p>
 <figcaption>From <a href="https://mathlesstraveled.wordpress.com/2015/06/04/random-cyclic-curves-5/">The Math Less Travelled Blog</a></figcaption></figure>
 </div>
 <p>How do we go from the parametric form in <a href="#eq-parametric" class="quarto-xref">Equation&nbsp;1</a> to the complex exponential form in <a href="#eq-mystery-curve" class="quarto-xref">Equation&nbsp;6</a>? The first two terms are direct combinings of the respective <code>cos</code> and <code>sin</code> terms into exponentials; the third term may need a bit of understanding.</p>
-<p>Here the <span class="math inline">\(sin\)</span> and <span class="math inline">\(cos\)</span> terms are “interchanged” between <em>x</em> and <em>y</em>, so we need <strong>multiply by</strong> <span class="math inline">\(i\)</span> (rotate by <span class="math inline">\(\pi/2\)</span>) to swap them, which means that <span class="black bg-pink">the third circle starts from a 90 degree angle compared to the other two</span>. Multiplying by <span class="math inline">\(i\)</span> however makes the <span class="math inline">\(sin\)</span> term negative, so we need to <strong>negate t</strong> as well, since <span class="math inline">\(-sin(-t) = sin(t)\)</span>. This means that the third exponential <span class="black bg-pink">rotates in the <em>opposite direction</em></span> compared to the first two. See the expansion / explanation in the margin. We discuss this more in the following.</p>
+<p>Here the <span class="math inline">sin</span> and <span class="math inline">cos</span> terms are “interchanged” between <em>x</em> and <em>y</em>, so we need <strong>multiply by</strong> <span class="math inline">i</span> (rotate by <span class="math inline">\pi/2</span>) to swap them, which means that <span class="black bg-pink">the third circle starts from a 90 degree angle compared to the other two</span>. Multiplying by <span class="math inline">i</span> however makes the <span class="math inline">sin</span> term negative, so we need to <strong>negate t</strong> as well, since <span class="math inline">-sin(-t) = sin(t)</span>. This means that the third exponential <span class="black bg-pink">rotates in the <em>opposite direction</em></span> compared to the first two. See the expansion / explanation in the margin. We discuss this more in the following.</p>
 
 <div class="no-row-height column-margin column-container"><div class="">
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{eqnarray}
 \frac{i}{3}*e^{-i14t} &amp;=&amp; \frac{i}{3} \Big\{cos(-14t) + i(sin(-14t) \Big\}\\
 &amp;=&amp; \frac{i}{3} \Big\{cos(14t) - i*sin(14t)\Big\}\\
 &amp;=&amp; \frac{1}{3} \Big\{i*cos(14t) + sin(14t)\Big\}\\
 &amp;=&amp; \frac{1}{3} \Big\{sin(14t) + i*cos(14t)\Big\}\\
 \end{eqnarray}
-\]</span></p>
+</span></p>
 <p>which are respectively the desired <em>x</em> and <em>y</em> parametric functions for the third term.</p>
 </div></div><div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -939,38 +973,38 @@ y &amp;= sin(t) + sin(6t)/2 + cos(14t)/3\\
 <tr class="odd">
 <td>Real</td>
 <td>Positive/CCW</td>
-<td><span class="math inline">\(2*e^{3it}\)</span></td>
+<td><span class="math inline">2*e^{3it}</span></td>
 <td>
-<span class="math inline">\(x = 2*cos(3t)\)</span>; <span class="math inline">\(y=2*sin(3t)\)</span>
+<span class="math inline">x = 2*cos(3t)</span>; <span class="math inline">y=2*sin(3t)</span>
 </td>
 <td>Vector starts from x-axis, goes CCW</td>
 </tr>
 <tr class="even">
 <td>Real</td>
 <td>Negative/CW</td>
-<td><span class="math inline">\(2*e^{-3it}\)</span></td>
+<td><span class="math inline">2*e^{-3it}</span></td>
 <td>
-<span class="math inline">\(x = 2*cos(3t)\)</span>; <span class="math inline">\(y=-2*sin(3t)\)</span>
+<span class="math inline">x = 2*cos(3t)</span>; <span class="math inline">y=-2*sin(3t)</span>
 </td>
 <td>Vector starts from x-axis, goes CW</td>
 </tr>
 <tr class="odd">
 <td>Complex</td>
 <td>Positive/CCW</td>
-<td><span class="math inline">\(2*i*e^{3it}\)</span></td>
+<td><span class="math inline">2*i*e^{3it}</span></td>
 <td>
-<span class="math inline">\(x = -2*sin(3t)\)</span>; <span class="math inline">\(y=2*cos(3t)\)</span>
+<span class="math inline">x = -2*sin(3t)</span>; <span class="math inline">y=2*cos(3t)</span>
 </td>
-<td>Vector starts at <span class="math inline">\(\pi/2\)</span>, goes CCW</td>
+<td>Vector starts at <span class="math inline">\pi/2</span>, goes CCW</td>
 </tr>
 <tr class="even">
 <td>Complex</td>
 <td>Negative/CW</td>
-<td><span class="math inline">\(2*i*e^{-3it}\)</span></td>
+<td><span class="math inline">2*i*e^{-3it}</span></td>
 <td>
-<span class="math inline">\(x = 2*sin(3t)\)</span>; <span class="math inline">\(y=2*cos(3t)\)</span>
+<span class="math inline">x = 2*sin(3t)</span>; <span class="math inline">y=2*cos(3t)</span>
 </td>
-<td>Vector starts at <span class="math inline">\(\pi/2\)</span>, goes CW</td>
+<td>Vector starts at <span class="math inline">\pi/2</span>, goes CW</td>
 </tr>
 </tbody>
 </table>
@@ -981,35 +1015,35 @@ Table&nbsp;1: Rotating Complex Exponentials and their Complex Amplitudes
 </div>
 </div>
 </div>
-<p>Do think of what might happen when the amplitude has an <strong>overall negative sign</strong>, like <span class="math inline">\(-2*e^{-3it}\)</span> or <span class="math inline">\(-2i*e^{-3it}\)</span>! (Gasp!! Swoon…). Just flip the vector on its head and rotate the same way as stated.</p>
+<p>Do think of what might happen when the amplitude has an <strong>overall negative sign</strong>, like <span class="math inline">-2*e^{-3it}</span> or <span class="math inline">-2i*e^{-3it}</span>! (Gasp!! Swoon…). Just flip the vector on its head and rotate the same way as stated.</p>
 </section><section id="rotational-symmetry" class="level2"><h2 class="anchored" data-anchor-id="rotational-symmetry">Rotational Symmetry</h2>
-<p>We notice a pattern in <a href="#fig-mystery-curve" class="quarto-xref">Figure&nbsp;2</a>, our inspiration example: the shape has a five-fold symmetry: If we rotate the entire figure by <span class="math inline">\(\frac{2\pi}{5}\)</span>, it will overlap exactly with the original. Further, we suspect that the curve has 5 “pieces”, that repeat every <span class="math inline">\(\frac{2\pi}{5}\)</span>. If we chop up the parametric variable <span class="math inline">\(t\)</span> into 5 sections, we might obtain each individual <em>piece</em>, rotated by that angle. What properties does the generating function <a href="#eq-mystery-curve" class="quarto-xref">Equation&nbsp;6</a> have that causes this symmetry?</p>
+<p>We notice a pattern in <a href="#fig-mystery-curve" class="quarto-xref">Figure&nbsp;2</a>, our inspiration example: the shape has a five-fold symmetry: If we rotate the entire figure by <span class="math inline">\frac{2\pi}{5}</span>, it will overlap exactly with the original. Further, we suspect that the curve has 5 “pieces”, that repeat every <span class="math inline">\frac{2\pi}{5}</span>. If we chop up the parametric variable <span class="math inline">t</span> into 5 sections, we might obtain each individual <em>piece</em>, rotated by that angle. What properties does the generating function <a href="#eq-mystery-curve" class="quarto-xref">Equation&nbsp;6</a> have that causes this symmetry?</p>
 <p>Following the development in Frank Farris’ book, let us record our ideas/suspicions of symmetry as:</p>
-<p><span id="eq-symmetry-suspicion"><span class="math display">\[
+<p><span id="eq-symmetry-suspicion"><span class="math display">
 \begin{eqnarray}
 \mu(t) &amp;= \mu(t + \color{Blue}{\Large\pmb{2\pi/5}})\\
 &amp;= e^{\color{Blue}{\huge\pmb{2\pi *i/5}}} * \mu(t)
 \end{eqnarray}
-\tag{7}\]</span></span></p>
+\tag{7}</span></span></p>
 <p>Does this work out? Let’s see:</p>
-<p><span id="eq-five-fold-symmetry"><span class="math display">\[
+<p><span id="eq-five-fold-symmetry"><span class="math display">
 \begin{eqnarray}
 \mu(t + 2\pi/5) &amp;=&amp; \Big\{ e^{i(t + 2\pi/5)} + \frac{1}{2}*e^{i6(t + 2\pi/5)} + \frac{1}{3}*i*e^{-i14(t + 2\pi/5)}\Big\}\\
 &amp;=&amp; \Big\{e^{2\pi i/5} *e^{it} + \frac{1}{2}*e^{12\pi i/5} *e^{i6t} + \frac{1}{3}*e^{-28\pi i/5} *e^{-i14t}\Big\}\\
 &amp;=&amp; \Big\{e^{2\pi i/5}*e^{it} + \frac{1}{2}*e^{(10+2)\pi i/5}*e^{i6t} +  \frac{1}{3}*e^{(-30 +2)\pi i/5} *e^{-i14t}\Big\}\\
 &amp;=&amp; e^{2\pi i/5}* \Big\{ e^{it} + \frac{1}{2}*e^{i6t} + \frac{1}{3}*i*e^{-i14t}\Big\}\\
 \end{eqnarray}
-\tag{8}\]</span></span></p>
-<p>So if we shift <em>time</em> by <span class="math inline">\(t = 2\pi/5\)</span>, we get the same pattern rotated by <span class="math inline">\(2\pi/5\)</span> <em>radians</em>. <span class="bg-pink black">Because the frequencies 1, 6, and −14 are all congruent to 1 modulo 5</span>, shifting time by <span class="math inline">\(2\pi/5\)</span> causes the equation to add on a complex rotation term of <span class="math inline">\(e^{2\pi*i/5}\)</span>.</p>
+\tag{8}</span></span></p>
+<p>So if we shift <em>time</em> by <span class="math inline">t = 2\pi/5</span>, we get the same pattern rotated by <span class="math inline">2\pi/5</span> <em>radians</em>. <span class="bg-pink black">Because the frequencies 1, 6, and −14 are all congruent to 1 modulo 5</span>, shifting time by <span class="math inline">2\pi/5</span> causes the equation to add on a complex rotation term of <span class="math inline">e^{2\pi*i/5}</span>.</p>
 <p><em>Time shifts are Angle Shifts</em>. And our mystery curve hence meets the symmetry condition in <a href="#eq-symmetry-suspicion" class="quarto-xref">Equation&nbsp;7</a>.</p>
 <section id="the-symmetry-condition-theorem" class="level3"><h3 class="anchored" data-anchor-id="the-symmetry-condition-theorem">The Symmetry Condition Theorem</h3>
-<p>Suppose that <span class="math inline">\(m\)</span> and <span class="math inline">\(k\)</span> are integers and that all the frequency numbers <span class="math inline">\(n_j\)</span>, <span class="math inline">\(j={1..M}\)</span> in the finite sum:</p>
-<p><span class="math display">\[
+<p>Suppose that <span class="math inline">m</span> and <span class="math inline">k</span> are integers and that all the frequency numbers <span class="math inline">n_j</span>, <span class="math inline">j={1..M}</span> in the finite sum:</p>
+<p><span class="math display">
 f(t) = \sum_{i=1}^M(a_1*e^{in_1t} + a_2*e^{in_2t}...+ a_M*e^{in_Mt})
-\]</span></p>
-<p>have <span class="math inline">\(n_j = k(mod~𝑚)\)</span>.</p>
-<p>Then, for any choice of the <span class="bg-pink black"><strong>complex</strong></span> coefficients <span class="math inline">\(a_j\)</span>, <span class="math inline">\(f(t)\)</span> satisfies the symmetry condition:</p>
-<p><span id="eq-symmetry-condition"><span class="math display">\[
+</span></p>
+<p>have <span class="math inline">n_j = k(mod~𝑚)</span>.</p>
+<p>Then, for any choice of the <span class="bg-pink black"><strong>complex</strong></span> coefficients <span class="math inline">a_j</span>, <span class="math inline">f(t)</span> satisfies the symmetry condition:</p>
+<p><span id="eq-symmetry-condition"><span class="math display">
 \boxed{
 \begin{aligned}
 \LARGE f\!\left(t+\frac{2\pi}{m}\right)
@@ -1020,13 +1054,13 @@ f(t) = \sum_{i=1}^M(a_1*e^{in_1t} + a_2*e^{in_2t}...+ a_M*e^{in_Mt})
 \qquad\gcd(k,m)=1.
 \end{aligned}
 }
-\tag{9}\]</span></span></p>
+\tag{9}</span></span></p>
 <p>What a mouthful! What does that mean?</p>
-<p>On the left-hand side, we shift time by <span class="math inline">\(2\pi/m\)</span>. On the right-hand side, that same time shift produces a rotation of the complex output by <span class="math inline">\(2\pi k/m\)</span>, where <span class="math inline">\(k\)</span> is the common remainder of the frequencies modulo <span class="math inline">\(m\)</span>. If a set of <span class="math inline">\(M\)</span> integer frequencies <span class="math inline">\(n_j\)</span> all satisfy:</p>
-<p><span id="eq-modulo"><span class="math display">\[
+<p>On the left-hand side, we shift time by <span class="math inline">2\pi/m</span>. On the right-hand side, that same time shift produces a rotation of the complex output by <span class="math inline">2\pi k/m</span>, where <span class="math inline">k</span> is the common remainder of the frequencies modulo <span class="math inline">m</span>. If a set of <span class="math inline">M</span> integer frequencies <span class="math inline">n_j</span> all satisfy:</p>
+<p><span id="eq-modulo"><span class="math display">
 n_j = k(mod~𝑚)
-\tag{10}\]</span></span></p>
-<p>then the corresponding rotating-circle terms combine to give a curve with m-fold rotational symmetry. For example, with <span class="math inline">\(𝑚= 7\)</span> and <span class="math inline">\(k = 1\)</span>, the frequencies <span class="math inline">\(n_j = (-14+1, -7+1, 1, 7+1, 14+1) = −13,−6,1,8, 15\)</span> all leave remainder 1 when divided by 7, so they produce 7-fold symmetry.</p>
+\tag{10}</span></span></p>
+<p>then the corresponding rotating-circle terms combine to give a curve with m-fold rotational symmetry. For example, with <span class="math inline">𝑚= 7</span> and <span class="math inline">k = 1</span>, the frequencies <span class="math inline">n_j = (-14+1, -7+1, 1, 7+1, 14+1) = −13,−6,1,8, 15</span> all leave remainder 1 when divided by 7, so they produce 7-fold symmetry.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1037,17 +1071,17 @@ n_j = k(mod~𝑚)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Question: How do we handle <span class="math inline">\(n_j\)</span>, <span class="math inline">\(j={1..M}\)</span> being <span class="bg-pink black">complex</span>, at least some of them?</p>
+<p>Question: How do we handle <span class="math inline">n_j</span>, <span class="math inline">j={1..M}</span> being <span class="bg-pink black">complex</span>, at least some of them?</p>
 <p>Look back at the table <a href="#tbl-rotating-complex-exponentials-and-their-complex-amplitudes" class="quarto-xref">Table&nbsp;1</a>.</p>
-<p>Consider a <span class="math inline">\(term = i/3 * e^{i6t}\)</span>. We can expand this as:</p>
-<p><span class="math display">\[
+<p>Consider a <span class="math inline">term = i/3 * e^{i6t}</span>. We can expand this as:</p>
+<p><span class="math display">
 \begin{eqnarray}
 term &amp;=&amp; i/3 * e^{i6t}\\
 &amp;=&amp; i/3 * \big[cos(6t) + i*sin(6t)\big]\\
 &amp;=&amp; -1/3*sin(6t) + i/3*cos(t)\\
 \end{eqnarray}
-\]</span></p>
-<p>We can view this as a rotation by <span class="math inline">\(\pi/2\)</span> in the counter-clockwise direction. Other angles will contribute to rotations of the coefficients in the same way. Complex Coefficients will alter the nature of the pattern of course, but not the symmetry!</p>
+</span></p>
+<p>We can view this as a rotation by <span class="math inline">\pi/2</span> in the counter-clockwise direction. Other angles will contribute to rotations of the coefficients in the same way. Complex Coefficients will alter the nature of the pattern of course, but not the symmetry!</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1060,23 +1094,23 @@ term &amp;=&amp; i/3 * e^{i6t}\\
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Question: What happens when <span class="math inline">\(k\)</span> is a <em>factor</em> of <span class="math inline">\(m\)</span>? E.g: <span class="math inline">\(k=3\)</span> and <span class="math inline">\(m=9\)</span>: what happens? Find out!</p>
+<p>Question: What happens when <span class="math inline">k</span> is a <em>factor</em> of <span class="math inline">m</span>? E.g: <span class="math inline">k=3</span> and <span class="math inline">m=9</span>: what happens? Find out!</p>
 </div>
 </div>
 </section></section><section id="design-principles-for-rotational-symmetry" class="level2"><h2 class="anchored" data-anchor-id="design-principles-for-rotational-symmetry">Design Principles for Rotational Symmetry</h2>
 <p>How do we capture all of the above in a set of design principles for symmetric rotation-based patterns? The <em>design parameters</em> for us are:</p>
 <ul>
-<li>Number of frequencies / rolling circles: <span class="math inline">\(M\)</span>
+<li>Number of frequencies / rolling circles: <span class="math inline">M</span>
 </li>
-<li>The <span class="math inline">\(M\)</span> Frequency values for each rolling circle: <span class="math inline">\(n_j\)</span>, <span class="math inline">\(j={1..M}\)</span>
+<li>The <span class="math inline">M</span> Frequency values for each rolling circle: <span class="math inline">n_j</span>, <span class="math inline">j={1..M}</span>
 </li>
-<li>The <span class="math inline">\(M\)</span> (complex) Amplitudes <span class="math inline">\(a_j\)</span>, <span class="math inline">\(j={1..M}\)</span>
+<li>The <span class="math inline">M</span> (complex) Amplitudes <span class="math inline">a_j</span>, <span class="math inline">j={1..M}</span>
 </li>
-<li>The order of symmetry <span class="math inline">\(m\)</span>, a prime number (usually)</li>
-<li>The <em>type</em> of symmetry, the remainder of <span class="math inline">\(n_j = k~mod(m)\)</span>
+<li>The order of symmetry <span class="math inline">m</span>, a prime number (usually)</li>
+<li>The <em>type</em> of symmetry, the remainder of <span class="math inline">n_j = k~mod(m)</span>
 </li>
 </ul>
-<p>Larger values of <span class="math inline">\(M\)</span> give a more fine grain structure to the pattern, especially when combined with <em>diminishing amplitudes</em> of <span class="math inline">\(a_j\)</span>, an idea that we will encounter again in <a href="../../../../../../content/courses/MathArtDesign/Modules/70-Media/70-MakingNoise/index.html#d.-fractal-overlay-and-combining">Making Noise</a>.</p>
+<p>Larger values of <span class="math inline">M</span> give a more fine grain structure to the pattern, especially when combined with <em>diminishing amplitudes</em> of <span class="math inline">a_j</span>, an idea that we will encounter again in <a href="../../../../../../content/courses/MathArtDesign/Modules/70-Media/70-MakingNoise/index.html#d.-fractal-overlay-and-combining">Making Noise</a>.</p>
 <p>Let us <a href="https://mathlesstraveled.wordpress.com/2015/06/04/random-cyclic-curves-5/">randomly create an equation</a>, using the following parameters:</p>
 <ul>
 <li>M = 5 (Number of rotating circles)</li>
@@ -1085,9 +1119,9 @@ term &amp;=&amp; i/3 * e^{i6t}\\
 </ul>
 <p>So, here is the method we follow:</p>
 <ul>
-<li>Calculate multiples of <span class="math inline">\(m\)</span>. Select <span class="math inline">\(M\)</span> of these;</li>
-<li>Add <span class="math inline">\(k\)</span> to all of these frequencies. This means that all the frequencies are congruent to <span class="math inline">\(k\)</span> modulo <span class="math inline">\(m\)</span>.</li>
-<li>For example: <span class="math inline">\(m = 7\)</span>, and <span class="math inline">\(M = 5\)</span> frequencies, such that they are all congruent to <span class="math inline">\(k = 2\)</span> modulo m = 7. This gives us the frequencies: -14+2, -7+2, 2, 7+2, 14+2. See the Table below.</li>
+<li>Calculate multiples of <span class="math inline">m</span>. Select <span class="math inline">M</span> of these;</li>
+<li>Add <span class="math inline">k</span> to all of these frequencies. This means that all the frequencies are congruent to <span class="math inline">k</span> modulo <span class="math inline">m</span>.</li>
+<li>For example: <span class="math inline">m = 7</span>, and <span class="math inline">M = 5</span> frequencies, such that they are all congruent to <span class="math inline">k = 2</span> modulo m = 7. This gives us the frequencies: -14+2, -7+2, 2, 7+2, 14+2. See the Table below.</li>
 <li>Assign amplitudes to each of these frequencies. Keep the largest amplitude for the lowest-frequency component.</li>
 </ul>
 <div class="cell" data-layout-align="center">
@@ -1151,7 +1185,7 @@ Figure&nbsp;3: Rotating Vectors, Frequencies and Amplitudes
 </div>
 </div>
 <p>The function for this curve would be:</p>
-<p><span id="eq-mystery-curve2"><span class="math display">\[
+<p><span id="eq-mystery-curve2"><span class="math display">
 \begin{multline}
 \mu(t) = {\large{\color{hotpink}{1}} * {e^{\color{Blue}{\large{\pmb{2it}}}}}}+
 \\
@@ -1163,7 +1197,7 @@ Figure&nbsp;3: Rotating Vectors, Frequencies and Amplitudes
 -{\large{\color{hotpink}{0.1667}} * {e^{\color{Blue}{\large{\pmb{-12it}}}}}}
 \\\
 \end{multline}
-\tag{11}\]</span></span></p>
+\tag{11}</span></span></p>
 <p>Let us now plot this:</p>
 <details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-code-line-numbers=""><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># remainder = 2 from 7</span></span>
 <span><span class="co"># frequencies: 2, 7+2, 14+2, -7+2, -14+2</span></span>
@@ -1191,7 +1225,7 @@ Figure&nbsp;3: Rotating Vectors, Frequencies and Amplitudes
 <span><span class="co">#   gf_point(y ~ x, title = "Parametric Equation Rendering") %&gt;%</span></span>
 <span><span class="co">#   gf_refine(coord_equal()) %&gt;%</span></span>
 <span><span class="co">#   gf_theme(theme_void())</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell quarto-layout-panel" data-layout-align="center" data-layout-ncol="1">
+</details><div class="cell quarto-layout-panel" data-layout-ncol="1" data-layout-align="center">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -1204,7 +1238,7 @@ Figure&nbsp;3: Rotating Vectors, Frequencies and Amplitudes
 <p>There, we have designed a pattern with seven-fold rotational symmetry. Can you make this in <code>p5.js</code>? Can you try for other orders and types of symmetry?</p>
 </section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920636f6469636f6e206d6972726f72203e7d7d-mirror-symmetry" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920636f6469636f6e206d6972726f72203e7d7d-mirror-symmetry">
 <iconify-icon inline="" icon="codicon:mirror" aria-label="Icon mirror from codicon Iconify.design set." title="Icon mirror from codicon Iconify.design set."></iconify-icon> Mirror Symmetry</h2>
-<p>The coordinate system defines a positive increase in angle as the <strong>counterclockwise direction</strong>. So an increase in the parameter <span class="math inline">\(t\)</span>, increases the angle for each frequency component in that direction, <strong>if their coefficient is positive</strong>, and the other way of their <strong>coefficient is negative</strong>. So far so good.</p>
+<p>The coordinate system defines a positive increase in angle as the <strong>counterclockwise direction</strong>. So an increase in the parameter <span class="math inline">t</span>, increases the angle for each frequency component in that direction, <strong>if their coefficient is positive</strong>, and the other way of their <strong>coefficient is negative</strong>. So far so good.</p>
 <p>Consider a small modification to our original <a href="#fig-mystery-curve" class="quarto-xref">Figure&nbsp;2</a>:</p>
 <details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-code-line-numbers=""><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Original Mystery Curve</span></span>
 <span><span class="co"># ## remainder = +1 from 5</span></span>
@@ -1234,7 +1268,7 @@ Figure&nbsp;3: Rotating Vectors, Frequencies and Amplitudes
 <span>  <span class="fu">gf_refine</span><span class="op">(</span><span class="fu">coord_equal</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">gf_hline</span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>  <span class="fu">gf_theme</span><span class="op">(</span><span class="fu">theme_void</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell quarto-layout-panel" data-layout-align="center" data-layout-ncol="2">
+</details><div class="cell quarto-layout-panel" data-layout-ncol="2" data-layout-align="center">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
@@ -1250,8 +1284,8 @@ Figure&nbsp;3: Rotating Vectors, Frequencies and Amplitudes
 </div>
 </div>
 </div>
-<p>It should be immediately clear that the second pattern above is the same above and below the horizontal line; it exhibits <em>horizontal mirror symmetry</em>, <span class="math inline">\(f(-t) = f(t)\)</span>.</p>
-<p>Under what conditions would a pattern be symmetric about an arbitrarily-tilted mirror, a mirror at angle <span class="math inline">\(\alpha\)</span> say?</p>
+<p>It should be immediately clear that the second pattern above is the same above and below the horizontal line; it exhibits <em>horizontal mirror symmetry</em>, <span class="math inline">f(-t) = f(t)</span>.</p>
+<p>Under what conditions would a pattern be symmetric about an arbitrarily-tilted mirror, a mirror at angle <span class="math inline">\alpha</span> say?</p>
 <p>From Farris:</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1259,12 +1293,12 @@ Figure&nbsp;3: Rotating Vectors, Frequencies and Amplitudes
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Mirror at Angle <span class="math inline">\(\alpha\)</span>
+<span class="screen-reader-only">Note</span>Mirror at Angle <span class="math inline">\alpha</span>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>When every coefficient is a real multiple of <span class="math inline">\(e^{i\alpha}\)</span>, the curve satisfies <span class="math inline">\(f(-t) = e^{2\alpha*i}f(t)\)</span>.</p>
-<p>The right-hand side is the correct expression for reflection across the line through the origin inclined at angle <span class="math inline">\(\alpha\)</span>(Check!!). If one wants curves with slanted mirrors, simply finds a curve symmetric about the x-axis satisfying <span class="math inline">\(f(-t) = f(t)\)</span>, and tilts it by <span class="math inline">\(\alpha\)</span>.</p>
+<p>When every coefficient is a real multiple of <span class="math inline">e^{i\alpha}</span>, the curve satisfies <span class="math inline">f(-t) = e^{2\alpha*i}f(t)</span>.</p>
+<p>The right-hand side is the correct expression for reflection across the line through the origin inclined at angle <span class="math inline">\alpha</span>(Check!!). If one wants curves with slanted mirrors, simply finds a curve symmetric about the x-axis satisfying <span class="math inline">f(-t) = f(t)</span>, and tilts it by <span class="math inline">\alpha</span>.</p>
 </div>
 </div>
 </section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why">
@@ -1284,6 +1318,8 @@ Figure&nbsp;3: Rotating Vectors, Frequencies and Amplitudes
 </section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references">
 <iconify-icon inline="" icon="ooui:references-ltr" aria-label="Icon references-ltr from ooui Iconify.design set." title="Icon references-ltr from ooui Iconify.design set."></iconify-icon> References</h2>
 <ol type="1">
+<li>Baryon.(April 27, 2026 · Updated October 27, 2026).<em>Who Was Leonhard Euler? Man Behind the Most Beautiful Equation in Mathematics</em>.<a href="https://webnewsforus.com/leonhard-euler-mathematician-genius/" class="uri">https://webnewsforus.com/leonhard-euler-mathematician-genius/</a>
+</li>
 <li>Frank Farris. <em>Creating Symmetry: The Artful Mathematics of Wallpaper Patterns</em>. Princeton University Press (2 June 2015).</li>
 <li>Doga Kurkcuoglu. <a href="https://bilimneguzellan.net/en/follow-up-to-fourier-series-2/" class="uri">https://bilimneguzellan.net/en/follow-up-to-fourier-series-2/</a>. Look at some very cool animations here!</li>
 <li>Gorilla Sun Blog. <a href="https://www.gorillasun.de/blog/parametric-functions-and-particles/" class="uri">https://www.gorillasun.de/blog/parametric-functions-and-particles/</a>

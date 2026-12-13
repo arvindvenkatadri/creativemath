@@ -80,7 +80,21 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -313,14 +327,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -672,6 +692,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -716,7 +750,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -726,7 +760,7 @@ window.Quarto = {
 
 </header><section id="how-does-an-mlp-learn" class="level3"><h3 class="anchored" data-anchor-id="how-does-an-mlp-learn">How does an MLP Learn?</h3>
 <p>We saw how each layer works:</p>
-<p><span id="eq-fwd-prop-1"><span class="math display">\[
+<p><span id="eq-fwd-prop-1"><span class="math display">
 \begin{bmatrix}
 a_{12}\\
 a_{22}\\
@@ -749,11 +783,11 @@ b_{22}\\
 b_{32}\\
 \end{bmatrix}
 \Bigg)
-\tag{1}\]</span></span></p>
+\tag{1}</span></span></p>
 <p>and:</p>
-<p><span id="eq-fwd-prop-2"><span class="math display">\[
+<p><span id="eq-fwd-prop-2"><span class="math display">
 A^l = \sigma\Bigg(W^lA^{l-1} + B^l\Bigg)
-\tag{2}\]</span></span></p>
+\tag{2}</span></span></p>
 <p>See how the connections between neurons are marked by <strong>weights</strong>: these multiply the signal from the previous neuron. The multiplied/weighted products are added up in the neuron, and the sum is given to the activation block therein.</p>
 <p>So learning?</p>
 <p>The only controllable variables in a neural network are these weights! So <strong><em>learning involves adapting these weights so that they can perform a useful function</em></strong>.</p>
@@ -768,7 +802,7 @@ A^l = \sigma\Bigg(W^lA^{l-1} + B^l\Bigg)
 <strong>Error Calculation</strong>: Output is compared with <strong>desired output</strong>, to calculate <em>error</em>
 </li>
 <li>
-<strong>Backpropagation</strong>: Each neuron (and its weights) need to be told what is their share of the error! Errors therefore need to be <em>sent backward from the output</em> to input, unravelling them from layer <span class="math inline">\(l\)</span> to layer <span class="math inline">\(l-1\)</span>. (like apportioning blame !!).</li>
+<strong>Backpropagation</strong>: Each neuron (and its weights) need to be told what is their share of the error! Errors therefore need to be <em>sent backward from the output</em> to input, unravelling them from layer <span class="math inline">l</span> to layer <span class="math inline">l-1</span>. (like apportioning blame !!).</li>
 <li>
 <strong>Error-to-Cost</strong>: How does error at <em>any</em> given neuron relate to the idea of an <strong>overall Cost</strong> function? Is the Cost function also <strong>apportioned</strong> in the same way?</li>
 <li>
@@ -778,21 +812,21 @@ A^l = \sigma\Bigg(W^lA^{l-1} + B^l\Bigg)
 </ul>
 <p>There.</p>
 <section id="what-is-the-output-error" class="level3"><h3 class="anchored" data-anchor-id="what-is-the-output-error">What is the Output Error?</h3>
-<p>If <span class="math inline">\(d(k)\)</span> are the desired outputs of the NN (over an entire training set), and <span class="math inline">\(y(k)\)</span> are the outputs of the <strong><em>output layer</em></strong>, then we calculate the error <strong>at the outputs</strong> of the NN as:</p>
-<p><span id="eq-error-function"><span class="math display">\[
+<p>If <span class="math inline">d(k)</span> are the desired outputs of the NN (over an entire training set), and <span class="math inline">y(k)</span> are the outputs of the <strong><em>output layer</em></strong>, then we calculate the error <strong>at the outputs</strong> of the NN as:</p>
+<p><span id="eq-error-function"><span class="math display">
 e(k) = a(k) - d(k)
-\tag{3}\]</span></span></p>
+\tag{3}</span></span></p>
 <p>This error is calculated at <em>each output</em> for each training epoch/sample/batch. (More about the batch-mode in a bit.)</p>
 </section><section id="what-is-the-cost-function" class="level3"><h3 class="anchored" data-anchor-id="what-is-the-cost-function">What is the Cost Function?</h3>
 <p>We define the <strong>cost</strong> or <strong>objective</strong> function as the <em>squared error averaged over all neurons</em>:</p>
-<p><span id="eq-cost-function"><span class="math display">\[
+<p><span id="eq-cost-function"><span class="math display">
 \begin{align}
 C(W, b) &amp;= \frac{1}{2n}\sum^{n ~ neurons}_{i=1}e^2(i)\\
 \\
 &amp;= \frac{1}{2n}\sum^{n~neurons}_{k=1}(a_i - d_i)^2
 \end{align}
-\tag{4}\]</span></span></p>
-<p>The <span class="math inline">\(a_i\)</span>s are the outputs of <span class="math inline">\(n\)</span> neurons and <span class="math inline">\(d_i\)</span> are the desired outputs for each of the training samples.</p>
+\tag{4}</span></span></p>
+<p>The <span class="math inline">a_i</span>s are the outputs of <span class="math inline">n</span> neurons and <span class="math inline">d_i</span> are the desired outputs for each of the training samples.</p>
 <p><span class="bg-light-red black">The Cost Function is of course dependent upon the <em>Weights</em> and the <em>biases</em></span>, and is to be minimized by adapting these. Using the sum of <em>squared errors</em>, along with the <em>linear</em> operations in the NN guarantees that the Cost Function (usually) has one global, minimum.</p>
 </section><section id="what-is-backpropagation-of-error" class="level3 page-columns page-full"><h3 class="anchored" data-anchor-id="what-is-backpropagation-of-error">What is Backpropagation of Error?</h3>
 <p>As we stated earlier, error is calculated at the output. In order to adapt <strong>all weights</strong>, we need to <em>send error proportionately back along the network</em>, towards the input. This proportional error will give us a basis to adapt the individual weights anywhere in the network.</p>
@@ -805,26 +839,26 @@ C(W, b) &amp;= \frac{1}{2n}\sum^{n ~ neurons}_{i=1}e^2(i)\\
 </div>
 <div class="columns">
 <div class="column" style="width:48%;">
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{align}
 e_{11} ~~\pmb\sim~~ ~ e_{12} * \frac{W_{11}}{Sum~of~Weights~to~{\color{magenta}{\pmb{h_1}}}}\\
 e_{21} ~~\pmb\sim~~ ~ e_{12} * \frac{W_{21}}{Sum~of~Weights~to~{\color{magenta}{\pmb{h_1}}}} \\
 e_{31}~~\pmb\sim~~ ~ e_{12} * \frac{W_{31}}{Sum~of~Weights~to~\color{magenta}{\pmb{h_1}}} \\
 \end{align}
-\]</span></p>
+</span></p>
 </div><div class="column" style="width:4%;">
 
 </div><div class="column" style="width:48%;">
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{align}
 e_{11} ~~\pmb\sim~~ ~ e_{12} * \frac{W_{11}}{\pmb{\color{magenta}{W_{11} + W_{21} + W_{31}}}} \\
 e_{21} ~~\pmb\sim~~ ~ e_{12} *\frac{W_{21}}{\pmb{\color{magenta}{W_{11} + W_{21} + W_{31}}}} \\
 e_{31} ~~\pmb\sim~~ ~ e_{12} *\frac{W_{31}}{\pmb{\color{magenta}{W_{11} + W_{21} + W_{31}}}}  \\
 \end{align}
-\]</span></p>
+</span></p>
 </div>
 </div>
-<p>These are the contributions of the error <span class="math inline">\(e_{12}\)</span> to each of the previous neurons.</p>
+<p>These are the contributions of the error <span class="math inline">e_{12}</span> to each of the previous neurons.</p>
 <p>Another way of looking at this:</p>
 <div class="cell" data-layout-align="center">
 <div>
@@ -834,40 +868,40 @@ e_{31} ~~\pmb\sim~~ ~ e_{12} *\frac{W_{31}}{\pmb{\color{magenta}{W_{11} + W_{21}
 </div>
 <div class="columns">
 <div class="column" style="width:48%;">
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{align}
 e_{11} =~ e_{12} * \frac{W_{11}}{Sum~of~weights~to~{\color{orange}{\pmb {h_1}}}}\\
 + ~ e_{22} * \frac{W_{21}}{Sum~of~Weights~to~\color{pink}{\pmb{h_2}}} \\
 + ~ e_{32} * \frac{W_{31}}{Sum~of~Weights~to~\color{teal}{\pmb{h_3}}}  \\
 \end{align}
-\]</span></p>
+</span></p>
 </div><div class="column" style="width:4%;">
 
 </div><div class="column" style="width:48%;">
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{align}
 e_{11} = ~ e_{12} * \frac{W_{11}}{\pmb{\color{orange}{W_{11} + W_{21} + W_{31}}}}\\
 + ~e_{22} * \frac{W_{12}}{\pmb{\color{pink}{W_{12} + W_{22} + W_{32}}}} \\
 + ~e_{32} * \frac{W_{13}}{\pmb{\color{teal}{W_{13} + W_{23} + W_{33}}}}  \\
 \end{align}
-\]</span></p>
-<p><span class="math display">\[
+</span></p>
+<p><span class="math display">
 \begin{align}
 e_{21} = similar~expression!!\\
 \
 e_{31} = similar~expression!!\\
 \end{align}
-\]</span></p>
+</span></p>
 </div>
 </div>
 <div class="page-columns page-full"><p></p><div class="no-row-height column-margin column-container"><span class="margin-aside">Equation corrected by Gayatri Jadhav, April 2025</span></div></div>
-<p>This is the <strong><em>total error</em></strong> at <span class="math inline">\(e_{11}\)</span> from all the three output errors. So:</p>
+<p>This is the <strong><em>total error</em></strong> at <span class="math inline">e_{11}</span> from all the three output errors. So:</p>
 <ul>
-<li>We have taken each output error, <span class="math inline">\(e_{*2}\)</span> and parcelled it back to the preceding neurons <strong><em>in proportion to the connecting Weight</em></strong>. This makes intuitive sense; we are making those neurons put their money where their mouth is. As <a href="https://philosophiatopics.wordpress.com/wp-content/uploads/2018/10/skin-in-the-game-nassim-nicholas-taleb.pdf">Nassim Nicholas Taleb</a> says, people (and neurons!) need to pay for their opinions, especially when things go wrong!</li>
-<li>The <em>accumulated error</em> at each neuron in layer <span class="math inline">\(l-1\)</span> is the weighted sum of back-propagated error contributions from all layer <span class="math inline">\(l\)</span> neurons to which we are connected.</li>
+<li>We have taken each output error, <span class="math inline">e_{*2}</span> and parcelled it back to the preceding neurons <strong><em>in proportion to the connecting Weight</em></strong>. This makes intuitive sense; we are making those neurons put their money where their mouth is. As <a href="https://philosophiatopics.wordpress.com/wp-content/uploads/2018/10/skin-in-the-game-nassim-nicholas-taleb.pdf">Nassim Nicholas Taleb</a> says, people (and neurons!) need to pay for their opinions, especially when things go wrong!</li>
+<li>The <em>accumulated error</em> at each neuron in layer <span class="math inline">l-1</span> is the weighted sum of back-propagated error contributions from all layer <span class="math inline">l</span> neurons to which we are connected.</li>
 <li>So we can compactly write the relationships above as:</li>
 </ul>
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{bmatrix}
 e_{11}\\
 e_{21}\\
@@ -885,9 +919,9 @@ e_{31}\\
 {e_{32}}\\
 \end{bmatrix}
 \Bigg)
-\]</span></p>
+</span></p>
 <p>The denominators make things look complicated! But if we are able to <span class="black bg-light-red">simply ignore them</span> for a moment, then we see a very interesting thing:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \begin{bmatrix}
 e_{11}\\
 e_{21}\\
@@ -903,12 +937,12 @@ W_{31} &amp; W_{32} &amp; W_{33} \\
 {e_{22}}\\
 {e_{32}}\\
 \end{bmatrix}
-\]</span></p>
+</span></p>
 <p><span class="black bg-light-red">This new <em>approximate</em> matrix is the <strong>tranpose</strong> of our original Weight matrix</span> from <a href="#eq-fwd-prop-1" class="quarto-xref">Equation&nbsp;1</a>! The rows there have become columns here!! That makes intuitive sense: in the forward information direction, we were accounting for information from the point of view of the <strong><em>destinations</em></strong>; in the reverse error backpropagation direction, we are accounting for information from the point of view of the <strong><em>sources</em></strong>.</p>
 <p>Writing this equation in a compact way:</p>
-<p><span id="eq-Back-Prop"><span class="math display">\[
+<p><span id="eq-Back-Prop"><span class="math display">
 \Large{e^{l-1} ~ \pmb{\sim} ~ {W^l}^{\pmb{\color{red}{T}}}* e^{l}}
-\tag{5}\]</span></span></p>
+\tag{5}</span></span></p>
 <p>This is our equation for backpropagation of error.</p>
 <p>Why is ignoring all those <em>individual</em> denominators justified? Let us park that question until we have understood the one last step in NN training, the <a href="../../../../../../content/courses/MathArtDesign/Modules/100-AI/50-GradientDescent/index.html">Gradient Descent.</a></p>
 </section></section><section id="here-comes-the-rain-maths-again" class="level2"><h2 class="anchored" data-anchor-id="here-comes-the-rain-maths-again">Here Comes the <del>Rain</del> Maths Again!</h2>

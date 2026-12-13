@@ -120,7 +120,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -357,14 +371,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -716,6 +736,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -764,7 +798,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -808,7 +842,7 @@ Figure&nbsp;1: Emerging Fractal
 </div>
 </div>
 <p>Well, this works, provided the transformations include significant amounts of scaling (i.e.&nbsp;<strong>reduction in size</strong>). You can imagine that if the basic shape does not shrink fast enough, the pattern converges very slowly and would remain <strong><em>chunky</em></strong> even after a large number of iterations.</p>
-<p>Secondly, the number of operations quickly becomes exponentially high, as each stage creates n-fold computation increase. Indeed, if we run <span class="math inline">\(d\)</span> iterations, then the computations scale as <span class="math inline">\(n^d\)</span>, which can very quickly become out of hand!!</p>
+<p>Secondly, the number of operations quickly becomes exponentially high, as each stage creates n-fold computation increase. Indeed, if we run <span class="math inline">d</span> iterations, then the computations scale as <span class="math inline">n^d</span>, which can very quickly become out of hand!!</p>
 <p>So what to do? Just like with the <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a> algorithm that simplified a great deal of AI algorithms, we have recourse to what is called the <a href="https://mathematica.stackexchange.com/questions/124919/construction-steps-of-barnsleys-fern"><strong>Barnsley Algorithm</strong></a>. NOTE: especially note the terrific pictures on this stackexchange page!</p>
 </section><section id="what-is-a-transformation" class="level2"><h2 class="anchored" data-anchor-id="what-is-a-transformation">What is a Transformation?</h2>
 <p>If 2D-space were a sheet of rubber…what could you do with it? Well, you could stretch in any direction, and rotate it too.</p>
@@ -823,7 +857,7 @@ Figure&nbsp;1: Emerging Fractal
 </section><section id="what-is-an-affine-transformation" class="level2"><h2 class="anchored" data-anchor-id="what-is-an-affine-transformation">What is an Affine Transformation?</h2>
 <p>Affine Transformations are defined as a transformations of a space that are:</p>
 <ul>
-<li>linear (no nonlinear functions of an x-coordinate, say <span class="math inline">\(e^x\)</span>)</li>
+<li>linear (no nonlinear functions of an x-coordinate, say <span class="math inline">e^x</span>)</li>
 <li>reversible.</li>
 </ul>
 <p>Affine transformations can be represented by matrices which multiply the coordinates of a shape in space. Multiple transformations can be understood a series of matrix multiplications, and can indeed be collapsed into a <strong>SINGLE</strong> matrix multiplication of the coordinates of the shape.</p>
@@ -901,17 +935,17 @@ Figure&nbsp;7: Translation Along Y
 </div>
 </section><section id="designing-with-affine-transformations" class="level2"><h2 class="anchored" data-anchor-id="designing-with-affine-transformations">Designing with Affine Transformations</h2>
 <p>So how do we use these Affine Transformations? Let us paraphrase what <a href="https://mitpress.mit.edu/9780262561273/the-computational-beauty-of-nature/">Gary William Flake</a> says in his book <em>The Computational Beauty of Nature</em>:</p>
-<p>If <span class="math inline">\(p\)</span> is a point in space, and its <em>affine transformation(s)</em> is <span class="math inline">\(L(p\)</span>), then:</p>
+<p>If <span class="math inline">p</span> is a point in space, and its <em>affine transformation(s)</em> is <span class="math inline">L(p</span>), then:</p>
 <ul>
-<li>If <span class="math inline">\(p\)</span> is on the final fractal, then so is <span class="math inline">\(L(p)\)</span>;</li>
-<li>If <span class="math inline">\(p\)</span> is <strong>not</strong> part of the final fractal, then <span class="math inline">\(L(p)\)</span> will be atleast closer to the final fractal than <span class="math inline">\(p\)</span> itself.</li>
+<li>If <span class="math inline">p</span> is on the final fractal, then so is <span class="math inline">L(p)</span>;</li>
+<li>If <span class="math inline">p</span> is <strong>not</strong> part of the final fractal, then <span class="math inline">L(p)</span> will be atleast closer to the final fractal than <span class="math inline">p</span> itself.</li>
 </ul>
 <p>These ideas give us our final algorithm for <em>designing a fractal with affine transformations</em>.</p>
 <ul>
-<li>Start with any point <span class="math inline">\(p\)</span>
+<li>Start with any point <span class="math inline">p</span>
 </li>
-<li>Pick a (set of) Affine transformations <span class="math inline">\(L_i(p)\)</span> that allow us to imagine the final shape</li>
-<li>Take the <em>affine transformation</em> <span class="math inline">\(L_i(p)\)</span> of point <span class="math inline">\(p\)</span>. Choose <span class="math inline">\(i\)</span> at random!</li>
+<li>Pick a (set of) Affine transformations <span class="math inline">L_i(p)</span> that allow us to imagine the final shape</li>
+<li>Take the <em>affine transformation</em> <span class="math inline">L_i(p)</span> of point <span class="math inline">p</span>. Choose <span class="math inline">i</span> at random!</li>
 <li>Use an IFR: pipe the result back into the input</li>
 <li>Make a large number of iterations</li>
 <li>Plot all intermediate points that come out of the IFR</li>
@@ -943,14 +977,14 @@ Figure&nbsp;7: Translation Along Y
 </div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>In the code below, the Affine transformations <span class="math inline">\(Af_i\)</span> are of the form</p>
-<p><span id="eq-barnsley-fern-affine-transformation"><span class="math display">\[
+<p>In the code below, the Affine transformations <span class="math inline">Af_i</span> are of the form</p>
+<p><span id="eq-barnsley-fern-affine-transformation"><span class="math display">
 AF_i = A_i * X + B_i, ~ i = 1...4
-\tag{1}\]</span></span></p>
-<p>with four options each for matrix <span class="math inline">\(A\)</span> and matrix <span class="math inline">\(B\)</span>, and <span class="math inline">\(X = (x,y)\)</span>, the current point coordinates (seed input, then output feedback for recursion). There are 50000 iterations performed and at each interation, a random A and a random B are picked to provide the Affine Transformation for that iteration.</p>
-<p>The starting “seed point” is simply <span class="math inline">\(X = (0,0)\)</span>.</p>
+\tag{1}</span></span></p>
+<p>with four options each for matrix <span class="math inline">A</span> and matrix <span class="math inline">B</span>, and <span class="math inline">X = (x,y)</span>, the current point coordinates (seed input, then output feedback for recursion). There are 50000 iterations performed and at each interation, a random A and a random B are picked to provide the Affine Transformation for that iteration.</p>
+<p>The starting “seed point” is simply <span class="math inline">X = (0,0)</span>.</p>
 <p>The probabilities with which each affine transformation is chosen are not all equal; these can be tweaked to see the effect on the fractal.</p>
-<p>The four options for the <span class="math inline">\(A_i\)</span> matrices are:</p>
+<p>The four options for the <span class="math inline">A_i</span> matrices are:</p>
 <details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-line-numbers=""><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">A</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">vector</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"list"</span>, length <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co"># Four Affine translation Matrices</span></span>
 <span><span class="va">A</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0.18</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
@@ -985,44 +1019,44 @@ AF_i = A_i * X + B_i, ~ i = 1...4
 </div>
 <div class="cell" data-layout-align="center">
 $$
-<span class="math display">\[\begin{bmatrix}
+<span class="math display">\begin{bmatrix}
 0.00 &amp; 0.00 \\
 0.00 &amp; 0.18 \\
-\end{bmatrix}\]</span>
+\end{bmatrix}</span>
 <p>$$ {#eq-A1}</p>
 $$
-<span class="math display">\[\begin{bmatrix}
+<span class="math display">\begin{bmatrix}
 0.85 &amp;  0.04 \\
 -0.04 &amp;  0.85 \\
-\end{bmatrix}\]</span>
+\end{bmatrix}</span>
 <p>$$</p>
 $$
-<span class="math display">\[\begin{bmatrix}
+<span class="math display">\begin{bmatrix}
 0.20 &amp; -0.26 \\
 0.23 &amp;  0.22 \\
-\end{bmatrix}\]</span>
+\end{bmatrix}</span>
 <p>$$</p>
 $$
-<span class="math display">\[\begin{bmatrix}
+<span class="math display">\begin{bmatrix}
 -0.15 &amp;  0.28 \\
 0.36 &amp;  0.24 \\
-\end{bmatrix}\]</span>
+\end{bmatrix}</span>
 <p>$$</p>
 </div>
 <div class="cell" data-layout-align="center">
-<p><span id="eq-svn"><span class="math display">\[
+<p><span id="eq-svn"><span class="math display">
 \mathbf{X} = \mathbf{U} \mathbf{\Lambda} \mathbf{V}
-\tag{2}\]</span></span></p>
+\tag{2}</span></span></p>
 </div>
 <div class="cell" data-layout-align="center">
 $$
-<span class="math display">\[\begin{bmatrix}
+<span class="math display">\begin{bmatrix}
 0.00 &amp; 0.00 \\
 0.00 &amp; 0.18 \\
-\end{bmatrix}\]</span>
+\end{bmatrix}</span>
 <p>$$ {#eq-A1}</p>
 </div>
-<p>And the four options for the <span class="math inline">\(B_i\)</span> matrices are:</p>
+<p>And the four options for the <span class="math inline">B_i</span> matrices are:</p>
 <div class="cell" data-layout-align="center">
 <details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Four Simple translation Matrices</span></span>
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">vector</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"list"</span>, length <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
@@ -1051,7 +1085,7 @@ $$
 ! could not find function "as_sym"</code></pre>
 </div>
 </div>
-<p>By randomly choosing any of the <span class="math inline">\(16\)</span> resulting transformations, with different but fixed probablilities, we compute and render the Barnsley fern:</p>
+<p>By randomly choosing any of the <span class="math inline">16</span> resulting transformations, with different but fixed probablilities, we compute and render the Barnsley fern:</p>
 <div class="cell" data-layout-align="center">
 <details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Iteratively build the fern</span></span>
 <span><span class="fu">theme_set</span><span class="op">(</span><span class="fu">theme_custom</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

@@ -80,7 +80,21 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -313,14 +327,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -672,6 +692,20 @@ window.Quarto = {
 </li>
       </ul>
 </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+</li>
       </ul>
 </li>
     </ul>
@@ -732,7 +766,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -751,7 +785,7 @@ window.Quarto = {
 </ul></section><section id="geometry" class="level3"><h3 class="anchored" data-anchor-id="geometry">Geometry</h3>
 <ul>
 <li>Right-angled triangles and the Pythagoras theorem</li>
-<li>When we draw a graph in Cartesian coordinates, we wish to represent quantities <span class="math inline">\((x,y)\)</span> on a set of axes, which are usually drawn perpendicular to each other, to ensure that the variations along each axis <strong><em>does not cast a shadow</em></strong> on the other axis, and are therefore <strong><em>independent</em></strong>.</li>
+<li>When we draw a graph in Cartesian coordinates, we wish to represent quantities <span class="math inline">(x,y)</span> on a set of axes, which are usually drawn perpendicular to each other, to ensure that the variations along each axis <strong><em>does not cast a shadow</em></strong> on the other axis, and are therefore <strong><em>independent</em></strong>.</li>
 </ul></section><section id="vectors" class="level3"><h3 class="anchored" data-anchor-id="vectors">Vectors</h3>
 <ul>
 <li>When vectors are right angles, their <strong>dot-product</strong> / <strong>inner product</strong> is zero.</li>
@@ -770,7 +804,7 @@ window.Quarto = {
 </section><section id="machine-learning-and-deep-learning" class="level3"><h3 class="anchored" data-anchor-id="machine-learning-and-deep-learning">Machine Learning and Deep Learning</h3>
 <ul>
 <li>In a <a href="../../../../../../content/courses/MathArtDesign/Modules/100-AI/20-Perceptron/index.html">Perceptron</a>, we have a <code>vector dot product</code> between the input and the weight vectors.</li>
-<li>In an ML-Classification problem, we consider a dataset of points containing say two classes. Each row in the data is a vector, with <span class="math inline">\(length = n(columns)\)</span>. We take a <code>vector</code> of <strong><em>weights</em></strong> of the same length, and take the vector dot-product of this fixed weight vector with each of the rwo-observations. The result of this operation is one dot-product number per observation in the data.<br>
+<li>In an ML-Classification problem, we consider a dataset of points containing say two classes. Each row in the data is a vector, with <span class="math inline">length = n(columns)</span>. We take a <code>vector</code> of <strong><em>weights</em></strong> of the same length, and take the vector dot-product of this fixed weight vector with each of the rwo-observations. The result of this operation is one dot-product number per observation in the data.<br>
 </li>
 <li>Now consider the values of these dot products. Is the dot product negative, or positive in value? Can we use that polarity to decide on which observation belongs to which class? This is at the heart of an ML algorithm called <em>Support Vector Machines</em>.</li>
 </ul></section><section id="technology" class="level3"><h3 class="anchored" data-anchor-id="technology">Technology</h3>

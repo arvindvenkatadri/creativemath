@@ -112,8 +112,22 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -360,14 +374,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -719,6 +739,20 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+  </li>
       </ul>
   </li>
     </ul>
@@ -779,7 +813,7 @@ Reading time
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-categories="TnVtYmVyJTIwU3lzdGVtJTJDTWF0aCUyME9wZXJhdGlvbnMlMkNJdGVyYXRlZCUyMEZ1bmN0aW9ucw==" data-listing-date-sort="1714588200000" data-listing-file-modified-sort="1796004620582" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="10" data-listing-word-count-sort="1813" data-listing-title-sort="<iconify-icon icon=&quot;tabler:math-xy&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Complex Numbers" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="0" data-categories="TnVtYmVyJTIwU3lzdGVtJTJDTWF0aCUyME9wZXJhdGlvbnMlMkNJdGVyYXRlZCUyMEZ1bmN0aW9ucw==" data-listing-date-sort="1714588200000" data-listing-file-modified-sort="1796771954412" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="10" data-listing-word-count-sort="1825" data-listing-title-sort="<iconify-icon icon=&quot;tabler:math-xy&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Complex Numbers" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/05-Maths/10-ComplexNumbers/index.html" class="title listing-title"><iconify-icon icon="tabler:math-xy" width="1.2em" height="1.2em"></iconify-icon> Complex Numbers</a>
@@ -790,7 +824,7 @@ Reading time
 
 </tr>
 
-<tr data-index="1" data-categories="dmVjdG9yJTJDVnJhbWUlMjBvZiUyMHJlZmVyZW5jZSUyQ0V1Y2xpZGVhbiUyMFNwYWNlJTJDU2hhZG93cyUyQ0Nvb3JkaW5hdGVz" data-listing-date-sort="1740940200000" data-listing-file-modified-sort="1796005585749" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="23" data-listing-word-count-sort="4583" data-listing-title-sort="<iconify-icon icon=&quot;ph:vector-three&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Vector Spaces Whirlwind Tour" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="1" data-categories="dmVjdG9yJTJDVnJhbWUlMjBvZiUyMHJlZmVyZW5jZSUyQ0V1Y2xpZGVhbiUyMFNwYWNlJTJDU2hhZG93cyUyQ0Nvb3JkaW5hdGVz" data-listing-date-sort="1740940200000" data-listing-file-modified-sort="1796005585749" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="23" data-listing-word-count-sort="4583" data-listing-title-sort="<iconify-icon icon=&quot;ph:vector-three&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Vector Spaces Whirlwind Tour" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/05-Maths/20-Vectors/index.html" class="title listing-title"><iconify-icon icon="ph:vector-three" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Vector Spaces Whirlwind Tour</a>
@@ -801,7 +835,7 @@ Reading time
 
 </tr>
 
-<tr data-index="2" data-categories="T3J0aG9nb25hbGl0eSUyQ1BlcnBlbmRpY3VsYXIlMkNWZWN0b3IlMkNEb3QlMjBQcm9kdWN0" data-listing-date-sort="1744396200000" data-listing-file-modified-sort="1796005862687" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="4" data-listing-word-count-sort="734" data-listing-title-sort="<iconify-icon icon=&quot;mdi:angle-right&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Things at Right Angles" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="2" data-categories="T3J0aG9nb25hbGl0eSUyQ1BlcnBlbmRpY3VsYXIlMkNWZWN0b3IlMkNEb3QlMjBQcm9kdWN0" data-listing-date-sort="1744396200000" data-listing-file-modified-sort="1796005862687" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="4" data-listing-word-count-sort="734" data-listing-title-sort="<iconify-icon icon=&quot;mdi:angle-right&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Things at Right Angles" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/05-Maths/30-Orthogonality/index.html" class="title listing-title"><iconify-icon icon="mdi:angle-right" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Things at Right Angles</a>
@@ -812,7 +846,7 @@ Reading time
 
 </tr>
 
-<tr data-index="3" data-categories="TWF0cmljZXMlMkNNYXRyaXglMjBPcGVyYXRpb25z" data-listing-date-sort="1744396200000" data-listing-file-modified-sort="1795822729012" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="5" data-listing-word-count-sort="950" data-listing-title-sort="<iconify-icon icon=&quot;mdi:matrix&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Matrix Algebra Whirlwind Tour" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="3" data-categories="TWF0cmljZXMlMkNNYXRyaXglMjBPcGVyYXRpb25z" data-listing-date-sort="1744396200000" data-listing-file-modified-sort="1795822729012" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="5" data-listing-word-count-sort="950" data-listing-title-sort="<iconify-icon icon=&quot;mdi:matrix&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Matrix Algebra Whirlwind Tour" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/05-Maths/50-Matrices/index.html" class="title listing-title"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Matrix Algebra Whirlwind Tour</a>
@@ -823,7 +857,7 @@ Reading time
 
 </tr>
 
-<tr data-index="4" data-listing-date-sort="1795717800000" data-listing-file-modified-sort="1796006111001" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="11" data-listing-word-count-sort="2073" data-listing-title-sort="<iconify-icon icon=&quot;mdi:matrix&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon><iconify-icon icon=&quot;mdi:matrix&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon>Matrix Multiplication" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="4" data-listing-date-sort="1795717800000" data-listing-file-modified-sort="1796995378943" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="11" data-listing-word-count-sort="2073" data-listing-title-sort="<iconify-icon icon=&quot;mdi:matrix&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon><iconify-icon icon=&quot;mdi:matrix&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon>Matrix Multiplication" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/05-Maths/55-MatMult/index.html" class="title listing-title"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon>Matrix Multiplication</a>
@@ -834,7 +868,7 @@ Reading time
 
 </tr>
 
-<tr data-index="5" data-categories="VmVjdG9ycyUyQ01hdHJpY2VzJTJDTWF0cml4JTIwTXVsdGlwbGljYXRpb24lMkNMaW5lYXIlMjBUcmFuc2Zvcm1hdGlvbnM=" data-listing-date-sort="1795804200000" data-listing-file-modified-sort="1796006785172" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="15" data-listing-word-count-sort="2903" data-listing-title-sort="<iconify-icon icon=&quot;mdi:matrix&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Linear Transformations" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="5" data-categories="VmVjdG9ycyUyQ01hdHJpY2VzJTJDTWF0cml4JTIwTXVsdGlwbGljYXRpb24lMkNMaW5lYXIlMjBUcmFuc2Zvcm1hdGlvbnM=" data-listing-date-sort="1795804200000" data-listing-file-modified-sort="1796995547200" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="15" data-listing-word-count-sort="2903" data-listing-title-sort="<iconify-icon icon=&quot;mdi:matrix&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Linear Transformations" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/05-Maths/65-LinTrans/index.html" class="title listing-title"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Linear Transformations</a>

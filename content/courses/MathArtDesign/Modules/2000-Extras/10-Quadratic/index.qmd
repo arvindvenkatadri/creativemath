@@ -1,0 +1,250 @@
+---
+title: "Quadratic Equations with Complex Roots"
+df-print: paged
+---
+
+## Introduction
+
+How did we *invent* complex numbers? Who were the people who did it and what problem did they confront, which made them create these? these are fascinating stories and here, we will try to tell them with graphs!
+
+{{< include /_setup_claude_made.qmd >}}
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+#| 
+library(tidyverse)
+library(ggformula)
+library(mosaic)
+
+```
+
+## Quadratic Roots and Equations Family
+
+```{r}
+#| echo: false
+#| 
+discrim <- function(a, b, c) b^2 - 4*a*c
+
+# Vectorised: complex sqrt handles both real and complex roots
+roots <- function(a, b, c, discrim) {
+  stopifnot(all(a != 0))
+  d  <- sqrt(as.complex(discrim))
+  r1 <- (-b + d) / (2*a)
+  r2 <- (-b - d) / (2*a)
+  tibble(Re1 = Re(r1), Im1 = Im(r1),
+         Re2 = Re(r2), Im2 = Im(r2))
+}
+
+root_graph <- function(a, b, c) {
+  int_breaks <- \(lims) seq(floor(lims[1]), ceiling(lims[2]), by = 1)
+
+  tibble(a, b, c) |>
+    mutate(discrim = discrim(a, b, c),
+           roots   = pmap(list(a, b, c, discrim), roots)) |>
+    unnest(roots) |>
+    mutate(sign = if_else(discrim < 0, "Complex", "Real")) |>
+    gf_point(Im1 ~ Re1, color = ~ sign) |>
+    gf_point(Im2 ~ Re2, color = ~ sign) |>
+    gf_labs(title = "Roots of Quadratic Equations",
+            x = "Real Part", y = "Imaginary Part") |>
+    gf_refine(scale_x_continuous(breaks = int_breaks),
+              scale_y_continuous(breaks = int_breaks),
+              coord_equal())
+}
+
+
+```
+
+Let us set up a data frame containing several values for a, b, and c.
+
+```{r}
+#| code-fold: true
+#| warning: false
+
+quad_data <- expand_grid(
+  a = c(-5, -3, -1, 1, 3, 5),
+  c = c(-5, -3, -1, 1, 3, 5),
+  b = c(-5, -3, -1, 1, 3, 5),
+  x = list(seq(from = -5, to = 5, by = 0.1)))
+
+quad_data |> with(root_graph(a, b, c))
+
+my_charts <- quad_data %>%  
+  
+  dplyr::mutate(discrim = discrim(a,b,c)) %>%
+  
+  dplyr::mutate(geoms = purrr::pmap(
+    .l = list(a,b,c, x),
+    .f = \(a,b,c, x) tibble(x = x, 
+                            curve_eq = parabola(a,x), 
+                            line_eq = line(b,c,x),
+                            quad_eq = quad_eq(a,b,c,x)))) %>%
+  
+  # dplyr::mutate(graphs = pmap(
+  #   .l = list(geoms),
+  #   .f = \(geoms) (ggplot() +
+  #       geom_line(aes(x = x, y = curve_eq), data = geoms) +
+  #       geom_line(aes(x = x, y = line_eq), data = geoms, color = "red") + theme_minimal()))) %>% 
+          
+  dplyr::mutate(roots = purrr::pmap(
+    .l = list(a,b,c, discrim),
+    .f = \(a,b,c, discrim) roots(a,b,c, discrim)))
+    
+# for(i in 1:nrow(my_charts)) {
+#   print(my_charts$graphs[[i]])
+# }
+
+my_charts_selected <- my_charts %>% 
+  unnest(roots) %>% 
+  select(a,b,c, discrim, Re1, Im1, Re2, Im2) %>%
+  mutate(sign = dplyr::if_else(discrim < 0, "Complex", "Real")) 
+my_charts_selected
+my_charts_selected %>% 
+  gf_point(Im1 ~ Re1, color = ~ sign) %>% 
+  gf_point(Im2 ~ Re2, color = ~ sign) %>% 
+  gf_labs(title = "Roots of Quadratic Equations",
+          subtitle = "a, b, c all varying",
+          x = "Real Part",
+          y = "Imaginary Part")
+
+
+  # gf_text(label = ~discrim, nudge_y = 0.25) 
+  
+
+```
+
+## Slope b Constant, c intercept varying
+
+```{r}
+#| code-fold: true
+#| warning: false
+#| layout-ncol: 2
+
+# Slope b = 1
+expand_grid(
+  a = c(1, 1,1,1,1,1),
+  c = c(-5, -3, -1, 1, 3, 5),
+  b = c(1, 1,1,1,1,1),
+  x = list(seq(from = -5, to = 5, by = 0.1))) %>% 
+  
+  dplyr::mutate(discrim = discrim(a,b,c)) %>%
+  
+  dplyr::mutate(geoms = purrr::pmap(
+    .l = list(a,b,c, x),
+    .f = \(a,b,c, x) tibble(x = x, 
+                            curve_eq = parabola(a,x), 
+                            line_eq = line(b,c,x),
+                            quad_eq = quad_eq(a,b,c,x)))) %>%
+  dplyr::mutate(roots = purrr::pmap(
+    .l = list(a,b,c, discrim),
+    .f = \(a,b,c, discrim) roots(a,b,c, discrim))) %>% 
+  unnest(roots) %>% 
+  select(a,b,c, discrim, Re1, Im1, Re2, Im2) %>%
+  mutate(sign = dplyr::if_else(discrim < 0, "Complex", "Real")) %>% 
+  gf_point(Im1 ~ Re1, color = ~ sign) %>% 
+  gf_point(Im2 ~ Re2, color = ~ sign) %>% 
+  gf_labs(title = "Roots of Quadratic Equations",
+          subtitle = "Slope b = 1, Intercept c varying",
+          x = "Real Part",
+          y = "Imaginary Part") |> 
+  gf_refine(coord_equal())
+  # gf_text(label = ~discrim, nudge_y = 0.25) 
+
+# Slope b = 3
+expand_grid(
+  a = c(1, 1,1,1,1,1),
+  c = c(-5, -3, -1, 1, 3, 5),
+  b = 3,
+  x = list(seq(from = -5, to = 5, by = 0.1))) %>% 
+  
+  dplyr::mutate(discrim = discrim(a,b,c)) %>%
+  
+  dplyr::mutate(geoms = purrr::pmap(
+    .l = list(a,b,c, x),
+    .f = \(a,b,c, x) tibble(x = x, 
+                            curve_eq = parabola(a,x), 
+                            line_eq = line(b,c,x),
+                            quad_eq = quad_eq(a,b,c,x)))) %>%
+  dplyr::mutate(roots = purrr::pmap(
+    .l = list(a,b,c, discrim),
+    .f = \(a,b,c, discrim) roots(a,b,c, discrim))) %>% 
+  unnest(roots) %>% 
+  select(a,b,c, discrim, Re1, Im1, Re2, Im2) %>%
+  mutate(sign = dplyr::if_else(discrim < 0, "Complex", "Real")) %>% 
+  gf_point(Im1 ~ Re1, color = ~ sign) %>% 
+  gf_point(Im2 ~ Re2, color = ~ sign) %>% 
+  gf_labs(title = "Roots of Quadratic Equations",
+          subtitle = "Slope b = 3, Intercept c varying",
+          x = "Real Part",
+          y = "Imaginary Part") |> 
+  gf_refine(coord_equal())
+
+  # gf_text(label = ~discrim, nudge_y = 0.25) 
+
+```
+
+## Slope b varying, intercept constant
+
+```{r}
+#| code-fold: true
+#| warning: false
+
+quad_data <- expand_grid(
+  a = c(1, 1,1,1,1,1),
+  b = seq(-3, 3, by = 0.25),
+  c = c(1, 1,1,1,1,1),
+  x = list(seq(from = -5, to = 5, by = 0.1)))
+
+quad_data %>% 
+  
+  dplyr::mutate(discrim = discrim(a,b,c)) %>%
+  
+  dplyr::mutate(geoms = purrr::pmap(
+    .l = list(a,b,c, x),
+    .f = \(a,b,c, x) tibble(x = x, 
+                            curve_eq = parabola(a,x), 
+                            line_eq = line(b,c,x),
+                            quad_eq = quad_eq(a,b,c,x)))) %>%
+  dplyr::mutate(roots = purrr::pmap(
+    .l = list(a,b,c, discrim),
+    .f = \(a,b,c, discrim) roots(a,b,c, discrim))) %>% 
+  unnest(roots) %>% 
+  select(a,b,c, discrim, Re1, Im1, Re2, Im2) %>%
+  mutate(sign = dplyr::if_else(discrim < 0, "Complex", "Real")) %>% 
+  gf_point(Im1 ~ Re1, color = ~ sign) %>% 
+  gf_point(Im2 ~ Re2, color = ~ sign) %>% 
+  gf_labs(title = "Roots of Quadratic Equations",
+          x = "Real Part",
+          y = "Imaginary Part")
+
+  # gf_text(label = ~discrim, nudge_y = 0.25) 
+  
+
+```
+
+## Observations
+
+The roots of the quadratic equation seem to have a similar kind of loci
+as we saw ( long ago!) with Root Locus plots for control systems. The
+roots are real initially and converge towards zero (b = 0, c = 0;
+discriminant = 0) and then diverge into the complex plane as the
+discriminant becomes negative.
+
+How do I plot this on a 3D plot showing the parabola (y = ax\^2) and the
+line (y = -bx - c) intersecting in the complex plane? and how do I
+animate the transition from real to complex roots?
+
+
+
+
+
+
+
+## References
+
+1. Artur Ekert (June 2008). *Complex and unpredictable Cardano*. <https://arxiv.org/html/0806.0485v1>
+1. G. Cardano (1545). *Ars Magna or The Rules of Algebra*. <https://archive.org/details/arsmagnarulesof00card>
+1. <https://eqworld.ipmnet.ru/en/solutions/ae/ae0103.pdf> 
+1. 

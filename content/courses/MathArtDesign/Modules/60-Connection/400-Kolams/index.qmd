@@ -220,7 +220,7 @@ S. Jablan's treatment based on *Knot Theory*
 
 ## Kolams with Code
 
-Work in (slow....) Progress!!!
+[Work in (slow....) Progress!!!]{style="background-color:yellow"}
 
 ::: {.panel-tabset .nav-pills style="background: whitesmoke;"}
 
@@ -389,6 +389,7 @@ Kolams and Sona are powerful metaphors for [graphs and networks](../../../../Ana
 
 ## Additional Reading
 
+1. Golan Levin. *PEmbroider: an open source Processing library designed to make pattern files for computerized embroidery machines.* <https://github.com/CreativeInquiry/PEmbroider>. Also see *I/O of embroidery files* <https://github.com/EmbroidePy/EmbroideryIO>
 1. Symmetry Journal. <https://www.mdpi.com/journal/symmetry> [ Open Access]
 1. Some kolam like patterns for inspiration. <https://www.pinterest.com/gbenainous/p5js-teaching-ideas/>
 1.  Dr. Gift Siromoney's webpage. <https://www.cmi.ac.in/gift/Kolam.htm>

@@ -7,10 +7,10 @@ knitr:
     warning: false
     message: false
     fig-align: center
-    fig-width: 5
-    fig-asp: 0.618
-    dpi: 96
-    out-width: "75%"
+    # fig-width: 5
+    # fig-asp: 0.618
+    # dpi: 96
+    # out-width: "75%"
     # ragg is fine for points/lines; fonts are registered with systemfonts below
     # so ggrepel can see the same families. Do not pair ragg with showtext-only fonts.
     dev: "ragg_png"

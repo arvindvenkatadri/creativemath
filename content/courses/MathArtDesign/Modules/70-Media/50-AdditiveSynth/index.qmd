@@ -319,19 +319,3 @@ show(music)
 1. Pure Data
 1. Envion <https://www.peamarte.it/env/envion_v3.6.html>
 
-::: {#refs style="font-size: 60%;"}
-###### {{< iconify lucide package-check >}} R Package Citations
-
-```{r}
-#| echo: false
-#scan_packages()
-cite_packages(
-  output = "table",
-  out.dir = ".",
-  out.format = "html",
-  pkgs = c("gm")
-) %>%
-  knitr::kable(format = "simple")
-
-```
-:::

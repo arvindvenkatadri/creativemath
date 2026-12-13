@@ -171,21 +171,3 @@ legend("topright", legend=c('Input', 'Output'),
 To be Written Up.
 
 
-::: {#refs style="font-size: 60%;"}
-###### {{< iconify lucide package-check >}} R Package Citations
-
-```{r}
-#| echo: false
-#scan_packages()
-cite_packages(
-  output = "table",
-  out.dir = ".",
-  out.format = "html",
-  pkgs = c("keras", "tensorflow", "safetensors")
-) %>%
-  knitr::kable(format = "simple")
-
-```
-:::
-
-

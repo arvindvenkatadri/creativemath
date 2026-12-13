@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  execute-dir: project
   resources:
     - fonts/*
 
@@ -125,6 +126,11 @@ website:
             href: content/courses/MathArtDesign/Modules/1000-Projects/index.qmd
             contents:
               - content/courses/MathArtDesign/Modules/1000-Projects/index.qmd
+              
+          - section: "Perambulations"
+            href: content/courses/MathArtDesign/Modules/2000-Extras/index.qmd
+            contents:
+              - content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd
             
   page-footer:
     center: "Website made with ❤️ and [Quarto](https://quarto.org/), by Arvind V."
@@ -137,7 +143,20 @@ format:
     theme:
       - lux
       - css/custom.scss
-
+      
+    html-math-method:
+      method: katex
+      macros:
+        "\\R": "\\mathbb{R}"
+        "\\N": "\\mathbb{N}"
+        "\\Z": "\\mathbb{Z}"
+        "\\vect": "\\mathbf"
+        "\\mat": "\\mathbf"
+        "\\E": "\\mathbb{E}"
+        "\\Var": "\\operatorname{Var}"
+        "\\Cov": "\\operatorname{Cov}"
+        "\\argmin": "\\operatorname*{argmin}"
+        "\\argmax": "\\operatorname*{argmax}"
     smooth-scroll: true
     fontsize: large
 

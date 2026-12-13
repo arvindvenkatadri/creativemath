@@ -10,6 +10,7 @@ categories:
 - Non-Euclidean
 ---
 
+
 ```{r}
 library(tidyverse)
 library(plotly)
@@ -17,6 +18,519 @@ library(plotly)
 ```
 
 
+## Inspiration
+
+```{r}
+#| label: fig-hyperbolic-hexagons-1
+#| fig-cap: "Hyperbolic Geometry has 6 Right Angles in a Hexagon"
+#| layout-ncol: 2
+#| code-fold: true
+#| 
+# =============================================================================
+# Hyperbolic {6, 4} tiling drawn LINES FIRST: the hexagons emerge by themselves.
+# I made clod Claude really sweat over this, until it was just right!
+
+# MAP OF THIS SCRIPT
+#   1. Settings
+#   2. The big idea: every line is (a spot on the rim, an angular half-width)
+#   3. Tool functions
+#   4. The six starting lines (they carry the sides of the centre hexagon)
+#   5. Growing the set of lines by reflection
+#   6. Turning each line into an arc we can draw
+#   7. Draw: lines only, then lines + colour
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. SETTINGS
+# -----------------------------------------------------------------------------
+p <- 6                # sides of the centre tile
+q <- 4                # tiles meeting at a corner (must be EVEN for this method, see note below)
+n_generations   <- 6  # how many rounds of reflecting lines (5 = quick, 7 = fine rim)
+fill_generations <- 3 # use only the first few rounds of lines to colour the cells (keep <= 4)
+set.seed(11)
+
+# -----------------------------------------------------------------------------
+# 2. THE BIG IDEA
+# -----------------------------------------------------------------------------
+# In the Poincare disk, a straight line is an arc of a circle that meets the rim
+# at a right angle. Such a circle is completely described by TWO numbers:
+#
+#   theta : the direction (angle) of a spot on the rim of the main circle
+#   w     : an angular half-width: the line leaves the rim at angles theta - w
+#           and theta + w
+#
+# From these two numbers we get the circle itself:
+#   centre = (1 / cos(w)) * (cos(theta), sin(theta))    <- OUTSIDE the main circle,
+#                                                          straight out in direction theta
+#   radius = tan(w)
+#
+# A big w gives a big, gently curved arc; a tiny w gives a tiny arc hugging the rim.
+# So the picture is a stack of arcs that shrink towards the edge, and the hexagons are
+# simply the empty regions the arcs leave between them.
+#
+# NOTE: for a {6, 4} tiling (and any tiling with q even) the sides of the tiles line up
+# into complete straight lines, so drawing lines is the same as drawing tile sides.
+# For odd q (such as {7, 3}) sides do not line up, so this method does not apply.
+
+# -----------------------------------------------------------------------------
+# 3. DATA STRUCTURE AND TOOL FUNCTIONS
+# -----------------------------------------------------------------------------
+# LINES is a tidy table with one row per line:
+#   theta       direction of the spot on the rim (0 to 2*pi)
+#   w           angular half-width (0 to pi/2)
+#   generation  0 for the six starting lines, then 1, 2, ...
+#   key         a short text label used to spot duplicates
+
+circle_points <- function(cx, cy, radius, from = 0, to = 2 * pi, n = 200) {
+  angle <- seq(from, to, length.out = n)
+  tibble(x = cx + radius * cos(angle), y = cy + radius * sin(angle))
+}
+
+# The centre tile: p corners at equal angles, first corner pointing up.
+make_centre_corners <- function(p, q) {
+  hyperbolic_dist <- acosh(1 / (tan(pi / p) * tan(pi / q)))
+  disk_radius     <- tanh(hyperbolic_dist / 2)
+  angle <- pi / 2 + 2 * pi * (0:(p - 1)) / p
+  cbind(x = disk_radius * cos(angle), y = disk_radius * sin(angle))
+}
+
+# The line through two points P and Q inside the disk, as (theta, w).
+# Its circle has centre c with  P . c = (|P|^2 + 1) / 2  (same for Q): two equations.
+line_through <- function(P, Q) {
+  c_centre <- solve(rbind(P, Q), c((sum(P^2) + 1) / 2, (sum(Q^2) + 1) / 2))
+  tibble(theta = atan2(c_centre[2], c_centre[1]) %% (2 * pi),
+         w     = acos(1 / sqrt(sum(c_centre^2))))
+}
+
+# Reflect many lines in ONE mirror line.
+# A line is fixed by where it meets the rim, so we only need to reflect those two
+# rim points (inversion in the mirror's circle), then read off the new theta and w.
+reflect_lines <- function(lines, mirror) {
+  cx <- cos(mirror$theta) / cos(mirror$w)         # the mirror's circle
+  cy <- sin(mirror$theta) / cos(mirror$w)
+  r  <- tan(mirror$w)
+
+  invert_angle <- function(angle) {               # rim point -> reflected rim point -> its angle
+    ox <- cos(angle) - cx
+    oy <- sin(angle) - cy
+    d2 <- ox^2 + oy^2
+    atan2(cy + r^2 * oy / d2, cx + r^2 * ox / d2)
+  }
+
+  a <- invert_angle(lines$theta - lines$w)        # the two new rim points
+  b <- invert_angle(lines$theta + lines$w)
+  gap <- ((b - a + pi) %% (2 * pi)) - pi          # signed angle between them, the short way
+
+  tibble(theta = (a + gap / 2) %% (2 * pi),       # new direction: halfway between them
+         w     = abs(gap) / 2)                    # new half-width
+}
+
+line_key <- \(d) str_c(round(d$theta, 4), "_", round(d$w, 4))
+
+# -----------------------------------------------------------------------------
+# 4. THE SIX STARTING LINES
+# -----------------------------------------------------------------------------
+corners <- make_centre_corners(p, q)
+
+start_lines <- map_dfr(seq_len(p), \(k) line_through(corners[k, ], corners[k %% p + 1, ])) |>
+  mutate(generation = 0, key = line_key(pick(everything())))
+# start_lines
+
+# -----------------------------------------------------------------------------
+# 5. GROW THE SET OF LINES
+# -----------------------------------------------------------------------------
+# Rule: reflect every line found in the last round in each of the six starting lines.
+# Keep only lines we have not seen before.
+lines  <- start_lines
+newest <- start_lines
+
+for (g in seq_len(n_generations)) {
+  candidates <- map_dfr(seq_len(p), \(j) reflect_lines(newest, start_lines[j, ])) |>
+    mutate(generation = g, key = line_key(pick(everything()))) |>
+    distinct(key, .keep_all = TRUE) |>
+    filter(!key %in% lines$key)
+
+  lines  <- bind_rows(lines, candidates)
+  newest <- candidates
+}
+
+# lines |> count(generation)        # how many new lines appear in each round?
+
+# -----------------------------------------------------------------------------
+# 6. TURN EACH LINE INTO POINTS ON AN ARC
+# -----------------------------------------------------------------------------
+# The part of the circle that lies inside the disk runs around the side of the circle
+# facing the origin: angles from  theta + pi - (pi/2 - w)  to  theta + pi + (pi/2 - w).
+arc_points <- function(theta, w, n) {
+  half_turn <- pi / 2 - w
+  phi <- seq(theta + pi - half_turn, theta + pi + half_turn, length.out = n)
+  tibble(x = cos(theta) / cos(w) + tan(w) * cos(phi),
+         y = sin(theta) / cos(w) + tan(w) * sin(phi))
+}
+
+arcs <- lines |>
+  mutate(id = row_number()) |>
+  pmap_dfr(\(theta, w, id, ...) arc_points(theta, w, n = max(8, round(150 * w))) |>
+             mutate(id = id)) |>
+  group_by(id) |>
+  mutate(width = 3 * (1 - mean(x^2 + y^2))) |>      # thick near the middle, hair-thin at the rim
+  ungroup()
+
+rim <- circle_points(0, 0, 1, n = 500)
+
+# -----------------------------------------------------------------------------
+# 7. DRAW
+# -----------------------------------------------------------------------------
+# 7a. Lines only: the hexagons emerge on their own.
+ggplot() +
+  geom_path(data = arcs, aes(x, y, group = id, linewidth = width),
+            colour = "black", lineend = "round") +
+  geom_path(data = rim, aes(x, y), linewidth = 0.3) +
+  scale_linewidth_identity() +
+  coord_equal() +
+  theme_void()
+
+# 7b. Add colour. A cell is the set of points that lie on the same side of every line,
+# so we test each pixel against every line (inside its circle, or outside?) and give
+# pixels with the same pattern the same colour. We use only the first few generations
+# of lines: later lines cut the cells into tiny pieces near the rim.
+fill_lines <- filter(lines, generation <= fill_generations)
+
+pixels <- expand_grid(x = seq(-1, 1, length.out = 400),
+                      y = seq(-1, 1, length.out = 400)) |>
+  filter(x^2 + y^2 < 1)
+
+inside <- sapply(seq_len(nrow(fill_lines)), function(j) {
+  cx <- cos(fill_lines$theta[j]) / cos(fill_lines$w[j])
+  cy <- sin(fill_lines$theta[j]) / cos(fill_lines$w[j])
+  (pixels$x - cx)^2 + (pixels$y - cy)^2 < tan(fill_lines$w[j])^2
+})                                                       # one TRUE/FALSE column per line
+
+pattern <- as.vector(inside %*% runif(ncol(inside)))      # one number per pattern of TRUE/FALSE
+cell    <- match(round(pattern, 8), unique(round(pattern, 8)))
+
+cell_colours <- hcl(h = runif(max(cell), 0, 360), c = 45, l = 68)
+centre_cell  <- cell[which.min(pixels$x^2 + pixels$y^2)]
+cell_colours[centre_cell] <- "grey50"
+
+pixels <- mutate(pixels, fill = cell_colours[cell])
+
+ggplot() +
+  geom_raster(data = pixels, aes(x, y, fill = fill)) +
+  geom_path(data = arcs, aes(x, y, group = id, linewidth = width),
+            colour = "black", lineend = "round") +
+  geom_path(data = rim, aes(x, y), linewidth = 0.3) +
+  scale_fill_identity() +
+  scale_linewidth_identity() +
+  coord_equal() +
+  theme_void()
+
+```
+
+
+
+
+```{r}
+#| label: fig-hyperbolic-hexagons
+#| fig-cap: Hyperbolic Hexagons
+#| layout-ncol: 2
+#| code-fold: true
+#| 
+# =============================================================================
+# Tiling the hyperbolic plane with hexagons (four meeting at every corner)
+# drawn inside the Poincare disk.
+#
+# MAP OF THIS SCRIPT
+#   1. Settings            numbers you can change
+#   2. The big idea        what the code is doing, in plain words
+#   3. Data structures     what a "corner", a "tile" and the tile list look like
+#   4. Tool functions      small helpers, each does one job
+#   5. Build the tiling    start with one tile, grow it ring by ring
+#   6. Tidy the results    turn the tiles into one data frame for ggplot
+#   7. Draw it             first in stages (to see the idea), then the full picture
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. SETTINGS
+# -----------------------------------------------------------------------------
+p       <- 6      # number of sides of each tile
+q       <- 4      # number of tiles that meet at each corner
+n_rings <- 6      # how many rings of tiles to add around the centre (5 = quick, 7 = fine rim)
+set.seed(7)       # makes the random colours repeatable; change it for a new palette
+
+# -----------------------------------------------------------------------------
+# 2. THE BIG IDEA
+# -----------------------------------------------------------------------------
+# * The whole infinite hyperbolic plane is squeezed inside a circle (the Poincare disk).
+# * A "straight line" in this world is an arc of a circle that meets the edge of the
+#   disk at a right angle. A "tile" is a polygon whose sides are such arcs.
+# * Every tile has exactly the same size and shape. Tiles near the edge only LOOK
+#   smaller, because the disk squeezes space towards its rim.
+#
+# Recipe:
+#   (a) Draw one hexagon in the centre.
+#   (b) "Flip" it across each of its sides, like a mirror image. Each flip gives a
+#       new tile that touches the old one. This is ring 1.
+#   (c) Flip every tile of ring 1 across each of its sides to get ring 2, and so on.
+#   (d) Colour the tiles and draw the sides.
+#
+# The flip across a hyperbolic line is called an INVERSION. It sends every point
+# to the "mirror point" on the other side of the circle that carries that line.
+
+# -----------------------------------------------------------------------------
+# 3. DATA STRUCTURES
+# -----------------------------------------------------------------------------
+# CORNERS  A matrix with one row per corner of a tile, in order around the tile,
+#          and two columns, x and y.   e.g.   x      y
+#                                      [1,]  0.00   0.52
+#                                      [2,] -0.45   0.26   ...
+#
+# TILE     A named list with three parts:
+#            $corners   the matrix above
+#            $ring      0 for the centre tile, 1 for the first ring, ...
+#            $colour    three numbers (red, green, blue), each between 0 and 1
+#
+# TILES    A plain list of tiles. We keep adding to it as we grow the tiling.
+#
+# EDGES    At the very end, a tidy data frame (one row per point along a side)
+#          that ggplot can draw. Columns are described in section 6.
+
+# -----------------------------------------------------------------------------
+# 4. TOOL FUNCTIONS
+# -----------------------------------------------------------------------------
+
+# Make a unit vector (length 1) pointing the same way as v
+unit <- function(v) v / sqrt(sum(v^2))
+
+# Points on (part of) a circle. Used both for the rim of the disk and for the sides.
+circle_points <- function(cx, cy, radius, from = 0, to = 2 * pi, n = 200) {
+  angle <- seq(from, to, length.out = n)
+  tibble(x = cx + radius * cos(angle),
+         y = cy + radius * sin(angle))
+}
+
+# --- Step A: the centre tile -----------------------------------------------------
+# The distance from centre to corner of a regular {p, q} tile is fixed by p and q:
+#     cosh(distance) = 1 / (tan(pi/p) * tan(pi/q))
+# The Poincare disk shows a hyperbolic distance d as a radius of tanh(d / 2).
+make_centre_corners <- function(p, q) {
+  hyperbolic_dist <- acosh(1 / (tan(pi / p) * tan(pi / q)))
+  disk_radius     <- tanh(hyperbolic_dist / 2)
+  angle <- pi / 2 + 2 * pi * (0:(p - 1)) / p          # first corner points straight up
+  cbind(x = disk_radius * cos(angle),
+        y = disk_radius * sin(angle))
+}
+
+# --- Step B: the circle that carries a hyperbolic line ---------------------------
+# Given two points P and Q inside the disk, find the circle that
+#   (1) passes through P and Q, and
+#   (2) meets the edge of the disk at a right angle.
+# Condition (2) means:  (distance from origin to centre)^2 = radius^2 + 1.
+# Putting that into "P is on the circle" gives a simple equation for the centre c:
+#     P . c = (|P|^2 + 1) / 2          (and the same for Q)
+# Two equations, two unknowns, so we can solve for c.
+# If P, Q and the origin lie on one straight line, the "circle" is just that line.
+edge_circle <- function(P, Q) {
+  corners_as_rows <- rbind(P, Q)
+  if (abs(det(corners_as_rows)) < 1e-9) return(NULL)    # a diameter: no circle needed
+  rhs    <- c((sum(P^2) + 1) / 2, (sum(Q^2) + 1) / 2)
+  centre <- unname(solve(corners_as_rows, rhs))
+  list(centre = centre, radius = sqrt(sum(centre^2) - 1))
+}
+
+# --- Step C: points along one side of a tile --------------------------------------
+# The side from P to Q is the short arc of the circle from edge_circle().
+edge_path <- function(P, Q, n = 40) {
+  ring <- edge_circle(P, Q)
+  if (is.null(ring)) {        # diameter: a straight segment
+    return(tibble(x = seq(P[1], Q[1], length.out = n),
+                  y = seq(P[2], Q[2], length.out = n)))
+  }
+  angle_P <- atan2(P[2] - ring$centre[2], P[1] - ring$centre[1])
+  angle_Q <- atan2(Q[2] - ring$centre[2], Q[1] - ring$centre[1])
+  turn    <- ((angle_Q - angle_P + pi) %% (2 * pi)) - pi   # shortest way round
+  circle_points(ring$centre[1], ring$centre[2], ring$radius,
+                from = angle_P, to = angle_P + turn, n = n)
+}
+
+# --- Step D: flipping a tile across one of its sides -------------------------------
+# Inversion in a circle with centre c and radius r moves a point z to
+#     c + r^2 * (z - c) / |z - c|^2
+# (the point on the same ray from c, but with its distance from c inverted).
+invert_point <- function(z, ring) {
+  offset <- z - ring$centre
+  ring$centre + ring$radius^2 * offset / sum(offset^2)
+}
+
+# Flip all corners of a tile across the side running from P to Q.
+flip_corners <- function(corners, P, Q) {
+  ring <- edge_circle(P, Q)
+  if (is.null(ring)) {                                   # mirror line passes through the origin
+    direction <- unit(Q - P)
+    flipped <- apply(corners, 1, function(z) 2 * sum(z * direction) * direction - z)
+  } else {
+    flipped <- apply(corners, 1, invert_point, ring = ring)
+  }
+  t(flipped)                                             # apply() returns corners as columns
+}
+
+# --- Step E: spotting duplicates ----------------------------------------------------
+# The same tile can be reached by flipping two different neighbours. To avoid adding it
+# twice we give each tile a text "fingerprint": its rounded corners, sorted, glued together.
+fingerprint <- function(corners) {
+  corner_text <- apply(round(corners, 5), 1, paste, collapse = ",")
+  paste(sort(corner_text), collapse = "|")
+}
+
+# --- Step F: colours ------------------------------------------------------------------
+# Ring 1 tiles get random colours. Later tiles get their parent's colour plus a small
+# random nudge, so neighbouring tiles look related and the colours drift across the disk.
+new_colour <- function(parent_colour, ring) {
+  if (ring == 1) return(runif(3, 0.35, 0.85))
+  pmin(0.95, pmax(0.10, parent_colour + rnorm(3, mean = 0, sd = 0.09)))
+}
+
+# -----------------------------------------------------------------------------
+# 5. BUILD THE TILING
+# -----------------------------------------------------------------------------
+# grow_tiling() follows the recipe from section 2.
+#   tiles   : every tile found so far
+#   newest  : the tiles of the most recent ring (only these are flipped next)
+#   seen    : fingerprints of every tile found so far (to reject duplicates)
+grow_tiling <- function(centre_corners, n_rings) {
+  n_sides <- nrow(centre_corners)
+
+  centre <- list(corners = centre_corners, ring = 0, colour = c(0.5, 0.5, 0.5))
+  tiles  <- list(centre)
+  newest <- list(centre)
+  seen   <- fingerprint(centre_corners)
+
+  for (ring in seq_len(n_rings)) {
+    next_ring <- list()
+
+    for (tile in newest) {                                # every tile of the last ring...
+      for (side in seq_len(n_sides)) {                    # ...and each of its sides
+        P <- tile$corners[side, ]                         # the two ends of this side
+        Q <- tile$corners[side %% n_sides + 1, ]          # (the last side wraps to corner 1)
+
+        flipped <- flip_corners(tile$corners, P, Q)       # the neighbour across this side
+        id      <- fingerprint(flipped)
+        if (id %in% seen) next                            # already have it: skip
+
+        seen <- c(seen, id)
+        neighbour <- list(corners = flipped,
+                          ring    = ring,
+                          colour  = new_colour(tile$colour, ring))
+        next_ring[[length(next_ring) + 1]] <- neighbour
+        tiles[[length(tiles) + 1]]         <- neighbour
+      }
+    }
+    newest <- next_ring                                    # next time, flip only the new tiles
+  }
+  tiles
+}
+
+# -----------------------------------------------------------------------------
+# 6. TIDY THE RESULTS
+# -----------------------------------------------------------------------------
+# ggplot wants ONE data frame. We turn the list of tiles into a table with one row per
+# point along a side, with these columns:
+#   tile     which tile the point belongs to (1, 2, 3, ...)
+#   side     which side of that tile (1 to p)
+#   x, y     the point's position in the disk
+#   fill     the tile's colour, as text like "#8A5B3C"
+#   width    line thickness for that side
+#   side_id  a unique label for each side (tile + side), used to draw each side separately
+tiles_to_edges <- function(tiles) {
+  n_sides <- nrow(tiles[[1]]$corners)
+
+  imap_dfr(tiles, function(tile, tile_number) {
+    points_per_side <- max(6, 40 - 8 * tile$ring)   # far-out tiles are tiny: fewer points
+    tile_fill <- rgb(tile$colour[1], tile$colour[2], tile$colour[3])
+    map_dfr(seq_len(n_sides), function(side) {
+      P <- tile$corners[side, ]
+      Q <- tile$corners[side %% n_sides + 1, ]
+      edge_path(P, Q, points_per_side) |> mutate(side = side)
+    }) |>
+      mutate(tile = tile_number, fill = tile_fill)
+  }) |>
+    group_by(tile, side) |>
+    # In the picture, a line looks thinner the closer it is to the rim. We copy the
+    # disk's own scale factor, 1 - r^2, so lines are thick in the middle, hair-thin at the edge.
+    mutate(width = 3 * (1 - mean(x^2 + y^2))) |>
+    ungroup() |>
+    mutate(side_id = str_c(tile, "_", side))
+}
+
+# -----------------------------------------------------------------------------
+# 7. DRAW IT
+# -----------------------------------------------------------------------------
+draw_tiling <- function(edges) {
+  rim <- circle_points(0, 0, 1, n = 500)
+  ggplot() +
+    # layer 1: coloured tiles (each tile is one polygon)
+    geom_polygon(data = edges, aes(x, y, group = tile, fill = fill), colour = NA) +
+    # layer 2: black sides (each side is its own line, with its own thickness)
+    geom_path(data = edges, aes(x, y, group = side_id, linewidth = width),
+              colour = "black", lineend = "round") +
+    # layer 3: the rim of the disk
+    geom_path(data = rim, aes(x, y), colour = "black", linewidth = 0.3) +
+    scale_fill_identity() +          # "fill" already holds real colours
+    scale_linewidth_identity() +     # "width" already holds real thicknesses
+    coord_equal() +
+    theme_void()
+}
+
+# --- 7a. Watch the tiling grow, ring by ring ------------------------------------------
+centre_corners <- make_centre_corners(p, q)
+# centre_corners                  # have a look at the data structure
+
+for (r in 0:2) {
+  stage <- grow_tiling(centre_corners, n_rings = r)
+  print(draw_tiling(tiles_to_edges(stage)) + labs(title = str_c("After ", r, " ring(s)")))
+}
+
+# --- 7b. The full picture ---------------------------------------------------------------
+tiles <- grow_tiling(centre_corners, n_rings)
+
+# A quick check: how many tiles are in each ring?
+# tibble(ring = map_dbl(tiles, "ring")) |> count(ring)
+
+edges <- tiles_to_edges(tiles)
+# head(edges)         # have a look at the tidy table
+
+draw_tiling(edges)
+
+# -----------------------------------------------------------------------------
+# THINGS TO TRY
+# -----------------------------------------------------------------------------
+# 1. Change p and q (try p <- 7, q <- 3 or p <- 5, q <- 4). What changes? What if
+#    1/p + 1/q is not less than 1/2? (Try p <- 4, q <- 4: the formula in
+#    make_centre_corners() breaks. Why? Hint: that tiling is flat.)
+# 2. Set n_rings to 2, 3, 4. Count the tiles in each ring. How fast do they grow?
+# 3. Replace new_colour() so each tile's colour depends only on its ring.
+# 4. Make the sides all the same thickness. How does the picture feel different?
+# 
+```
+
+And of course, what would we do without Gaming??
+
+::: {#fig-rogue-temple}
+<iframe src="https://roguetemple.com/z/hyper/online.php" width="100%" height="600px" style="border:0"></iframe>
+Rogue Temple: In a Hyperbolic Geometry World
+:::
+
+
+
+## So what is non-Euclidean Geometry?
+
+TBWU!!
+
+
+::: {.content-hidden}
+## What is the Poincare Disk?
 
 ```{r}
 #| label: fig-poincare-disk
@@ -321,8 +835,34 @@ A hyperbolic circle is every point at the same hyperbolic distance from a centre
 A circle at the bottom of the sheet is sliced horizontally, so it looks round. A circle further out is sliced at a tilt, so it looks like an ellipse. It also looks bigger than the centre circle, because the sheet flares outward.
 The five circles have exactly the same hyperbolic radius. The ellipses are not a bug in the shapes. They are what a tilted slice looks like in Euclidean 3D.
 
+:::
+
+## Wait, But Why?
+
+Do you want to design things that match the human body? Clothing? Furniture? Architecture? These can be very well designed using the ideas from non-Euclidean geometry. The human body is not flat, and the shapes of the human body are not Euclidean. The same goes for many other natural forms. Non-Euclidean geometry can help you understand and design for these forms.
+
+```{r}
+#| echo: false
+#| layout-ncol: 3
+#| fig-cap: "Hyperbolic Geometry in Use!"
+#| fig-subcap: 
+#| - "In Furniture \n The Indian Mooda"
+#| - "In Architecture \n*Source: Felipe Gabaldón, CC BY 2.0, via Wikimedia Commons.*"
+#| - "In Food \n*Source: Quant, CC BY-SA 3.0, via Wikimedia Commons*"
+
+knitr::include_graphics("https://i.pinimg.com/1200x/6e/69/83/6e6983957022276da658e007ff62ae3c.jpg")
+
+knitr::include_graphics(here::here("content", "materials", "images", "330px-LOceanografic_(Valencia,_Spain)_01.jpg"))
+  
+knitr::include_graphics(here::here("content", "materials", "images","330px-Pringles_Chip.jpg"))
+
+```
+
 
 ## References
 
 1. <https://apps.univesp.br/geometrias-nao-euclidianas/>
-1. 
+1. Zen Rogue. (2019). *Non-Euclidean geometry and games*<https://zenorogue.medium.com/non-euclidean-geometry-and-games-fb46989320d4>
+1. Eryk Kopczyński, Dorota Celińska-Kopczyńska. (Aug 2020). *Real-Time Visualization in Non-Isotropic Geometries*. <https://arxiv.org/html/2002.09533v2>
+
+

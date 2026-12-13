@@ -1,13 +1,20 @@
 ---
-date: 2024-11-19
-date-modified: "`r Sys.Date()`"
 title: "Working With Video"
+date: 2024-11-19
+date-modified: today
 order: 160
 summary: 
 tags:
 - hydra
 draft: true
 ---
+
+{{< include /_setup_claude_made.qmd >}}
+
+---
+
+[Extreme Work in Progress]{style="background-color:yellow"}: This module is under construction. The content is not yet complete and may change significantly. Or we can also use [TouchDesigner](https://derivative.ca/), a *Photoshop-like, point-and-click tool*, which allows media input and also allows embedding of(external `p5.js` sketches. )
+
 
 ## Introduction
 
@@ -19,10 +26,7 @@ We will integrate p5.js with the [hydra](https://hydra.ojack.xyz/docs) library t
 ## References
 
 1. hydra video synth. <https://hydra.ojack.xyz/docs/>
-
 1. Tidal Cycles: Live coding music with Algorithmic patterns. <https://tidalcycles.org>.
    - Uses Supercollider
-   
-1. 
-
+1. TouchDesigner. <https://derivative.ca/>
 1. 

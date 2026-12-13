@@ -346,7 +346,7 @@ make_row <- function(name, code) {
   ggsave(f1, p, width = 5, height = 5, dpi = 150)
   ggsave(f2, basis_plot(M), width = 5, height = 5, dpi = 150)
   Mr  <- round(M, 3)                             # rounded for display (e.g. 0.707)
-  mat <- sprintf("$\\begin{pmatrix} %g & %g \\\\ %g & %g \\end{pmatrix}$",
+  mat <- sprintf("$\\begin{bmatrix} %g & %g \\\\ %g & %g \\end{bmatrix}$",
                  Mr[1, 1], Mr[1, 2], Mr[2, 1], Mr[2, 2])
   paste0("| ", name, " | ", mat, " | ![](", f1, "){width=280px} | ![](", f2, "){width=280px} |")
 }

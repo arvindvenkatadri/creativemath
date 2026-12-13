@@ -111,8 +111,22 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -357,14 +371,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -716,6 +736,20 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+  </li>
       </ul>
   </li>
     </ul>
@@ -741,7 +775,7 @@ window.Quarto = {
   <li><a href="#creative-coding-courses-elsewhere" id="toc-creative-coding-courses-elsewhere" class="nav-link" data-scroll-target="#creative-coding-courses-elsewhere">Creative Coding Courses Elsewhere</a></li>
   </ul>
 </nav>
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(12)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(13)</span></div></div></div>
 <!-- main -->
 <main class="content column-body" id="quarto-document-content" tabindex="-1">
 
@@ -765,7 +799,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -802,7 +836,7 @@ Physics
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-listing-date-sort="1741113000000" data-listing-file-modified-sort="1795573617438" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="g-col-1" data-index="2" data-listing-date-sort="1741113000000" data-listing-file-modified-sort="1795573617438" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <a href="../../../content/courses/MathArtDesign/Modules/20-Systems/listing.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -813,7 +847,7 @@ Signals, Waveforms, and Electronics Systems
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-listing-date-sort="1796063400000" data-listing-file-modified-sort="1796168673869" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="g-col-1" data-index="3" data-listing-date-sort="1796063400000" data-listing-file-modified-sort="1796168673869" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <a href="../../../content/courses/MathArtDesign/Modules/25-Spaces/listing.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -835,7 +869,7 @@ Iteration
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795573817141" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="g-col-1" data-index="5" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795573817141" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <a href="../../../content/courses/MathArtDesign/Modules/30-Symmetry/listing.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -846,7 +880,7 @@ Symmetry
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795574054143" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="g-col-1" data-index="6" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795574054143" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <a href="../../../content/courses/MathArtDesign/Modules/50-Uncertainty/listing.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -857,7 +891,7 @@ Uncertainty
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795573851738" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="g-col-1" data-index="7" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795573851738" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <a href="../../../content/courses/MathArtDesign/Modules/60-Connection/listing.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -879,7 +913,7 @@ Sound and other Media
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="9" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795574117060" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="g-col-1" data-index="9" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795574117060" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <a href="../../../content/courses/MathArtDesign/Modules/100-AI/listing.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -890,7 +924,7 @@ Deep Learning and AI
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="10" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795574147512" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<div class="g-col-1" data-index="10" data-listing-date-sort="1672425000000" data-listing-file-modified-sort="1795574147512" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
 <a href="../../../content/courses/MathArtDesign/Modules/500-Tech/listing.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
@@ -901,7 +935,18 @@ Tools and Tech
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="11" data-listing-date-sort="1721586600000" data-listing-file-modified-sort="1795576495261" data-listing-date-modified-sort="1796149800000" data-listing-reading-time-sort="28" data-listing-word-count-sort="5484">
+<div class="g-col-1" data-index="11" data-listing-date-sort="1796668200000" data-listing-file-modified-sort="1796708526622" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="1" data-listing-word-count-sort="1">
+<a href="../../../content/courses/MathArtDesign/Modules/2000-Extras/listing.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Extra Perambulations
+</h5>
+<div class="listing-reading-time card-text text-muted">1 min</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="12" data-listing-date-sort="1721586600000" data-listing-file-modified-sort="1795576495261" data-listing-date-modified-sort="1797100200000" data-listing-reading-time-sort="28" data-listing-word-count-sort="5484">
 <a href="../../../content/courses/MathArtDesign/Modules/1000-Projects/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">

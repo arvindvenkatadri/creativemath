@@ -1,0 +1,17 @@
+---
+title: "Extra Perambulations"
+subtitle: "Stuff that may be interesting to the Curious"
+date: '2026-12-08'
+date-modified: today
+order: 2000
+listing:
+  type: table
+  sort: "order"
+  sort-ui: false
+  filter-ui: false
+  contents: "*/*.qmd"
+  fields: [title,reading-time]
+  table-striped: true
+  table-hover: true
+  categories: numbered
+---

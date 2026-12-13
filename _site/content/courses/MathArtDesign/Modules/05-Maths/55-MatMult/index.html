@@ -87,8 +87,22 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -335,14 +349,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/25-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
   </div>
 </li>
       </ul>
@@ -694,6 +714,20 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+ <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
+  </li>
+      </ul>
+  </li>
       </ul>
   </li>
     </ul>
@@ -741,7 +775,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 2, 2026</p>
+      <p class="date-modified">December 13, 2026</p>
     </div>
   </div>
     
@@ -787,46 +821,46 @@ window.Quarto = {
 </ul>
 <p>(I occasionally mention the concepts of linear combination, linear dependence, linear independence, dot product. If you would like to quickly refresh your memory on these topics then see my article 3 basic concepts in linear algebra.)</p>
 <p>Example: Say we have three barflies: Lars, Fatima, and Georgia. On a night out Lars bought 2 beers 1 cocktail, Fatima bought 1 beer 2 cocktails, and Georgia had 4 beers and no cocktails. Beers cost $7 and cocktails cost $10. We can model their spending for the night with matrix multiplication.</p>
-<p><span id="eq-barflies"><span class="math display">\[
-\begin{pmatrix}
+<p><span id="eq-barflies"><span class="math display">
+\begin{bmatrix}
 2 &amp; 1 \\
 1 &amp; 2 \\
 4 &amp; 0
-\end{pmatrix}
-\begin{pmatrix}
+\end{bmatrix}
+\begin{bmatrix}
 7 \\
 10
-\end{pmatrix}
+\end{bmatrix}
 =
-\begin{pmatrix}
+\begin{bmatrix}
 24 \\
 27 \\
 28
-\end{pmatrix}
-\tag{1}\]</span></span></p>
+\end{bmatrix}
+\tag{1}</span></span></p>
 <p>How were the numbers on the right computed?</p>
 <p>Our goal is to understand the properties of matrix multiplication with more generality so throughout this post we will consider the product of a 3×3 matrix A and a 3×2 matrix B. The result will be a 3×2 matrix C.</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \overset{A}{
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11} &amp; a_{12} &amp; a_{13} \\
   a_{21} &amp; a_{22} &amp; a_{23} \\
   a_{31} &amp; a_{32} &amp; a_{33}
-\end{pmatrix}}
+\end{bmatrix}}
 \overset{B}{
-\begin{pmatrix}
+\begin{bmatrix}
   b_{11} &amp; b_{12} \\
   b_{21} &amp; b_{22} \\
   b_{31} &amp; b_{32}
-\end{pmatrix}}
+\end{bmatrix}}
 =
 \overset{C}{
-\begin{pmatrix}
+\begin{bmatrix}
   c_{11} &amp; c_{12} \\
   c_{21} &amp; c_{22} \\
   c_{31} &amp; c_{32}
-\end{pmatrix}}
-\]</span></p>
+\end{bmatrix}}
+</span></p>
 </section>
 <section id="the-usual-method" class="level2">
 <h2 class="anchored" data-anchor-id="the-usual-method">The “Usual” Method</h2>
@@ -834,27 +868,27 @@ window.Quarto = {
 <p>Jacques Philippe Marie Binet …recognized as the first to derive the rule for multiplying matrices in 1812. — Oliver Knill</p>
 </blockquote>
 <p>The usual way to define matrix multiplication is as a summation or, more compactly, a <code>dot product</code> of rows of A and columns of B. The dot product of row 1 of A and column 1 of B will give the first entry of C.</p>
-<p><span id="eq-matmult-dotprod-1"><span class="math display">\[
+<p><span id="eq-matmult-dotprod-1"><span class="math display">
 c_{11} = row_1(A) \cdot col_1(B) = a_{11}b_{11} + a_{12}b_{21} + a_{13}b_{31}
-\tag{2}\]</span></span></p>
+\tag{2}</span></span></p>
 <p>In general the <code>ij-th</code> entry of C is the <code>i-th</code> row of A dotted with the <code>j-th</code> column of B.</p>
-<p><span id="eq-matmult-dotprod-2"><span class="math display">\[
+<p><span id="eq-matmult-dotprod-2"><span class="math display">
 c_{ij} = \sum_{k} a_{2k}b_{1k} = a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31}
-\tag{3}\]</span></span></p>
+\tag{3}</span></span></p>
 <p>Example. Find the third row and second column of the product C.</p>
-<p><span class="math display">\[
-\begin{pmatrix}
+<p><span class="math display">
+\begin{bmatrix}
   1 &amp; 0 &amp; -2 \\
   -1 &amp; 4 &amp; 3 \\
   1 &amp; 2 &amp; 3
-\end{pmatrix}
-\begin{pmatrix}
+\end{bmatrix}
+\begin{bmatrix}
   4 &amp; 1 \\
   0 &amp; 2 \\
   1 &amp; 1
-\end{pmatrix}
-\]</span></p>
-<p>The answer is <span class="math inline">\(c_{32} = (1)(1)+(2)(2) +(3)(1) = 8\)</span>. Try using the definition to find the rest of entries of C.</p>
+\end{bmatrix}
+</span></p>
+<p>The answer is <span class="math inline">c_{32} = (1)(1)+(2)(2) +(3)(1) = 8</span>. Try using the definition to find the rest of entries of C.</p>
 <ul>
 <li><p>Interpretation: An entry of C is the dot product of a row of A and a column of B. Zero entries in C correspond to a row of A and a column of B that are orthogonal (at right angles to each other).</p></li>
 <li><p>Check your intuition: From this point of view several facts become clearer.</p>
@@ -867,46 +901,46 @@ c_{ij} = \sum_{k} a_{2k}b_{1k} = a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31}
 </section>
 <section id="the-column-point-of-view" class="level2">
 <h2 class="anchored" data-anchor-id="the-column-point-of-view">The column point of view</h2>
-<p>The first thing to notice about <span class="math inline">\(AB = C\)</span> is that the columns of the matrix C are related to the columns of the matrix A in an important way.</p>
+<p>The first thing to notice about <span class="math inline">AB = C</span> is that the columns of the matrix C are related to the columns of the matrix A in an important way.</p>
 <p>Interpretation:</p>
 <p>Each of the column of C is the matrix A multiplied by a column of B. The effect of this is that the <em>columns of C</em> are linear combinations of the <em>columns of A</em> with <em>weights given by columns of B</em>.</p>
-<p><span id="eq-column-view"><span class="math display">\[
-\left(
+<p><span id="eq-column-view"><span class="math display">
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix}
   a_{11} &amp; a_{12} &amp; a_{13} \\
   a_{21} &amp; a_{22} &amp; a_{23} \\
   a_{31} &amp; a_{32} &amp; a_{33}
 \end{matrix}}}}
-\right)
-\left(
+\right]
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix} b_{11} \\ b_{21} \\ b_{31} \end{matrix}}}}
 \begin{matrix} b_{12} \\ b_{22} \\ b_{32} \end{matrix}
-\right)
+\right]
 =
-\left(
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix} c_{11} \\ c_{21} \\ c_{31} \end{matrix}}}}
 \begin{matrix} c_{12} \\ c_{22} \\ c_{32} \end{matrix}
-\right)
-\tag{4}\]</span></span></p>
+\right]
+\tag{4}</span></span></p>
 <p>Why does this work? To see why the columns of C are linear combinations of the columns of A let’s take a close look at how we calculate the first column of C.</p>
-<p><span id="eq-linear-comb-columns"><span class="math display">\[
-\begin{pmatrix} c_{11} \\ c_{21} \\ c_{31} \end{pmatrix}
+<p><span id="eq-linear-comb-columns"><span class="math display">
+\begin{bmatrix} c_{11} \\ c_{21} \\ c_{31} \end{bmatrix}
 =
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11}b_{11} + a_{12}b_{21} + a_{13}b_{31} \\
   a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31} \\
   a_{31}b_{11} + a_{32}b_{21} + a_{33}b_{31}
-\end{pmatrix}
+\end{bmatrix}
 =
-\begin{pmatrix} a_{11} \\ a_{21} \\ a_{31} \end{pmatrix} b_{11}
+\begin{bmatrix} a_{11} \\ a_{21} \\ a_{31} \end{bmatrix} b_{11}
 +
-\begin{pmatrix} a_{12} \\ a_{22} \\ a_{32} \end{pmatrix} b_{21}
+\begin{bmatrix} a_{12} \\ a_{22} \\ a_{32} \end{bmatrix} b_{21}
 +
-\begin{pmatrix} a_{13} \\ a_{23} \\ a_{33} \end{pmatrix} b_{31}
-\tag{5}\]</span></span></p>
+\begin{bmatrix} a_{13} \\ a_{23} \\ a_{33} \end{bmatrix} b_{31}
+\tag{5}</span></span></p>
 <p>Check your intuition: From this point of view several facts become clearer.</p>
 <ul>
 <li>A matrix multiplied by a vector, Ax, is simply a linear combination of the columns of a by the entries of x. So the columns of A are linearly independent if and only if equation Ax = 0 has only the zero solution.</li>
@@ -915,7 +949,7 @@ c_{ij} = \sum_{k} a_{2k}b_{1k} = a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31}
 <li>If the columns of C are linearly dependent and the columns of B are linearly independent, then the columns of A are dependent. This follows from that fact that if x is a non-trivial solution of Cx = 0 then Bx is a non-trivial solution of Ax = 0.</li>
 <li>If the equation Ax = b has no solution then ABx = Cx = b has no solution. After all, the columns of C are just combinations of columns of A.</li>
 <li>The <code>span</code> of the columns of C are contained in the span of the columns of A. Therefore, rank(AB) ≤ rank(A).</li>
-<li>If B is invertible with inverse B’ then the columns of A and AB have the same <code>span</code>. We can prove this from the previous fact, <span class="math inline">\(rank(AB) ≤ rank(A)\)</span>, combined with the fact that <span class="math inline">\(rank(A) = rank(AI) = rank(ABB’) ≤ rank(AB)\)</span>.</li>
+<li>If B is invertible with inverse B’ then the columns of A and AB have the same <code>span</code>. We can prove this from the previous fact, <span class="math inline">rank(AB) ≤ rank(A)</span>, combined with the fact that <span class="math inline">rank(A) = rank(AI) = rank(ABB’) ≤ rank(AB)</span>.</li>
 <li>So matrix multiplication from the point of view of columns. Now let’s move on to rows?</li>
 </ul>
 </section>
@@ -923,47 +957,46 @@ c_{ij} = \sum_{k} a_{2k}b_{1k} = a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31}
 <h2 class="anchored" data-anchor-id="the-row-point-of-view">The row point of view</h2>
 <p>Interpretation:</p>
 <p>The rows of C are rows of A multiplied by the matrix B. Therefore, the rows of C are linear combinations of the <em>rows of B</em> with <em>weights given by rows of A</em>.</p>
-<p><span class="math display">\[
-\left(
+<p><span class="math display">
+\left[
 \begin{matrix}
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} a_{11} &amp; a_{12} &amp; a_{13} \end{matrix}}}} \\
   \begin{matrix} a_{21} &amp; a_{22} &amp; a_{23} \end{matrix} \\
   \begin{matrix} a_{31} &amp; a_{32} &amp; a_{33} \end{matrix}
 \end{matrix}
-\right)
-\left(
+\right]
+\left[
 \begin{matrix}
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} b_{11} &amp; b_{12} \end{matrix}}}} \\
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} b_{21} &amp; b_{22} \end{matrix}}}} \\
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} b_{31} &amp; b_{32} \end{matrix}}}}
 \end{matrix}
-\right)
+\right]
 =
-\left(
+\left[
 \begin{matrix}
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} c_{11} &amp; c_{12} \end{matrix}}}} \\
   \begin{matrix} c_{21} &amp; c_{22} \end{matrix} \\
   \begin{matrix} c_{31} &amp; c_{32} \end{matrix}
 \end{matrix}
-\right)
-\]</span></p>
+\right]
+</span></p>
 <p>Why does this work? To see why the rows of C are linear combinations of the rows of B let’s take a close look at how we calculate the first row of C using the definition of matrix multiplication.</p>
-<p><span class="math display">\[
+<p><span id="eq-row-view"><span class="math display">
 \begin{aligned}
-\begin{pmatrix} c_{11} &amp; c_{12} \end{pmatrix}
+\begin{bmatrix} c_{11} &amp; c_{12} \end{bmatrix}
 &amp;=
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11}b_{11} + a_{12}b_{21} + a_{13}b_{31} &amp; a_{11}b_{12} + a_{12}b_{22} + a_{13}b_{32}
-\end{pmatrix}
-= \\
-&amp;\quad
-\begin{pmatrix} b_{11} &amp; b_{12} \end{pmatrix} a_{11}
+\end{bmatrix} \\[1ex]
+&amp;=
+\begin{bmatrix} b_{11} &amp; b_{12} \end{bmatrix} a_{11}
 +
-\begin{pmatrix} b_{21} &amp; b_{22} \end{pmatrix} a_{12}
+\begin{bmatrix} b_{21} &amp; b_{22} \end{bmatrix} a_{12}
 +
-\begin{pmatrix} b_{31} &amp; b_{32} \end{pmatrix} a_{13}
+\begin{bmatrix} b_{31} &amp; b_{32} \end{bmatrix} a_{13}
 \end{aligned}
-\]</span></p>
+\tag{6}</span></span></p>
 <p>Check your intuition: Once again let’s list some facts about rows that lead from this interpretation of matrix multiplication.</p>
 <ul>
 <li>For AB = C, if the rows of C are linearly independent then so are the rows of B. Warning: the converse is not necessarily true.</li>
@@ -986,16 +1019,16 @@ c_{ij} = \sum_{k} a_{2k}b_{1k} = a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31}
 </div>
 </div>
 <p>Claim: The rank and rowrank of an m×n matrix C are equal.</p>
-<p>There are many <span class="math inline">\(m×r\)</span> matrices A and <span class="math inline">\(r×n\)</span> matrices B such that C = AB. Choose A and B such that r is minimum. The r columns of A span the column space of C. The r rows of B span the row space of C. Since we chose r to be the smallest such number, the <span class="math inline">\(rank(C) = rowrank(C) = r\)</span>.</p>
+<p>There are many <span class="math inline">m×r</span> matrices A and <span class="math inline">r×n</span> matrices B such that C = AB. Choose A and B such that r is minimum. The r columns of A span the column space of C. The r rows of B span the row space of C. Since we chose r to be the smallest such number, the <span class="math inline">rank(C) = rowrank(C) = r</span>.</p>
 <p>Claim: If A and B are square matrices and AB = I then BA = I. Therefore B is the inverse of A.</p>
-<p>We have <span class="math inline">\(AB = I\)</span>. Therefore the columns of A are linearly independent. Therefore the equation <span class="math inline">\(Ax = 0\)</span> has only the trivial solution. multiply the first equation on the right by A to get <span class="math inline">\(ABA = A.\)</span> Then <span class="math inline">\(ABA-A = A(BA-I)=0\)</span>. Therefore <span class="math inline">\(BA = I\)</span>.</p>
+<p>We have <span class="math inline">AB = I</span>. Therefore the columns of A are linearly independent. Therefore the equation <span class="math inline">Ax = 0</span> has only the trivial solution. multiply the first equation on the right by A to get <span class="math inline">ABA = A.</span> Then <span class="math inline">ABA-A = A(BA-I)=0</span>. Therefore <span class="math inline">BA = I</span>.</p>
 </section>
 <section id="columns-and-rows" class="level2">
 <h2 class="anchored" data-anchor-id="columns-and-rows">Columns and rows</h2>
 <p>Our last interpretation gives us a way to decompose a product of two matrices into a sum of matrices.</p>
 <p>Interpretation: The matrix C is the sum of matrices that are columns of A multiplied by rows of B. The matrices that make up the sum have columns that are scalar multiples of a column of A.</p>
-<p><span id="eq-distributed-matrix-mult"><span class="math display">\[
-\left(
+<p><span id="eq-distributed-matrix-mult"><span class="math display">
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix} a_{11} \\ a_{21} \\ a_{31} \end{matrix}}}}
 \begin{matrix}
@@ -1003,51 +1036,51 @@ c_{ij} = \sum_{k} a_{2k}b_{1k} = a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31}
   a_{22} &amp; a_{23} \\
   a_{32} &amp; a_{33}
 \end{matrix}
-\right)
-\left(
+\right]
+\left[
 \begin{matrix}
   \textcolor{red}{\boxed{\textcolor{black}{\begin{matrix} b_{11} &amp; b_{12} \end{matrix}}}} \\
   \begin{matrix} b_{21} &amp; b_{22} \end{matrix} \\
   \begin{matrix} b_{31} &amp; b_{32} \end{matrix}
 \end{matrix}
-\right)
+\right]
 =
-\left(
+\left[
 \textcolor{red}{\boxed{\textcolor{black}{
 \begin{matrix}
   a_{11}b_{11} &amp; a_{11}b_{12} \\
   a_{21}b_{11} &amp; a_{21}b_{12} \\
   a_{31}b_{11} &amp; a_{31}b_{12}
 \end{matrix}}}}
-\right)
+\right]
 + \textcolor{red}{\cdots}
-\tag{6}\]</span></span></p>
+\tag{7}</span></span></p>
 <p>Why does this work? To see why this is true consider what happens when you write the matrix A as the sum of matrices and compute AB by distributing B.</p>
-<p><span class="math display">\[
-\begin{pmatrix}
+<p><span class="math display">
+\begin{bmatrix}
   a_{11} &amp; a_{12} &amp; a_{13} \\
   a_{21} &amp; a_{22} &amp; a_{23} \\
   a_{31} &amp; a_{32} &amp; a_{33}
-\end{pmatrix}
+\end{bmatrix}
 =
-\begin{pmatrix}
+\begin{bmatrix}
   a_{11} &amp; 0 &amp; 0 \\
   a_{21} &amp; 0 &amp; 0 \\
   a_{31} &amp; 0 &amp; 0
-\end{pmatrix}
+\end{bmatrix}
 +
-\begin{pmatrix}
+\begin{bmatrix}
   0 &amp; a_{12} &amp; 0 \\
   0 &amp; a_{22} &amp; 0 \\
   0 &amp; a_{32} &amp; 0
-\end{pmatrix}
+\end{bmatrix}
 +
-\begin{pmatrix}
+\begin{bmatrix}
   0 &amp; 0 &amp; a_{13} \\
   0 &amp; 0 &amp; a_{23} \\
   0 &amp; 0 &amp; a_{33}
-\end{pmatrix}
-\]</span></p>
+\end{bmatrix}
+</span></p>
 <p>Check your intuition:</p>
 <ul>
 <li>Each of the matrices in the summand have 1-dimensional column spaces. You can interchange two columns of A and get the same product AB as long as you interchange the corresponding rows of B.</li>
