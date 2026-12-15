@@ -1,6 +1,5 @@
 ---
 title: "Tools and Installation"
-author: Arvind V.
 date: 04/Dec/2024
 date-modified: today
 order: 05
@@ -16,9 +15,10 @@ categories:
 
 ## Introduction
 
-We will use `p5.js` and R in this course. Most of use have had some exposure to  `p5.js` and it is of course easy to acquire skill in `p5.js` rapidly, and requires no installation. 
+We will use `p5.js` and `RStudio` in this course. Most of use have had some exposure to  `p5.js` and it is of course easy to acquire skill in `p5.js` rapidly, and requires no installation. `RStudio` is where we will do the rest of our Writing and Explaining and converting our work into web-shareable blog entries. 
+And, in order that we protect, save, and keep track of our work, we will need Git!
 
-R also has some very useful packages that allow us to work with maths of sound, image, and other media, and we will use these packages in this course. R is also easy to install, and has a very large community of users and contributors.
+(The R language also has some very useful packages that allow us to work with maths of sound, image, and other media, and we may have some light exposure to these in this course. R is also easy to install, and has a very large community of users and contributors.)
 
 ## The `p5.js` web editor
 
@@ -43,17 +43,29 @@ And this?
 Which one was simpler to interpret and modify?
 
 
-## Installing R
+## Installing RStudio
+
+In order to create our web-portfolio's we will use a tool called an `IDE (Integrated Development Environment)`: Think of it as a very glorious ( and glorified, especially by me!) TEXT EDITOR. We will do our writing and pre-viewing here in RStudio, using a built `Scientific Publishing System` called **Quarto**. 
 
 1. Head off to  Posit (RStudio) website <https://posit.co/download/rstudio-desktop/> and download the appropriate version for your OS.
 
+If you want to work in R too ( entirely optional!!):
+
 2. Head to CRAN <https://cran.r-project.org/> and download the appropriate version of R for your OS.
 
+3. For Git, and connecting it up to RStudio, please see:
 
+::: {}
+<center>
+{{< html https://madhatterguide.netlify.app/content/courses/analytics/40-workflow/modules/30-blogsite/ height="500px" width="900px" >}}
+</center>
+:::
+
+All this is needed just to be setup one time! For each new piece of writing, we just `render`, and `commit` and `push`, right from RStudio, et voila!
 
 ## Wait, But Why?
 
-- `p5.js` is very easy for beginners to acquire and see results rapidly. There is also excellent help available on The Coding Train set of video tutorials <u><https://www.youtube.com/@TheCodingTrain></u>, and other web resources. Using this tool will allow us to focus more energy on the mathematics aspects, and less on the tool itself. 
+- `p5.js` is very easy for beginners to acquire and see results rapidly. There is also excellent help available on The Coding Train set of video tutorials <https://www.youtube.com/@TheCodingTrain>, and other web resources. Using this tool will allow us to focus more energy on the mathematics aspects, and less on the tool itself. 
 
 - `R / RStudio` have a terrific set of capabilities that allow us to perform sophisticated processing using very fast and intuitive ("like English" ) code. 
 
@@ -69,10 +81,15 @@ We will work in both environments, and use the best of both worlds to create our
 
 ## References
 
-1. The Coding Train set of video tutorials <u><https://www.youtube.com/@TheCodingTrain></u>
-1. Dan Shiffman. *The Nature of Code* book. <u><https://natureofcode.com></u>
-1. CodeAcademy. *p5.js short cheatsheet*. <https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet>
+1. The Coding Train set of video tutorials <https://www.youtube.com/@TheCodingTrain>
+1. Dan Shiffman. *The Nature of Code* book. <https://natureofcode.com>. A hard copy of mine should lying around in the classroom. 
+1. CodeAcademy. *p5.js short cheatsheet*. Utterly simple to read!! <https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet>. Here:
 
+::: {}
+<center>
+{{< html https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet height="500px" width="900px" >}}
+</center>
+:::
 
 ## Appendices
 

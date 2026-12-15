@@ -1,25 +1,24 @@
 ---
 title: "Starting up Sound"
-author: Arvind V.
 date: 02/Mar/2026
-date-modified: " `r Sys.Date()`"
+date-modified: today
 order: 10
 abstract: "Reliably starting up sound in p5.js"
 categories:
 - sound
 ---
 
-```{r}
-#| label: setup
-#| include: false
-```
+---
+
+![](../../../../../materials/images/mixing-board.jpg){width=50% fig-align="center"}
+
 
 ## Introduction
 
 When using sound in `p5.js`, often one can run into an error that states something like  `Audio Context not started.` Use the ideas in the following `p5.js` sketch to reliably start and stop your sound. 
 
 <center>
-<iframe height=780 width=680
+<iframe height=550 width=500
 src="https://editor.p5js.org/arvindv/full/vuJfx892J"></iframe>
 </center>
 

@@ -1,6 +1,5 @@
 ---
 title: "Projects"
-author: "Arvind V"
 date: 22/July/2024
 date-modified: today
 subject: ""
@@ -288,3 +287,15 @@ See this:
 ## Project #X: Other Project Ideas
 
 -   Link the [IFTTT app](https://play.google.com/store/apps/details?id=com.ifttt.ifttt&hl=en) to p5.js using for instance [OSC messages](../500-Tech/50-OSC/index.qmd), and make things happen over WiFi, from other classes or buildings
+
+## Project #9: Famous Paintings come Alive
+
+Create a *math rendering* of a famous painting, preferably one that has outdoor scenery, such as [The HAy Wain, by John Constable](https://www.nationalgallery.org.uk/paintings/john-constable-the-hay-wain) or [Ivan Shishkin](https://www.tretyakovgallerymagazine.com/articles/4-2007-17/one-should-search-nature-its-simplest). Create the painting using `p5.js` and then animate it, so that the trees sway, the clouds move, the water ripples, and the sun rises and sets. Try to mimic seasons, natural disasters, and other natural phenomena.
+
+## Project #10: My Favourite Science Theory
+
+From scratch in `p5.js` draw a conceptual diagram of a well-known scientific theory or concept known to you. 
+
+## References
+
+1. `p5.js` *Teaching Ideas*. <https://in.pinterest.com/gbenainous/p5js-teaching-ideas/> 

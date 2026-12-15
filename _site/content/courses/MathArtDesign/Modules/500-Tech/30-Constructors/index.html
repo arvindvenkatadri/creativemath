@@ -1,13 +1,10 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
-<title>Using Constructor Objects in p5.js – Applied Math for Makers and Artists</title>
+<title>Using Objects in p5.js – Applied Math for Makers and Artists</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,8 +23,42 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
-
 
 <script src="../../../../../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../../../../../site_libs/quarto-nav/headroom.min.js"></script>
@@ -56,8 +87,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../../../site_libs/bootstrap/bootstrap-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../../../../../site_libs/quarto-contrib/line-highlight-1.0.0/line-highlight.css" rel="stylesheet">
 <script src="../../../../../../site_libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
-<link href="../../../../../../site_libs/quarto-contrib/tachyons-4.12.0/tachyons.css" rel="stylesheet">
-<script id="quarto-search-options" type="application/json">{
+<script src="../../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<link href="../../../../../../site_libs/quarto-contrib/tachyons-4.12.0/tachyons.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -83,26 +116,24 @@ ul.task-list li input[type="checkbox"] {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script>
-<style>html{ scroll-behavior: smooth; }</style>
-
-
-<meta property="og:title" content="Using Constructor Objects in p5.js – Applied Math for Makers and Artists">
+}</script><style>html{ scroll-behavior: smooth; }</style>
+<meta property="og:title" content="Using Objects in p5.js – Applied Math for Makers and Artists">
 <meta property="og:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
-<meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/images/what-we-mean-when-we-say.jpeg">
+<meta property="og:image" content="https://mathformakers.netlify.app/content/materials/images/spanners.jpg">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
-<meta name="twitter:title" content="Using Constructor Objects in p5.js – Applied Math for Makers and Artists">
+<meta property="og:image:alt" content="Photo by <a href=&quot;https://unsplash.com/@barryalbert24?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText&quot;>Barry A</a> on <a href=&quot;https://unsplash.com/photos/a-group-of-silver-wrenches-on-a-white-background-_REbQm1Y6A8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText&quot;>Unsplash</a>">
+<meta property="og:image:height" content="360">
+<meta property="og:image:width" content="640">
+<meta name="twitter:title" content="Using Objects in p5.js – Applied Math for Makers and Artists">
 <meta name="twitter:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
-<meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/images/what-we-mean-when-we-say.jpeg">
+<meta name="twitter:image" content="https://mathformakers.netlify.app/content/materials/images/spanners.jpg">
+<meta name="twitter:image:alt" content="Photo by <a href=&quot;https://unsplash.com/@barryalbert24?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText&quot;>Barry A</a> on <a href=&quot;https://unsplash.com/photos/a-group-of-silver-wrenches-on-a-white-background-_REbQm1Y6A8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText&quot;>Unsplash</a>">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
-      <div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../../../../../index.html">
     <span class="navbar-title">Applied Math for Makers and Artists</span>
@@ -113,7 +144,7 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
+<li class="nav-item">
     <a class="nav-link" href="../../../../../../about.html"> <i class="bi bi-person" role="img">
 </i> 
 <span class="menu-text">Arvind V.</span></a>
@@ -139,7 +170,7 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-          </div> <!-- /navcollapse -->
+</div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
@@ -149,30 +180,22 @@ ul.task-list li input[type="checkbox"] {
 </div>
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav" aria-label="Toolbar">
-    <div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/listing.html">Tools and Tech</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html">Using Constructor Objects in p5.js</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/listing.html">Tools and Tech</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html">Using Objects in p5.js</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="pt-lg-2 mt-2 text-left sidebar-header">
       <a href="../../../../../../index.html" class="sidebar-logo-link">
-      <img src="../../../../../../content/materials/images/Catterpillar.jpg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
-      <img src="../../../../../../content/materials/images/Catterpillar.jpg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
-      </a>
+      <img src="../../../../../../content/materials/images/Catterpillar.jpg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../../../../../../content/materials/images/Catterpillar.jpg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
@@ -181,7 +204,7 @@ ul.task-list li input[type="checkbox"] {
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item sidebar-item-section">
+<li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/listing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Course Modules</span></a>
@@ -189,8 +212,8 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item sidebar-item-section">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/listing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-2-label">Tools and Tech</span></a>
@@ -198,8 +221,8 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/05-Rotation/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Movement and Animation</span></a>
@@ -226,17 +249,17 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Using Constructor Objects in p5.js</span></a>
+ <span class="menu-text">Using Objects in p5.js</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">The Open Sound Protocol</span></a>
+ <span class="menu-text">The Open Sound Control Protocol</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/listing.html" class="sidebar-item-text sidebar-link">
@@ -245,8 +268,8 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/10-ComplexNumbers/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><iconify-icon icon="tabler:math-xy" width="1.2em" height="1.2em"></iconify-icon> Complex Numbers</span></a>
@@ -255,19 +278,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/20-Vectors/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="ph:vector-three" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Vector Spaces Whirlwind Tour</span></a>
+ <span class="menu-text"><iconify-icon icon="ph:vector-three" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Vector Spaces Whirlwind Tour</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/30-Orthogonality/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:angle-right" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Things at Right Angles</span></a>
+ <span class="menu-text"><iconify-icon icon="mdi:angle-right" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Things at Right Angles</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/50-Matrices/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Matrix Algebra Whirlwind Tour</span></a>
+ <span class="menu-text"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Matrix Algebra Whirlwind Tour</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -279,11 +302,11 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/65-LinTrans/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Linear Transformations</span></a>
+ <span class="menu-text"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Linear Transformations</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/listing.html" class="sidebar-item-text sidebar-link">
@@ -292,8 +315,8 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/10-Euclid/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Here’s Looking at Euclid</span></a>
@@ -324,7 +347,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Symmetry/listing.html" class="sidebar-item-text sidebar-link">
@@ -333,11 +356,11 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Symmetry/10-Circles/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="ph:circles-three-fill" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Circles</span></a>
+ <span class="menu-text"><iconify-icon icon="ph:circles-three-fill" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Circles</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -377,7 +400,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/listing.html" class="sidebar-item-text sidebar-link">
@@ -386,8 +409,8 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Fractals</span></a>
@@ -396,13 +419,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/110-AffineFractals/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Affine Transformation Fractals</span></a>
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Affine Transformation Fractals</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -414,7 +437,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Iterated Functions</span></a>
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Iterated Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -424,7 +447,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/60-Connection/listing.html" class="sidebar-item-text sidebar-link">
@@ -433,8 +456,8 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/60-Connection/10-GraphNetworks/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">🕹 I am Insta Famous</span></a>
@@ -489,7 +512,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/listing.html" class="sidebar-item-text sidebar-link">
@@ -498,8 +521,8 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Why Sine Waves?</span></a>
@@ -544,7 +567,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/90-Modulation/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Modulation</span></a>
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Modulation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -554,7 +577,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/70-Media/listing.html" class="sidebar-item-text sidebar-link">
@@ -563,8 +586,8 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/70-Media/50-AdditiveSynth/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Additive Sound Synthesis</span></a>
@@ -573,7 +596,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/70-Media/60-FMSynth/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> FM based Sound Synthesis</span></a>
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> FM based Sound Synthesis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -595,7 +618,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/100-AI/listing.html" class="sidebar-item-text sidebar-link">
@@ -604,11 +627,11 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/100-AI/10-NeuralNets/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="lucide:person-standing" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="mdi:human-female-dance" width="1.2em" height="1.2em"></iconify-icon> Working with Neural Nets</span></a>
+ <span class="menu-text"><iconify-icon icon="lucide:person-standing" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="mdi:human-female-dance" width="1.2em" height="1.2em"></iconify-icon> Working with Neural Nets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -654,7 +677,7 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/1000-Projects/index.html" class="sidebar-item-text sidebar-link">
@@ -663,59 +686,61 @@ ul.task-list li input[type="checkbox"] {
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/1000-Projects/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Projects</span></a>
   </div>
 </li>
       </ul>
-  </li>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/index.qmd" class="sidebar-item-text sidebar-link">
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/listing.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
             <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
- <span class="menu-text">content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd</span>
-  </li>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quadratic Equations with Complex Roots</span></a>
+  </div>
+</li>
       </ul>
-  </li>
+</li>
       </ul>
-  </li>
+</li>
     </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#examples-of-objects" id="toc-examples-of-objects" class="nav-link" data-scroll-target="#examples-of-objects">Examples of Objects</a>
+<li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#examples-of-objects" id="toc-examples-of-objects" class="nav-link" data-scroll-target="#examples-of-objects">Examples of Objects</a></li>
+  <li>
+<a href="#wait-but-why" id="toc-wait-but-why" class="nav-link" data-scroll-target="#wait-but-why">Wait, But Why?</a>
   <ul class="collapse">
-  <li><a href="#objects-in-the-p5.sound-library" id="toc-objects-in-the-p5.sound-library" class="nav-link" data-scroll-target="#objects-in-the-p5.sound-library">Objects in the <code>p5.sound</code> library</a></li>
-  <li><a href="#creating-our-own-obects" id="toc-creating-our-own-obects" class="nav-link" data-scroll-target="#creating-our-own-obects">Creating our own Obects</a></li>
-  </ul></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+<li><a href="#conclusion-how-objects-are-created-from-scratch-in-p5.js" id="toc-conclusion-how-objects-are-created-from-scratch-in-p5.js" class="nav-link" data-scroll-target="#conclusion-how-objects-are-created-from-scratch-in-p5.js">Conclusion: How objects are created from scratch in p5.js</a></li>
   </ul>
-</nav>
+</li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content" tabindex="-1">
-
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/listing.html">Tools and Tech</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html">Using Constructor Objects in p5.js</a></li></ol></nav>
-<div class="quarto-title">
-<h1 class="title">Using Constructor Objects in p5.js</h1>
+<main class="content page-columns page-full column-body" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/listing.html">Tools and Tech</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html">Using Objects in p5.js</a></li></ol></nav><div class="quarto-title">
+<h1 class="title">Using Objects in p5.js</h1>
   <div class="quarto-categories">
     <div class="quarto-category">p5.js</div>
+    <div class="quarto-category">Object</div>
+    <div class="quarto-category">Method</div>
+    <div class="quarto-category">Array</div>
   </div>
   </div>
 
@@ -730,28 +755,179 @@ ul.task-list li input[type="checkbox"] {
   
 
 
-</header>
-
-
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p><code>p5.js</code> allows us to use Javascript features such as <strong>Objects</strong>. An Object in <code>p5.js</code> is <em>a form of data + a set of things you can do with that data</em>, what are called <strong>methods</strong>. Think of an Object as a spanner in your toolkit, which can tell you the gauge/size of mechanical components and also do specific things with these.</p>
+</header><hr>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="../../../../../materials/images/spanners.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="A set of spanners, each with its own size and shape, but all sharing the same purpose."><img src="../../../../../materials/images/spanners.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%" alt="Photo by <a href=&quot;https://unsplash.com/@barryalbert24?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText&quot;>Barry A</a> on <a href=&quot;https://unsplash.com/photos/a-group-of-silver-wrenches-on-a-white-background-_REbQm1Y6A8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText&quot;>Unsplash</a>"></a></p>
+</figure>
+</div>
+<figcaption>A set of spanners, each with its own size and shape, but all sharing the same purpose.</figcaption></figure>
+</div>
+</div>
+</div>
+<section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p><code>p5.js</code> allows us to use Javascript features such as <code>Objects</code>. An <code>Object</code> in <code>p5.js</code> is <em>a form of data + a set of things you can do with that data</em>, what are called <code>methods</code>. Think of an <code>Object</code> as a spanner in your toolkit, which can tell you the gauge/size of mechanical components it can work with (<code>data</code>), and also do specific things with these (<code>methods</code>).</p>
 <p>When would we need to use these?</p>
-<p>Some libraries in <code>p5.js</code>, such as <code>p5.sound</code> create <strong>Oscillator</strong> objects, which can generate sounds with different frequencies. And these have <em>methods</em> associated with them, such as turning them on/off, modifying their amplitudes and frequencies (“modulations”).</p>
+<p>Some libraries in <code>p5.js</code>, such as <code>p5.sound</code> create <strong>Oscillator</strong> <code>objects</code>, which can generate sounds with different frequencies. And these have <code>methods</code> associated with them, such as turning them on/off, modifying their amplitudes and frequencies (“modulations”), like Bianca Castafiore.</p>
 <p>We can also create our own Objects which can include some methods of their own.</p>
+</section><section id="examples-of-objects" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="examples-of-objects">Examples of Objects</h2>
+<p>Let us see an example of a built-in Object type offered by <code>p5.js</code>.</p>
+<div class="column-page-right">
+<div class="columns">
+<div class="column" style="width:48%;">
+<section id="objects-in-the-p5.js-library" class="level3"><h3 class="anchored" data-anchor-id="objects-in-the-p5.js-library">Objects in the <code>p5.js</code> library</h3>
+<center>
+<iframe height="680" width="500" src="https://editor.p5js.org/arvindv/full/ueyqNB8sW">
+</iframe>
+</center>
 </section>
-<section id="examples-of-objects" class="level2">
-<h2 class="anchored" data-anchor-id="examples-of-objects">Examples of Objects</h2>
-<p>Let us see an example of a built-in Object type offered by <code>p5.js</code>. Then we will look at the way in which we can create Objects of our own.</p>
-<section id="objects-in-the-p5.sound-library" class="level3">
-<h3 class="anchored" data-anchor-id="objects-in-the-p5.sound-library">Objects in the <code>p5.sound</code> library</h3>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<section id="sketch-explanation" class="level3"><h3 class="anchored" data-anchor-id="sketch-explanation">Sketch Explanation</h3>
+<p>The sketch uses one <code>array</code> called <code>particles</code>. That array holds 40 <code>Particle</code> <code>objects</code>.</p>
+<p>Each <code>Particle</code> <code>object</code> stores its own data:</p>
+<ul>
+<li><code>position (x, y)</code></li>
+<li><code>speed (vx, vy)</code></li>
+<li><code>size</code></li>
+<li><code>color</code></li>
+</ul>
+<p>What are the <code>methods</code> associated with these <code>particle</code> <code>objects</code>?</p>
+<ul>
+<li>
+<code>constructor(x, y)</code>: Runs once when a new particle is created. It sets the starting position, random speed, size, and color.</li>
+<li>
+<code><a href="https://rdrr.io/r/stats/update.html">update()</a></code>: Moves the particle by adding its speed to its position, then reverses the speed if it hits an edge (so it bounces).</li>
+<li>
+<code>display()</code>: Draws the particle as a colored circle at its current position.</li>
+</ul>
+<p>In <code>setup()</code> the <code>array</code> is filled with 40 new particles.</p>
+<p>In <code>draw()</code> the sketch simply loops through the array, and calls <code><a href="https://rdrr.io/r/stats/update.html">update()</a></code> and <code>display()</code> on every particle each frame.</p>
 </section>
-<section id="creating-our-own-obects" class="level3">
-<h3 class="anchored" data-anchor-id="creating-our-own-obects">Creating our own Obects</h3>
+</div>
+</div>
+</div>
+<p>Now let us look at two more examples of <code>Object</code>s and their <code>methods</code>. We will create <em>oscillator</em> <code>objects</code> in <code>tone.js</code> and <em>particle</em> <code>objects</code> in <code>c2.js</code>.</p>
+<div class="column-page-right">
+<div class="columns">
+<div class="column" style="width:48%;">
+<section id="objects-in-the-tone.js-library" class="level3"><h3 class="anchored" data-anchor-id="objects-in-the-tone.js-library">Objects in the <code>tone.js</code> library</h3>
+<center>
+<iframe height="680" width="500" src="https://editor.p5js.org/arvindv/full/bwWZexaF1">
+</iframe>
+</center>
 </section>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<section id="sketch-explanation-1" class="level3"><h3 class="anchored" data-anchor-id="sketch-explanation-1">Sketch Explanation</h3>
+<p>The sketch uses one custom object called <code>OscillatorBank</code>.</p>
+<p>Inside it, the only important piece of data is an <code>array</code> named <code>this.oscs</code>. That array holds three <code>Tone.Oscillator</code> objects (the actual sound generators). Everything else in the sketch (the sliders, the colours, the buttons) exists outside the <code>object</code> and simply talks to it.</p>
+<p>The <code>Methods</code> used by these <code>objects</code> are:</p>
+<ul>
+<li>
+<code>setFrequency(index, hz)</code>: Changes the pitch of one oscillator. <code>index</code> is 0, 1 or 2 (which oscillator), <code>hz</code> is the new frequency.</li>
+<li>
+<code>setAmplitude(index, amp)</code>: Changes the loudness of one oscillator. It takes a number between 0 and 1 and converts it into the <em>decibel(dB)</em> value that <code>Tone.js</code> expects.</li>
+<li>
+<code>startAll()</code>: Starts up all three oscillators so we can hear them.</li>
+<li>
+<code>stopAll()</code>:Stops all three oscillators.</li>
+</ul>
+<p>These four <code>methods</code> are the only ways the rest of the sketch is allowed to touch the sound. The sliders in <code>draw()</code> simply call <code>setFrequency</code> and <code>setAmplitude</code> every frame with the current <code>slider</code> values.</p>
 </section>
-<section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
+</div>
+</div>
+</div>
+<div class="column-page-right">
+<div class="columns">
+<div class="column" style="width:48%;">
+<section id="objects-in-the-tone.js-library-1" class="level3"><h3 class="anchored" data-anchor-id="objects-in-the-tone.js-library-1">Objects in the <code>tone.js</code> library</h3>
+<center>
+<iframe height="680" width="500" src="https://editor.p5js.org/arvindv/full/OSF2CVC2y">
+</iframe>
+</center>
+</section>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<section id="sketch-explanation-2" class="level3"><h3 class="anchored" data-anchor-id="sketch-explanation-2">Sketch Explanation</h3>
+<p>The sketch uses two main <code>c2.js</code> <code>objects</code>:</p>
+<ul>
+<li>
+<code>world</code> — a c2.World instance. It is the container that holds every particle and every force. Inside it lives an <code>array</code> called <code>world.particles</code> that stores all the <code>c2.Particle</code> <code>objects</code>.</li>
+<li>
+<code>pointField</code> — a <code>c2.PointField</code> instance. It is a force object that knows a single <em>target point</em> (the center of the canvas) and a <em>strength value</em>. It is added to the world so the world can apply it to every particle each frame. (Think of this as a the center of a cup like depression, into which each particle-marble is constantly attracted by gravity.)</li>
+<li>Each particle is itself a <code>c2.Particle</code> <code>object</code> that carries its own position, radius, and color.</li>
+</ul>
+<p>Methods:</p>
+<ul>
+<li>
+<code>world.addParticle(p)</code>: Puts a particle into the world’s list of particles.</li>
+<li>
+<code>world.addInteractionForce(collision)</code>: Registers a force that acts between particles (here, simple collision).</li>
+<li>
+<code>world.addForce(pointField)</code>: Registers a global force that acts on every particle (the attraction toward the center).</li>
+<li>
+<code>world.update()</code>: Advances the simulation one step: calculates all forces, moves the particles, and resolves collisions.</li>
+</ul>
+<p>These are the only methods the sketch calls. Everything else (creating particles, setting their radius/color, and drawing them) is ordinary <code>p5.js</code> code that reads the data the <code>world</code> is already managing.</p>
+</section>
+</div>
+</div>
+</div>
+</section><section id="wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="wait-but-why">Wait, But Why?</h2>
+<ul>
+<li>
+<code>Objects</code> offer a quick and structured method to create indentical instances of a particular type of entity, such as a particle, oscillator, or force field.</li>
+<li>The <code>data</code> and the <code>methods</code> these <code>objects</code> offer can be specified and cleanly invoked in our sketches.</li>
+<li>Many packages such as <code>tone.js</code> and <code>c2.js</code> offer <code>functions</code> that can readily create an <code>array</code> of <code>objects</code> that have fascinating properties!</li>
+</ul>
+<section id="conclusion-how-objects-are-created-from-scratch-in-p5.js" class="level3"><h3 class="anchored" data-anchor-id="conclusion-how-objects-are-created-from-scratch-in-p5.js">Conclusion: How objects are created from scratch in p5.js</h3>
+<p>Let us summarize what we saw in the three examples above:</p>
+<ol type="1">
+<li>Define a <code>class</code>: write a <code>class</code> that describes the <code>object</code>.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Particle {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// properties and methods go here</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="2" type="1">
+<li>Write a constructor: The <code>constructor()</code> method runs when a new object is made. It usually sets the <em>starting values</em> of the <code>object</code>’s properties, i.e.&nbsp;<code>data</code>.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">constructor</span>(x<span class="op">,</span> y) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">this</span><span class="op">.</span><span class="at">x</span> <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">this</span><span class="op">.</span><span class="at">y</span> <span class="op">=</span> y<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">this</span><span class="op">.</span><span class="at">vx</span> <span class="op">=</span> <span class="fu">random</span>(<span class="op">-</span><span class="dv">2</span><span class="op">,</span> <span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// …</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The word <code>this</code> means “this particular object.”</p>
+<ol start="3" type="1">
+<li><p>Add <code>methods</code>: <code>Methods</code> are <code>functions</code> that belong to the <code>object</code>. Common ones are <code><a href="https://rdrr.io/r/stats/update.html">update()</a></code> (change the object) and <code>display()</code> (draw the object).</p></li>
+<li><p>Create instances with <code>new</code>: Make actual <code>objects</code> by writing:</p></li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> p <span class="op">=</span> <span class="kw">new</span> <span class="fu">Particle</span>(<span class="dv">100</span><span class="op">,</span> <span class="dv">200</span>)<span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">//| Or, more often, push many of them into an array:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>particles<span class="op">.</span><span class="fu">push</span>(<span class="kw">new</span> <span class="fu">Particle</span>(<span class="fu">random</span>(width)<span class="op">,</span> <span class="fu">random</span>(height)))<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="5" type="1">
+<li>Use the objects: In the <code>draw()</code> section of the sketch, we loop through the array and call the <code>methods</code>:</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">let</span> p <span class="kw">of</span> particles) {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  p<span class="op">.</span><span class="fu">update</span>()<span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  p<span class="op">.</span><span class="fu">display</span>()<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>So the process is: <code>class → constructor (sets properties) → methods → new (creates instances) → call</code> methods.</p>
+</section></section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
 <ol type="1">
 <li>Dan Shiffman, of course:</li>
 </ol>
@@ -761,10 +937,7 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 
 
-</section>
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -1262,25 +1435,21 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
-  </script>
-  <script type="application/javascript">
+  </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
-<nav class="page-navigation column-body" aria-label="Page">
-  <div class="nav-page nav-page-previous">
+  </script><nav class="page-navigation column-body" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/20-AddingLibrariesToP5Js/index.html" class="pagination-link" aria-label="Adding Libraries to p5.js">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Adding Libraries to p5.js</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html" class="pagination-link" aria-label="The Open Sound Protocol">
-        <span class="nav-page-text">The Open Sound Protocol</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html" class="pagination-link" aria-label="The Open Sound Control Protocol">
+        <span class="nav-page-text">The Open Sound Control Protocol</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
 </div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
+<footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
 <p>License: <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
 </div>   
@@ -1291,9 +1460,38 @@ ul.task-list li input[type="checkbox"] {
 <p>Hosted by Netlify <a href="https://www.netlify.com"><iconify-icon inline="" icon="simple-icons:netlify" aria-label="Icon netlify from simple-icons Iconify.design set." title="Icon netlify from simple-icons Iconify.design set."></iconify-icon></a>.</p>
 </div>
   </div>
-</footer>
-
-
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"right","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 <script src="../../../../../../site_libs/quarto-html/zenscroll-min.js"></script>

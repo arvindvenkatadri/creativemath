@@ -1,25 +1,34 @@
 ---
 title: "Adding Libraries to p5.js"
 order: 20
-author: Arvind V.
 date: 02/Dec/2025
 date-modified: " `r Sys.Date()`"
 lightbox: true
 categories:
 - p5.js
-image: images/what-we-mean-when-we-say.jpeg
+- libraries
+- c2.js
+- tone.js
+
 ---
 
+---
 
 ```{r}
 #| label: setup
+#| echo: false
+#| fig-alt: Photo by <a href="https://unsplash.com/@sonnnchen?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Sonja Punz</a> on <a href="https://unsplash.com/photos/a-person-picking-up-a-book-from-a-book-shelf-o2WOOY261yQ?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+#| fig-cap: Adding a JS Library to p5.js
+#| 
+
+knitr::include_graphics(here::here("content","materials", "images", "library-addition.jpg"))
 ```
 
 
 
 ## Introduction
 
-When we wish to use some feature that is not directly available in `p5.js`, say for example creating [Voronoi Tesselations using the c2.js library](https://c2js.org/examples.html), then we need to import that JavaScript library into our `p5.js` session that allows us to do that.
+When we wish to use some feature that is not directly available in `p5.js`, say for example creating [Voronoi Tesselations using the c2.js library](https://c2js.org/examples.html), or [create interactive music in the browser](https://tonejs.github.io/). Then we need to import the specific JavaScript library into our `p5.js` session that allows us to do that. And invoke its functions/commands in our `sketch.js` file. 
 
 
 ## Simple Instructions!

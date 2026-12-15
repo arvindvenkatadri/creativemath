@@ -128,9 +128,9 @@ website:
               - content/courses/MathArtDesign/Modules/1000-Projects/index.qmd
               
           - section: "Perambulations"
-            href: content/courses/MathArtDesign/Modules/2000-Extras/index.qmd
+            href: content/courses/MathArtDesign/Modules/2000-Extras/listing.qmd
             contents:
-              - content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd
+              - auto: "content/courses/MathArtDesign/Modules/2000-Extras/*/index.qmd"
             
   page-footer:
     center: "Website made with ❤️ and [Quarto](https://quarto.org/), by Arvind V."

@@ -13,6 +13,7 @@ How did we *invent* complex numbers? Who were the people who did it and what pro
 #| label: setup
 #| message: false
 #| warning: false
+#| include: false
 #| 
 library(tidyverse)
 library(ggformula)
@@ -25,8 +26,25 @@ library(mosaic)
 ```{r}
 #| echo: false
 #| 
-discrim <- function(a, b, c) b^2 - 4*a*c
-
+quad_eq <- function(a, b, c, x) {
+  a*x^2 + b*x + c
+}
+parabola <- function(a,x){a*x^2}
+line <- function(b,c, x){-b*x - c}
+discrim <- function(a,b,c){b^2 - 4*a*c}
+roots <- function(a,b,c, discrim){
+  dplyr::if_else(discrim >= 0, 
+            tibble(Re1 = (-b + sqrt(discrim))/(2*a), 
+                         Im1 = 0,
+                         Re2 = (-b -sqrt(discrim))/(2*a),
+                         Im2 = 0), 
+            
+            tibble(Re1 = -b/(2*a),
+                          Im1 = sqrt(abs(discrim))/(2*a), 
+                          Re2 = -b/(2*a),
+                          Im2 = -sqrt(abs(discrim))/(2*a))
+                   )
+}
 # Vectorised: complex sqrt handles both real and complex roots
 roots <- function(a, b, c, discrim) {
   stopifnot(all(a != 0))
@@ -51,7 +69,7 @@ root_graph <- function(a, b, c) {
             x = "Real Part", y = "Imaginary Part") |>
     gf_refine(scale_x_continuous(breaks = int_breaks),
               scale_y_continuous(breaks = int_breaks),
-              coord_equal())
+              coord_fixed())
 }
 
 
@@ -215,6 +233,7 @@ quad_data %>%
   mutate(sign = dplyr::if_else(discrim < 0, "Complex", "Real")) %>% 
   gf_point(Im1 ~ Re1, color = ~ sign) %>% 
   gf_point(Im2 ~ Re2, color = ~ sign) %>% 
+  gf_refine(coord_fixed()) |> 
   gf_labs(title = "Roots of Quadratic Equations",
           x = "Real Part",
           y = "Imaginary Part")

@@ -37,53 +37,66 @@
   {
     "objectID": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html",
     "href": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html",
-    "title": "Using Constructor Objects in p5.js",
+    "title": "Using Objects in p5.js",
     "section": "",
-    "text": "p5.js allows us to use Javascript features such as Objects. An Object in p5.js is a form of data + a set of things you can do with that data, what are called methods. Think of an Object as a spanner in your toolkit, which can tell you the gauge/size of mechanical components and also do specific things with these.\nWhen would we need to use these?\nSome libraries in p5.js, such as p5.sound create Oscillator objects, which can generate sounds with different frequencies. And these have methods associated with them, such as turning them on/off, modifying their amplitudes and frequencies (“modulations”).\nWe can also create our own Objects which can include some methods of their own.",
+    "text": "A set of spanners, each with its own size and shape, but all sharing the same purpose.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
       "Tools and Tech",
-      "Using Constructor Objects in p5.js"
+      "Using Objects in p5.js"
     ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html#introduction",
     "href": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html#introduction",
-    "title": "Using Constructor Objects in p5.js",
-    "section": "",
-    "text": "p5.js allows us to use Javascript features such as Objects. An Object in p5.js is a form of data + a set of things you can do with that data, what are called methods. Think of an Object as a spanner in your toolkit, which can tell you the gauge/size of mechanical components and also do specific things with these.\nWhen would we need to use these?\nSome libraries in p5.js, such as p5.sound create Oscillator objects, which can generate sounds with different frequencies. And these have methods associated with them, such as turning them on/off, modifying their amplitudes and frequencies (“modulations”).\nWe can also create our own Objects which can include some methods of their own.",
+    "title": "Using Objects in p5.js",
+    "section": "Introduction",
+    "text": "Introduction\np5.js allows us to use Javascript features such as Objects. An Object in p5.js is a form of data + a set of things you can do with that data, what are called methods. Think of an Object as a spanner in your toolkit, which can tell you the gauge/size of mechanical components it can work with (data), and also do specific things with these (methods).\nWhen would we need to use these?\nSome libraries in p5.js, such as p5.sound create Oscillator objects, which can generate sounds with different frequencies. And these have methods associated with them, such as turning them on/off, modifying their amplitudes and frequencies (“modulations”), like Bianca Castafiore.\nWe can also create our own Objects which can include some methods of their own.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
       "Tools and Tech",
-      "Using Constructor Objects in p5.js"
+      "Using Objects in p5.js"
     ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html#examples-of-objects",
     "href": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html#examples-of-objects",
-    "title": "Using Constructor Objects in p5.js",
+    "title": "Using Objects in p5.js",
     "section": "Examples of Objects",
-    "text": "Examples of Objects\nLet us see an example of a built-in Object type offered by p5.js. Then we will look at the way in which we can create Objects of our own.\n\nObjects in the p5.sound library\n\n\nCreating our own Obects",
+    "text": "Examples of Objects\nLet us see an example of a built-in Object type offered by p5.js.\n\n\n\nObjects in the p5.js library\n\n\n\n\n\n\n\n\nSketch Explanation\nThe sketch uses one array called particles. That array holds 40 Particle objects.\nEach Particle object stores its own data:\n\nposition (x, y)\nspeed (vx, vy)\nsize\ncolor\n\nWhat are the methods associated with these particle objects?\n\n\nconstructor(x, y): Runs once when a new particle is created. It sets the starting position, random speed, size, and color.\n\nupdate(): Moves the particle by adding its speed to its position, then reverses the speed if it hits an edge (so it bounces).\n\ndisplay(): Draws the particle as a colored circle at its current position.\n\nIn setup() the array is filled with 40 new particles.\nIn draw() the sketch simply loops through the array, and calls update() and display() on every particle each frame.\n\n\n\n\nNow let us look at two more examples of Objects and their methods. We will create oscillator objects in tone.js and particle objects in c2.js.\n\n\n\nObjects in the tone.js library\n\n\n\n\n\n\n\n\nSketch Explanation\nThe sketch uses one custom object called OscillatorBank.\nInside it, the only important piece of data is an array named this.oscs. That array holds three Tone.Oscillator objects (the actual sound generators). Everything else in the sketch (the sliders, the colours, the buttons) exists outside the object and simply talks to it.\nThe Methods used by these objects are:\n\n\nsetFrequency(index, hz): Changes the pitch of one oscillator. index is 0, 1 or 2 (which oscillator), hz is the new frequency.\n\nsetAmplitude(index, amp): Changes the loudness of one oscillator. It takes a number between 0 and 1 and converts it into the decibel(dB) value that Tone.js expects.\n\nstartAll(): Starts up all three oscillators so we can hear them.\n\nstopAll():Stops all three oscillators.\n\nThese four methods are the only ways the rest of the sketch is allowed to touch the sound. The sliders in draw() simply call setFrequency and setAmplitude every frame with the current slider values.\n\n\n\n\n\n\n\nObjects in the tone.js library\n\n\n\n\n\n\n\n\nSketch Explanation\nThe sketch uses two main c2.js objects:\n\n\nworld — a c2.World instance. It is the container that holds every particle and every force. Inside it lives an array called world.particles that stores all the c2.Particle objects.\n\npointField — a c2.PointField instance. It is a force object that knows a single target point (the center of the canvas) and a strength value. It is added to the world so the world can apply it to every particle each frame. (Think of this as a the center of a cup like depression, into which each particle-marble is constantly attracted by gravity.)\nEach particle is itself a c2.Particle object that carries its own position, radius, and color.\n\nMethods:\n\n\nworld.addParticle(p): Puts a particle into the world’s list of particles.\n\nworld.addInteractionForce(collision): Registers a force that acts between particles (here, simple collision).\n\nworld.addForce(pointField): Registers a global force that acts on every particle (the attraction toward the center).\n\nworld.update(): Advances the simulation one step: calculates all forces, moves the particles, and resolves collisions.\n\nThese are the only methods the sketch calls. Everything else (creating particles, setting their radius/color, and drawing them) is ordinary p5.js code that reads the data the world is already managing.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
       "Tools and Tech",
-      "Using Constructor Objects in p5.js"
+      "Using Objects in p5.js"
+    ]
+  },
+  {
+    "objectID": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html#wait-but-why",
+    "href": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html#wait-but-why",
+    "title": "Using Objects in p5.js",
+    "section": "Wait, But Why?",
+    "text": "Wait, But Why?\n\n\nObjects offer a quick and structured method to create indentical instances of a particular type of entity, such as a particle, oscillator, or force field.\nThe data and the methods these objects offer can be specified and cleanly invoked in our sketches.\nMany packages such as tone.js and c2.js offer functions that can readily create an array of objects that have fascinating properties!\n\nConclusion: How objects are created from scratch in p5.js\nLet us summarize what we saw in the three examples above:\n\nDefine a class: write a class that describes the object.\n\n\nclass Particle {\n  // properties and methods go here\n}\n\n\nWrite a constructor: The constructor() method runs when a new object is made. It usually sets the starting values of the object’s properties, i.e. data.\n\n\nconstructor(x, y) {\n  this.x = x;\n  this.y = y;\n  this.vx = random(-2, 2);\n  // …\n}\n\nThe word this means “this particular object.”\n\nAdd methods: Methods are functions that belong to the object. Common ones are update() (change the object) and display() (draw the object).\nCreate instances with new: Make actual objects by writing:\n\n\nlet p = new Particle(100, 200);\n//| Or, more often, push many of them into an array:\nparticles.push(new Particle(random(width), random(height)));\n\n\nUse the objects: In the draw() section of the sketch, we loop through the array and call the methods:\n\n\nfor (let p of particles) {\n  p.update();\n  p.display();\n}\n\nSo the process is: class → constructor (sets properties) → methods → new (creates instances) → call methods.",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Tools and Tech",
+      "Using Objects in p5.js"
     ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html#references",
     "href": "content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html#references",
-    "title": "Using Constructor Objects in p5.js",
+    "title": "Using Objects in p5.js",
     "section": "References",
     "text": "References\n\nDan Shiffman, of course:\n\n\n\nhttps://www.cs.cmu.edu/~tcortina/15104-f20/lectures/24-MoreSound.pdf",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
       "Tools and Tech",
-      "Using Constructor Objects in p5.js"
+      "Using Objects in p5.js"
     ]
   },
   {
@@ -91,7 +104,7 @@
     "href": "content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html",
     "title": "Tools and Installation",
     "section": "",
-    "text": "We will use p5.js and R in this course. Most of use have had some exposure to p5.js and it is of course easy to acquire skill in p5.js rapidly, and requires no installation.\nR also has some very useful packages that allow us to work with maths of sound, image, and other media, and we will use these packages in this course. R is also easy to install, and has a very large community of users and contributors.",
+    "text": "We will use p5.js and RStudio in this course. Most of use have had some exposure to p5.js and it is of course easy to acquire skill in p5.js rapidly, and requires no installation. RStudio is where we will do the rest of our Writing and Explaining and converting our work into web-shareable blog entries. And, in order that we protect, save, and keep track of our work, we will need Git!\n(The R language also has some very useful packages that allow us to work with maths of sound, image, and other media, and we may have some light exposure to these in this course. R is also easy to install, and has a very large community of users and contributors.)",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -104,7 +117,7 @@
     "href": "content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html#introduction",
     "title": "Tools and Installation",
     "section": "",
-    "text": "We will use p5.js and R in this course. Most of use have had some exposure to p5.js and it is of course easy to acquire skill in p5.js rapidly, and requires no installation.\nR also has some very useful packages that allow us to work with maths of sound, image, and other media, and we will use these packages in this course. R is also easy to install, and has a very large community of users and contributors.",
+    "text": "We will use p5.js and RStudio in this course. Most of use have had some exposure to p5.js and it is of course easy to acquire skill in p5.js rapidly, and requires no installation. RStudio is where we will do the rest of our Writing and Explaining and converting our work into web-shareable blog entries. And, in order that we protect, save, and keep track of our work, we will need Git!\n(The R language also has some very useful packages that allow us to work with maths of sound, image, and other media, and we may have some light exposure to these in this course. R is also easy to install, and has a very large community of users and contributors.)",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -126,11 +139,11 @@
     ]
   },
   {
-    "objectID": "content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html#installing-r",
-    "href": "content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html#installing-r",
+    "objectID": "content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html#installing-rstudio",
+    "href": "content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html#installing-rstudio",
     "title": "Tools and Installation",
-    "section": "Installing R",
-    "text": "Installing R\n\nHead off to Posit (RStudio) website https://posit.co/download/rstudio-desktop/ and download the appropriate version for your OS.\nHead to CRAN https://cran.r-project.org/ and download the appropriate version of R for your OS.",
+    "section": "Installing RStudio",
+    "text": "Installing RStudio\nIn order to create our web-portfolio’s we will use a tool called an IDE (Integrated Development Environment): Think of it as a very glorious ( and glorified, especially by me!) TEXT EDITOR. We will do our writing and pre-viewing here in RStudio, using a built Scientific Publishing System called Quarto.\n\nHead off to Posit (RStudio) website https://posit.co/download/rstudio-desktop/ and download the appropriate version for your OS.\n\nIf you want to work in R too ( entirely optional!!):\n\nHead to CRAN https://cran.r-project.org/ and download the appropriate version of R for your OS.\nFor Git, and connecting it up to RStudio, please see:\n\n\n\n    View webpage in full screen\n       \n      \n    \n  \n\n\nAll this is needed just to be setup one time! For each new piece of writing, we just render, and commit and push, right from RStudio, et voila!",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -169,7 +182,7 @@
     "href": "content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html#references",
     "title": "Tools and Installation",
     "section": "References",
-    "text": "References\n\nThe Coding Train set of video tutorials https://www.youtube.com/@TheCodingTrain\n\nDan Shiffman. The Nature of Code book. https://natureofcode.com\n\nCodeAcademy. p5.js short cheatsheet. https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet",
+    "text": "References\n\nThe Coding Train set of video tutorials https://www.youtube.com/@TheCodingTrain\n\nDan Shiffman. The Nature of Code book. https://natureofcode.com. A hard copy of mine should lying around in the classroom.\nCodeAcademy. p5.js short cheatsheet. Utterly simple to read!! https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet. Here:\n\n\n\n    View webpage in full screen",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -193,27 +206,79 @@
   {
     "objectID": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#introduction",
     "href": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#introduction",
-    "title": "The Open Sound Protocol",
+    "title": "The Open Sound Control Protocol",
     "section": "Introduction",
-    "text": "Introduction",
+    "text": "Introduction\nInteractivity in p5.js comes in many shapes; the mouse and keyboard are obvious choices; so are camera and mic! But what if you want to control your sketch from a distance, or use your phone as a controller? You can think standing twenty feet away from your laptop and move your phone like you were strumming a guitar, and your sketch would respond!!\nThis is where the Open Sound Control(OSC) Protocol comes in. The OSC Protocol is used to transfer data from your phone to your p5.js sketch over Wi-Fi.\n\n\n\n\n\n\nNoteWhat is a (Communications) Protocol?\n\n\n\nA set of message formats, sequences, operations, and methods to setup, sustain, and terminate connections between two or more entities. The Internet Protocol (IP) is one such; many other protocols run on top of IP, to provide services like web-browsing and email.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
       "Tools and Tech",
-      "The Open Sound Protocol"
+      "The Open Sound Control Protocol"
+    ]
+  },
+  {
+    "objectID": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#how-to-control-your-sketch-using-your-phone",
+    "href": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#how-to-control-your-sketch-using-your-phone",
+    "title": "The Open Sound Control Protocol",
+    "section": "How to Control your Sketch using your Phone",
+    "text": "How to Control your Sketch using your Phone\nWhat data might a phone send to a p5.js sketch?\nOur phones have a multitude of sensors, which are constantly measuring physical thingslike: tilt, acceleration, orientation, position, and even the direction of the magnetic field. We can use the measurements that these sensors create to control our sketches. There are several apps which access these measurement and make them available to the user. Some are able to stream these over Wi-Fi using a protocol known as OSC, which uses UDP/IP over Wi-Fi.\nThe Tramontana app is easily available for iPhones and is free to use, and can be used to send (OSC) messages to your p5.js sketch. The tramontana page has many examples.\niPhone users can download it from here: https://apps.apple.com/us/app/tramontana/id1121069555\n\n\n\n\n\n\nImportant\n\n\n\nSadly it is not going to be available starting Jan 2027 for Android users. We will have to find other apps, or use a non-app browser-based setup on a second laptop!",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Tools and Tech",
+      "The Open Sound Control Protocol"
+    ]
+  },
+  {
+    "objectID": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#an-example",
+    "href": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#an-example",
+    "title": "The Open Sound Control Protocol",
+    "section": "An Example",
+    "text": "An Example\n\n\n\nOSC Example Sketch: How to run?\n\n\n\n\n\n\nImportantp5.js version\n\n\n\nHere we use V1.9.0 to avoid issues with the Tramontana library. If you are using the p5.js editor, you can select this version from the dropdown menu in the top right corner of the editor. Our embedded sketch has already done this.\n\n\n\nMake sure your phone and computer are on the same Wi-Fi.\nOpen the Tramontana app on your phone and note the IP address it displays.\nReplace “192.168.1.23” in the sketch with that IP.\nOpen the sketch in a browser (or the p5.js editor, after adding the two script tags for jQuery and Tramontana). (Already Done!)\nTilt your phone — the circle should move.\n\nThe sketch uses only the accelerometer on the phone, and it directly controls the position of one circle. You can later map the same values to color, size, rotation, particle speed, etc.\n\n\n\n\n\n\n\n\n\nSketch Explanation\nThe Data structures/variables used are\n\n\n\n\n\n\n\nName\nType\nPurpose\n\n\n\nphone\ntramontana object\n\nHandles the connection to the phone app\n\n\nax\nnumber\nStores the latest roll value from the phone\n\n\nay\nnumber\nStores the latest pitch value from the phone\n\n\n\nMethods / Processes\n\n\nConnection (setup):\n\nCreate a tramontana object. (phone = new tramontana();)\nCall phone.start(ip) to open a WebSocket connection to the phone running the Tramontana app.\n\n\n\nSubscription (setup):\n\nCall phone.subscribeAttitude(30, callback). This tells the phone to send accelerometer (attitude) data at ~30 Hz. Each message arrives in the callback as (ip, roll, pitch, yaw).\n\n\nData update (callback): The callback simply writes the incoming values into the global variables: ax = roll, ay = pitch. (Yaw data is not used)\nVisual mapping (draw): Every frame, mapaxanday` from their typical sensor range (roughly –1.5 to 1.5) into canvas coordinates. Draw a circle at the resulting (x, y) position.\n\n\n\n\n\n\n\n\n\n\nflowchart LR\n    A[\"📱 Phone&lt;br/&gt;Tramontana App\"] --&gt;|WebSocket| B[\"subscribeAttitude&lt;br/&gt;callback\"]\n    B --&gt;|updates| C[\"ax, ay&lt;br/&gt;global variables\"]\n    C --&gt;|mapped every frame| D[\"draw() loop\"]\n    D --&gt; E[\"💻 Laptop&lt;br/&gt;Circle on canvas\"]\n\n    style A fill:#f9f,stroke:#333\n    style E fill:#9cf,stroke:#333",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Tools and Tech",
+      "The Open Sound Control Protocol"
+    ]
+  },
+  {
+    "objectID": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#wait-but-why",
+    "href": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#wait-but-why",
+    "title": "The Open Sound Control Protocol",
+    "section": "Wait, but Why?",
+    "text": "Wait, but Why?\nTBWU",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Tools and Tech",
+      "The Open Sound Control Protocol"
+    ]
+  },
+  {
+    "objectID": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#conclusion",
+    "href": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#conclusion",
+    "title": "The Open Sound Control Protocol",
+    "section": "Conclusion",
+    "text": "Conclusion\nTBWU",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Tools and Tech",
+      "The Open Sound Control Protocol"
     ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#references",
     "href": "content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html#references",
-    "title": "The Open Sound Protocol",
+    "title": "The Open Sound Control Protocol",
     "section": "References",
-    "text": "References\n\nTramontana: A platform for interactive spaces, interactive objects and prototyping. https://tramontana.xyz/\nThe Coding Train set of video tutorials https://www.youtube.com/@TheCodingTrain\nDan Shiffman. The Nature of Code book. https://natureofcode.com\nCodeAcademy. p5.js short cheatsheet. https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet",
+    "text": "References\n\nTramontana: A platform for interactive spaces, interactive objects and prototyping. https://pierdr.github.io/Tramontana-for-Javascript/\n\nFizziQ. (July 21, 2026). Smartphone Sensors: How They Work, Accuracy, and Scientific Uses. https://www.fizziq.org/en/post/smartphone-sensors-the-complete-guide/\n\nThe Coding Train set of video tutorials https://www.youtube.com/@TheCodingTrain\n\nDan Shiffman. The Nature of Code book. https://natureofcode.com\n\nCodeAcademy. p5.js short cheatsheet. https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
       "Tools and Tech",
-      "The Open Sound Protocol"
+      "The Open Sound Control Protocol"
     ]
   },
   {
@@ -1916,7 +1981,7 @@
     "href": "content/courses/MathArtDesign/Modules/50-Uncertainty/100-Gaussian/index.html#references",
     "title": "Bell Curve Stuff",
     "section": "References",
-    "text": "References\n\nbzarg blog. How a Kalman Filter Works, in Pictures. https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/\n\nRamsey Faragher. Understanding the Basis of the Kalman Filter Via a Simple and Intuitive Derivation.  \nDownload PDF File\n   \n    Unable to display PDF file. Download instead.\n  \n  \nTim Babb.The Kalman Filter in Pictures.https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/\nThe Kalman Filter Website for Students. https://thekalmanfilter.com/\nChapter 6. The Kalman Filter. https://bookdown.org/probability/bookdown-demo/kalman-filters.html in Stochastic Processes! An interactive introduction.\nKalman Filter in Julia. https://github.com/wkearn/Kalman.jl\nChuong B. Do. (October 10, 2008). The Multivariate Gaussian Distribution. https://cs229.stanford.edu/section/gaussians.pdf\nhttps://ccrma.stanford.edu/~jos/filters/"
+    "text": "References\n\nbzarg blog. How a Kalman Filter Works, in Pictures. https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/\n\nRamsey Faragher. Understanding the Basis of the Kalman Filter Via a Simple and Intuitive Derivation.\n\nFile not found: ../../../../../materials/pdfs/UnderstandingtheBasisoftheKalmanFilter.pdf\n\n\nTim Babb.The Kalman Filter in Pictures.https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/\nThe Kalman Filter Website for Students. https://thekalmanfilter.com/\nChapter 6. The Kalman Filter. https://bookdown.org/probability/bookdown-demo/kalman-filters.html in Stochastic Processes! An interactive introduction.\nKalman Filter in Julia. https://github.com/wkearn/Kalman.jl\nChuong B. Do. (October 10, 2008). The Multivariate Gaussian Distribution. https://cs229.stanford.edu/section/gaussians.pdf\nhttps://ccrma.stanford.edu/~jos/filters/"
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/50-Uncertainty/100-Gaussian/index.html#additional-reading",
@@ -2251,7 +2316,12 @@
     "href": "content/courses/MathArtDesign/Modules/2000-Extras/listing.html",
     "title": "Extra Perambulations",
     "section": "",
-    "text": "Title\n\n\n\nReading Time\n\n\n\n\n\n\n\n\nQuadratic Equations with Complex Roots\n\n\n9 min\n\n\n\n\n\n\nNo matching items\n Back to top"
+    "text": "Title\n\n\n\nReading Time\n\n\n\n\n\n\n\n\nQuadratic Equations with Complex Roots\n\n\n10 min\n\n\n\n\n\n\nNo matching items\n Back to top",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Perambulations"
+    ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/60-Connection/500-KolamMath/index.html#the-mathematics-of-kolam",
@@ -3159,49 +3229,91 @@
     "href": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html",
     "title": "Quadratic Equations with Complex Roots",
     "section": "",
-    "text": "How did we invent complex numbers? Who were the people who did it and what problem did they confront, which made them create these? these are fascinating stories and here, we will try to tell them with graphs!\n\nShow the Codelibrary(tidyverse)\nlibrary(ggformula)\nlibrary(mosaic)"
+    "text": "How did we invent complex numbers? Who were the people who did it and what problem did they confront, which made them create these? these are fascinating stories and here, we will try to tell them with graphs!",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Perambulations",
+      "Quadratic Equations with Complex Roots"
+    ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#introduction",
     "href": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#introduction",
     "title": "Quadratic Equations with Complex Roots",
     "section": "",
-    "text": "How did we invent complex numbers? Who were the people who did it and what problem did they confront, which made them create these? these are fascinating stories and here, we will try to tell them with graphs!\n\nShow the Codelibrary(tidyverse)\nlibrary(ggformula)\nlibrary(mosaic)"
+    "text": "How did we invent complex numbers? Who were the people who did it and what problem did they confront, which made them create these? these are fascinating stories and here, we will try to tell them with graphs!",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Perambulations",
+      "Quadratic Equations with Complex Roots"
+    ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#quadratic-roots-and-equations-family",
     "href": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#quadratic-roots-and-equations-family",
     "title": "Quadratic Equations with Complex Roots",
     "section": "Quadratic Roots and Equations Family",
-    "text": "Quadratic Roots and Equations Family\nLet us set up a data frame containing several values for a, b, and c.\n\nShow the Codequad_data &lt;- expand_grid(\n  a = c(-5, -3, -1, 1, 3, 5),\n  c = c(-5, -3, -1, 1, 3, 5),\n  b = c(-5, -3, -1, 1, 3, 5),\n  x = list(seq(from = -5, to = 5, by = 0.1))\n)\n\nquad_data |&gt; with(root_graph(a, b, c))\n\n\n\n\n\n\nShow the Codemy_charts &lt;- quad_data %&gt;%\n  dplyr::mutate(discrim = discrim(a, b, c)) %&gt;%\n  dplyr::mutate(geoms = purrr::pmap(\n    .l = list(a, b, c, x),\n    .f = \\(a, b, c, x) tibble(\n      x = x,\n      curve_eq = parabola(a, x),\n      line_eq = line(b, c, x),\n      quad_eq = quad_eq(a, b, c, x)\n    )\n  )) %&gt;%\n  # dplyr::mutate(graphs = pmap(\n  #   .l = list(geoms),\n  #   .f = \\(geoms) (ggplot() +\n  #       geom_line(aes(x = x, y = curve_eq), data = geoms) +\n  #       geom_line(aes(x = x, y = line_eq), data = geoms, color = \"red\") + theme_minimal()))) %&gt;%\n\n  dplyr::mutate(roots = purrr::pmap(\n    .l = list(a, b, c, discrim),\n    .f = \\(a, b, c, discrim) roots(a, b, c, discrim)\n  ))\n\nError in `dplyr::mutate()`:\nℹ In argument: `geoms = purrr::pmap(...)`.\nCaused by error in `purrr::pmap()`:\nℹ In index: 1.\nCaused by error in `parabola()`:\n! could not find function \"parabola\"\n\nShow the Code# for(i in 1:nrow(my_charts)) {\n#   print(my_charts$graphs[[i]])\n# }\n\nmy_charts_selected &lt;- my_charts %&gt;%\n  unnest(roots) %&gt;%\n  select(a, b, c, discrim, Re1, Im1, Re2, Im2) %&gt;%\n  mutate(sign = dplyr::if_else(discrim &lt; 0, \"Complex\", \"Real\"))\n\nError:\n! object 'my_charts' not found\n\nShow the Codemy_charts_selected\n\nError:\n! object 'my_charts_selected' not found\n\nShow the Codemy_charts_selected %&gt;%\n  gf_point(Im1 ~ Re1, color = ~sign) %&gt;%\n  gf_point(Im2 ~ Re2, color = ~sign) %&gt;%\n  gf_labs(\n    title = \"Roots of Quadratic Equations\",\n    subtitle = \"a, b, c all varying\",\n    x = \"Real Part\",\n    y = \"Imaginary Part\"\n  )\n\nError:\n! object 'my_charts_selected' not found\n\nShow the Code# gf_text(label = ~discrim, nudge_y = 0.25)"
+    "text": "Quadratic Roots and Equations Family\nLet us set up a data frame containing several values for a, b, and c.\n\nShow the Codequad_data &lt;- expand_grid(\n  a = c(-5, -3, -1, 1, 3, 5),\n  c = c(-5, -3, -1, 1, 3, 5),\n  b = c(-5, -3, -1, 1, 3, 5),\n  x = list(seq(from = -5, to = 5, by = 0.1))\n)\n\nquad_data |&gt; with(root_graph(a, b, c))\n\n\n\n\n\n\nShow the Codemy_charts &lt;- quad_data %&gt;%\n  dplyr::mutate(discrim = discrim(a, b, c)) %&gt;%\n  dplyr::mutate(geoms = purrr::pmap(\n    .l = list(a, b, c, x),\n    .f = \\(a, b, c, x) tibble(\n      x = x,\n      curve_eq = parabola(a, x),\n      line_eq = line(b, c, x),\n      quad_eq = quad_eq(a, b, c, x)\n    )\n  )) %&gt;%\n  # dplyr::mutate(graphs = pmap(\n  #   .l = list(geoms),\n  #   .f = \\(geoms) (ggplot() +\n  #       geom_line(aes(x = x, y = curve_eq), data = geoms) +\n  #       geom_line(aes(x = x, y = line_eq), data = geoms, color = \"red\") + theme_minimal()))) %&gt;%\n\n  dplyr::mutate(roots = purrr::pmap(\n    .l = list(a, b, c, discrim),\n    .f = \\(a, b, c, discrim) roots(a, b, c, discrim)\n  ))\n\n# for(i in 1:nrow(my_charts)) {\n#   print(my_charts$graphs[[i]])\n# }\n\nmy_charts_selected &lt;- my_charts %&gt;%\n  unnest(roots) %&gt;%\n  select(a, b, c, discrim, Re1, Im1, Re2, Im2) %&gt;%\n  mutate(sign = dplyr::if_else(discrim &lt; 0, \"Complex\", \"Real\"))\nmy_charts_selected\n\n\n  \n\n\nShow the Codemy_charts_selected %&gt;%\n  gf_point(Im1 ~ Re1, color = ~sign) %&gt;%\n  gf_point(Im2 ~ Re2, color = ~sign) %&gt;%\n  gf_labs(\n    title = \"Roots of Quadratic Equations\",\n    subtitle = \"a, b, c all varying\",\n    x = \"Real Part\",\n    y = \"Imaginary Part\"\n  )\n\n\n\n\n\n\nShow the Code# gf_text(label = ~discrim, nudge_y = 0.25)",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Perambulations",
+      "Quadratic Equations with Complex Roots"
+    ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#slope-b-constant-c-intercept-varying",
     "href": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#slope-b-constant-c-intercept-varying",
     "title": "Quadratic Equations with Complex Roots",
     "section": "Slope b Constant, c intercept varying",
-    "text": "Slope b Constant, c intercept varying\nShow the Code# Slope b = 1\nexpand_grid(\n  a = c(1, 1, 1, 1, 1, 1),\n  c = c(-5, -3, -1, 1, 3, 5),\n  b = c(1, 1, 1, 1, 1, 1),\n  x = list(seq(from = -5, to = 5, by = 0.1))\n) %&gt;%\n  dplyr::mutate(discrim = discrim(a, b, c)) %&gt;%\n  dplyr::mutate(geoms = purrr::pmap(\n    .l = list(a, b, c, x),\n    .f = \\(a, b, c, x) tibble(\n      x = x,\n      curve_eq = parabola(a, x),\n      line_eq = line(b, c, x),\n      quad_eq = quad_eq(a, b, c, x)\n    )\n  )) %&gt;%\n  dplyr::mutate(roots = purrr::pmap(\n    .l = list(a, b, c, discrim),\n    .f = \\(a, b, c, discrim) roots(a, b, c, discrim)\n  )) %&gt;%\n  unnest(roots) %&gt;%\n  select(a, b, c, discrim, Re1, Im1, Re2, Im2) %&gt;%\n  mutate(sign = dplyr::if_else(discrim &lt; 0, \"Complex\", \"Real\")) %&gt;%\n  gf_point(Im1 ~ Re1, color = ~sign) %&gt;%\n  gf_point(Im2 ~ Re2, color = ~sign) %&gt;%\n  gf_labs(\n    title = \"Roots of Quadratic Equations\",\n    subtitle = \"Slope b = 1, Intercept c varying\",\n    x = \"Real Part\",\n    y = \"Imaginary Part\"\n  ) |&gt;\n  gf_refine(coord_equal())\n# gf_text(label = ~discrim, nudge_y = 0.25)\n\n# Slope b = 3\nexpand_grid(\n  a = c(1, 1, 1, 1, 1, 1),\n  c = c(-5, -3, -1, 1, 3, 5),\n  b = 3,\n  x = list(seq(from = -5, to = 5, by = 0.1))\n) %&gt;%\n  dplyr::mutate(discrim = discrim(a, b, c)) %&gt;%\n  dplyr::mutate(geoms = purrr::pmap(\n    .l = list(a, b, c, x),\n    .f = \\(a, b, c, x) tibble(\n      x = x,\n      curve_eq = parabola(a, x),\n      line_eq = line(b, c, x),\n      quad_eq = quad_eq(a, b, c, x)\n    )\n  )) %&gt;%\n  dplyr::mutate(roots = purrr::pmap(\n    .l = list(a, b, c, discrim),\n    .f = \\(a, b, c, discrim) roots(a, b, c, discrim)\n  )) %&gt;%\n  unnest(roots) %&gt;%\n  select(a, b, c, discrim, Re1, Im1, Re2, Im2) %&gt;%\n  mutate(sign = dplyr::if_else(discrim &lt; 0, \"Complex\", \"Real\")) %&gt;%\n  gf_point(Im1 ~ Re1, color = ~sign) %&gt;%\n  gf_point(Im2 ~ Re2, color = ~sign) %&gt;%\n  gf_labs(\n    title = \"Roots of Quadratic Equations\",\n    subtitle = \"Slope b = 3, Intercept c varying\",\n    x = \"Real Part\",\n    y = \"Imaginary Part\"\n  ) |&gt;\n  gf_refine(coord_equal())\n# gf_text(label = ~discrim, nudge_y = 0.25)\n\n\n\nError in `dplyr::mutate()`:\nℹ In argument: `geoms = purrr::pmap(...)`.\nCaused by error in `purrr::pmap()`:\nℹ In index: 1.\nCaused by error in `parabola()`:\n! could not find function \"parabola\"\n\n\nError in `dplyr::mutate()`:\nℹ In argument: `geoms = purrr::pmap(...)`.\nCaused by error in `purrr::pmap()`:\nℹ In index: 1.\nCaused by error in `parabola()`:\n! could not find function \"parabola\""
+    "text": "Slope b Constant, c intercept varying\nShow the Code# Slope b = 1\nexpand_grid(\n  a = c(1, 1, 1, 1, 1, 1),\n  c = c(-5, -3, -1, 1, 3, 5),\n  b = c(1, 1, 1, 1, 1, 1),\n  x = list(seq(from = -5, to = 5, by = 0.1))\n) %&gt;%\n  dplyr::mutate(discrim = discrim(a, b, c)) %&gt;%\n  dplyr::mutate(geoms = purrr::pmap(\n    .l = list(a, b, c, x),\n    .f = \\(a, b, c, x) tibble(\n      x = x,\n      curve_eq = parabola(a, x),\n      line_eq = line(b, c, x),\n      quad_eq = quad_eq(a, b, c, x)\n    )\n  )) %&gt;%\n  dplyr::mutate(roots = purrr::pmap(\n    .l = list(a, b, c, discrim),\n    .f = \\(a, b, c, discrim) roots(a, b, c, discrim)\n  )) %&gt;%\n  unnest(roots) %&gt;%\n  select(a, b, c, discrim, Re1, Im1, Re2, Im2) %&gt;%\n  mutate(sign = dplyr::if_else(discrim &lt; 0, \"Complex\", \"Real\")) %&gt;%\n  gf_point(Im1 ~ Re1, color = ~sign) %&gt;%\n  gf_point(Im2 ~ Re2, color = ~sign) %&gt;%\n  gf_labs(\n    title = \"Roots of Quadratic Equations\",\n    subtitle = \"Slope b = 1, Intercept c varying\",\n    x = \"Real Part\",\n    y = \"Imaginary Part\"\n  ) |&gt;\n  gf_refine(coord_equal())\n# gf_text(label = ~discrim, nudge_y = 0.25)\n\n# Slope b = 3\nexpand_grid(\n  a = c(1, 1, 1, 1, 1, 1),\n  c = c(-5, -3, -1, 1, 3, 5),\n  b = 3,\n  x = list(seq(from = -5, to = 5, by = 0.1))\n) %&gt;%\n  dplyr::mutate(discrim = discrim(a, b, c)) %&gt;%\n  dplyr::mutate(geoms = purrr::pmap(\n    .l = list(a, b, c, x),\n    .f = \\(a, b, c, x) tibble(\n      x = x,\n      curve_eq = parabola(a, x),\n      line_eq = line(b, c, x),\n      quad_eq = quad_eq(a, b, c, x)\n    )\n  )) %&gt;%\n  dplyr::mutate(roots = purrr::pmap(\n    .l = list(a, b, c, discrim),\n    .f = \\(a, b, c, discrim) roots(a, b, c, discrim)\n  )) %&gt;%\n  unnest(roots) %&gt;%\n  select(a, b, c, discrim, Re1, Im1, Re2, Im2) %&gt;%\n  mutate(sign = dplyr::if_else(discrim &lt; 0, \"Complex\", \"Real\")) %&gt;%\n  gf_point(Im1 ~ Re1, color = ~sign) %&gt;%\n  gf_point(Im2 ~ Re2, color = ~sign) %&gt;%\n  gf_labs(\n    title = \"Roots of Quadratic Equations\",\n    subtitle = \"Slope b = 3, Intercept c varying\",\n    x = \"Real Part\",\n    y = \"Imaginary Part\"\n  ) |&gt;\n  gf_refine(coord_equal())\n# gf_text(label = ~discrim, nudge_y = 0.25)",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Perambulations",
+      "Quadratic Equations with Complex Roots"
+    ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#slope-b-varying-intercept-constant",
     "href": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#slope-b-varying-intercept-constant",
     "title": "Quadratic Equations with Complex Roots",
     "section": "Slope b varying, intercept constant",
-    "text": "Slope b varying, intercept constant\n\nShow the Codequad_data &lt;- expand_grid(\n  a = c(1, 1, 1, 1, 1, 1),\n  b = seq(-3, 3, by = 0.25),\n  c = c(1, 1, 1, 1, 1, 1),\n  x = list(seq(from = -5, to = 5, by = 0.1))\n)\n\nquad_data %&gt;%\n  dplyr::mutate(discrim = discrim(a, b, c)) %&gt;%\n  dplyr::mutate(geoms = purrr::pmap(\n    .l = list(a, b, c, x),\n    .f = \\(a, b, c, x) tibble(\n      x = x,\n      curve_eq = parabola(a, x),\n      line_eq = line(b, c, x),\n      quad_eq = quad_eq(a, b, c, x)\n    )\n  )) %&gt;%\n  dplyr::mutate(roots = purrr::pmap(\n    .l = list(a, b, c, discrim),\n    .f = \\(a, b, c, discrim) roots(a, b, c, discrim)\n  )) %&gt;%\n  unnest(roots) %&gt;%\n  select(a, b, c, discrim, Re1, Im1, Re2, Im2) %&gt;%\n  mutate(sign = dplyr::if_else(discrim &lt; 0, \"Complex\", \"Real\")) %&gt;%\n  gf_point(Im1 ~ Re1, color = ~sign) %&gt;%\n  gf_point(Im2 ~ Re2, color = ~sign) %&gt;%\n  gf_labs(\n    title = \"Roots of Quadratic Equations\",\n    x = \"Real Part\",\n    y = \"Imaginary Part\"\n  )\n\nError in `dplyr::mutate()`:\nℹ In argument: `geoms = purrr::pmap(...)`.\nCaused by error in `purrr::pmap()`:\nℹ In index: 1.\nCaused by error in `parabola()`:\n! could not find function \"parabola\"\n\nShow the Code# gf_text(label = ~discrim, nudge_y = 0.25)"
+    "text": "Slope b varying, intercept constant\n\nShow the Codequad_data &lt;- expand_grid(\n  a = c(1, 1, 1, 1, 1, 1),\n  b = seq(-3, 3, by = 0.25),\n  c = c(1, 1, 1, 1, 1, 1),\n  x = list(seq(from = -5, to = 5, by = 0.1))\n)\n\nquad_data %&gt;%\n  dplyr::mutate(discrim = discrim(a, b, c)) %&gt;%\n  dplyr::mutate(geoms = purrr::pmap(\n    .l = list(a, b, c, x),\n    .f = \\(a, b, c, x) tibble(\n      x = x,\n      curve_eq = parabola(a, x),\n      line_eq = line(b, c, x),\n      quad_eq = quad_eq(a, b, c, x)\n    )\n  )) %&gt;%\n  dplyr::mutate(roots = purrr::pmap(\n    .l = list(a, b, c, discrim),\n    .f = \\(a, b, c, discrim) roots(a, b, c, discrim)\n  )) %&gt;%\n  unnest(roots) %&gt;%\n  select(a, b, c, discrim, Re1, Im1, Re2, Im2) %&gt;%\n  mutate(sign = dplyr::if_else(discrim &lt; 0, \"Complex\", \"Real\")) %&gt;%\n  gf_point(Im1 ~ Re1, color = ~sign) %&gt;%\n  gf_point(Im2 ~ Re2, color = ~sign) %&gt;%\n  gf_refine(coord_fixed()) |&gt;\n  gf_labs(\n    title = \"Roots of Quadratic Equations\",\n    x = \"Real Part\",\n    y = \"Imaginary Part\"\n  )\n\n\n\n\n\n\nShow the Code# gf_text(label = ~discrim, nudge_y = 0.25)",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Perambulations",
+      "Quadratic Equations with Complex Roots"
+    ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#observations",
     "href": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#observations",
     "title": "Quadratic Equations with Complex Roots",
     "section": "Observations",
-    "text": "Observations\nThe roots of the quadratic equation seem to have a similar kind of loci as we saw ( long ago!) with Root Locus plots for control systems. The roots are real initially and converge towards zero (b = 0, c = 0; discriminant = 0) and then diverge into the complex plane as the discriminant becomes negative.\nHow do I plot this on a 3D plot showing the parabola (y = ax^2) and the line (y = -bx - c) intersecting in the complex plane? and how do I animate the transition from real to complex roots?"
+    "text": "Observations\nThe roots of the quadratic equation seem to have a similar kind of loci as we saw ( long ago!) with Root Locus plots for control systems. The roots are real initially and converge towards zero (b = 0, c = 0; discriminant = 0) and then diverge into the complex plane as the discriminant becomes negative.\nHow do I plot this on a 3D plot showing the parabola (y = ax^2) and the line (y = -bx - c) intersecting in the complex plane? and how do I animate the transition from real to complex roots?",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Perambulations",
+      "Quadratic Equations with Complex Roots"
+    ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#references",
     "href": "content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html#references",
     "title": "Quadratic Equations with Complex Roots",
     "section": "References",
-    "text": "References\n\nArtur Ekert (June 2008). Complex and unpredictable Cardano. https://arxiv.org/html/0806.0485v1\n\nG. Cardano (1545). Ars Magna or The Rules of Algebra. https://archive.org/details/arsmagnarulesof00card\n\nhttps://eqworld.ipmnet.ru/en/solutions/ae/ae0103.pdf"
+    "text": "References\n\nArtur Ekert (June 2008). Complex and unpredictable Cardano. https://arxiv.org/html/0806.0485v1\n\nG. Cardano (1545). Ars Magna or The Rules of Algebra. https://archive.org/details/arsmagnarulesof00card\n\nhttps://eqworld.ipmnet.ru/en/solutions/ae/ae0103.pdf",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Perambulations",
+      "Quadratic Equations with Complex Roots"
+    ]
   },
   {
     "objectID": "content/courses/MathArtDesign/Modules/70-Media/1000-SoundGlossary/index.html",
@@ -5084,6 +5196,42 @@
     ]
   },
   {
+    "objectID": "content/courses/MathArtDesign/Modules/1000-Projects/index.html#project-9-famous-paintings-come-alive",
+    "href": "content/courses/MathArtDesign/Modules/1000-Projects/index.html#project-9-famous-paintings-come-alive",
+    "title": "Projects",
+    "section": "Project #9: Famous Paintings come Alive",
+    "text": "Project #9: Famous Paintings come Alive\nCreate a math rendering of a famous painting, preferably one that has outdoor scenery, such as The HAy Wain, by John Constable or Ivan Shishkin. Create the painting using p5.js and then animate it, so that the trees sway, the clouds move, the water ripples, and the sun rises and sets. Try to mimic seasons, natural disasters, and other natural phenomena.",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "content/courses/MathArtDesign/Modules/1000-Projects/index.html#project-10-my-favourite-science-theory",
+    "href": "content/courses/MathArtDesign/Modules/1000-Projects/index.html#project-10-my-favourite-science-theory",
+    "title": "Projects",
+    "section": "Project #10: My Favourite Science Theory",
+    "text": "Project #10: My Favourite Science Theory\nFrom scratch in p5.js draw a conceptual diagram of a well-known scientific theory or concept known to you.",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "content/courses/MathArtDesign/Modules/1000-Projects/index.html#references",
+    "href": "content/courses/MathArtDesign/Modules/1000-Projects/index.html#references",
+    "title": "Projects",
+    "section": "References",
+    "text": "References\n\n\np5.js Teaching Ideas. https://in.pinterest.com/gbenainous/p5js-teaching-ideas/",
+    "crumbs": [
+      "Arvind V.",
+      "Course Modules",
+      "Projects"
+    ]
+  },
+  {
     "objectID": "content/courses/MathArtDesign/Modules/30-Symmetry/20-Rotation/index.html#introduction",
     "href": "content/courses/MathArtDesign/Modules/30-Symmetry/20-Rotation/index.html#introduction",
     "title": "Rotational Symmetry",
@@ -5243,7 +5391,7 @@
     "href": "content/courses/MathArtDesign/Modules/500-Tech/listing.html",
     "title": "Tools and Tech",
     "section": "",
-    "text": "Title\n\n\n\nReading Time\n\n\n\n\n\n\n\n\nTools and Installation\n\n\n5 min\n\n\n\n\n\n\nMovement and Animation\n\n\n2 min\n\n\n\n\n\n\nStarting up Sound\n\n\n2 min\n\n\n\n\n\n\nAdding Libraries to p5.js\n\n\n1 min\n\n\n\n\n\n\nUsing Constructor Objects in p5.js\n\n\n1 min\n\n\n\n\n\n\nThe Open Sound Protocol\n\n\n1 min\n\n\n\n\n\n\nNo matching items\n Back to top",
+    "text": "Title\n\n\n\nReading Time\n\n\n\n\n\n\n\n\nTools and Installation\n\n\n5 min\n\n\n\n\n\n\nMovement and Animation\n\n\n2 min\n\n\n\n\n\n\nStarting up Sound\n\n\n2 min\n\n\n\n\n\n\nAdding Libraries to p5.js\n\n\n1 min\n\n\n\n\n\n\nUsing Objects in p5.js\n\n\n5 min\n\n\n\n\n\n\nThe Open Sound Control Protocol\n\n\n4 min\n\n\n\n\n\n\nNo matching items\n Back to top",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -5333,7 +5481,7 @@
     "href": "content/courses/MathArtDesign/Modules/500-Tech/20-AddingLibrariesToP5Js/index.html",
     "title": "Adding Libraries to p5.js",
     "section": "",
-    "text": "When we wish to use some feature that is not directly available in p5.js, say for example creating Voronoi Tesselations using the c2.js library, then we need to import that JavaScript library into our p5.js session that allows us to do that.",
+    "text": "Adding a JS Library to p5.js",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -5345,8 +5493,8 @@
     "objectID": "content/courses/MathArtDesign/Modules/500-Tech/20-AddingLibrariesToP5Js/index.html#introduction",
     "href": "content/courses/MathArtDesign/Modules/500-Tech/20-AddingLibrariesToP5Js/index.html#introduction",
     "title": "Adding Libraries to p5.js",
-    "section": "",
-    "text": "When we wish to use some feature that is not directly available in p5.js, say for example creating Voronoi Tesselations using the c2.js library, then we need to import that JavaScript library into our p5.js session that allows us to do that.",
+    "section": "Introduction",
+    "text": "Introduction\nWhen we wish to use some feature that is not directly available in p5.js, say for example creating Voronoi Tesselations using the c2.js library, or create interactive music in the browser. Then we need to import the specific JavaScript library into our p5.js session that allows us to do that. And invoke its functions/commands in our sketch.js file.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -5381,24 +5529,11 @@
     ]
   },
   {
-    "objectID": "content/courses/MathArtDesign/Modules/500-Tech/10-StartingSound/index.html",
-    "href": "content/courses/MathArtDesign/Modules/500-Tech/10-StartingSound/index.html",
-    "title": "Starting up Sound",
-    "section": "",
-    "text": "When using sound in p5.js, often one can run into an error that states something like Audio Context not started. Use the ideas in the following p5.js sketch to reliably start and stop your sound.\n\n\n\n\nTake a look at the code ( you may need to stop the sketch):\n\nThe setup portion simply creates a canvas, and several variables that are needed.\nIt also creates an Oscillator object (named osc)\nIn the draw section is just a GUI to enable audio by any user action (click/tap/keypress)\nThere are several brief functions thereafter, based on mousePressed, touchStarted and keyPressed, all pointing to another function called handleGesture\n\n\nhandleGesture is an async function that starts audio, checks the audio context and only then allows the Oscillator(osc) to start. This is the prescribed sequence.\n\n\n\n\n\n\n\nNoteAsynchronous Programming in JavaScript\n\n\n\nAsync code allows a program to start a long-running task (like fetching data from a file). and continue with other tasks before the first one finishes.\nAsync code prevents the application from freezing, which is critical for user experience.\n\n\n\nThe final function toggleTone is just to ramp up or ramp down the Oscillator(osc). You may not always need this, but this additional control may be useful.\nThe processing and other user interactivity that you wish to create can be always done in the function draw(){} section.\n\nWhile this may seem elaborate, this mechanism of enabling audio -&gt; checking context -&gt; switching on oscillators and then controlling them can help avoid a lot of grief in coding audio projects in p5.js.",
-    "crumbs": [
-      "Arvind V.",
-      "Course Modules",
-      "Tools and Tech",
-      "Starting up Sound"
-    ]
-  },
-  {
     "objectID": "content/courses/MathArtDesign/Modules/500-Tech/10-StartingSound/index.html#introduction",
     "href": "content/courses/MathArtDesign/Modules/500-Tech/10-StartingSound/index.html#introduction",
     "title": "Starting up Sound",
-    "section": "",
-    "text": "When using sound in p5.js, often one can run into an error that states something like Audio Context not started. Use the ideas in the following p5.js sketch to reliably start and stop your sound.\n\n\n\n\nTake a look at the code ( you may need to stop the sketch):\n\nThe setup portion simply creates a canvas, and several variables that are needed.\nIt also creates an Oscillator object (named osc)\nIn the draw section is just a GUI to enable audio by any user action (click/tap/keypress)\nThere are several brief functions thereafter, based on mousePressed, touchStarted and keyPressed, all pointing to another function called handleGesture\n\n\nhandleGesture is an async function that starts audio, checks the audio context and only then allows the Oscillator(osc) to start. This is the prescribed sequence.\n\n\n\n\n\n\n\nNoteAsynchronous Programming in JavaScript\n\n\n\nAsync code allows a program to start a long-running task (like fetching data from a file). and continue with other tasks before the first one finishes.\nAsync code prevents the application from freezing, which is critical for user experience.\n\n\n\nThe final function toggleTone is just to ramp up or ramp down the Oscillator(osc). You may not always need this, but this additional control may be useful.\nThe processing and other user interactivity that you wish to create can be always done in the function draw(){} section.\n\nWhile this may seem elaborate, this mechanism of enabling audio -&gt; checking context -&gt; switching on oscillators and then controlling them can help avoid a lot of grief in coding audio projects in p5.js.",
+    "section": "Introduction",
+    "text": "Introduction\nWhen using sound in p5.js, often one can run into an error that states something like Audio Context not started. Use the ideas in the following p5.js sketch to reliably start and stop your sound.\n\n\n\n\nTake a look at the code ( you may need to stop the sketch):\n\nThe setup portion simply creates a canvas, and several variables that are needed.\nIt also creates an Oscillator object (named osc)\nIn the draw section is just a GUI to enable audio by any user action (click/tap/keypress)\nThere are several brief functions thereafter, based on mousePressed, touchStarted and keyPressed, all pointing to another function called handleGesture\nhandleGesture is an async function that starts audio, checks the audio context and only then allows the Oscillator(osc) to start. This is the prescribed sequence.\n\n\n\n\n\n\n\nNoteAsynchronous Programming in JavaScript\n\n\n\nAsync code allows a program to start a long-running task (like fetching data from a file). and continue with other tasks before the first one finishes.\nAsync code prevents the application from freezing, which is critical for user experience.\n\n\n\nThe final function toggleTone is just to ramp up or ramp down the Oscillator(osc). You may not always need this, but this additional control may be useful.\nThe processing and other user interactivity that you wish to create can be always done in the function draw(){} section.\n\nWhile this may seem elaborate, this mechanism of enabling audio -&gt; checking context -&gt; switching on oscillators and then controlling them can help avoid a lot of grief in coding audio projects in p5.js.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",

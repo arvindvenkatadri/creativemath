@@ -1,33 +1,229 @@
 ---
-title: "Using Constructor Objects in p5.js"
+title: "Using Objects in p5.js"
 order: 30
-lightbox: true
-summary: ""
+summary: "Constructing and Manipulating Objects in p5.js"
 categories:
 - p5.js
-image: images/what-we-mean-when-we-say.jpeg
+- Object
+- Method
+- Array
+
 ---
 
+---
+
+```{r}
+#| label: setup
+#| echo: false
+#| fig-alt: Photo by <a href="https://unsplash.com/@barryalbert24?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Barry A</a> on <a href="https://unsplash.com/photos/a-group-of-silver-wrenches-on-a-white-background-_REbQm1Y6A8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+#| fig-cap: "A set of spanners, each with its own size and shape, but all sharing the same purpose."
+#| 
+knitr::include_graphics(here::here("content","materials", "images", "spanners.jpg"))
+
+```
 
 ## Introduction
 
-`p5.js` allows us to use Javascript features such as **Objects**. An Object in `p5.js` is *a form of data + a set of things you can do with that data*, what are called **methods**. Think of an Object as a spanner in your toolkit, which can tell you the gauge/size of mechanical components and also do specific things with these. 
+`p5.js` allows us to use Javascript features such as `Objects`. An `Object` in `p5.js` is *a form of data + a set of things you can do with that data*, what are called `methods`. Think of an `Object` as a spanner in your toolkit, which can tell you the gauge/size of mechanical components it can work with (`data`), and also do specific things with these (`methods`). 
 
 When would we need to use these? 
 
-Some libraries in `p5.js`, such as `p5.sound` create **Oscillator** objects, which can generate sounds with different frequencies. And these have *methods* associated with them, such as turning them on/off, modifying their amplitudes and frequencies ("modulations"). 
+Some libraries in `p5.js`, such as `p5.sound` create **Oscillator** `objects`, which can generate sounds with different frequencies. And these have `methods` associated with them, such as turning them on/off, modifying their amplitudes and frequencies ("modulations"), like Bianca Castafiore. 
 
 We can also create our own Objects which can include some methods of their own.
 
 ## Examples of Objects
 
-Let us see an example of a built-in Object type offered by `p5.js`. Then we will look at the way in which we can create Objects of our own.
+Let us see an example of a built-in Object type offered by `p5.js`.
 
-### Objects in the `p5.sound` library
+:::: {.column-page-right}
+:::: {.columns}
+::: {.column width="48%"}
+
+### Objects in the `p5.js` library
+
+<center>
+<iframe height=680 width=500
+src="https://editor.p5js.org/arvindv/full/ueyqNB8sW">
+</iframe>
+</center>
+
+:::
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+
+### Sketch Explanation
+
+The sketch uses one `array` called `particles`. That array holds 40 `Particle` `objects`.
+
+Each `Particle` `object` stores its own data:
+
+- `position (x, y)`
+- `speed (vx, vy)`
+- `size`
+- `color`
+
+What are the `methods` associated with these `particle` `objects`? 
+
+- `constructor(x, y)`: Runs once when a new particle is created. It sets the starting position, random speed, size, and color.
+- `update()`: Moves the particle by adding its speed to its position, then reverses the speed if it hits an edge (so it bounces).
+- `display()`: Draws the particle as a colored circle at its current position.
+
+In `setup()` the `array` is filled with 40 new particles.
+
+In `draw()` the sketch simply loops through the array, and calls `update()` and `display()` on every particle each frame.
+
+:::
+::::
+::::
+
+
+Now let us look at two more examples of `Object`s and their `methods`. We will create *oscillator* `objects` in `tone.js` and *particle* `objects` in `c2.js`.
+
+:::: {.column-page-right}
+:::: {.columns}
+::: {.column width="48%"}
+### Objects in the `tone.js` library
+
+<center>
+<iframe height=680 width=500
+src="https://editor.p5js.org/arvindv/full/bwWZexaF1">
+</iframe>
+</center>
+
+:::
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+
+### Sketch Explanation
+
+The sketch uses one custom object called `OscillatorBank`.
+
+Inside it, the only important piece of data is an `array` named `this.oscs`. That array holds three `Tone.Oscillator` objects (the actual sound generators). Everything else in the sketch (the sliders, the colours, the buttons) exists outside the `object` and simply talks to it.
+
+The `Methods` used by these `objects` are:
+
+- `setFrequency(index, hz)`: Changes the pitch of one oscillator. `index` is 0, 1 or 2 (which oscillator), `hz` is the new frequency.
+- `setAmplitude(index, amp)`: Changes the loudness of one oscillator. It takes a number between 0 and 1 and converts it into the *decibel(dB)* value that `Tone.js` expects.
+- `startAll()`:  Starts up all three oscillators so we can hear them.
+- `stopAll()`:Stops all three oscillators.
+
+These four `methods` are the only ways the rest of the sketch is allowed to touch the sound. The sliders in `draw()` simply call `setFrequency` and `setAmplitude` every frame with the current `slider` values.
+:::
+::::
+::::
+
+:::: {.column-page-right}
+:::: {.columns}
+::: {.column width="48%"}
+### Objects in the `tone.js` library
+<center>
+<iframe height=680 width=500 src="https://editor.p5js.org/arvindv/full/OSF2CVC2y">
+</iframe>
+</center>
+
+:::
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+
+### Sketch Explanation
+
+The sketch uses two main `c2.js` `objects`:
+
+- `world` — a c2.World instance. It is the container that holds every particle and every force. Inside it lives an `array` called `world.particles` that stores all the `c2.Particle` `objects`.
+- `pointField` — a `c2.PointField` instance. It is a force object that knows a single *target point* (the center of the canvas) and a *strength value*. It is added to the world so the world can apply it to every particle each frame. (Think of this as a the center of a cup like depression, into which each particle-marble is constantly attracted by gravity.)
+- Each particle is itself a `c2.Particle` `object` that carries its own position, radius, and color.
+
+Methods:
+
+- `world.addParticle(p)`: Puts a particle into the world’s list of particles.
+- `world.addInteractionForce(collision)`: Registers a force that acts between particles (here, simple collision).
+- `world.addForce(pointField)`: Registers a global force that acts on every particle (the attraction toward the center).
+- `world.update()`: Advances the simulation one step: calculates all forces, moves the particles, and resolves collisions.
+
+These are the only methods the sketch calls. Everything else (creating particles, setting their radius/color, and drawing them) is ordinary `p5.js` code that reads the data the `world` is already managing.
+:::
+::::
+::::
+
+
+## Wait, But Why?
+
+- `Objects` offer a quick and structured method to create indentical instances of a particular type of entity, such as a particle, oscillator, or force field.
+- The `data` and the `methods` these `objects` offer can be specified and cleanly invoked in our sketches.
+- Many packages such as `tone.js` and `c2.js` offer `functions` that can readily create an `array` of `objects` that have fascinating properties!
+
+### Conclusion: How objects are created from scratch in p5.js
+
+Let us summarize what we saw in the three examples above: 
+
+1. Define a `class`: write a `class` that describes the `object`.
+
+```{js}
+//| echo: true
+//| code-fold: false
+//| eval: false
+//| 
+class Particle {
+  // properties and methods go here
+}
+```
+
+2. Write a constructor: The `constructor()` method runs when a new object is made. It usually sets the *starting values* of the `object`’s properties, i.e. `data`.
+
+```{js}
+//| echo: true
+//| code-fold: false
+//| eval: false
+
+constructor(x, y) {
+  this.x = x;
+  this.y = y;
+  this.vx = random(-2, 2);
+  // …
+}
+```
 
 
 
-### Creating our own Obects
+The word `this` means “this particular object.”
+
+3. Add `methods`: `Methods` are `functions` that belong to the `object`. Common ones are `update()` (change the object) and `display()` (draw the object).
+
+4. Create instances with `new`: Make actual `objects` by writing:
+
+```{js}
+//| echo: true
+//| code-fold: false
+//| eval: false
+//| 
+let p = new Particle(100, 200);
+//| Or, more often, push many of them into an array:
+particles.push(new Particle(random(width), random(height)));
+```
+
+
+5. Use the objects: In the `draw()` section of the sketch, we loop through the array and call the `methods`:
+
+```{js}
+//| echo: true
+//| code-fold: false
+//| eval: false
+//| 
+for (let p of particles) {
+  p.update();
+  p.display();
+}
+```
+
+So the process is: `class → constructor (sets properties) → methods → new (creates instances) → call` methods.
+
 
 ## References
 

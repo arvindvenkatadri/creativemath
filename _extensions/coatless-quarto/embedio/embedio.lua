@@ -1,45 +1,142 @@
--- Check if variable missing or an empty string
-local function isVariableEmpty(s)
-  return s == nil or s == ''
+---@alias ShortcodeArgs string[] Positional shortcode arguments
+---@alias ShortcodeKwargs table<string, string|pandoc.Inlines> Named shortcode arguments (a missing key reads as empty Inlines)
+
+---@class IframeOptions
+---@field label string What the full-screen link calls the embedded file
+---@field iframe_class? string Class for the `<iframe>` element
+---@field setup? fun() Runs before the embed is built
+
+-- Retrieve an option as a string, or the default when it is missing or empty
+---@overload fun(kwargs: ShortcodeKwargs, key: string): string?
+---@param kwargs ShortcodeKwargs
+---@param key string
+---@param default string
+---@return string
+local function getOption(kwargs, key, default)
+  local value = kwargs[key] ~= nil and pandoc.utils.stringify(kwargs[key]) or ""
+  if value == "" then
+    return default
+  end
+  return value
 end
 
--- Check if variable is present
-local function isVariablePopulated(s)
-  return not isVariableEmpty(s)
+-- Escape a value for use inside a double-quoted HTML attribute
+---@param s string
+---@return string
+local function escapeAttr(s)
+  return (s:gsub('[&<>"\']', {
+    ['&'] = '&amp;', ['<'] = '&lt;', ['>'] = '&gt;', ['"'] = '&quot;', ["'"] = '&#39;'
+  }))
 end
 
--- Check whether an argument is present in kwargs
--- If it is, return the value
-local function tryOption(options, key)
+-- Check if a path is a remote reference (URL, data URI, or anchor)
+---@param path string
+---@return boolean
+local function isRemoteRef(path)
+  return path:find("^%a+://") ~= nil or
+         path:find("^//") ~= nil or
+         path:find("^data:") ~= nil or
+         path:find("^#") ~= nil
+end
 
-  -- Protect against an empty options
-  if not (options and options[key]) then
-      return nil
+-- Register a local file as a Quarto resource so it is copied to the output
+---@param file_path string
+local function ensureResource(file_path)
+  if file_path == "" or isRemoteRef(file_path) then
+    return
   end
 
-  -- Retrieve the option
-  local option_value = pandoc.utils.stringify(options[key])
-  -- Verify the option's value exists, return value otherwise nil.
-  if isVariablePopulated(option_value) then
-      return option_value
+  -- Strip query strings and fragments (e.g. audio.mp3#t=10)
+  local resource_path = file_path:match("^[^%?#]+") or file_path
+
+  -- Resolve to an absolute path based on the input document's directory
+  local abs_path
+  if pandoc.path.is_absolute(resource_path) then
+    abs_path = resource_path
   else
-      return nil
+    local doc_dir = pandoc.path.directory(quarto.doc.input_file)
+    abs_path = pandoc.path.normalize(pandoc.path.join({doc_dir, resource_path}))
   end
+
+  quarto.doc.add_resource(abs_path)
 end
 
--- Retrieve the option value or use the default value
-local function getOption(options, key, default)
-  return tryOption(options, key) or default
+-- Quarto renders these into a file of the same name, so `slides.html` next to
+-- `slides.qmd` counts as present before it is rendered
+local source_extensions = { ".qmd", ".ipynb", ".Rmd", ".rmd", ".md" }
+
+---@param path string
+---@return boolean
+local function fileExists(path)
+  local file = io.open(path, "r")
+  if file == nil then return false end
+  file:close()
+  return true
 end
 
--- Validate input file path is not empty
-local function checkFile(input)
-  if input then
-    return true
+-- Check that a local file is there to embed; remote references are not
+-- checked. A root-relative path in a project (`/assets/page.html`) is also
+-- looked up from the project directory, as Quarto resolves it in websites.
+---@param file_path string
+---@return boolean
+local function fileFound(file_path)
+  if isRemoteRef(file_path) then return true end
+
+  -- Strip query strings and fragments (e.g. audio.mp3#t=10)
+  local path = file_path:match("^[^%?#]+") or file_path
+
+  local candidates = {}
+  if pandoc.path.is_absolute(path) then
+    table.insert(candidates, path)
+    local project_dir = quarto.project.directory
+    if project_dir then
+      table.insert(candidates, pandoc.path.join({project_dir, (path:gsub("^[/\\]+", ""))}))
+    end
   else
-    quarto.log.error("Error: file path is required for the embedio shortcode.")
-    assert(false)
+    table.insert(candidates, pandoc.path.join({pandoc.path.directory(quarto.doc.input_file), path}))
   end
+
+  for _, candidate in ipairs(candidates) do
+    if fileExists(candidate) then return true end
+    local stem = pandoc.path.split_extension(candidate)
+    for _, ext in ipairs(source_extensions) do
+      if fileExists(stem .. ext) then return true end
+    end
+  end
+  return false
+end
+
+-- Template for the box shown in HTML in place of an embed whose file is missing
+local template_missing = [[
+<div class="embedio-missing" style="border: 2px dashed #dc3545; border-radius: 0.375rem; background: rgba(220, 53, 69, 0.08); padding: 0.75rem 1rem; margin: 1rem 0;"><strong>File not found:</strong> %s</div>
+]]
+
+-- Read the file path from the first argument or `file`, and register it as a
+-- resource. When there is no path or the file is not there, warn and return a
+-- placeholder to show instead of the embed, so the rest of the page renders.
+---@param args ShortcodeArgs
+---@param kwargs ShortcodeKwargs
+---@param shortcode string Shortcode name for the warning and the placeholder
+---@return string file_path
+---@return pandoc.RawBlock? placeholder Set when the file is missing
+local function getFilePath(args, kwargs, shortcode)
+  local file_path = pandoc.utils.stringify(args[1] or kwargs["file"])
+  if file_path == "" then
+    quarto.log.warning("embedio: the " .. shortcode .. " shortcode needs a file path. " ..
+      "Pass it as the first argument or as file=\"...\". Showing a placeholder instead.")
+    return file_path, pandoc.RawBlock("html", string.format(template_missing,
+      "the <code>" .. shortcode .. "</code> shortcode has no file path."))
+  end
+  if not fileFound(file_path) then
+    quarto.log.warning("embedio: the " .. shortcode .. " shortcode can't find the file \"" ..
+      file_path .. "\". Showing a placeholder instead.")
+    return file_path, pandoc.RawBlock("html", string.format(template_missing,
+      "<code>" .. escapeAttr(file_path) .. "</code>"))
+  end
+
+  -- Ensure file is copied to the output directory
+  ensureResource(file_path)
+  return file_path
 end
 
 -- Avoid duplicate class definitions
@@ -55,7 +152,6 @@ local function ensureSlideCSSPresent()
   <style>
   .slide-deck {
       border: 3px solid #dee2e6;
-      width: 100%;
   }
   </style>
   ]]
@@ -64,128 +160,100 @@ local function ensureSlideCSSPresent()
   quarto.doc.include_text("in-header", slideCSS)
 end
 
--- Define a function to generate HTML code for an iframe element
-local function iframe_helper(file_name, height, full_screen_link, class, template, type)
-  -- Check if the file exists
-  checkFile(file_name)
+-- Template for displaying a full-screen link
+local template_full_screen = [[
+    <p><a href="%s" target="_blank">View %s in full screen</a></p>
+  ]]
 
-  if isVariablePopulated(class) then
-    class = ' class="' .. class .. '"'
-  else
-    class = ""
+-- Template for the iframe and the div that wraps it
+local template_iframe = [[
+    <div%s>
+      <iframe%s src="%s" height="%s" width="%s"></iframe>
+    </div>
+  ]]
+
+-- Build a shortcode that embeds a file in an iframe (`html` and `revealjs`)
+---@param shortcode string
+---@param options IframeOptions
+---@return fun(args: ShortcodeArgs, kwargs: ShortcodeKwargs): pandoc.RawBlock|pandoc.Blocks
+local function iframeShortcode(shortcode, options)
+  local iframe_class = options.iframe_class and (' class="' .. options.iframe_class .. '"') or ""
+
+  return function(args, kwargs)
+    -- Other formats get nothing. Returning nil instead makes Quarto print
+    -- "Shortcode not found" and then fail the render.
+    if not quarto.doc.is_format("html") then return pandoc.Blocks({}) end
+
+    if options.setup then options.setup() end
+
+    -- Get the file name, size, full-screen link option, and wrapper class
+    local file_path, placeholder = getFilePath(args, kwargs, shortcode)
+    if placeholder then return placeholder end
+    local file_name = escapeAttr(file_path)
+    local height = getOption(kwargs, "height", "475px")
+    local width = getOption(kwargs, "width", "100%")
+    local full_screen_link = getOption(kwargs, "full-screen-link", "true")
+    local class = getOption(kwargs, "class")
+    local div_class = class and (' class="' .. escapeAttr(class) .. '"') or ""
+
+    -- Combine the full-screen link (if requested) with the iframe
+    local combined_str = string.format(
+      [[%s %s]],
+      (full_screen_link == "true" and string.format(template_full_screen, file_name, options.label) or ""),
+      string.format(template_iframe, div_class, iframe_class, file_name, escapeAttr(height), escapeAttr(width))
+    )
+
+    -- Return the combined HTML as a pandoc RawBlock
+    return pandoc.RawBlock('html', combined_str)
   end
-
-  -- Define a template for displaying a full-screen link
-  local template_full_screen = [[
-    <p><a href=%q target="_blank">View %s in full screen</a></p>
-  ]]
-
-  -- Combine the template with file name and height to generate HTML code
-  local combined_str = string.format(
-    [[%s %s]], 
-    -- Include full-screen link if specified
-    (full_screen_link == "true" and string.format(template_full_screen, file_name, type) or ""), 
-    -- Insert the iframe template with file name and height
-    string.format(template, class, file_name, height)
-  )
-  
-  -- Return the combined HTML as a pandoc RawBlock
-  return pandoc.RawBlock('html', combined_str)
 end
 
--- Define the html() function for embedding HTML files
-local function html(args, kwargs, meta, raw_args)
-  -- Check if the output format is HTML
-  if not quarto.doc.is_format("html") then return end
-  
-  -- Get the HTML file name, height, and full-screen link option
-  local file_name = pandoc.utils.stringify(args[1] or kwargs["file"])
-  local height = getOption(kwargs, "height", "475px")
-  local full_screen_link = getOption(kwargs, "full-screen-link", "true")
-  local class = getOption(kwargs, "class", "")
+-- Embed an HTML file
+local html = iframeShortcode("html", { label = "webpage" })
 
-  -- Define the template for embedding HTML files
-  local template_html = [[
-    <div%s>
-      <iframe src=%q height=%q></iframe>
-    </div>
-  ]]
+-- Embed Reveal.js slides
+local revealjs = iframeShortcode("revealjs", {
+  label = "slides",
+  iframe_class = "slide-deck",
+  setup = ensureSlideCSSPresent
+})
 
-  -- Call the iframe_helper() function with the HTML template
-  return iframe_helper(file_name, height, full_screen_link, class, template_html, "webpage")
-end
+-- Embed an audio player
+---@param args ShortcodeArgs
+---@param kwargs ShortcodeKwargs
+---@return pandoc.RawBlock|pandoc.Blocks
+local function audio(args, kwargs)
 
--- Define the revealjs() function for embedding Reveal.js slides
-local function revealjs(args, kwargs, meta, raw_args)
-  -- Check if the output format is HTML
-  if not quarto.doc.is_format("html") then return end
-
-  -- Ensure that the Reveal.js CSS is present
-  ensureSlideCSSPresent()
-
-  -- Get the slide file name, height, and full-screen link option
-  local file_name = pandoc.utils.stringify(args[1] or kwargs["file"])
-  local height = getOption(kwargs, "height", "475px")
-  local full_screen_link = getOption(kwargs, "full-screen-link", "true")
-  local class = getOption(kwargs, "class", "")
-
-  -- Define the template for embedding Reveal.js slides
-  local template_revealjs = [[
-    <div%s>
-      <iframe class="slide-deck" src=%q height=%q></iframe>
-    </div>
-  ]]
-
-  -- Call the iframe_helper() function with the Reveal.js template
-  return iframe_helper(file_name, height, full_screen_link, class, template_revealjs, "slides")
-end
-
-local function audio(args, kwargs, meta)
-
-  if not quarto.doc.is_format("html") then return end
+  if not quarto.doc.is_format("html") then return pandoc.Blocks({}) end
 
   -- Start of HTML tag
-  local htmlTable = {"<figure "} 
+  local htmlTable = {"<figure"}
 
   -- Extracting caption, class, and download from kwargs
-  local caption = pandoc.utils.stringify(kwargs.caption)
-  local class = pandoc.utils.stringify(kwargs.class)
+  local caption = getOption(kwargs, "caption")
+  local class = getOption(kwargs, "class")
   local download_link = getOption(kwargs, "download-link", "false")
 
   -- Extracting input from args or kwargs
-  local input = pandoc.utils.stringify(args[1] or kwargs.file)
-  checkFile(input)
+  local file_path, placeholder = getFilePath(args, kwargs, "audio")
+  if placeholder then return placeholder end
+  local input = escapeAttr(file_path)
 
   -- Add class attribute if provided
   if class then
-      table.insert(htmlTable, 'class="' .. class .. '">')
+      table.insert(htmlTable, ' class="' .. escapeAttr(class) .. '"')
   end
+  table.insert(htmlTable, ">")
 
   -- Add download link if provided
   if download_link == "true" then
     table.insert(htmlTable, '<p><a href="' .. input ..'"> Download audio file</a></p><br />')
   end
 
-  -- Start the audio tag
-  table.insert(htmlTable, "<audio controls")
-
-  -- Add source attribute with input file path
-  table.insert(htmlTable, ' src="' .. input .. '"')
-
-  -- Automatically detect file type from the file extension
-  local fileType = string.match(input, "%.([^%.]+)$")
-  
-  if fileType then
-      table.insert(htmlTable, ' type="audio/' .. fileType .. '">')
-  else
-      quarto.log.error("Error: Unable to detect file type from the audio file path.")
-      assert(false)
-  end
-
-  -- Add source element for browsers that do not support the audio tag
+  -- Add the audio tag with the input file path, and a fallback message for
+  -- browsers that do not support it
+  table.insert(htmlTable, '<audio controls src="' .. input .. '">')
   table.insert(htmlTable, 'Your browser does not support the audio tag.')
-
-  -- Add closing audio tag
   table.insert(htmlTable, "</audio>")
 
   -- Add caption if provided
@@ -199,35 +267,38 @@ local function audio(args, kwargs, meta)
   return pandoc.RawBlock('html', table.concat(htmlTable))
 end
 
+-- Embed a PDF file
+---@param args ShortcodeArgs
+---@param kwargs ShortcodeKwargs
+---@return pandoc.RawBlock|pandoc.Blocks
+local function pdf(args, kwargs)
 
-local function pdf(args, kwargs, meta)
-
-  if not quarto.doc.is_format("html") then return end
+  if not quarto.doc.is_format("html") then return pandoc.Blocks({}) end
 
   -- Supported options for now
-  local pdf_file_name = pandoc.utils.stringify(args[1] or kwargs["file"])
-  checkFile(pdf_file_name)
-  
+  local file_path, placeholder = getFilePath(args, kwargs, "pdf")
+  if placeholder then return placeholder end
+  local pdf_src = escapeAttr(file_path)
   local height = getOption(kwargs, "height", "600px")
   local width = getOption(kwargs, "width", "100%")
   local download_link = getOption(kwargs, "download-link", "true")
 
   -- HTML block
   local template_pdf = [[
-  <object data=%q type="application/pdf" width=%q height=%q>
-    <p>Unable to display PDF file. <a href=%q>Download</a> instead.</p>
+  <object data="%s" type="application/pdf" width="%s" height="%s">
+    <p>Unable to display PDF file. <a href="%s">Download</a> instead.</p>
   </object>
   ]]
 
   local template_pdf_download_link = [[
-  <p><a href=%q target="_blank">Download PDF File</a></p>
+  <p><a href="%s" target="_blank">Download PDF File</a></p>
 ]]
 
   -- Obtain the combined template
   local combined_str = string.format(
-    [[%s %s]], 
-    (download_link == "true" and string.format(template_pdf_download_link, pdf_file_name) or ""), 
-    string.format(template_pdf, pdf_file_name, width, height, pdf_file_name)
+    [[%s %s]],
+    (download_link == "true" and string.format(template_pdf_download_link, pdf_src) or ""),
+    string.format(template_pdf, pdf_src, escapeAttr(width), escapeAttr(height), pdf_src)
   )
 
   -- Return as HTML block

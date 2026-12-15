@@ -1,24 +1,141 @@
 ---
-title: "The Open Sound Protocol"
+title: "The Open Sound Control Protocol"
 order: 50
 lightbox: true
 summary: "Connecting Devices to p5.js"
 categories:
-- p5.js
-image: images/what-we-mean-when-we-say.jpeg
+- Phone
+- Sensors
+- OSC
+- WebSocket
+- Tramontana
 
 ---
 
-![](featured.jpg){fig-align="center" width="371"}
+---
+
+```{r}
+#| label: setup
+#| echo: false
+#| fig-alt: Photo by <a href="https://unsplash.com/@jakubzerdzicki?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Jakub Żerdzicki</a> on <a href="https://unsplash.com/photos/a-person-holding-a-cell-phone-in-front-of-a-laptop-2BORh3DOmK0?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+#| fig-cap: ""
+#| 
+knitr::include_graphics(here::here("content","materials", "images", "phone-and-laptop.jpg"))
+
+```
 
 ## Introduction
 
+Interactivity in `p5.js` comes in many shapes; the mouse and keyboard are obvious choices; so are camera and mic! But what if you want to control your sketch from a distance, or use your phone as a controller? You can think standing twenty feet away from your laptop and move your phone like you were strumming a guitar, and your sketch would respond!!
+
+This is where the [Open Sound Control(OSC)](https://itp.nyu.edu/networks/explanations/open-sound-control/) Protocol comes in. The OSC Protocol is used to transfer data from your phone to your `p5.js` sketch over Wi-Fi.
+
+::: {.callout-note}
+### What is a (Communications) Protocol?
+A set of message formats, sequences, operations, and methods to setup, sustain, and terminate connections between two or more entities. 
+The Internet Protocol (IP) is one such; many other protocols run *on top of IP*, to provide services like web-browsing and email. 
+:::
+
+## How to Control your Sketch using your Phone
+
+What data might a phone send to a `p5.js` sketch?
+
+Our phones have a multitude of sensors, which are constantly measuring physical thingslike: tilt, acceleration, orientation, position, and even the direction of the magnetic field. We can use the measurements that these sensors create to control our sketches. 
+There are several apps which access these measurement and make them available to the user. Some are able to stream these over Wi-Fi using a protocol known as OSC, which uses [UDP/IP](https://en.wikipedia.org/wiki/User_Datagram_Protocol) over Wi-Fi. 
+
+The `Tramontana` app is easily available for iPhones and is free to use, and can be used to send (OSC) messages to your `p5.js` sketch. The [tramontana](https://pierdr.github.io/Tramontana-for-Javascript/) page has many examples. 
+
+iPhone users can download it from here: <https://apps.apple.com/us/app/tramontana/id1121069555>
+
+::: {.callout-important}
+Sadly it is not going to be available starting Jan 2027 for Android users. We will have to find other apps, or use a non-app browser-based setup on a second laptop!
+:::
+
+## An Example
+
+:::: {.column-page-right}
+:::: {.columns}
+::: {.column width="48%"}
+### OSC Example Sketch: How to run?
+
+::: {.callout-important}
+### `p5.js` version
+Here we use `V1.9.0` to avoid issues with the `Tramontana` library. If you are using the `p5.js` editor, you can select this version from the dropdown menu in the top right corner of the editor. Our embedded sketch has already done this. 
+:::
+
+- Make sure your phone and computer are on the same Wi-Fi.
+- Open the Tramontana app on your phone and note the `IP address` it displays.
+- Replace "192.168.1.23" in the sketch with that IP.
+- Open the sketch in a browser (or the p5.js editor, after adding the two script tags for jQuery and Tramontana). (Already Done!)
+- Tilt your phone — the circle should move.
+
+The sketch uses only the accelerometer on the phone, and it directly controls the position of one circle. You can later map the same values to color, size, rotation, particle speed, etc.
+<center>
+<iframe height=680 width=500
+src="https://editor.p5js.org/arvindv/full/3rn-AuczW"></iframe>
+</iframe>
+</center>
+
+:::
+::: {.column width=4%}
+:::
+
+::: {.column width="48%"}
+
+### Sketch Explanation
+
+The Data structures/variables used are
+
+| Name | Type | Purpose |
+| --- | --- | --- |
+| `phone` | tramontana `object` | Handles the connection to the phone app |
+| `ax` | `number` | Stores the latest roll value from the phone |
+| `ay` | `number` | Stores the latest pitch value from the phone |
+
+Methods / Processes
+
+- `Connection (setup)`: 
+  - Create a tramontana object. (`phone = new tramontana();`)
+  - Call `phone.start(ip)` to open a WebSocket connection to the phone running the Tramontana app.
+
+- `Subscription (setup)`:
+  - Call `phone.subscribeAttitude(30, callback)`. This tells the phone to send accelerometer (attitude) data at ~30 Hz. Each message arrives in the callback as (ip, roll, pitch, yaw).
+
+- `Data update (callback)`: The callback simply writes the incoming values into the global variables: `ax = roll`, 
+`ay = pitch`. (Yaw data is not used)
+
+- Visual mapping (draw)`: Every frame, map `ax` and `ay` from their typical sensor range (roughly –1.5 to 1.5) into canvas coordinates. Draw a circle at the resulting (x, y) position.
+
+:::
+
+::::
+::::
+
+
+```{mermaid}
+flowchart LR
+    A["📱 Phone<br/>Tramontana App"] -->|WebSocket| B["subscribeAttitude<br/>callback"]
+    B -->|updates| C["ax, ay<br/>global variables"]
+    C -->|mapped every frame| D["draw() loop"]
+    D --> E["💻 Laptop<br/>Circle on canvas"]
+
+    style A fill:#f9f,stroke:#333
+    style E fill:#9cf,stroke:#333
+
+```
+
+## Wait, but Why?
+TBWU
+
+## Conclusion
+TBWU
 
 ## References
 
-1. Tramontana: A platform for interactive spaces, interactive objects and prototyping. <https://tramontana.xyz/> 
-1. The Coding Train set of video tutorials <u><https://www.youtube.com/@TheCodingTrain></u>
-1. Dan Shiffman. *The Nature of Code* book. <u><https://natureofcode.com></u>
+1. Tramontana: A platform for interactive spaces, interactive objects and prototyping. <https://pierdr.github.io/Tramontana-for-Javascript/>
+1. FizziQ. (July 21, 2026). *Smartphone Sensors: How They Work, Accuracy, and Scientific Uses*. <https://www.fizziq.org/en/post/smartphone-sensors-the-complete-guide/>
+1. The Coding Train set of video tutorials <https://www.youtube.com/@TheCodingTrain>
+1. Dan Shiffman. *The Nature of Code* book. <https://natureofcode.com>
 1. CodeAcademy. *p5.js short cheatsheet*. <https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet>
 
 
