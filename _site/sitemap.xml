@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/index.html</loc>
-    <lastmod>2026-11-28T03:12:59.782Z</lastmod>
+    <lastmod>2026-12-20T01:07:37.092Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html</loc>
@@ -57,6 +57,22 @@
     <lastmod>2026-12-08T23:19:14.412Z</lastmod>
   </url>
   <url>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Randomness/30-Agents/index.html</loc>
+    <lastmod>2025-07-17T14:04:43.374Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Randomness/10-Chance/index.html</loc>
+    <lastmod>2026-12-18T15:55:08.841Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Randomness/listing.html</loc>
+    <lastmod>2026-12-21T13:14:19.715Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Randomness/50-Thoughts/index.html</loc>
+    <lastmod>2025-07-17T14:04:43.378Z</lastmod>
+  </url>
+  <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html</loc>
     <lastmod>2026-11-24T08:43:23.822Z</lastmod>
   </url>
@@ -69,76 +85,56 @@
     <lastmod>2026-12-11T14:47:24.491Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/120-Kalman/index.html</loc>
-    <lastmod>2026-12-11T14:49:21.099Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html</loc>
+    <lastmod>2026-11-21T06:15:06.919Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/listing.html</loc>
-    <lastmod>2026-11-25T02:26:57.438Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/60-Convnet/index.html</loc>
+    <lastmod>2026-11-22T03:58:23.623Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/30-MLP/index.html</loc>
-    <lastmod>2026-05-10T01:26:55.684Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/55-HandCalculation/index.html</loc>
+    <lastmod>2026-05-10T01:25:55.921Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/40-BackProp/index.html</loc>
-    <lastmod>2026-05-10T01:23:43.190Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/listing.html</loc>
+    <lastmod>2026-12-21T13:31:50.961Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/20-Perceptron/index.html</loc>
-    <lastmod>2026-05-27T23:38:03.681Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/10-NeuralNets/index.html</loc>
+    <lastmod>2026-05-10T01:03:43.275Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/200-LLMs/index.html</loc>
-    <lastmod>2026-05-27T23:36:04.296Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/50-GradientDescent/index.html</loc>
+    <lastmod>2026-11-22T03:53:04.870Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/03-iterative-functions-symmetry.html</loc>
-    <lastmod>2026-11-06T01:59:26.083Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html</loc>
+    <lastmod>2026-11-24T09:05:46.556Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/110-AffineFractals/index.html</loc>
-    <lastmod>2026-11-24T09:04:56.236Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/130-SymmetryOnAverage/index.html</loc>
+    <lastmod>2026-11-24T09:10:36.247Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/150-LSystems/index.html</loc>
-    <lastmod>2026-11-24T09:00:52.401Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/listing.html</loc>
+    <lastmod>2026-12-21T13:10:03.810Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html</loc>
-    <lastmod>2026-11-24T09:11:22.005Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/index.html</loc>
+    <lastmod>2026-11-24T09:09:42.350Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/02-randomness-chaos-games.html</loc>
-    <lastmod>2026-11-23T03:03:26.244Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html</loc>
+    <lastmod>2026-12-02T04:16:55.280Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html</loc>
-    <lastmod>2026-12-13T03:29:49.469Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/20-NonEuclid/index.html</loc>
+    <lastmod>2026-12-13T03:27:56.553Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/10-Euclid/index.html</loc>
-    <lastmod>2026-12-02T02:03:53.868Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/listing.html</loc>
-    <lastmod>2026-12-01T23:44:33.869Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Uncertainty/100-Gaussian/index.html</loc>
-    <lastmod>2026-07-02T00:08:17.453Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Uncertainty/20-Chaos/index.html</loc>
-    <lastmod>2026-11-22T03:06:59.710Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Uncertainty/listing.html</loc>
-    <lastmod>2026-11-25T02:34:14.143Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Uncertainty/50-Thoughts/index.html</loc>
-    <lastmod>2025-07-17T14:04:43.378Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html</loc>
+    <lastmod>2026-12-13T03:29:59.039Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/70-Media/100-KarplusStrong/index.html</loc>
@@ -146,7 +142,7 @@
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/70-Media/listing.html</loc>
-    <lastmod>2026-11-25T02:33:08.059Z</lastmod>
+    <lastmod>2026-12-21T13:24:33.447Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/70-Media/70-MakingNoise/index.html</loc>
@@ -154,7 +150,7 @@
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/2000-Extras/listing.html</loc>
-    <lastmod>2026-12-08T05:42:06.622Z</lastmod>
+    <lastmod>2026-12-21T13:35:12.670Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/60-Connection/500-KolamMath/index.html</loc>
@@ -170,7 +166,7 @@
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/60-Connection/listing.html</loc>
-    <lastmod>2026-11-25T02:30:51.738Z</lastmod>
+    <lastmod>2026-12-21T13:18:48.633Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/60-Connection/200-DualGraphIncidence/index.html</loc>
@@ -178,7 +174,7 @@
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/listing.html</loc>
-    <lastmod>2026-11-28T03:22:55.877Z</lastmod>
+    <lastmod>2026-12-21T12:02:09.600Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/listing.html</loc>
@@ -225,68 +221,56 @@
     <lastmod>2026-12-11T23:41:11.955Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Uncertainty/40-Time/index.html</loc>
-    <lastmod>2025-07-17T14:04:43.374Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/listing.html</loc>
+    <lastmod>2026-12-21T13:06:43.071Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Uncertainty/10-Chance/index.html</loc>
-    <lastmod>2025-07-21T23:42:17.418Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/10-Euclid/index.html</loc>
+    <lastmod>2026-12-02T02:03:53.868Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Uncertainty/30-Agents/index.html</loc>
-    <lastmod>2025-07-17T14:04:43.374Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html</loc>
+    <lastmod>2026-12-13T03:29:49.469Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html</loc>
-    <lastmod>2026-12-13T03:29:59.039Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/02-randomness-chaos-games.html</loc>
+    <lastmod>2026-11-23T03:03:26.244Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/20-NonEuclid/index.html</loc>
-    <lastmod>2026-12-13T03:27:56.553Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html</loc>
+    <lastmod>2026-11-24T09:11:22.005Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html</loc>
-    <lastmod>2026-12-02T04:16:55.280Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/150-LSystems/index.html</loc>
+    <lastmod>2026-11-24T09:00:52.401Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/index.html</loc>
-    <lastmod>2026-11-24T09:09:42.350Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/110-AffineFractals/index.html</loc>
+    <lastmod>2026-11-24T09:04:56.236Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/listing.html</loc>
-    <lastmod>2026-11-22T23:45:27.174Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/03-iterative-functions-symmetry.html</loc>
+    <lastmod>2026-11-06T01:59:26.083Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/130-SymmetryOnAverage/index.html</loc>
-    <lastmod>2026-11-24T09:10:36.247Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/200-LLMs/index.html</loc>
+    <lastmod>2026-05-27T23:36:04.296Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html</loc>
-    <lastmod>2026-11-24T09:05:46.556Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/20-Perceptron/index.html</loc>
+    <lastmod>2026-05-27T23:38:03.681Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/50-GradientDescent/index.html</loc>
-    <lastmod>2026-11-22T03:53:04.870Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/40-BackProp/index.html</loc>
+    <lastmod>2026-05-10T01:23:43.190Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/10-NeuralNets/index.html</loc>
-    <lastmod>2026-05-10T01:03:43.275Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/30-MLP/index.html</loc>
+    <lastmod>2026-05-10T01:26:55.684Z</lastmod>
   </url>
   <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/listing.html</loc>
-    <lastmod>2026-11-25T02:35:17.060Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/55-HandCalculation/index.html</loc>
-    <lastmod>2026-05-10T01:25:55.921Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/100-AI/60-Convnet/index.html</loc>
-    <lastmod>2026-11-22T03:58:23.623Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html</loc>
-    <lastmod>2026-11-21T06:15:06.919Z</lastmod>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/listing.html</loc>
+    <lastmod>2026-12-21T13:01:13.640Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/80-Convolution/index.html</loc>
@@ -305,8 +289,24 @@
     <lastmod>2026-12-11T14:29:46.034Z</lastmod>
   </url>
   <url>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Randomness/40-Time/index.html</loc>
+    <lastmod>2025-07-17T14:04:43.374Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Randomness/120-Kalman/index.html</loc>
+    <lastmod>2026-12-18T02:09:24.126Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Randomness/20-Chaos/index.html</loc>
+    <lastmod>2026-11-22T03:06:59.710Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/50-Randomness/100-Gaussian/index.html</loc>
+    <lastmod>2026-12-18T15:54:53.323Z</lastmod>
+  </url>
+  <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/05-Maths/listing.html</loc>
-    <lastmod>2026-11-28T04:13:05.366Z</lastmod>
+    <lastmod>2026-12-21T12:01:31.521Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/05-Maths/50-Matrices/index.html</loc>
@@ -318,7 +318,7 @@
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/10-Physics/listing.html</loc>
-    <lastmod>2026-11-24T12:04:31.932Z</lastmod>
+    <lastmod>2026-12-21T13:06:30.676Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/1000-Projects/index.html</loc>
@@ -330,7 +330,7 @@
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/30-Symmetry/listing.html</loc>
-    <lastmod>2026-11-25T02:30:17.141Z</lastmod>
+    <lastmod>2026-12-21T13:07:13.594Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/30-Symmetry/50-Planar/index.html</loc>
@@ -342,7 +342,7 @@
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/500-Tech/listing.html</loc>
-    <lastmod>2026-11-25T02:35:47.512Z</lastmod>
+    <lastmod>2026-12-21T13:32:24.800Z</lastmod>
   </url>
   <url>
     <loc>https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/500-Tech/05-Rotation/index.html</loc>

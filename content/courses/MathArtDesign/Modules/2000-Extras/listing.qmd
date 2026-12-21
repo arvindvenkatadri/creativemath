@@ -15,3 +15,8 @@ listing:
   table-hover: true
   categories: numbered
 ---
+
+
+---
+![](featured.jpg){fig-align="center" width="50%" height="40%"}
+

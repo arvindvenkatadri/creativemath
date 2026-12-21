@@ -3,6 +3,7 @@ title: "Basic Math Concepts"
 subtitle: "Coffee with Euler and Gauss"
 date: '2025-02-06'
 order: 05
+image: featured.jpg
 listing:
   type: table
   sort: "order"
@@ -19,3 +20,4 @@ listing:
   
 ---
 
+![](featured.jpg){fig-align="center" height="40%" width="40%"}

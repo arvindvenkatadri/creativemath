@@ -3,6 +3,7 @@ title: "Physics"
 subtitle: "Dancing with Newton"
 date: '2025-02-06'
 order: 10
+image: featured.jpg
 listing:
   type: grid
   sort: "order"
@@ -16,3 +17,6 @@ listing:
 draft: false
 ---
 
+---
+
+![](featured.jpg){fig-align="center" width="50%" height="50%"}

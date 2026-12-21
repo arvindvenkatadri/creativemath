@@ -59,6 +59,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../../site_libs/bootstrap/bootstrap-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../../../../site_libs/quarto-contrib/line-highlight-1.0.0/line-highlight.css" rel="stylesheet">
 <script src="../../../../../site_libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
+<script src="../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <link href="../../../../../site_libs/quarto-contrib/tachyons-4.12.0/tachyons.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -158,10 +161,14 @@ window.Quarto = {
 
 <meta property="og:title" content="Signals, Waveforms, and Electronics Systems – Applied Math for Makers and Artists">
 <meta property="og:description" content="Breakfast with Nyquist, Fourier, and Shannon">
+<meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/featured.jpg">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
+<meta property="og:image:height" content="426">
+<meta property="og:image:width" content="640">
 <meta name="twitter:title" content="Signals, Waveforms, and Electronics Systems – Applied Math for Makers and Artists">
 <meta name="twitter:description" content="Breakfast with Nyquist, Fourier, and Shannon">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/featured.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -614,12 +621,6 @@ window.Quarto = {
  <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Modulation</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/120-Kalman/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">The Kalman Filter</span></a>
-  </div>
-</li>
       </ul>
   </li>
           <li class="sidebar-item sidebar-item-section">
@@ -665,13 +666,66 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/listing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-10-label">AI</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: AI">
+            <a href="../../../../../content/courses/MathArtDesign/Modules/50-Randomness/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Randomness</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Randomness">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/50-Randomness/10-Chance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/50-Randomness/120-Kalman/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Kalman Filter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/50-Randomness/100-Gaussian/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bell Curve Stuff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/50-Randomness/50-Thoughts/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working With Thoughts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/50-Randomness/40-Time/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with Time</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/50-Randomness/20-Chaos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working With Chaos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../content/courses/MathArtDesign/Modules/50-Randomness/30-Agents/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with Agents</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">AI</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: AI">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../content/courses/MathArtDesign/Modules/100-AI/10-NeuralNets/index.html" class="sidebar-item-text sidebar-link">
@@ -725,12 +779,12 @@ window.Quarto = {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../content/courses/MathArtDesign/Modules/1000-Projects/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Projects</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Projects">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Projects</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Projects">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../content/courses/MathArtDesign/Modules/1000-Projects/index.html" class="sidebar-item-text sidebar-link">
@@ -742,12 +796,12 @@ window.Quarto = {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../content/courses/MathArtDesign/Modules/2000-Extras/listing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">Perambulations</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Perambulations">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: Perambulations">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../../../content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html" class="sidebar-item-text sidebar-link">
@@ -765,7 +819,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(9)</span></div><div class="category" data-category="QSUyMHRvJTIwRCUyMGNvbnZlcnNpb24=">A to D conversion <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QWxpYXNpbmc=">Aliasing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QW1wbGl0dWRlJTIwTW9kdWxhdGlvbg==">Amplitude Modulation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RXVsZXIlMjBGb3JtdWxh">Euler Formula <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Rm91cmllciUyMFNlcmllcw==">Fourier Series <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RnJlcXVlbmN5JTIwTW9kdWxhdGlvbg==">Frequency Modulation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SGFybW9uaWNz">Harmonics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGhhc2UlMjBNb2R1bGF0aW9u">Phase Modulation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGhhc29ycw==">Phasors <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Um90YXRpb24=">Rotation <span class="quarto-category-count">(2)</span></div><div class="category" data-category="U2FtcGxpbmc=">Sampling <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2lkZWJhbmRz">Sidebands <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VmVjdG9yJTIwTW9kdWxhdGlvbg==">Vector Modulation <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(8)</span></div><div class="category" data-category="QSUyMHRvJTIwRCUyMGNvbnZlcnNpb24=">A to D conversion <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QWxpYXNpbmc=">Aliasing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QW1wbGl0dWRlJTIwTW9kdWxhdGlvbg==">Amplitude Modulation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RXVsZXIlMjBGb3JtdWxh">Euler Formula <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Rm91cmllciUyMFNlcmllcw==">Fourier Series <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RnJlcXVlbmN5JTIwTW9kdWxhdGlvbg==">Frequency Modulation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SGFybW9uaWNz">Harmonics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGhhc2UlMjBNb2R1bGF0aW9u">Phase Modulation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UGhhc29ycw==">Phasors <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Um90YXRpb24=">Rotation <span class="quarto-category-count">(2)</span></div><div class="category" data-category="U2FtcGxpbmc=">Sampling <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2lkZWJhbmRz">Sidebands <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VmVjdG9yJTIwTW9kdWxhdGlvbg==">Vector Modulation <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content column-body" id="quarto-document-content" tabindex="-1">
 
@@ -790,7 +844,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 15, 2026</p>
+      <p class="date-modified">December 21, 2026</p>
     </div>
   </div>
     
@@ -801,6 +855,11 @@ window.Quarto = {
 </header>
 
 
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="featured.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="featured.jpg" class="quarto-figure quarto-figure-center figure-img" style="width:50.0%;height:50.0%"></a></p>
+</figure>
+</div>
 
 
 
@@ -822,7 +881,7 @@ Reading Time
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-listing-date-sort="1795717800000" data-listing-file-modified-sort="1796999386034" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="1" data-listing-word-count-sort="175" data-listing-title-sort="Why Sine Waves?" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="0" data-listing-date-sort="1795717800000" data-listing-file-modified-sort="1796999386034" data-listing-date-modified-sort="1797791400000" data-listing-reading-time-sort="1" data-listing-word-count-sort="175" data-listing-title-sort="Why Sine Waves?" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html" class="title listing-title">Why Sine Waves?</a>
@@ -833,7 +892,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="1" data-listing-date-sort="1765391400000" data-listing-file-modified-sort="1795509803822" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="1" data-listing-word-count-sort="148" data-listing-title-sort="Frequency and Time Domains" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="1" data-listing-date-sort="1765391400000" data-listing-file-modified-sort="1795509803822" data-listing-date-modified-sort="1797791400000" data-listing-reading-time-sort="1" data-listing-word-count-sort="148" data-listing-title-sort="Frequency and Time Domains" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html" class="title listing-title">Frequency and Time Domains</a>
@@ -844,7 +903,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="2" data-categories="UGhhc29ycyUyQ1NpZGViYW5kcyUyQ1JvdGF0aW9u" data-listing-date-sort="1771525800000" data-listing-file-modified-sort="1795241465856" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="5" data-listing-word-count-sort="815" data-listing-title-sort="Phasor Diagrams" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="2" data-categories="UGhhc29ycyUyQ1NpZGViYW5kcyUyQ1JvdGF0aW9u" data-listing-date-sort="1771525800000" data-listing-file-modified-sort="1795241465856" data-listing-date-modified-sort="1797791400000" data-listing-reading-time-sort="5" data-listing-word-count-sort="815" data-listing-title-sort="Phasor Diagrams" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/15-PhasorDiagrams/index.html" class="title listing-title">Phasor Diagrams</a>
@@ -855,7 +914,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="3" data-categories="QSUyMHRvJTIwRCUyMGNvbnZlcnNpb24lMkNTYW1wbGluZyUyQ0FsaWFzaW5nJTJDUm90YXRpb24=" data-listing-date-sort="1771525800000" data-listing-file-modified-sort="1795241505192" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="1" data-listing-word-count-sort="21" data-listing-title-sort="Sampling And Aliasing" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="3" data-categories="QSUyMHRvJTIwRCUyMGNvbnZlcnNpb24lMkNTYW1wbGluZyUyQ0FsaWFzaW5nJTJDUm90YXRpb24=" data-listing-date-sort="1771525800000" data-listing-file-modified-sort="1795241505192" data-listing-date-modified-sort="1797791400000" data-listing-reading-time-sort="1" data-listing-word-count-sort="21" data-listing-title-sort="Sampling And Aliasing" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/20-SamplingAliasing/index.html" class="title listing-title">Sampling And Aliasing</a>
@@ -866,7 +925,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="4" data-categories="RXVsZXIlMjBGb3JtdWxhJTJDRm91cmllciUyMFNlcmllcyUyQ0hhcm1vbmljcw==" data-listing-date-sort="1714588200000" data-listing-file-modified-sort="1795241706919" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1655" data-listing-title-sort="Fourier Series and Fourier Transform" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="4" data-categories="RXVsZXIlMjBGb3JtdWxhJTJDRm91cmllciUyMFNlcmllcyUyQ0hhcm1vbmljcw==" data-listing-date-sort="1714588200000" data-listing-file-modified-sort="1795241706919" data-listing-date-modified-sort="1797791400000" data-listing-reading-time-sort="9" data-listing-word-count-sort="1655" data-listing-title-sort="Fourier Series and Fourier Transform" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html" class="title listing-title">Fourier Series and Fourier Transform</a>
@@ -877,7 +936,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="5" data-listing-date-sort="1765391400000" data-listing-file-modified-sort="1795241798728" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="1" data-listing-word-count-sort="52" data-listing-title-sort="Filters" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="5" data-listing-date-sort="1765391400000" data-listing-file-modified-sort="1795241798728" data-listing-date-modified-sort="1797791400000" data-listing-reading-time-sort="1" data-listing-word-count-sort="52" data-listing-title-sort="Filters" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/30-Filters/index.html" class="title listing-title">Filters</a>
@@ -888,7 +947,7 @@ Reading Time
 
 </tr>
 
-<tr data-index="6" data-listing-date-sort="1744655400000" data-listing-file-modified-sort="1797000414028" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="8" data-listing-word-count-sort="1454" data-listing-title-sort="Convolution" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="6" data-listing-date-sort="1744655400000" data-listing-file-modified-sort="1797000414028" data-listing-date-modified-sort="1797791400000" data-listing-reading-time-sort="8" data-listing-word-count-sort="1454" data-listing-title-sort="Convolution" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/80-Convolution/index.html" class="title listing-title">Convolution</a>
@@ -899,24 +958,13 @@ Reading Time
 
 </tr>
 
-<tr data-index="7" data-categories="QW1wbGl0dWRlJTIwTW9kdWxhdGlvbiUyQ1BoYXNlJTIwTW9kdWxhdGlvbiUyQ0ZyZXF1ZW5jeSUyME1vZHVsYXRpb24lMkNWZWN0b3IlMjBNb2R1bGF0aW9u" data-listing-date-sort="1775068200000" data-listing-file-modified-sort="1797000444491" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="6" data-listing-word-count-sort="1062" data-listing-title-sort="<iconify-icon icon=&quot;mdi:reiterate&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Modulation" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+<tr data-index="7" data-categories="QW1wbGl0dWRlJTIwTW9kdWxhdGlvbiUyQ1BoYXNlJTIwTW9kdWxhdGlvbiUyQ0ZyZXF1ZW5jeSUyME1vZHVsYXRpb24lMkNWZWN0b3IlMjBNb2R1bGF0aW9u" data-listing-date-sort="1775068200000" data-listing-file-modified-sort="1797000444491" data-listing-date-modified-sort="1797791400000" data-listing-reading-time-sort="6" data-listing-word-count-sort="1062" data-listing-title-sort="<iconify-icon icon=&quot;mdi:reiterate&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Modulation" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
  if (href) { window.location=href ; return false; }">
 <td>
 <a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/90-Modulation/index.html" class="title listing-title"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Modulation</a>
 </td>
 <td>
 <span class="listing-reading-time">6 min</span>
-</td>
-
-</tr>
-
-<tr data-index="8" data-listing-date-sort="1782844200000" data-listing-file-modified-sort="1797000561099" data-listing-date-modified-sort="1797273000000" data-listing-reading-time-sort="1" data-listing-word-count-sort="148" data-listing-title-sort="The Kalman Filter" data-listing-filename-sort="index.qmd" onclick="href = this.querySelector('a').getAttribute('href');
- if (href) { window.location=href ; return false; }">
-<td>
-<a href="../../../../../content/courses/MathArtDesign/Modules/20-Systems/120-Kalman/index.html" class="title listing-title">The Kalman Filter</a>
-</td>
-<td>
-<span class="listing-reading-time">1 min</span>
 </td>
 
 </tr>
@@ -1453,6 +1501,38 @@ Reading Time
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"right","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

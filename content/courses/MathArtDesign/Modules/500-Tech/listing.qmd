@@ -16,3 +16,7 @@ listing:
   categories: numbered
 ---
 
+
+---
+![](featured.jpg){fig-align="center" width="50%" height="40%"}
+

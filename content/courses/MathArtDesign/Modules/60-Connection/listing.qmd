@@ -17,3 +17,7 @@ listing:
 
 ---
 
+
+---
+![](featured.jpg){fig-align="center" width="50%" height="50%"}
+

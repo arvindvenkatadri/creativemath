@@ -54,7 +54,7 @@ To get started, you can check out this course using the menu on the left.  Or cl
 
 <center>
 [Start Here →](content/courses/MathArtDesign/Modules/05-Maths/listing.qmd){.btn .btn-primary .btn-xl role="button"}
-\center
+</center>
 
 ---
 

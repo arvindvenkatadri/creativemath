@@ -12,7 +12,7 @@ listing:
     sort-ui: false
     filter-ui: false
     contents: "Modules/*/*.qmd"
-    fields: [title,reading-time]
+    fields: [image,title,reading-time]
     categories: numbered
 
 ---

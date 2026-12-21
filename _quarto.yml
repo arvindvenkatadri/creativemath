@@ -117,11 +117,16 @@ website:
             contents:
               - auto: "content/courses/MathArtDesign/Modules/70-Media/*/index.qmd"
 
+          - section: "Randomness"
+            href: content/courses/MathArtDesign/Modules/50-Randomness/listing.qmd
+            contents:
+              - auto: "content/courses/MathArtDesign/Modules/50-Randomness/*/index.qmd"
+              
           - section: "AI"
             href: content/courses/MathArtDesign/Modules/100-AI/listing.qmd
             contents:
               - auto: "content/courses/MathArtDesign/Modules/100-AI/*/index.qmd"
-
+              
           - section: "Projects"
             href: content/courses/MathArtDesign/Modules/1000-Projects/index.qmd
             contents:

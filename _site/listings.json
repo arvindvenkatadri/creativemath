@@ -8,7 +8,7 @@
       "/content/courses/MathArtDesign/Modules/25-Spaces/listing.html",
       "/content/courses/MathArtDesign/Modules/40-Iteration/listing.html",
       "/content/courses/MathArtDesign/Modules/30-Symmetry/listing.html",
-      "/content/courses/MathArtDesign/Modules/50-Uncertainty/listing.html",
+      "/content/courses/MathArtDesign/Modules/50-Randomness/listing.html",
       "/content/courses/MathArtDesign/Modules/60-Connection/listing.html",
       "/content/courses/MathArtDesign/Modules/70-Media/listing.html",
       "/content/courses/MathArtDesign/Modules/100-AI/listing.html",
@@ -18,38 +18,41 @@
     ]
   },
   {
-    "listing": "/content/courses/MathArtDesign/Modules/20-Systems/listing.html",
+    "listing": "/content/courses/MathArtDesign/Modules/50-Randomness/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/15-PhasorDiagrams/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/20-SamplingAliasing/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/30-Filters/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/80-Convolution/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/90-Modulation/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/120-Kalman/index.html"
+      "/content/courses/MathArtDesign/Modules/50-Randomness/10-Chance/index.html",
+      "/content/courses/MathArtDesign/Modules/50-Randomness/100-Gaussian/index.html",
+      "/content/courses/MathArtDesign/Modules/50-Randomness/120-Kalman/index.html",
+      "/content/courses/MathArtDesign/Modules/50-Randomness/50-Thoughts/index.html",
+      "/content/courses/MathArtDesign/Modules/50-Randomness/20-Chaos/index.html",
+      "/content/courses/MathArtDesign/Modules/50-Randomness/30-Agents/index.html",
+      "/content/courses/MathArtDesign/Modules/50-Randomness/40-Time/index.html"
     ]
   },
   {
-    "listing": "/content/courses/MathArtDesign/Modules/25-Spaces/listing.html",
+    "listing": "/content/courses/MathArtDesign/Modules/100-AI/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/25-Spaces/10-Euclid/index.html",
-      "/content/courses/MathArtDesign/Modules/25-Spaces/20-NonEuclid/index.html",
-      "/content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html",
-      "/content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html",
-      "/content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html"
+      "/content/courses/MathArtDesign/Modules/100-AI/10-NeuralNets/index.html",
+      "/content/courses/MathArtDesign/Modules/100-AI/20-Perceptron/index.html",
+      "/content/courses/MathArtDesign/Modules/100-AI/30-MLP/index.html",
+      "/content/courses/MathArtDesign/Modules/100-AI/40-BackProp/index.html",
+      "/content/courses/MathArtDesign/Modules/100-AI/50-GradientDescent/index.html",
+      "/content/courses/MathArtDesign/Modules/100-AI/55-HandCalculation/index.html",
+      "/content/courses/MathArtDesign/Modules/100-AI/60-Convnet/index.html",
+      "/content/courses/MathArtDesign/Modules/100-AI/200-LLMs/index.html"
     ]
   },
   {
-    "listing": "/content/courses/MathArtDesign/Modules/50-Uncertainty/listing.html",
+    "listing": "/content/courses/MathArtDesign/Modules/40-Iteration/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/50-Uncertainty/10-Chance/index.html",
-      "/content/courses/MathArtDesign/Modules/50-Uncertainty/100-Gaussian/index.html",
-      "/content/courses/MathArtDesign/Modules/50-Uncertainty/50-Thoughts/index.html",
-      "/content/courses/MathArtDesign/Modules/50-Uncertainty/20-Chaos/index.html",
-      "/content/courses/MathArtDesign/Modules/50-Uncertainty/30-Agents/index.html",
-      "/content/courses/MathArtDesign/Modules/50-Uncertainty/40-Time/index.html"
+      "/content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html",
+      "/content/courses/MathArtDesign/Modules/40-Iteration/110-AffineFractals/index.html",
+      "/content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/index.html",
+      "/content/courses/MathArtDesign/Modules/40-Iteration/150-LSystems/index.html",
+      "/content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html",
+      "/content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/03-iterative-functions-symmetry.html",
+      "/content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/02-randomness-chaos-games.html",
+      "/content/courses/MathArtDesign/Modules/40-Iteration/130-SymmetryOnAverage/index.html"
     ]
   },
   {
@@ -92,7 +95,7 @@
       "/content/courses/MathArtDesign/Modules/25-Spaces/listing.html",
       "/content/courses/MathArtDesign/Modules/40-Iteration/listing.html",
       "/content/courses/MathArtDesign/Modules/30-Symmetry/listing.html",
-      "/content/courses/MathArtDesign/Modules/50-Uncertainty/listing.html",
+      "/content/courses/MathArtDesign/Modules/50-Randomness/listing.html",
       "/content/courses/MathArtDesign/Modules/60-Connection/listing.html",
       "/content/courses/MathArtDesign/Modules/70-Media/listing.html",
       "/content/courses/MathArtDesign/Modules/100-AI/listing.html",
@@ -110,29 +113,26 @@
     "items": []
   },
   {
-    "listing": "/content/courses/MathArtDesign/Modules/40-Iteration/listing.html",
+    "listing": "/content/courses/MathArtDesign/Modules/25-Spaces/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html",
-      "/content/courses/MathArtDesign/Modules/40-Iteration/110-AffineFractals/index.html",
-      "/content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/index.html",
-      "/content/courses/MathArtDesign/Modules/40-Iteration/150-LSystems/index.html",
-      "/content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html",
-      "/content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/03-iterative-functions-symmetry.html",
-      "/content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/02-randomness-chaos-games.html",
-      "/content/courses/MathArtDesign/Modules/40-Iteration/130-SymmetryOnAverage/index.html"
+      "/content/courses/MathArtDesign/Modules/25-Spaces/10-Euclid/index.html",
+      "/content/courses/MathArtDesign/Modules/25-Spaces/20-NonEuclid/index.html",
+      "/content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html",
+      "/content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html",
+      "/content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html"
     ]
   },
   {
-    "listing": "/content/courses/MathArtDesign/Modules/100-AI/listing.html",
+    "listing": "/content/courses/MathArtDesign/Modules/20-Systems/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/100-AI/10-NeuralNets/index.html",
-      "/content/courses/MathArtDesign/Modules/100-AI/20-Perceptron/index.html",
-      "/content/courses/MathArtDesign/Modules/100-AI/30-MLP/index.html",
-      "/content/courses/MathArtDesign/Modules/100-AI/40-BackProp/index.html",
-      "/content/courses/MathArtDesign/Modules/100-AI/50-GradientDescent/index.html",
-      "/content/courses/MathArtDesign/Modules/100-AI/55-HandCalculation/index.html",
-      "/content/courses/MathArtDesign/Modules/100-AI/60-Convnet/index.html",
-      "/content/courses/MathArtDesign/Modules/100-AI/200-LLMs/index.html"
+      "/content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/15-PhasorDiagrams/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/20-SamplingAliasing/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/30-Filters/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/80-Convolution/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/90-Modulation/index.html"
     ]
   },
   {
