@@ -2,7 +2,7 @@
 title: "Adding Libraries to p5.js"
 order: 20
 date: 02/Dec/2025
-date-modified: " `r Sys.Date()`"
+date-modified: today
 lightbox: true
 categories:
 - p5.js

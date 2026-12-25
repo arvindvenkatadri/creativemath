@@ -148,7 +148,6 @@ format:
     theme:
       - lux
       - css/custom.scss
-      
     html-math-method:
       method: katex
       macros:

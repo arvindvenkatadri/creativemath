@@ -9,8 +9,8 @@ date-modified: today
 order: 20
 code-fold: true
 categories:
-- vector
-- Vrame of reference
+- Vectors
+- Frame of reference
 - Euclidean Space
 - Shadows
 - Coordinates

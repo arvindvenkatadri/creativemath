@@ -5,7 +5,7 @@ subject: ""
 abstract: ""
 date: 28/Jan/2025
 date-modified: today
-order: 44
+order: 120
 categories:
 - Iterated Functions
 - Fractals

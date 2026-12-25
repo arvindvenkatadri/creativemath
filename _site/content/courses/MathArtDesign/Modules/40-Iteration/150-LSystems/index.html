@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="dcterms.date" content="2024-05-02">
 <title>L-Systems – Applied Math for Makers and Artists</title>
@@ -68,8 +68,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../../../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../../../../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../../../../../">
-<link href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html" rel="next">
-<link href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/index.html" rel="prev">
+<link href="../../../../../../content/courses/MathArtDesign/Modules/60-Connection/listing.html" rel="next">
+<link href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html" rel="prev">
 <link href="../../../../../../content/materials/icon-park-twotone--concept-sharing.svg" rel="icon" type="image/svg+xml">
 <script src="../../../../../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../../../../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-237ff50d47e81bb9e48d559a9c4572dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-237ff50d47e81bb9e48d559a9c4572dc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-237ff50d47e81bb9e48d559a9c4572dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-3be65d74a198a643a8b85060d3c0d4c1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3be65d74a198a643a8b85060d3c0d4c1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-3be65d74a198a643a8b85060d3c0d4c1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../../../../../site_libs/bootstrap/bootstrap-08c378f13fb8f462de2156dd5e8ec055.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
@@ -162,13 +162,11 @@ window.Quarto = {
 <meta property="og:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
 <meta property="og:image" content="https://mathformakers.netlify.app/content/materials/images/daisugi.jpg">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
-<meta property="og:image:alt" content="Japanese Daisugi">
 <meta property="og:image:height" content="427">
 <meta property="og:image:width" content="640">
 <meta name="twitter:title" content="L-Systems – Applied Math for Makers and Artists">
 <meta name="twitter:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
 <meta name="twitter:image" content="https://mathformakers.netlify.app/content/materials/images/daisugi.jpg">
-<meta name="twitter:image:alt" content="Japanese Daisugi">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -265,14 +263,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/05-Rotation/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Movement and Animation</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tools and Installation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tools and Installation</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/05-Rotation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Movement and Animation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -349,46 +347,9 @@ window.Quarto = {
       </ul>
 </li>
           <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/listing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Spaces</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Spaces">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">
-<li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/10-Euclid/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Here’s Looking at Euclid</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/20-NonEuclid/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Basics of Non-Euclidean Space</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">The Poincare Disk</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Indra’s Pearls</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/25-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Minkowski’s Distances</span></a>
-  </div>
-</li>
-      </ul>
-</li>
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Spaces</span></span>
+  </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Symmetry/listing.html" class="sidebar-item-text sidebar-link">
@@ -453,8 +414,8 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Fractals</span></a>
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Iterated Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -471,20 +432,20 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/150-LSystems/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">L-Systems</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Iterated Functions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/130-SymmetryOnAverage/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Symmetry on Average</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fractals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/150-LSystems/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">L-Systems</span></a>
   </div>
 </li>
       </ul>
@@ -823,11 +784,8 @@ window.Quarto = {
 <main class="content column-body" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/listing.html">Iteration</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/150-LSystems/index.html">L-Systems</a></li></ol></nav><div class="quarto-title">
 <h1 class="title">L-Systems</h1>
   <div class="quarto-categories">
-    <div class="quarto-category">Iterated Functions</div>
-    <div class="quarto-category">Fractals</div>
     <div class="quarto-category">L-Systems</div>
-    <div class="quarto-category">Algorithmic Patterns</div>
-    <div class="quarto-category">Symmetry</div>
+    <div class="quarto-category">Recursion</div>
   </div>
   </div>
 
@@ -846,7 +804,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 21, 2026</p>
+      <p class="date-modified">December 25, 2026</p>
     </div>
   </div>
     
@@ -874,15 +832,24 @@ But only God can make a tree.”</span></p>
 </div>
 <section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e73382069646561203e7d7d-inspiration" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e73382069646561203e7d7d-inspiration">
 <iconify-icon inline="" icon="icons8:idea" aria-label="Icon idea from icons8 Iconify.design set." title="Icon idea from icons8 Iconify.design set."></iconify-icon> Inspiration</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="../../../../../materials/images/daisugi.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Japanese Daisugi"><img src="../../../../../materials/images/daisugi.jpg" class="img-fluid figure-img" alt="Japanese Daisugi"></a></p>
-<figcaption>Japanese Daisugi</figcaption></figure>
+<div id="fig-daisugi" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-daisugi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../../../../materials/images/daisugi.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Japanese Daisugi"><img src="../../../../../materials/images/daisugi.jpg" class="img-fluid figure-img" style="text-align: center;"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-daisugi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Japanese Daisugi
+</figcaption></figure>
 </div>
 </section><section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Trees are fractal in nature, meaning that patterns created by the large structures, such as the main branches, repeat themselves in smaller structures, such as smaller branches…. a universal growth pattern first observed by Leonardo da Vinci 500 years ago: a simple yet startling relationship that always holds between the size of a tree’s trunk and sizes of its branches.</p>
-<center>
-<img src="../../../../../materials/images/leonardotree1.jpg" class="img-fluid">
-</center>
+<div id="fig-da-vinci" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-da-vinci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../../../../materials/images/leonardotree1.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Da Vinci’s Diagram"><img src="../../../../../materials/images/leonardotree1.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="text-align: center;"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-da-vinci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Da Vinci’s Diagram
+</figcaption></figure>
+</div>
 </section><section id="an-introduction-to-l-systems" class="level2"><h2 class="anchored" data-anchor-id="an-introduction-to-l-systems">An Introduction to L-Systems</h2>
 <p>From <a href="https://jobtalle.com/lindenmayer_systems.html">Job Talle’s Website</a>:</p>
 <p>Lindenmayer systems were originally conceived by Hungarian biologist Aristid Lindenmayer while studying algae growth. He developed L-systems as a way to describe the growth process of algae and simple plants. The result was a <strong>type of language</strong> in which the recursive and self similar properties of organism growth can be expressed. Indeed, L-systems can be used to generate natural patterns, but well known mathematical patterns can also be written as an L-system. In this article, I will explain different flavors of L-systems, and I will demonstrate them by rendering 2D Lindenmayer systems and 3D Lindenmayer systems using turtle graphics.</p>
@@ -907,19 +874,21 @@ Iterations:\\\
 <p>All right, but how does this become a <strong>tree</strong>??</p>
 <p>Two things need to be done:</p>
 <ul>
-<li>Each <strong>symbol</strong> in the language needs to be mapped to a <em>left branch</em> or a <em>right branch</em>. (with turn angle)</li>
-<li>At each application of the <em>production rules</em>, branch <strong>size</strong> is scaled down by a number.</li>
+<li>
+<em>Production Rules</em>: Each <strong>symbol</strong> in the language needs to be mapped to a <em>left branch</em> or a <em>right branch</em>. (with turn angle)</li>
+<li>At each application of the <em>production rules</em>, branch <strong>size</strong> is scaled down by a number. So branches become smaller as they are further from the trunk.</li>
 </ul>
-<div id="fig-l-system" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>(What would happen if we did not do this scaling??)</p>
+<div id="fig-l-system" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-l-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="https://www.birdsoutsidemywindow.org/wp-content/uploads/2018/11/diagram_da_vinci_rule_of_trees_christophermalloy_insidescience-600x291.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: "><img src="https://www.birdsoutsidemywindow.org/wp-content/uploads/2018/11/diagram_da_vinci_rule_of_trees_christophermalloy_insidescience-600x291.jpg" id="fig-l-system" class="img-fluid figure-img"></a>
+<a href="https://www.birdsoutsidemywindow.org/wp-content/uploads/2018/11/diagram_da_vinci_rule_of_trees_christophermalloy_insidescience-600x291.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: L-systems: Applying Da Vinci’s Rules"><img src="https://www.birdsoutsidemywindow.org/wp-content/uploads/2018/11/diagram_da_vinci_rule_of_trees_christophermalloy_insidescience-600x291.jpg" class="img-fluid figure-img" style="text-align: center;"></a>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-l-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: L-systems: Applying Da Vinci’s Rules
 </figcaption></figure>
 </div>
 <p><a href="https://www.insidescience.org/news/uncovering-da-vincis-rule-trees">Image Courtesy Christophe Eloy | University of Provence</a>.</p>
-<p>In the <a href="#fig-l-system" class="quarto-xref">Figure&nbsp;1</a>, the RHS shows a typical figure generated by the L-system language. This figure shows both the LHS and RHS turns, and the fairly rapid reduction in the size of the branches.</p>
+<p>In the <a href="#fig-l-system" class="quarto-xref">Figure&nbsp;3</a>, the RHS shows a typical figure generated by the L-system language. This figure shows both the LHS and RHS turns, and the fairly rapid reduction in the size of the branches.</p>
 <p>Let us see how we can create <strong>“Algorithmic Trees”</strong>.</p>
 </section><section id="creating-trees-using-l-systems" class="level2"><h2 class="anchored" data-anchor-id="creating-trees-using-l-systems">Creating Trees using L-systems</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset nav-pills" style="background: whitesmoke;">
@@ -930,47 +899,156 @@ Figure&nbsp;1
 </ul>
 <div class="tab-content nav-pills" style="background: whitesmoke;">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="columns">
+<div class="column" style="width:48%;">
 <center>
-<iframe width="780px" height="600px" src="https://editor.p5js.org/arvindv/full/3XhIEr2Iv">
+<iframe width="480px" height="1000px" src="https://editor.p5js.org/arvindv/full/3XhIEr2Iv">
 </iframe>
 </center>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div style="font-size: 70%;">
+<p>This sketch draws a <strong>3 × 3 grid of nine trees</strong> using <strong>recursion</strong>: one function draws a branch, then calls itself to draw smaller branches growing from it. The code credits Tariq Rashid’s <em>Make Your Own Algorithmic Art</em>.</p>
+<section id="program-flow" class="level4"><h4 class="anchored" data-anchor-id="program-flow">Program flow</h4>
+<ul>
+<li>
+<code>setup()</code> runs once → <code>draw()</code> runs once (because of <code>noLoop()</code>) - <code>draw()</code> calls <code>tree()</code> nine times → each <code>tree()</code> calls itself repeatedly.</li>
+<li>
+<code>angleMode(DEGREES)</code> makes <code><a href="https://rdrr.io/r/base/Trig.html">sin()</a></code> and <code><a href="https://rdrr.io/r/base/Trig.html">cos()</a></code> read angles in degrees.</li>
+<li>
+<code>stroke(0); noFill(); rect(...)</code> draws a black border. Then <code>stroke(0, 150, 0, 120)</code> switches to a semi-transparent green, so overlapping branches look darker.</li>
+<li>The nested loops set each tree’s base: <code>x</code> takes the values 300, 600 and 900, and <code>y</code> takes 280, 530 and 780. Each pair is one call of the function <code>tree</code> (giving us 9 trees):</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-code-line-numbers=""><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tree</span>(x<span class="op">,</span> y<span class="op">,</span> <span class="fu">random</span>(<span class="op">-</span><span class="dv">10</span><span class="op">,</span> <span class="dv">10</span>)<span class="op">,</span> <span class="dv">5</span>)<span class="op">;</span>  <span class="co">// position, slight random lean, depth 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>
+<code>tree(x1, y1, angle, depth)</code>: this is the recursive function that creates the tree. The variables in the <code>function</code> are:</li>
+</ul>
+<table class="table-sm small table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Variable</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>x1</code>, <code>y1</code>
+</td>
+<td>where the branch starts</td>
+</tr>
+<tr class="even">
+<td><code>angle</code></td>
+<td>its tilt from vertical (0 is straight up, positive leans left)</td>
+</tr>
+<tr class="odd">
+<td><code>depth</code></td>
+<td>how many levels of branching remain</td>
+</tr>
+<tr class="even">
+<td><code>length</code></td>
+<td>branch length, <code>60 * Math.tanh(depth/4)</code>
+</td>
+</tr>
+<tr class="odd">
+<td>
+<code>x2</code>, <code>y2</code>
+</td>
+<td>the tip</td>
+</tr>
+<tr class="even">
+<td>
+<code>x3</code>, <code>y3</code>
+</td>
+<td>a point 70% along</td>
+</tr>
+<tr class="odd">
+<td>
+<code>x4</code>, <code>y4</code>
+</td>
+<td>a point 40% along</td>
+</tr>
+<tr class="even">
+<td>
+<code>angle1</code>, <code>angle2</code>
+</td>
+<td>child angles: 20° left or right, each varied by up to 15°</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<strong>Finding the tip</strong> is trigonometry: <code>sin</code> gives the sideways shift and <code>cos</code> the vertical one. We subtract <code>cos</code> because “up” means <em>smaller</em> y. ( in p5.js y-axis is inverted!!)</li>
+<li>
+<strong>Size shrinks with depth.</strong> <code>tanh</code> makes length taper gently at first and faster near the twigs:</li>
+</ul>
+<table class="table-sm small table">
+<thead><tr class="header">
+<th>depth</th>
+<th>5</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>length (px)</td>
+<td>51</td>
+<td>46</td>
+<td>38</td>
+<td>28</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>thickness (<code>0.2 + depth/2</code>)</td>
+<td>2.7</td>
+<td>2.2</td>
+<td>1.7</td>
+<td>1.2</td>
+<td>0.7</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<strong>Recursion</strong>: When <code>depth &gt; 1</code>, each branch sprouts <strong>four</strong> children: two at the tip, one at 70% and one at 40%. Each gets <code>depth - 1</code>. At depth 1 the branch is drawn but has no children. This stopping rule is what prevents <em>infinite recursion</em>. One tree therefore has 1 + 4 + 16 + 64 + 256 = <strong>341 lines</strong>, and the whole canvas has 3,069.</li>
+</ul>
+<section id="your-turn-mess-with-the-sketch-in-your-browser" class="level5"><h5 class="anchored" data-anchor-id="your-turn-mess-with-the-sketch-in-your-browser">Your Turn (mess with the sketch in your browser!!)</h5>
+<ol type="1">
+<li>Call <code>tree()</code> with depth 1, then 2, then 3, and sketch what you expect before running it.</li>
+<li>Change the <code>20</code> in <code>angle1</code> and <code>angle2</code> to <code>45</code>.</li>
+<li>Remove the <code>random()</code> terms. What makes a tree look natural?</li>
+<li>Comment out the last two recursive calls and compare the shapes.</li>
+</ol></section></section>
+</div>
+</div>
+</div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>We will use the package <code>LindenmayerR</code> to create our tree.</p>
+<section id="simple-lindenmayer-tree" class="level2"><h2 class="anchored" data-anchor-id="simple-lindenmayer-tree">Simple Lindenmayer tree</h2>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
-<span><span class="co">###</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">LindenmayeR</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">LearnGeom</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.gagolewski.com/software/TurtleGraphics/">TurtleGraphics</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>max.print <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Lindemayer tree</span></span>
-<span></span>
-<span><span class="co">## Dictionary of Symbols</span></span>
-<span><span class="va">dictionary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
-<span>  symbol <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"F"</span>, <span class="st">"f"</span>, <span class="st">"+"</span>, <span class="st">"-"</span>, <span class="st">"["</span>, <span class="st">"]"</span><span class="op">)</span>, <span class="co"># symbol column</span></span>
-<span>  action <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"F"</span>, <span class="st">"f"</span>, <span class="st">"+"</span>, <span class="st">"-"</span>, <span class="st">"["</span>, <span class="st">"]"</span><span class="op">)</span>, <span class="co"># action column</span></span>
+<details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tree_rules</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  inp <span class="op">=</span> <span class="st">"F"</span>,</span>
+<span>  out <span class="op">=</span> <span class="st">"F[+F][-F]"</span>,</span>
 <span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co">## Axioms to start and morph</span></span>
-<span><span class="va">tree_morph_rules</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
-<span>  inp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"F"</span><span class="op">)</span>, <span class="co"># starting axiom</span></span>
-<span>  out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"F[+F][-F]"</span><span class="op">)</span>, <span class="co"># Morphing Rule</span></span>
-<span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co">## Build the Tree with commands</span></span>
-<span><span class="va">Ltree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/LindenmayeR/man/Lsys.html">Lsys</a></span><span class="op">(</span></span>
+<span><span class="va">simple_tree</span> <span class="op">&lt;-</span> <span class="fu">Lsys</span><span class="op">(</span></span>
 <span>  init <span class="op">=</span> <span class="st">"F"</span>,</span>
-<span>  rules <span class="op">=</span> <span class="va">tree_morph_rules</span>,</span>
+<span>  rules <span class="op">=</span> <span class="va">tree_rules</span>,</span>
 <span>  n <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="fl">0</span>, <span class="co"># No progress messages please...</span></span>
-<span>  retAll <span class="op">=</span> <span class="cn">FALSE</span> <span class="co"># One Vector output at the end only</span></span>
+<span>  verbose <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  retAll <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
-<pre data-code-line-numbers=""><code>[[1]]
+</details><details><summary>
+Show output
+</summary><pre data-code-line-numbers=""><code>[[1]]
      start end
 [1,]     1   1
 
@@ -988,60 +1066,47 @@ Figure&nbsp;1
   start end    insert
 1     1   1 F[+F][-F]
 2     4   4 F[+F][-F]
-3     8   8 F[+F][-F]</code></pre>
-</div>
-<details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Now draw the tree</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/LindenmayeR/man/drawLsys.html">drawLsys</a></span><span class="op">(</span></span>
-<span>  string <span class="op">=</span> <span class="va">Ltree</span>,</span>
+3     8   8 F[+F][-F]
+</code></pre>
+</details><details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">drawLsys</span><span class="op">(</span></span>
+<span>  string <span class="op">=</span> <span class="va">simple_tree</span>,</span>
 <span>  drules <span class="op">=</span> <span class="va">dictionary</span>,</span>
-<span>  stepSize <span class="op">=</span> <span class="fl">10</span>, shrinkFactor <span class="op">=</span> <span class="fl">1.2</span>, <span class="co"># integers shrink!</span></span>
+<span>  stepSize <span class="op">=</span> <span class="fl">10</span>,</span>
+<span>  shrinkFactor <span class="op">=</span> <span class="fl">1.2</span>,</span>
 <span>  ang <span class="op">=</span> <span class="fl">12</span>,</span>
-<span>  st <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">10</span>, <span class="fl">90</span><span class="op">)</span> <span class="co"># Root Position x, y, angle from bottom-left</span></span>
+<span>  st <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">10</span>, <span class="fl">90</span><span class="op">)</span> <span class="co"># x, y, heading (degrees)</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="index_files/figure-html/setup-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="index_files/figure-html/setup-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a></p>
-</figure>
+<div id="fig-simple-tree" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-simple-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-simple-tree-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Simple L-system tree (n = 2, angle = 12°)"><img src="index_files/figure-html/fig-simple-tree-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simple-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Simple L-system tree (n = 2, angle = 12°)
+</figcaption></figure>
 </div>
 </div>
 </div>
-<p>A more complex, and more botanical-looking, tree or seaweed:</p>
+</section><section id="a-more-botanical-tree-seaweed" class="level2"><h2 class="anchored" data-anchor-id="a-more-botanical-tree-seaweed">A more botanical tree (seaweed)</h2>
 <div class="cell" data-layout-align="center">
-<details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Define Axiom and Mutation Rules</span></span>
-<span><span class="va">fractal_tree_rules</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span> <span class="co"># reproducible random branching angle</span></span>
+<span></span>
+<span><span class="va">seaweed_rules</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>  inp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"X"</span>, <span class="st">"F"</span><span class="op">)</span>,</span>
 <span>  out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"F-[[X]+X]+F[+FX]-X"</span>, <span class="st">"FF"</span><span class="op">)</span>,</span>
 <span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co">## Create the Algorithmic Tree</span></span>
-<span><span class="va">fractal_tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/LindenmayeR/man/Lsys.html">Lsys</a></span><span class="op">(</span></span>
-<span>  init <span class="op">=</span> <span class="st">"X"</span>, <span class="co"># Axiom</span></span>
-<span>  rules <span class="op">=</span> <span class="va">fractal_tree_rules</span>,</span>
+<span><span class="va">seaweed</span> <span class="op">&lt;-</span> <span class="fu">Lsys</span><span class="op">(</span></span>
+<span>  init <span class="op">=</span> <span class="st">"X"</span>,</span>
+<span>  rules <span class="op">=</span> <span class="va">seaweed_rules</span>,</span>
 <span>  n <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  retAll <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co">## Now draw the tree</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/LindenmayeR/man/drawLsys.html">drawLsys</a></span><span class="op">(</span></span>
-<span>  string <span class="op">=</span> <span class="va">fractal_tree</span>,</span>
-<span>  drules <span class="op">=</span> <span class="va">dictionary</span>,</span>
-<span>  stepSize <span class="op">=</span> <span class="fl">2</span>, <span class="co"># Shrink by half each time</span></span>
-<span>  ang <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span>, min <span class="op">=</span> <span class="fl">3</span>, max <span class="op">=</span> <span class="fl">30</span><span class="op">)</span>,</span>
-<span>  st <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">5</span>, <span class="fl">90</span><span class="op">)</span>, <span class="co"># Origin of tree</span></span>
-<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html">gpar</a></span><span class="op">(</span>col <span class="op">=</span> <span class="st">"chocolate4"</span>, fill <span class="op">=</span> <span class="st">"honeydew"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.text.html">grid.text</a></span><span class="op">(</span><span class="st">"Fractal Seaweed (n = 4)"</span>, <span class="fl">0.25</span>, <span class="fl">0.25</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre data-code-line-numbers=""><code>[[1]]
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details><summary>
+Show output
+</summary><pre data-code-line-numbers=""><code>[[1]]
      start end
 [1,]     1   1
 
@@ -1169,79 +1234,54 @@ Figure&nbsp;1
 4     4   4     FF
 5     8   8     FF
 6     9   9     FF
- [ reached 'max' / getOption("max.print") -- omitted 78 rows ]</code></pre>
+ [ reached 'max' / getOption("max.print") -- omitted 78 rows ]
+</code></pre>
+</details><details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">drawLsys</span><span class="op">(</span></span>
+<span>  string <span class="op">=</span> <span class="va">seaweed</span>,</span>
+<span>  drules <span class="op">=</span> <span class="va">dictionary</span>,</span>
+<span>  stepSize <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  ang <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html">runif</a></span><span class="op">(</span><span class="fl">1</span>, min <span class="op">=</span> <span class="fl">3</span>, max <span class="op">=</span> <span class="fl">30</span><span class="op">)</span>,</span>
+<span>  st <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">5</span>, <span class="fl">90</span><span class="op">)</span>,</span>
+<span>  gp <span class="op">=</span> <span class="fu">gpar</span><span class="op">(</span>col <span class="op">=</span> <span class="st">"chocolate4"</span>, fill <span class="op">=</span> <span class="st">"honeydew"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">grid.text</span><span class="op">(</span></span>
+<span>  <span class="st">"Fractal Seaweed (n = 4)"</span>,</span>
+<span>  x <span class="op">=</span> <span class="fl">0.5</span>, y <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>  gp <span class="op">=</span> <span class="fu">gpar</span><span class="op">(</span>fontsize <span class="op">=</span> <span class="fl">11</span>, fontface <span class="op">=</span> <span class="st">"bold"</span>, col <span class="op">=</span> <span class="st">"grey25"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-seaweed" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-seaweed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-seaweed-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Fractal seaweed (n = 4)"><img src="index_files/figure-html/fig-seaweed-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-seaweed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Fractal seaweed (n = 4)
+</figcaption></figure>
 </div>
 </div>
+</div>
+</section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p>Head off to <a href="https://www.cs.unm.edu/~joel/PaperFoldingFractal/paper.html" class="uri">https://www.cs.unm.edu/~joel/PaperFoldingFractal/paper.html</a>. Download the <code>.jar</code> file and save it say in your Documents folder. Open and play. Instructions are on the website. Make note of how the <code>scaling factor</code> works here.</p>
-<p>Some suggestions!! Note the alphabet!!! <img src="../../../../../materials/images/L-system-pythagoras.png" class="img-fluid"></p>
-<p><a href="../../../../../materials/images/L-system-KrishnaAnklet.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../../../../../materials/images/L-system-KrishnaAnklet.png" class="img-fluid"></a></p>
-<table class="table">
-<thead><tr class="header">
-<th>Col1</th>
-<th>Col2</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>
-<ol type="A">
-<li>Pythagorean Tree:</li>
-</ol>
-<ul>
-<li><p>Axiom: [++!++!++!]xy</p></li>
-<li>
-<p>Production Rules:</p>
-<ul>
-<li>x =</li>
-</ul>
-<p>[-[!++!++!++!]!xy</p>
-<ul>
-<li>y =</li>
-</ul>
-</li>
-</ul>
-<p>[+![!++!++!++!]!xy</p>
-<pre data-code-line-numbers=""><code>-   startAngle: 0
--   turnAngle: 45.0
--   growth : 1.408</code></pre>
-</td>
-<td>! <a href="../../../../../../content/materials/images/L-system-pythagoras.png"></a> |</td>
-</tr>
-<tr class="even">
-<td>
-<p>B. Krishna’s Anklets:</p>
-<ul>
-<li>
-<p>Axiom: ++af-h-f+h</p>
-<pre data-code-line-numbers=""><code>-   f</code></pre>
-<ul>
-<li>
-<p>## h</p>
-<p>f++h++f-h-f++h++f-h-f++h</p>
-</li>
-</ul>
-</li>
-<li>
-<p>Production Rules:</p>
-<ul>
-<li>f = f - h - f ++ h ++ f - h - f</li>
-<li>startAngle: 0</li>
-<li>turnAngle: 45.0</li>
-<li>growth:1.0</li>
-</ul>
-</li>
-</ul>
-</td>
-<td>
-<img src="../../../../../../content/materials/images/L-system-KrishnaAnklet.png" class="img-fluid"> |</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p>Some suggestions!! Note the alphabet!!!</p>
+<div id="fig-stage-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-stage-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../../../../materials/images/L-system-pythagoras.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Krishna’s Anklets Stage-1"><img src="../../../../../materials/images/L-system-pythagoras.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="text-align: center;"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stage-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Krishna’s Anklets Stage-1
+</figcaption></figure>
+</div>
+<div id="fig-stage-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-stage-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../../../../../materials/images/L-system-KrishnaAnklet.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Krishna’s Anklets Stage-2"><img src="../../../../../materials/images/L-system-KrishnaAnklet.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="text-align: center;"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stage-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Krishna’s Anklets Stage-2
+</figcaption></figure>
+</div>
 </div>
 </div>
 </div>
@@ -1255,7 +1295,32 @@ Figure&nbsp;1
 </li>
 <li>Apply the <code>production rules</code> multiple times starting with the axiom, develop an extensive string using this recursion</li>
 <li>Plot the resulting string, scaling the individual recursions by the <code>scaling factor</code>.</li>
-</ul></section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why">
+</ul>
+<p>Here are the Rules for the Pythagorean Tree, and for Krishna’s Anklets.</p>
+<table class="table-sm small table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Rules</th>
+<th>Resulting L-System</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<strong>A. Pythagorean Tree</strong><br>• Axiom: <code>[++!++!++!]xy</code><br>• Production Rules:<br>&nbsp;&nbsp;◦ <code>x = [-[!++!++!++!]!xy</code><br>&nbsp;&nbsp;◦ <code>y = [+![!++!++!++!]!xy</code><br>• startAngle: 0<br>• turnAngle: 45.0<br>• growth: 1.408</td>
+<td><img src="../../../../../../content/materials/images/L-system-pythagoras.png" class="img-fluid" alt="Pythagorean Tree L-system"></td>
+</tr>
+<tr class="even">
+<td>
+<strong>B. Krishna’s Anklets</strong><br>• Axiom: <code>++af-h-f+h</code><br>• Production Rules:<br>&nbsp;&nbsp;◦ <code>f = f-h-f++h++f-h-f</code><br>&nbsp;&nbsp;◦ <code>h = f++h++f-h-f++h++f-h-f++h</code><br>• startAngle: 0<br>• turnAngle: 45.0<br>• growth: 1.0</td>
+<td><img src="../../../../../../content/materials/images/L-system-KrishnaAnklet.png" class="img-fluid" alt="Krishna’s Anklets L-system"></td>
+</tr>
+</tbody>
+</table>
+<p>Table 1: L-System Patterns: Pythagorean Tree and Krishna’s Anklets</p>
+</section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why">
 <iconify-icon inline="" icon="mingcute:thought-line" aria-label="Icon thought-line from mingcute Iconify.design set." title="Icon thought-line from mingcute Iconify.design set."></iconify-icon> Wait, But Why?</h2>
 <ul>
 <li>By making use of “just sufficient randomness” in a few parameters, it is possible to generate very organic-looking trees</li>
@@ -1273,7 +1338,12 @@ Figure&nbsp;1
 </li>
 <li>Paul Bourke. <em>L systems User Notes</em>. <a href="https://paulbourke.net/fractals/lsys/" class="uri">https://paulbourke.net/fractals/lsys/</a>
 </li>
-<li>Przemysław Prusinkiewicz and Aristid Lindenmayer. <a href="http://algorithmicbotany.org/papers/#abop">The Algorithmic Beauty of Plants</a>. Springer-Verlag, 1990.</li>
+<li>Przemysław Prusinkiewicz and Aristid Lindenmayer. <a href="http://algorithmicbotany.org/papers/#abop">The Algorithmic Beauty of Plants</a>.Springer-Verlag, 1990.</li>
+<li>Christophe Eloy. (2011) <em>Leonardo’s rule, self-similarity and wind-induced stresses in trees</em>.  <p><a href="../../../../../materials/pdfs/L-systems/Eloy_PRL2011.pdf" target="_blank">Download PDF File</a></p>
+   <object data="../../../../../materials/pdfs/L-systems/Eloy_PRL2011.pdf" type="application/pdf" width="100%" height="600px">
+    <p>Unable to display PDF file. <a href="../../../../../materials/pdfs/L-systems/Eloy_PRL2011.pdf">Download</a> instead.</p>
+  </object>
+  </li>
 </ol>
 
 
@@ -1778,13 +1848,13 @@ Figure&nbsp;1
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation column-body" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/120-ChaosGames/index.html" class="pagination-link" aria-label="<iconify-icon icon=&quot;mdi:reiterate&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Chaos Games">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span>
+      <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/140-Fractals/index.html" class="pagination-link" aria-label="Fractals">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Fractals</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../../../../../content/courses/MathArtDesign/Modules/40-Iteration/100-IteratedFunctions/index.html" class="pagination-link" aria-label="<iconify-icon icon=&quot;mdi:reiterate&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> <iconify-icon icon=&quot;gravity-ui:function&quot; width=&quot;1.2em&quot; height=&quot;1.2em&quot;></iconify-icon> Iterated Functions">
-        <span class="nav-page-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Iterated Functions</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../../../../../content/courses/MathArtDesign/Modules/60-Connection/listing.html" class="pagination-link" aria-label="Connection">
+        <span class="nav-page-text">Connection</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1800,7 +1870,7 @@ Figure&nbsp;1
 <p>Hosted by Netlify <a href="https://www.netlify.com"><iconify-icon inline="" icon="simple-icons:netlify" aria-label="Icon netlify from simple-icons Iconify.design set." title="Icon netlify from simple-icons Iconify.design set."></iconify-icon></a>.</p>
 </div>
   </div>
-</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"right","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {

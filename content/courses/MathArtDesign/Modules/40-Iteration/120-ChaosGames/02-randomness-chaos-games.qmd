@@ -1,6 +1,7 @@
 ---
 title: "Randomness and Chaos Games"
 subtitle: "How Simple Random Choices Produce Structured Patterns"
+order: 400
 format: 
   html:
     embed-resources: true

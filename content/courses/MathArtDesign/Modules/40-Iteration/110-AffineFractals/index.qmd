@@ -5,7 +5,7 @@ subject: ""
 abstract: ""
 date: 28/Jan/2025
 date-modified: today
-order: 42
+order: 110
 categories:
 - Iterated Functions
 - Fractals
@@ -97,12 +97,16 @@ fractals from a basic shape using the following procedure:
 
 See the figure below to get an idea of this process.
 
+![](../../../../../materials/images/Emerging-Barnesly.png)
+
 ```{r}
 #| label: fig-emerging-fractal
 #| fig-cap: "Emerging Fractal"
 #| out-width: "150%"
 #| out-height: "150%"
 #| echo: false
+#| eval: false
+#| 
 
 knitr::include_graphics("../../../../../materials/images/Emerging-Barnesly.png")
 

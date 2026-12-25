@@ -1,6 +1,7 @@
 ---
 title: "Symmetry on Average"
-subtitle: "Chaos **and** Randomness"
+subtitle: "Chaos **and** Randomness together!"
+order: 130
 format: 
   html:
     embed-resources: true
@@ -8,9 +9,12 @@ format:
 execute:
   echo: true
   warning: false
+
 ---
 
 ---
+
+## [THIS MODULE SUCKS!! NEEDS MORE WORK!!]{style="background-color:yellow;"}
 
 {{< include /_setup_claude_made.qmd >}}
 

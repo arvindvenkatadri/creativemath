@@ -19,23 +19,20 @@ listing:
   categories: numbered
 ---
 
+---
 
 <center>![](content/materials/images/mandelbrot.jpeg)</center>
 
-<br>
-
 ## Introduction
 
-We will study several Mathematical Concepts and apply them to Art and
-Design. Their methods will be examined and then coded in [p5.js](https://p5js.org/) to implement projects of interest. (We might on a later occasion try to use [q5.js](https://q5js.org/home/) /
-[p5play.js](https://p5play.org/). Other open source tools
-(FOSS) and Javascript libraries may also be introduced as and when
-needed and as and when I learn and get excited about them. )
+We will study several Mathematical Concepts and engage with them as material to manipulate, to play and build with in Art and Design. Their ideas and methods will be examined and then coded in [p5.js](https://p5js.org/) to implement projects of interest. Other open source tools (FOSS) and Javascript libraries may also be introduced as and when needed and as and when I learn and get excited about them.
 
 This course stands on "three legs": **Maths**, **Code + Tech**, and
 **Artifacts**, as shown below. As this course grows and hopefully
-becomes more un-popular ;-D, more and more of these modules below will
-become reality!
+becomes more un-popular ;-D, more and more of these modules below will become reality!
+
+( We might on a later occasion try to use [q5.js](https://q5js.org/home/) / [p5play.js](https://p5play.org/) )
+
 
 | **Maths** | **Code + Tech** | **Artifacts** |
 |:-------------------------:|:-------------------------:|:----------------:|

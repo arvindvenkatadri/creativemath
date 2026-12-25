@@ -10,7 +10,7 @@ code-fold: true
 categories:
 - Orthogonality
 - Perpendicular
-- Vector
+- Vectors
 - Dot Product
 
 ---

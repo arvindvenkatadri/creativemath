@@ -1,6 +1,7 @@
 ---
 title: "Iterative Functions and Symmetry"
-subtitle: "How Contractive Maps Can Carry the Symmetries from Document 1"
+subtitle: "How Contractive Maps Can Carry the Symmetries "
+order: 500
 format: 
   html:
     embed-resources: true
@@ -8,12 +9,14 @@ format:
 execute:
   echo: true
   warning: false
+draft: true
 ---
 
 ```{r}
 #| label: setup
 #| include: false
-library(ggplot2)
+library(tidyverse)
+library(ggdiagram)
 set.seed(123)
 ```
 

@@ -2,7 +2,7 @@
 title: "Iteration"
 subtitle: "Again, again, again, again with Mandelbrot"
 date: '2022-12-31'
-order: 25
+order: 40
 listing:
   type: table
   sort: "order"

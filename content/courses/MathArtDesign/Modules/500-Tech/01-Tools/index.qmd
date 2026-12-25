@@ -2,7 +2,7 @@
 title: "Tools and Installation"
 date: 04/Dec/2024
 date-modified: today
-order: 05
+order: 01
 summary: "What We will Design with"
 categories:
 - p5.js
@@ -20,36 +20,13 @@ And, in order that we protect, save, and keep track of our work, we will need Gi
 
 (The R language also has some very useful packages that allow us to work with maths of sound, image, and other media, and we may have some light exposure to these in this course. R is also easy to install, and has a very large community of users and contributors.)
 
-## The `p5.js` web editor
-
-The best way to use `p5.js` is to use its web editor:
-
-{{< video https://youtu.be/MXs1cOlidWs >}}<a>p5js web editor</a>
-
-First play with a few simple commands, and create a few simple shapes and colours to get a feel for our tool. 
-
-Then with our initial fears firmly at bay,let us build our first, and not quite so simple `p5.js` sketch.This will introduce us to many of the settings and constructs inside the tool. This is based on an exercise on [Code Academy](https://www.codecademy.com/courses/learn-p5js-fundamentals/projects/p5js-bouncing-balls). 
-
-<center>
-<iframe height=480 width=560 src="https://editor.p5js.org/arvindv/full/57hebuoYs"></iframe>
-</center>
-
-And this?
-
-<center>
-<iframe height=480 width=560 src="https://editor.p5js.org/arvindv/full/h4ol5X2v3"></iframe>
-</center>
-
-Which one was simpler to interpret and modify?
-
-
 ## Installing RStudio
 
-In order to create our web-portfolio's we will use a tool called an `IDE (Integrated Development Environment)`: Think of it as a very glorious ( and glorified, especially by me!) TEXT EDITOR. We will do our writing and pre-viewing here in RStudio, using a built `Scientific Publishing System` called **Quarto**. 
+In order to create our web-portfolio's we will use a tool called an `IDE (Integrated Development Environment)`: Think of it as a very glorious ( and glorified, especially by me!) TEXT EDITOR. We will do our writing and pre-viewing here in RStudio, using a built `Scientific Publishing System` called [**Quarto**](https://quarto.org/). 
+
+Here, we will install the IDE (RStudio), install `R` itself, and use the whole system to create and maintain our portfolio websites: What little R we use will be just one time only. 
 
 1. Head off to  Posit (RStudio) website <https://posit.co/download/rstudio-desktop/> and download the appropriate version for your OS.
-
-If you want to work in R too ( entirely optional!!):
 
 2. Head to CRAN <https://cran.r-project.org/> and download the appropriate version of R for your OS.
 
@@ -57,11 +34,57 @@ If you want to work in R too ( entirely optional!!):
 
 ::: {}
 <center>
-{{< html https://madhatterguide.netlify.app/content/courses/analytics/40-workflow/modules/30-blogsite/ height="500px" width="900px" >}}
+{{< html https://madhatterguide.netlify.app/content/courses/analytics/40-workflow/modules/30-blogsite/ height="600px" width="900px" >}}
 </center>
 :::
 
-All this is needed just to be setup one time! For each new piece of writing, we just `render`, and `commit` and `push`, right from RStudio, et voila!
+[All this is needed just to be setup one time! For each new piece of writing, we just `render`, and `commit` and `push`, right from RStudio, et voila!]{style="background-color:yellow;"}
+
+## The `p5.js` web editor
+
+All right, how do we *create* things with math?
+
+The best way to use `p5.js` is to use its web editor:
+
+::: {#fig-web-editor}
+<center>
+{{< video https://youtu.be/MXs1cOlidWs height="500px" width="900px" >}}
+</center>
+p5.js Web Editor
+:::
+
+
+First play with a few simple commands, and create a few simple shapes and colours to get a feel for our tool. 
+
+Then with our initial fears firmly at bay,let us build our first, and not quite so simple `p5.js` sketch. This will introduce us to many of the settings and constructs inside the tool. This is based on an exercise on [Code Academy](https://www.codecademy.com/courses/learn-p5js-fundamentals/projects/p5js-bouncing-balls). 
+
+::: {#fig-bouncing-balls}
+<center>
+<iframe height=480 width=560 src="https://editor.p5js.org/arvindv/full/57hebuoYs"></iframe>
+</center>
+:::
+
+And this?
+
+::: {#fig-rotating-square}
+<center>
+<iframe height=480 width=560 src="https://editor.p5js.org/arvindv/full/h4ol5X2v3">
+</iframe>
+</center>
+:::
+
+Which one was simpler to interpret and modify?
+
+Let us work through this simple cheatsheet from CodeAcademy. *p5.js short cheatsheet*. Utterly simple to read!!
+<https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet>. Here:
+
+---
+
+{{< pdf /content/materials/pdfs/Code/p5js_Cheatsheet.pdf >}}
+
+---
+
+Fire up your [p5.js Web editor](https://editor.p5js.org) and play with the commands in the Cheatsheet!
 
 ## Wait, But Why?
 
@@ -83,13 +106,8 @@ We will work in both environments, and use the best of both worlds to create our
 
 1. The Coding Train set of video tutorials <https://www.youtube.com/@TheCodingTrain>
 1. Dan Shiffman. *The Nature of Code* book. <https://natureofcode.com>. A hard copy of mine should lying around in the classroom. 
-1. CodeAcademy. *p5.js short cheatsheet*. Utterly simple to read!! <https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet>. Here:
+1. p5.js at CodeAcademy. <https://www.codecademy.com/learn/learn-p5js>
 
-::: {}
-<center>
-{{< html https://www.codecademy.com/learn/learn-p5js/modules/p5js-introduction-to-creative-coding/cheatsheet height="500px" width="900px" >}}
-</center>
-:::
 
 ## Appendices
 
@@ -98,19 +116,33 @@ Although the [p5.js web editor](https://editor.p5js.org) is the simplest way of 
 
 ### Installing `p5.js` (if you have to)
 
-One may also install `p5.js`, for situations when one is not online, e.g. for stand-alone projects and public installations that do not have internet access, like a Cat that has swallowed a 8Raspberry Pi that makes cat calls at passersby at the metro, if you want to go that far. We will then also have to install a web-server so that we can see our code outputs locally.
+One may also install `p5.js`, for situations when one is not online, e.g. for **stand-alone projects** and **public installations** that do not have internet access, like a Cat that has swallowed a Raspberry Pi that makes cat calls at passersby at the metro, if you want to go that far. We will then also have to install a web-server so that we can see our code outputs locally.
 
-{{< video https://youtu.be/8j0UDiN7my4 >}}
+::: {#fig-installing}
+<center>
+{{< video https://youtu.be/8j0UDiN7my4 height="500px" width="900px" >}}
+</center>
+Installing p5.js
+:::
+
 
 Head off to <https://p5js.org/download/> and download the `Complete Library`. This is a .zip file that you should extract to a folder named `p5` within your `~/Documents` folder.
 
 Your `p5` folder will look like this:
 
-![p5 folder](../../../../../materials/images/p5js_installation.png){#fig-p5js-installation}
+![p5 folder](../../../../../materials/images/p5js_installation.png){#fig-p5js-installation width="60%" height="60%"}
 
 ### Installing Visual Studio Code
 
-{{< video https://www.youtube.com/watch?v=1h6vZl-OuB0 >}}
+
+::: {#fig-visual-studio}
+<center>
+{{< video https://youtu.be/1h6vZl-OuB0 height="500px" width="900px" >}}
+</center>
+Coding with p5.js in Visual Studio Code 
+:::
+
+
 
 Head off to <https://code.visualstudio.com/download> and choose the appropriate file for your OS. 
 
@@ -142,6 +174,12 @@ Head off to <https://github.com/chiunhau/p5-manager> and follow the instructions
 
 As always, Dan Shiffman has a video on this one:
 
-{{< video https://www.youtube.com/watch?v=HZ4D3wDRaec >}}
+
+::: {#fig-p5-manager}
+<center>
+{{< video https://www.youtube.com/watch?v=HZ4D3wDRaec height="500px" width="900px" >}}
+</center>
+Using p5-manager
+:::
 
 

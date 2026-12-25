@@ -6,7 +6,8 @@ abstract: ""
 status: "In progress"   # or Complete / Stub / Draft / etc.
 date: 02/May/2024
 date-modified: today
-order: 20
+html-math-method: katex
+order: 10
 categories:
   - Number System
   - Math Operations
@@ -147,15 +148,20 @@ What is the "going backwards" `operation` on multiplication known as?
 - It would seem that an `operation` that is a "square root" of $[-1, 0]$ would involve a **single** `rotation` by $\theta = 90^\circ$;
 - How do we ***represent*** a single $\theta = 90^\circ$ rotation in math??
 - That is our $\hat{i}$ symbol!
-- So...one rotation counter-clockwise from the X-axis is denoted by $\hat{i}$. When we write $\hat{i}\times 2$, we are referring to a quantity $2$ but rotated by$90^\circ$.
+- So...one rotation counter-clockwise from the X-axis is denoted by $\hat{i}$. When we write $\hat{i}\times 2$, we are referring to a quantity $2$ but rotated by $90^\circ$.
 - And by repeating this `operation` of rotation twice, we get $-1$ !!
-Hence we also say that:$$
+Hence we also say that:
+
+$$
 \hat{i} * \hat{i} = \hat{i}^2 == -1
 $${#eq-isquare}
+
 - And going backwards:
+
 $$
 sqrt(-1) = \hat{i}
 $${#eq-defn-i}
+
 - Any general `complex` number we can use can "contain rotated and non-rotated" `components`. So in general, we can write a `complex` number as:
 
 $$
@@ -203,20 +209,21 @@ Since the `components` of the `complex` number are at right angles, we can use t
 $$
 |a| = sqrt(x^2 + y^2) = r\\
 $${#eq-complex-magnitude}
+
+
 $$
-\theta = tan^{-1}(\frac{y}{x})
+\theta = \tan^{-1}\left(\frac{y}{x}\right)
 $${#eq-complex-angle}
 
 
 and we can write the `complex` number in two ways (very common in Engg texts):
 
-
 $$
 \boxed{
 \begin{aligned}
-\Large a &= x + \hat{i}y \\
+a &= x + \hat{i}y  \\
 \\
-\Large &= r\angle\theta
+\Large &= r\phase{\theta}
 \end{aligned}
 }
 $${#eq-rect-polar-form}
@@ -231,8 +238,9 @@ Of course, we need to be able to perform math operations with `complex numbers`.
 We simply treat the `components` as separate numbers and add/subtract them:
 
 $$
-a = x_1 +\hat{i}y_1\\
-b = x_2 +\hat{i}y_2\\
+a = x_1 +\hat{i}y_1 \\
+b = x_2 +\hat{i}y_2 \\
+\\
 \\
 a \pm b = (x_1 \pm x_2) + \hat{i}(y_1 \pm y_2)
 $${#eq-add-subtract}
@@ -247,9 +255,9 @@ We can multiply a `complex` number by a *real* number ( i.e. a `scalar`) or by a
 
 $$
 \begin{align}
-p \times {a} &= p \times (x + \hat{i}y)\
+p \times {a} &= p \times (x + \hat{i}y)\ \nonumber
 \\
-&= px + \hat{i}py
+&= px + \hat{i}py \nonumber
 \end{align}\\
 \\
 \text{where p is a scalar}
@@ -292,7 +300,7 @@ $$
 \begin{aligned}
 &\text{When}\\
 a &= x + \hat{i}y\\
-&= r\angle\theta\\
+&= r\phase{\theta}\\
 &\text{then,}
 \end{aligned}
 $$
@@ -300,7 +308,7 @@ $$
 $$
 \begin{align}
 \bar{a} &= x - \hat{i}y\\
-&= r\angle{-\theta}
+&= r\phase{-\theta}
 \end{align}
 $${#eq-conjugate}
 
@@ -408,11 +416,11 @@ It has this important property:
 
 $$
 \begin{align}
-a \times \bar{a} &= (x + \hat{i}y)(x - \hat{i}y)\\
-&= (x^2 + y^2)\\
-&= r^2
+a \times \bar{a} &= (x + \hat{i}y)(x - \hat{i}y)\\ \nonumber
+&= (x^2 + y^2)\\ \nonumber
+&= r^2 \nonumber
 \end{align}
-$$
+$${#eq-modulus-squared}
 
 Multiplying by the `conjugate` gives us the `scalar` `magnitude` of the `complex` number. 
 
@@ -477,6 +485,7 @@ What it computes: The first mouse-click picks a `complex` point $w$, and then th
 1. George K. Francis (2015). *Lesson on the Complex Plane*. <https://new.math.uiuc.edu/public402/models/complexplane.html>
 1. Oleg Viro.(February 24, 2017). *Vector Geometry*. <https://commack.math.stonybrook.edu/~oleg/courses/mat220-spr17/Vectors.pdf>
 1. Math Notepad. <https://mathnotepad.com/> Online visual scratchpad for `math.js`. 
+1. Jim Woodhouse. *Complex Numbers* Chapter at **Euphonics: The Science of Musical Instruments**.<https://euphonics.org/2-1-2-introducing-complex-numbers/>
 
 ## Additional Readings
 
