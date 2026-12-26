@@ -94,7 +94,7 @@ For both @fig-flow-field-1 and @fig-flow-field-2, each little arrow/vector there
 
 Note that each shadow is the result of a "light source" that is unique: for each of the three shadows, we need **three** simultaneous light sources. Each light source produces rays light that are *perpendicular* to one axis only. 
 
-Apropos, [Why are X, Y, and Z perpendicular / at right angles to one another?](../60-Orthogonality/index.qmd)
+Apropos, [Why are X, Y, and Z perpendicular / at right angles to one another?](../30-Orthogonality/index.qmd)
 
 ##### Components to Magnitude
 
@@ -499,6 +499,7 @@ We can use functions like `translate` to create  vectors from other initial poin
 
 
 ## Complex Numbers and Vectors, both?
+
 For those among us who are intrigued by the two systems:
 It would seem that we have *two* structures, `complex` numbers, and `vectors` to make similar things in maths. While these two kinds of *quantities* are similar in many ways, there are also important differences. 
 
@@ -513,6 +514,11 @@ Let us look at how the math works for each of the two systems:
 | Scaling by a real number | $k(a+bi)=ka+i(kb)$              | $k(a,b)=(ka,kb)$                       |
 | Magnitude	|$|z|=\sqrt{a^2+b^2}$	|$\|\mathbf v\|=\sqrt{a^2+b^2}$|
 | Angle                    | $\theta=\tan^{-1}(b/a)$       | $\theta=\tan^{-1}(b/a)$              |
+
+: Comparing Math Operations: Vectors vs Complex Numbers {#tbl-math .sm .striped .hover}
+
+
+## Discussion
 
 Thus, complex-number addition is literally vector addition: add real parts and imaginary parts componentwise. The key difference is in *multiplication*: Vectors have useful products: simple `scaling`, the `dot product`, which gives a `scalar`, and the `cross product` in 3D. [But there is no standard multiplication of two 2D vectors that produces another 2D vector while preserving all the usual algebraic rules]{style="background-color:yellow;"}. 
 

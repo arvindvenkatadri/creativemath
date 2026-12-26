@@ -7,6 +7,8 @@ date-modified: today
 
 ---
 
+[WORK IN PROGRESS]{style="background-color:yellow;"}
+
 {{< include /_setup_claude_made.qmd >}}
 
 ```{r}
@@ -77,3 +79,4 @@ These two ways of looking at the same signal are called the **Time Domain** and 
 ## {{< iconify ooui references-ltr >}} References
 
 1. 
+

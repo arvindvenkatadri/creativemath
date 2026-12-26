@@ -86,46 +86,52 @@ website:
             href: content/courses/MathArtDesign/Modules/05-Maths/listing.qmd
             contents:
               - auto: "content/courses/MathArtDesign/Modules/05-Maths/*/index.qmd"
-            
-          - section: "Spaces"
-            href: content/courses/MathArtDesign/Modules/25-Spaces/listing.qmd
-            contents:
-              - auto: "content/courses/MathArtDesign/Modules/25-Spaces/*/index.qmd"
 
-          - section: "Symmetry"
-            href: content/courses/MathArtDesign/Modules/30-Symmetry/listing.qmd
+          - section: "Physics"
+            href: content/courses/MathArtDesign/Modules/10-Physics/listing.qmd
             contents:
-              - auto: "content/courses/MathArtDesign/Modules/30-Symmetry/*/index.qmd"
-
-          - section: "Iteration"
-            href: content/courses/MathArtDesign/Modules/40-Iteration/listing.qmd
-            contents:
-              - auto: "content/courses/MathArtDesign/Modules/40-Iteration/*/index.qmd"
-
-          - section: "Connection"
-            href: content/courses/MathArtDesign/Modules/60-Connection/listing.qmd
-            contents:
-              - auto: "content/courses/MathArtDesign/Modules/60-Connection/*/index.qmd"
-
+              - auto: "content/courses/MathArtDesign/Modules/10-Physics/*/index.qmd"
+              
           - section: "Systems"
             href: content/courses/MathArtDesign/Modules/20-Systems/listing.qmd
             contents:
               - auto: "content/courses/MathArtDesign/Modules/20-Systems/*/index.qmd"
 
           - section: "Sound and Media"
-            href: content/courses/MathArtDesign/Modules/70-Media/listing.qmd
+            href: content/courses/MathArtDesign/Modules/30-Media/listing.qmd
             contents:
-              - auto: "content/courses/MathArtDesign/Modules/70-Media/*/index.qmd"
-
-          - section: "Randomness"
-            href: content/courses/MathArtDesign/Modules/50-Randomness/listing.qmd
-            contents:
-              - auto: "content/courses/MathArtDesign/Modules/50-Randomness/*/index.qmd"
+              - auto: "content/courses/MathArtDesign/Modules/30-Media/*/index.qmd"
               
           - section: "AI"
-            href: content/courses/MathArtDesign/Modules/100-AI/listing.qmd
+            href: content/courses/MathArtDesign/Modules/40-AI/listing.qmd
             contents:
-              - auto: "content/courses/MathArtDesign/Modules/100-AI/*/index.qmd"
+              - auto: "content/courses/MathArtDesign/Modules/40-AI/*/index.qmd"
+
+          - section: "Spaces"
+            href: content/courses/MathArtDesign/Modules/100-Spaces/listing.qmd
+            contents:
+              - auto: "content/courses/MathArtDesign/Modules/100-Spaces/*/index.qmd"
+              
+          - section: "Symmetry"
+            href: content/courses/MathArtDesign/Modules/110-Symmetry/listing.qmd
+            contents:
+              - auto: "content/courses/MathArtDesign/Modules/110-Symmetry/*/index.qmd"
+
+
+          - section: "Iteration"
+            href: content/courses/MathArtDesign/Modules/120-Iteration/listing.qmd
+            contents:
+              - auto: "content/courses/MathArtDesign/Modules/120-Iteration/*/index.qmd"
+
+          - section: "Connection"
+            href: content/courses/MathArtDesign/Modules/130-Connection/listing.qmd
+            contents:
+              - auto: "content/courses/MathArtDesign/Modules/130-Connection/*/index.qmd"
+
+          - section: "Randomness"
+            href: content/courses/MathArtDesign/Modules/200-Randomness/listing.qmd
+            contents:
+              - auto: "content/courses/MathArtDesign/Modules/200-Randomness/*/index.qmd"
               
           - section: "Projects"
             href: content/courses/MathArtDesign/Modules/1000-Projects/index.qmd

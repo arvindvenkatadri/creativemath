@@ -8,10 +8,9 @@ abstract: ""
 order: 2025
 ---
 
-```{r}
-#| label: setup
-#| include: false
-```
+---
+
+![Photo by <a href="https://unsplash.com/@justmejuliee?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Julia Taubitz</a> on <a href="https://unsplash.com/photos/a-structure-made-of-wooden-blocks-resembling-a-house-tsNNVPkeTFA?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>](julia-taubitz-tsNNVPkeTFA-unsplash.jpg){fig-align="center"}
 
 ## Introduction
 

@@ -307,10 +307,11 @@ It does so by changing the `basis vectors`. We have changed the [`alphabet`](../
 Let us see what other kinds of "`identity matrices`" we can create, and what they mean and do:
 
 ```{r}
+#| label: tbl-matrices-transformations
+#| tbl-cap: "Spatial Tranformations and their Matrices"
 #| echo: false
 #| results: asis
-library(ggplot2); library(ggdiagram); library(ggarrow)
-
+#| 
 # Common frame for ALL figures, so the transformations can be compared directly
 lim_x <- c(-1.5, 4.5)
 lim_y <- c(-1, 5)

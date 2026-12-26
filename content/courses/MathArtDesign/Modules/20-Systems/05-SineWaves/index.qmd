@@ -7,6 +7,9 @@ date-modified: today
 
 ---
 
+[WORK IN PROGRESS]{style="background-color:yellow;"}
+
+
 {{< include /_setup_claude_made.qmd >}}
 
 ```{r}
@@ -74,4 +77,5 @@ These two ways of looking at the same signal are called the **Time Domain** and 
 ## {{< iconify ooui references-ltr >}} References
 
 1. NEXUS/Physics. *Physics for Life Science Students*.<https://www.compadre.org/nexusph/course/TOC.cfm>
+
 

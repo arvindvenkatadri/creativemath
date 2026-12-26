@@ -1,3 +1,8 @@
 /*-- scss:defaults --*/
 $font-weight-bold: 700;
 $font-weight-bolder: 700;
+
+/* Centre-align chart and fig titles */
+figcaption {
+  text-align: center;
+}

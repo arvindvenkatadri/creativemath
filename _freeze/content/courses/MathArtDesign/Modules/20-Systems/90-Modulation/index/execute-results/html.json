@@ -2,7 +2,7 @@
   "hash": "06444a9580473fc54c7695c5fba57f4c",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: <iconify-icon icon=\"mdi:reiterate\" width=\"1.2em\" height=\"1.2em\"></iconify-icon> <iconify-icon icon=\"gravity-ui:function\" width=\"1.2em\" height=\"1.2em\"></iconify-icon> Modulation\nsubtitle: \"Imprinting Information on Sine Waves\"\nsubject: \"\"\nabstract: \"\"\ndate: 2/Apr/2026\ndate-modified: today\norder: 90\ncategories:\n  - Amplitude Modulation\n  - Phase Modulation\n  - Frequency Modulation\n  - Vector Modulation\n---\n\n\n\n\n::: {.cell layout-align=\"center\"}\n\n:::\n\n\n\n\n::: {.cell layout-align=\"center\" messages='false'}\n\n:::\n\n\n\n## Introduction\n\n\n\n## {{< iconify icons8 idea >}} Inspiration\n\nTo be Found!!\n\n\n\n",
+    "markdown": "---\ntitle: <iconify-icon icon=\"mdi:reiterate\" width=\"1.2em\" height=\"1.2em\"></iconify-icon> <iconify-icon icon=\"gravity-ui:function\" width=\"1.2em\" height=\"1.2em\"></iconify-icon> Modulation\nsubtitle: \"Imprinting Information on Sine Waves\"\nsubject: \"\"\nabstract: \"\"\ndate: 2/Apr/2026\ndate-modified: today\norder: 90\ncategories:\n  - Amplitude Modulation\n  - Phase Modulation\n  - Frequency Modulation\n  - Vector Modulation\n---\n\n\n\n\n::: {.cell layout-align=\"center\"}\n\n:::\n\n\n\n\n::: {.cell layout-align=\"center\" messages='false'}\n::: {.cell-output .cell-output-error}\n\n```\nError in `check_font_path()`:\n! font file not found for 'bold' type\n```\n\n\n:::\n:::\n\n\n\n## Introduction\n\n\n\n## {{< iconify icons8 idea >}} Inspiration\n\nTo be Found!!\n\n\n\n",
     "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"

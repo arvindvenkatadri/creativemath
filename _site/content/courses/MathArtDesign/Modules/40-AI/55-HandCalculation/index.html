@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="dcterms.date" content="2024-11-23">
+<title>AI by Hand – Applied Math for Makers and Artists</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+<script src="../../../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../../../">
+<link href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/60-Convnet/index.html" rel="next">
+<link href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/50-GradientDescent/index.html" rel="prev">
+<link href="../../../../../../content/materials/icon-park-twotone--concept-sharing.svg" rel="icon" type="image/svg+xml">
+<script src="../../../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-3be65d74a198a643a8b85060d3c0d4c1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-3be65d74a198a643a8b85060d3c0d4c1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../../../site_libs/quarto-html/quarto-syntax-highlighting-3be65d74a198a643a8b85060d3c0d4c1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-46b1d9f78eda5972f90ff7e595492021.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-dark-46b1d9f78eda5972f90ff7e595492021.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/bootstrap/bootstrap-46b1d9f78eda5972f90ff7e595492021.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../../../site_libs/quarto-contrib/line-highlight-1.0.0/line-highlight.css" rel="stylesheet">
+<script src="../../../../../../site_libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
+<link href="../../../../../../site_libs/quarto-contrib/tachyons-4.12.0/tachyons.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><style>html{ scroll-behavior: smooth; }</style>
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+<meta property="og:title" content="AI by Hand – Applied Math for Makers and Artists">
+<meta property="og:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
+<meta property="og:site_name" content="Applied Math for Makers and Artists">
+<meta name="twitter:title" content="AI by Hand – Applied Math for Makers and Artists">
+<meta name="twitter:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../../../../index.html">
+    <span class="navbar-title">Applied Math for Makers and Artists</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item">
+    <a class="nav-link" href="../../../../../../about.html"> <i class="bi bi-person" role="img">
+</i> 
+<span class="menu-text">Arvind V.</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/arvindvenkatadri/creativemath"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/arvind_v"> <i class="bi bi-twitter" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/arvindvenkatadri"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:arvind.venkatadri@gmail.com"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/listing.html">AI</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/55-HandCalculation/index.html">AI by Hand</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../../../../../../index.html" class="sidebar-logo-link">
+      <img src="../../../../../../content/materials/images/Catterpillar.jpg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../../../../../../content/materials/images/Catterpillar.jpg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Course Modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Course Modules">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Tools and Tech</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Tools and Tech">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/01-Tools/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tools and Installation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/05-Rotation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Movement and Animation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/10-StartingSound/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Starting up Sound</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/20-AddingLibrariesToP5Js/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Adding Libraries to p5.js</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/30-Constructors/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Using Objects in p5.js</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/500-Tech/50-OSC/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Open Sound Control Protocol</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Math Basics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: Math Basics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/10-ComplexNumbers/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="tabler:math-xy" width="1.2em" height="1.2em"></iconify-icon> Complex Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/20-Vectors/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="ph:vector-three" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Vector Spaces Whirlwind Tour</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/30-Orthogonality/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:angle-right" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Things at Right Angles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/50-Matrices/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Matrix Algebra Whirlwind Tour</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/55-MatMult/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon>Matrix Multiplication</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/05-Maths/65-LinTrans/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:matrix" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Linear Transformations</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/10-Physics/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Physics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Physics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/10-Physics/01-Movement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="ph:circles-three-fill" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Dancing With Newton</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Systems</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Systems">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why Sine Waves?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Frequency and Time Domains</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/15-PhasorDiagrams/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Phasor Diagrams</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fourier Series and Fourier Transform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/20-SamplingAliasing/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sampling And Aliasing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/30-Filters/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Filters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/80-Convolution/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Convolution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/90-Modulation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Modulation</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Sound and Media</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Sound and Media">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/50-AdditiveSynth/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Additive Sound Synthesis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/60-FMSynth/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> FM based Sound Synthesis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/70-MakingNoise/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="arcticons:noise-reducer" width="1.2em" height="1.2em"></iconify-icon> Making Noise Predictably</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/100-KarplusStrong/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Karplus-Strong Guitar Algorithm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/1000-SoundGlossary/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A Sound Glossary</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">AI</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: AI">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/10-NeuralNets/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="lucide:person-standing" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="mdi:human-female-dance" width="1.2em" height="1.2em"></iconify-icon> Working with Neural Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/20-Perceptron/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Perceptron</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/30-MLP/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Multilayer Perceptron</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/40-BackProp/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MLPs and Backpropagation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/50-GradientDescent/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gradient Descent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/55-HandCalculation/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">AI by Hand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/60-Convnet/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Convolutional Neural Nets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/200-LLMs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Large Language Models</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/100-Spaces/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Spaces</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Spaces">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/100-Spaces/10-Euclid/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Here’s Looking at Euclid</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/100-Spaces/20-NonEuclid/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basics of Non-Euclidean Space</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/100-Spaces/30-PoincareDisk/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Poincare Disk</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/100-Spaces/100-IndrasPearls/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Indra’s Pearls</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/100-Spaces/40-Minkowski/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Minkowski’s Distances</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Symmetry</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: Symmetry">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/10-Circles/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="ph:circles-three-fill" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Circles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/20-Rotation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rotational Symmetry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/30-Reflection/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reflection Symmetry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/40-Dihedral/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dihedral Symmetry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/50-Planar/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Symmetries in a Plane</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/60-Permutations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Permutations and Symmetry</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Iteration</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Iteration">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/100-IteratedFunctions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Iterated Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/110-AffineFractals/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Affine Transformation Fractals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/120-ChaosGames/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/130-SymmetryOnAverage/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Symmetry on Average</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/140-Fractals/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fractals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/150-LSystems/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L-Systems</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Connection</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Connection">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/10-GraphNetworks/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🕹 I am Insta Famous</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/20-Adjacency/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Graphs and Adjacency Matrices</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/30-MirrorMatrices/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">An Idealized World</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/100-MirrorMatrix/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mirror Matrices: From Networks to Kolams, Lusona and Rangoli</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/200-DualGraphIncidence/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Dual Graph of a Mirror Design: Incidence Matrices and Eulerian Paths</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/300-LundaGeometry/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lunda Designs: Zeroing, Shading and Modulo Arithmetic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/400-Kolams/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kolams and Lusona</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/500-KolamMath/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Maths of Kolam and Lusona</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/130-Connection/600-VoroKolam/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Voronoi Kolam</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/200-Randomness/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Randomness</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Randomness">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/200-Randomness/10-Chance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/200-Randomness/120-Kalman/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Kalman Filter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/200-Randomness/100-Gaussian/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bell Curve Stuff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/200-Randomness/50-Thoughts/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working With Thoughts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/200-Randomness/40-Time/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with Time</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/200-Randomness/20-Chaos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working With Chaos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/200-Randomness/30-Agents/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with Agents</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/1000-Projects/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Projects</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: Projects">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/1000-Projects/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projects</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/listing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Perambulations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false" aria-label="Toggle section: Perambulations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth2 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quadratic Equations with Complex Roots</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li>
+<a href="#training-the-neural-network" id="toc-training-the-neural-network" class="nav-link active" data-scroll-target="#training-the-neural-network">Training the Neural Network</a>
+  <ul class="collapse">
+<li><a href="#cost-gradient-for-each-weight" id="toc-cost-gradient-for-each-weight" class="nav-link" data-scroll-target="#cost-gradient-for-each-weight">Cost-Gradient for each Weight</a></li>
+  <li><a href="#what-does-this-gradient-look-like" id="toc-what-does-this-gradient-look-like" class="nav-link" data-scroll-target="#what-does-this-gradient-look-like">What does this Gradient Look Like?</a></li>
+  <li><a href="#how-does-the-nn-use-this-gradient" id="toc-how-does-the-nn-use-this-gradient" class="nav-link" data-scroll-target="#how-does-the-nn-use-this-gradient">How Does the NN Use this Gradient?</a></li>
+  </ul>
+</li>
+  <li><a href="#here-comes-the-rain-maths-again" id="toc-here-comes-the-rain-maths-again" class="nav-link" data-scroll-target="#here-comes-the-rain-maths-again">Here Comes the <del>Rain</del> Maths Again!</a></li>
+  <li><a href="#gradient-descent-in-code" id="toc-gradient-descent-in-code" class="nav-link" data-scroll-target="#gradient-descent-in-code">Gradient Descent in Code</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full column-body" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/listing.html">AI</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/55-HandCalculation/index.html">AI by Hand</a></li></ol></nav><div class="quarto-title">
+<h1 class="title">AI by Hand</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 23, 2024</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 26, 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header><section id="training-the-neural-network" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="training-the-neural-network">Training the Neural Network</h2>
+<p>Let us head off to this website and build a small Neural network by hand.</p>
+<p><a href="https://student.desmos.com/join/6x8gme" class="uri">https://student.desmos.com/join/6x8gme</a></p>
+<p>Every time we give the network a new “sketch” to train with, potentially <strong>all</strong> network connections are updated, using backpropagation.</p>
+<section id="cost-gradient-for-each-weight" class="level3 page-columns page-full"><h3 class="anchored" data-anchor-id="cost-gradient-for-each-weight">Cost-Gradient for each Weight</h3>
+<ol type="1">
+<li>The cost function was the squared error averaged over all <span class="math inline">n</span> neurons:</li>
+</ol>
+<p><span id="eq-cost-function"><span class="math display">
+\begin{align}
+C(W, b) &amp;= \frac{1}{2n}\sum^{n ~ neurons}_{i=1}e^2(i)\\
+\end{align}
+\tag{1}</span></span></p>
+<ol start="2" type="1">
+<li>
+<strong><em>Serious Magic</em></strong>: We want to differentiate this sum for <strong>each Weight</strong>. Before we calculate <span class="math inline">\frac{dC}{dW^l_{jk}}</span>, we realize that <em>any weight</em> <span class="math inline">W^l_{jk}</span> connects only as input to <strong>one neuron</strong> <span class="math inline">k</span>, which outputs <span class="math inline">a_k</span>. No other neuron-terms in the above summation depend upon this specific Weight, so the summation becomes <em>just one term</em>, pertaining to activation-output, say <span class="math inline">a_k</span>!</li>
+</ol>
+<p><span class="math display">
+\begin{align}
+\frac{d~C}{d~\color{orange}{\pmb{W^l_{jk}}}} &amp;= \large\frac{d}{d~\color{orange}{\pmb{W^l_{jk}}}}\Bigg({\frac{1}{2n}\sum^{all~n~neurons}_{i=1}(e_i)^2}~\Bigg)\\
+\\
+&amp;= \frac{\color{skyblue}{\large{e^l_k}} }{n} ~ * \frac{d}{d~\color{orange}{\pmb{W^l_{jk}}}} ~ \Bigg(\pmb{\color{red}{\Large{{e^{l}_k}}}} ~ \Bigg) ~~only~~k^{th}~neuron~l^{th}~layer\\
+\\
+&amp;= \frac{\color{skyblue}{\large{e^l_k}} }{n} ~ * ~ {\frac{d}{d~\color{orange}{\pmb{W^l_{jk}}}}\bigg(\Large{\color{red}{a^{l}_k - d^l_k}}}\bigg)
+\end{align}
+</span></p>
+<ol start="3" type="1">
+<li>Now, the relationship between <span class="math inline">a^{l}_k</span> and <span class="math inline">W^l_{jk}</span> involves the sigmoid function. (And <span class="math inline">d_k</span> is not dependent upon anything!)</li>
+</ol>
+<p><span class="math display">
+\begin{align}
+\color{red}{\pmb{a^l_k}} ~ &amp;= \sigma~\bigg(\sum^{neurons~in~l-1}_{j=1} \pmb{\color{orange}{W^l_{jk}}} ~ * ~{a^{l-1}_j + b^l_j}\bigg)\\
+&amp;= \color{red}{\sigma(everything)}\\
+\end{align}
+</span></p>
+<ol start="4" type="1">
+<li><p>We also know <span class="math display">
+\large{\frac{d\sigma(x)}{dx}} = \sigma(x) * \big(1 - \sigma(x)\big)
+</span></p></li>
+<li><p><strong>Final Leap</strong>: Using the great <a href="https://en.wikipedia.org/wiki/Derivative#Rules_for_basic_functions">chain rule for differentiation</a>, we obtain:</p></li>
+</ol>
+<div class="column-screen-inset-right">
+<p><span id="eq-gradient"><span class="math display">
+\begin{align}
+\frac{d~C}{d~\color{orange}{\pmb{W^l_{jk}}}} &amp;= \frac{\color{skyblue}{\large{e^l_k}} }{n} ~ * ~ {\frac{d}{d~\color{orange}{\pmb{W^l_{jk}}}}\bigg(\Large{\color{red}{a^{l}_k - d^l_k}}}\bigg)\\
+&amp;= \frac{\color{skyblue}{\large{e^l_k}} }{n} ~ * ~\frac{d~\color{red}{\pmb{a^l_k}}}{d~\color{orange}{\pmb{W^l_{jk}}}}\\
+&amp;= \frac{\color{skyblue}{\large{e^l_k}} }{n} ~ *\frac{d~ \color{red}{\sigma(everything)}}{d~\color{orange}{\pmb{W^l_{jk}}}}\\
+\\
+&amp;= \frac{\color{skyblue}{\large{e^l_k}} }{n} ~ * \sigma(everything) * (1 -\sigma(everything)) * \frac{d(everything)}{d~\color{orange}{\pmb{W^l_{jk}}}}~~ \text{Applying Chain Rule!}\\
+&amp;= \huge{\frac{\color{skyblue}{\large{e^l_k}} }{n} ~ * \color{red}{~a^{l-1}_k} * ~\\
+\large{\sigma~\bigg(\sum^{neurons~in~l-1}_{j=1} \pmb{\color{orange}{W^l_{jk}}} ~ * ~ {a^{l-1}_j + b^l_j}\bigg) * \\
+\bigg(1 - \sigma~\bigg(\sum^{neurons~in~l-1}_{j=1} \pmb{\color{orange}{W^l_{jk}}} ~ * ~ {a^{l-1}_j + b^l_j}\bigg)\bigg)}}
+\end{align}
+\tag{2}</span></span></p>
+</div>
+<p>How to understand this monster equation intuitively? Let us first draw a diagram to visualize the components:</p>
+<div class="cell" data-layout-align="center">
+<div>
+<!--?xml version="1.0" encoding="utf-8"?--><svg xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.12.0" preserveaspectratio="xMinYMin meet" viewbox="0 0 2104 1187"><svg class="d2-3835502038 d2-svg" width="2104" height="1187" viewbox="-101 -196 2104 1187"><rect x="-101" y="-196" width="2104" height="1187" fill="#FFFFFF" class=" fill-N7" stroke-width="0"></rect><style>.d2-3835502038 .text{font-family:d2-3835502038-font-regular}@font-face{font-family:d2-3835502038-font-regular;src:url(data:font/woff2;base64,d09GMgABAAAAABkwAA4AAAAAKBQAABjbAAECjwAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgSQISgmcDBEICqs4pgcLLAABNgIkA1QEIAU6ByAMgTIDIRIAgKqqqupfVM3M1wiP8MV8s1jMw8JjcTOLjIiMzIzMjMz0cHOPyEyPiPSIjMg0y6zMdI8lO7fKrMqtM6u6qty7Kqqy3aeW7o4lt6rszMqs3Kqy1CK7MiPXytpg68nq6SqP8HndnQPz+nX1ezNTNVA173XNFMzrDOgfF5rztbsxpY6dYvLlOA8KCgoKCgrm0rSlVFBQ0DAwMATAg0dgbagpw+ga6eAXStssAI0H0CvAAOAsVgEg/h5atBlcaDk8Tt2vAJ5JAMSX9+XONWs64R4U/zemnnt4BoB+E+0AQL/E8FOwCb8GADxQAICAAgQARUDDUQCoAh5owMBDPcjQBM0wH5bAKuiC9ZCCEdgJu2EvHJ6bAy2kOsBdzMOwg+wrDs3Nzf3Pub/M/XHuj3P/PPdPc38/d2Pu+txbc2fnXp/71dxrc6/NnbBu/9FDsWeY4CNgwd+jf5n7/uFfMOFJ2EEk8D5Dwf+Amn/yuyUg8QQG1JjG8/FpsPXGiWHtBpW0cKROS27lswMqwcHUDROYYGhIGOQCAQIaAUWITgECJRmRCZIIn9wqEywJASEgE0rih69SLhYiCnEqfDIZ0bFLiehBSiFY6T/EkyKBYEVJDRM6cWgKY6wkIyQwUhYgWFGmbCyKlPEEK0JkyomcSjIiEEioI9qUG6FZkgktEUokrKIKASFA3IoigMJ3cvwwT+4lCF2zYaoOFSuxoRgxxNQAoYJa30Y1IAS4rMqTREINkLDG8aQ1oQZIq6bxukToUsOkLqEG9JXQ8aQxoQZII5qVewmV38pnsymeWBJqkuMJv48sHFpILC5McklN0ziCg6RIGSLQpxKIC9AFSJHCxUkFR1sRT02XwhCKyTQDg5o2nNIIEjUtiu1rNX6YuBUhosmEkfgYT+hgapgnRiWhEqMQISYhwgUCGkFJmRhSbgNCifywbhyM8AA8ZHEhBH/7HoKTsSHChAI8MSl8ls8SJOqNTJDQNb1qMsGl+jRV0AIaT8JrVYJELkDCmjvbWCZGiZgVcQowKJnnUZNEzEJE4AkIkRTBg1sJGiIoSYwhmZgl3mM6mzI0TcMgXxIKCSc1GCkZ9djGFmnKbAMlFgkFpqB5tmyVSDOdq0hTmCFRIKAQOpjkY1khVVhiwhNwRaESniPhpB0NoYJCKmomqFjF9UKqE6oC3sL7RVC2M8B3C5GrxUVAxRJqgBMCWiggkxJJxzhGhlNRmZRKBCV5npQoqwkkVJ6UCBGNlCqrCfSpPCmtmVW7xJPSxNjX89M0DGWFFLErST6b5IldiAgycUjxflWnh6NaNSkeEQ7JxCnFe9X4WnXDWi6gVRPnyB4rLkkHhzKg6g6HQlAqQuzisaMhOBjRS16YleJghCC3wBMqmFD1lNISOhjJZnnTtKWhgEBQit/FYYKLJRxE2FAjJUonKVU6kwQX7NlnyjjVAZxClCCFwPIphFBP2G+AlUAHHOtXiUOI8DFiEyKkWCA4GeGT171eBHZwQiQSySZ54hIiBKV0l0kkOZGr0mTilnRgRZl4JB2xoky8ko5ZUSY+SadYUSZ+SadZUSacpDOsKJMySTewokzKJd3IijKpkHTTHqVS0s1EFiWhBvuQGJLxflXgGwjadGLIMpEAJ7np0OMUJNNJNXRoL4WGl4CUiLG+pBCUeifcUCORbFKP8TQMSDrwokyqJB29UwRJx0SplnSKKEFJp4lSI+kMUWol3UCUOkk3EqVe0k1ECUm6mSgNEt92mGwyT+KTxJvkFYGgpFJWKyhJGvqWaaNE5olkXkgmTRLPd/IVvV6EVKsw3Pk8SlzuUHOZ96LbDLGuY0SaQjqD2JjaqFXSND9Fp0/hSovEL/De8gIJcJtio+JiIUgkI+SK72Vw//pStC66XGjVWxAbL81CiW/jO6O8PiOgpFplskhq8LTJpBX+FxYIUoZaZbJY0jG4g3wD3zkWmBEcXJXNdgqdQopXB7nJywNCZKoVIdYVkskSiYCbeIQIoYOEDkJtSS+CCLEq4ki2QeD5tmyrTJbSs8Q3gK3yxCBEJPZVniQTKk/CvepVmmd47ipdw/i1yLSlWhQ+K0hZI3QkiUE5sheUHJjcbqY1WkkOC4RRUsMJldBKiiOMkpx2fCg3Twk8T+gaoSPVygnEonTcWiSLYslSkjd0RYIlqkAMSrIgNEwwRZig5guZ0DWOoCBRqGByeJpu7+wVTSZt+dgbnucJU0NbI7S1ymTZ9pGIBWNth9BJkChUEi3f30UC4pbtnkC/2sC3CYE714Q3gnjfeC1HSwxBwgRXHRHun19uhfyb7ktJoWKbhLZHKyzusQKvJatJwie3hn3hXuYalgS+IZMsdhCPoia4Pk3l27QGvRG5RJm0I85zH5egc0Xo/C7/i84PpaoikSUi6OwueDfaRyWyVMzyfFufkbKt8BcNiEFpII2iTGJhm7dyquGzbzVFioRI+MFbuhX4Nr5BaA1qazsk3UIHIycAF1MwT7ub/Idtrc4mu+I99q92ciE42DHLqG1CKxfw3G49kwKar1vTKemwRMzM3q6UdFgqBuqGO/sa0Vsa6iqJAHv0Q5qCU07nbCALQzJZvXd9KS7pgFxOsigkky6JLA7JpDuT9DGBb+A7skIqY3vqkZqaFdItymSNNAXQIcokIU0BYii90hRatdInTSEyrcVRO0WZ9BPOaACHM1qHw5nxeukqACiiTFTp6scpWlEmmnQVrYeyQbqKKGgjFiFCjxCR0yYskdNmLJHTFrvUmCiTJOGMUnZxRoN2cUZDOOpKUSbDhDMaweGMtuJwRj+ySQNRUSbbiMhpu00ipx02iZx2YhEitIuInB7FEjntxhK5ukfSoa2Ihx5bsYaERZk8zobaLspkb+JxaE8iokz2STrCbdrPBsfpAJlvOq4elHRYpvnQj1csatYhNriUDrPBRcoTko5Am55kg4P0EzY4qD4l6bBc56GnVyzq1DNscBGl2eAiJSPpCLTpp2xwkJ5lg4Pqc5IOK3QeGl2xqFPPs8FF9AIbXKQckXQE2vQzNjhIWTY4qOSkKeunW1snBm6KxlRMFQJcQNMiIjGNEKo6cehS33sZEKC5OSi5b03smw1DAOAFoPcAML9f75UGMH2LMCEpEuDnlhD85OPnn7tao9U7i2ySo7rEaamPRZVmaVFXe8+a9dkJlJn0TE56zqPMayhTKHAnXufQxIS7ZmICZay5c1Zr7nrt+etWa24c0mOusbOusbOuk/myPKSPHfMdC46fY8fHIT1WPXbW1TKWdY2NucbOWtZnJ9woUyigzGVr7thJSOfhfKFQa83l3jkH6bOW7IQlm+9fn707NXvGf/y1MxmUef1ta+4cpPOQnpnxjR87xo5bc5OeyUKh8IHn8mVr7qJPOzZuzZ3wFArrT1y25i66xk661KOE3LZk7/qnZtdNHLdkXSTff5TcHsjOzlagTKFQsOZm6k9dtuaOQToP6RlIHztqyV454z967/ZZz9l8JFcoFFDmzJWblmw+n4f0zJ2N2Usoc9mauwjpC2qW3ztIj1kGZmeR3jB8Jzj5+uvciVPcKWsuM0TpSeDYBUvWf3zWfzuft1QpD+Opu5ZsPp8HePV+KqviWJh5D9L5fN6Sna1Jv3f/I2vuuioWWs7+el2u8CXKfGHJ5v8hD+dmKmQrno8LH3+8KHcR0kfd1/JbsihzS4KvmD6U/fwuypyw5s6xxy5ac9c9XxbWn8igzCzKnLfmxn2vzhiyeT4/kL2E0EaUOfW2Necbf7Ue9NcLv/FM3qo9fz1U+9m/do19ks9Xj9+YmZn5lB0/x56D9AVLdskbN90TNz+f/bymf+zs+uyE+zhCmVMoc9x9ZhahyUlr7q3TvvFXT5+GU4UPxMsFa+7+zEz56ZlA+oIle9z/2uxsw/ErN3NgVRo76R3TwwxlztdOnvecv4w2ouxZV8PQjVmyl1BGnOxE0+QPG1+25iatuXEAFXIfM0zTY9VjH+bzH7pS2Zs1ExPubIa8/vwtgKm1MYPnuknPLBu/eDEOyvg59mJ5ULthVKubfN5TaErGs5GJS+6JS+5LN1FmspykmZlk0fWPTU8PZI8fb10KypzxHwE0GaaltwvJMn2aGHtgwj3xhiX7SfX0be/JvPfoSe/RkxfWZ2dn76JuZ4VdfO6GNVcofIAyX8zO1kygzGTIeNTNb99FmbufieMey+IZzbu/+c3H1pwLltvgvieW8us3mRdWTL7721ueWwWUmfrMks3X5QpdkLP8ZaEgto/7+625gjWXY3Pn2I96lIXsrMXSn8q+4V83cemSe+x2nSRrrxZnH4iTlz2Tl7mJK+9fcR+/2yk2vsiO37nDjh87ht4trKgqnrXxvfw977j+3nvsW5DWXGJywjN5wjP59qlTCGVnZ/NPPsWdyA8rkD4JkD59mj2m37HmvizMP3EKTjpxuTT2/2HEe+Ge9yjJE9fYyTfJSddRcruHdlywO75+9tn/3FrJ2Yr89aBS3cF6JRQ4/vu14tA2i8tt/7DYyuzva26hDaU3S0ov/vxx5+O/iL86UrQ6Zt2602mtrOufSeLMn35fbPm6OtP0Sh9vSSX+9Ph7z9EvbvE6v26Q1xa/UXSh3/OUk/0Yle5h//TMBwPmfvPPK61V1XtKfd+4TN+a2s451rAHpmor9meLIt1OD2feuJJN9HnNFo8DdTctQgcNW2LsoQPOl02GbPXGyvb6dfXrSrZzh8v8O0Y2mH9ZYCz/r6ZuqOWGf8e6zawjUD7vqHtwoK/ly5S3wnFnQ9NzjtXetMH46Dfz91ZGL/7wyen/bZa7aucrhxcsrt+3OrV1SVtNh49olW573t9G721rtIzMKyk+Y/fuembp8f/155emt4Sdm+Xu+Ut6ea3GmX7qxYDYvbCtP6BVc472f//V7pzvr277jMubLmN5W1flKz62vcy11sujIbzusi1m79wTDbce3LL5iYWR2qs3bQdO1gZ3Df93hUdgiowlh2xfH2xmks3+3TbXtlPWqHvlQOcjUtOmxs2Na3rmbQjV7HmjonVY7IlLqQXy+IqXw7auJ6TOZPeyun3xTdsXtssrA3fEhpq+9hV91XKtUnS/puWxz/3smC/I+2qEx1bNCXEu3lBfFapZWXVTWFW7M2Z4LfWg9Jat8js6Rv9CD1s8TsMvk989bQp++4RSX/7b4KIGbped2l2ZqmQtm+3WpXsmPq2w7zz6Q/Mdeo+3xRdEUd5XYbMWghspbUEds8O+t2rXkvXr5p/ZYLY5i5zBzHf2csrjyfZge8Q8tnZnt++jD98J1NZaimxOe+mKr/b90M+vrfy06q12aVVjTKrYf37z0Qqb3WEui0vc/xi9X2gPXe8u+0aep+5xljyQws5afnmZxVDUWLxTqt10zuJtSSJDt6rYvhU77jtOdvBC/QNpVXn/Cx8WrYm4fcXOb6tGirawgyv3/pjzBSKLl25s2mZb85fHHi3+IGK23GSLlj2nD6abAybuQKPX0d64v33fVUMxb/ZND/zrgf3/1n/gm4GBW/3NXvoV2vCsKVKTuFJf73P+weaYa3rvSGfRyqILv3t7f5W7nev/ZHhTePutXeuXn91/ZI34btrr+TcTW7rf8+yQcX973eDhBS+tWiY+deeFP5yvOmDZv883/Ge22NJuP1d6w+p4afj7wf3uoe76jaO1J1dHq5+59qO1Nz776PeDf2e0H3WXNpTtWLn/1lMDi1/f8XerG/9x2y+868zW1xd717RZnmor3z6fNtLF/+n0rD8bfV+p3Lnh78vKbA72l3bmp+FBylQ5saRq9wcjVCdFl7s9Ty7Z919mVrFGPXm/mbeZvgLff5RV9ZR0VhXqQqY431v63UGn5W+xM2t/flp5dlvVMl/w0TEueLh7omzsv0pK/2b01vzki8P25r66pg65oTYWLDe0dLW0zO/rX7K1IrOhyvPAvWB56o3Re8ErBx5pjS8sn7JVzg8H90Wno58RJ/OmrbK6u7aPrVzQ1zRvbXNreOv77760amW0cWNJk9l3zzb13obK0odsIGwJNrxf+fI1c4l8etWhhZviVTdqma+it9f906J/nbZZH5b6Lzx8+Ic334z93+C0/ePYf6zxW+uLrf9y5a3lPrX5qy/gRP/A8Qd/Nvk5a/e237VH9b+K379cs7PJU/bj9xnq3VLbzk27H+zeXPzwNPYv75XnxdlHDMmQi23u+HejpyrgUb0W8+C+slhje3ntJ80b2h/73Z5n/vCTH84VF9+3V8b/Ztv44PE3y8LtLP1FSen7rt61poMAAHHSkFCvuVkMCHVx19wsBoy6tDhxJdSwjcIYIXs3jQAc0MPFiTuhhm0UxghBikYADujh4qQhoYYdQCFqFCOEIEUjAAf0cGEfUIgaBYwAYUgDQpCiEejj+zVNC5cgEOuEAF8B69E6xugWwxYHojCFgMJdceJKqGEXYKAAU9sBIXs3jQAc0MPFSSCxT0UYjQJou+/nMAdbLNIIKHgeMEVhDTCmUkBhqtdwGAgVPneRBYIoSCzEiSOhhoNAgwFow3bAps+9TEYAIU83MIy9G4xGFWTKb7SOe9YLQIGRpozbBV8yY3q4sAiIQaPAUMyozFGxAbAm+ZQxpCyaO7foQdC7ZmVH25L5TVKIryi1gYpUc2aYlhQjBgVoTDM1iKKprn9C2DAcAIZBKUDI3x3kNqIc3UZE05AyoI/7uMceXg0Axv5wuEuIAl8ahCsBAUMjZru66+7jo6F6BC3N9UtDSyvK7CVWM9ShOpPRLb7jRphCXQZD7wKKQZjCIzUhGu1c0MOF/YCqwgTBdqAwpjSgKJwC21qvFnYWFyFw2ot8xV4jA1ZkNUTOwGpFDCytxTTTEHgwKv9dhMEoMAykAMAfsPU4ZaAwxiyOmOxPqC2AA1sAhgZme054D4uxvkMUwJjVZF9JpQyIoliqR9PCLlkCWNgiLZOXgQghKVRrMvrEsKURMQYWYY+OMW9CDGCKwdvBYIjWen83jSgKUsYSHOOGhBquAAQGBhm2yxwfIPtwNdCYoui92HPRuikUBYMKtwc0LewLViOQQtXNweaKMs7ntFtMIKCqNrG2qhgBQl3/aqRDGiAEW/DvbQzWILAawYFKqFpRyhHF0D4PAMXQDEWngTYiTOORviFGIme7kFxMTpG3323CAAUMlQaKBop+Wuaix5HqAfm8IgMCpuQMaIxpDWgap2xZ7PYlqwVBbdDrdpRamq3NBhrMyNxN1LClvdbhGsKu7nI7FTLGrtYN3lne3YOwDzCiEKbSoOBt/bofZ8tg0YJyzmqGKIoSt2LMS0oRRh5EY7EMA011cavnfrik9VpIHqgn0W+BdTLF4Nmze1E7FjDQgOm5RIIU4FSbE2q4LFUUmoI0EFG0ixmKuwKQoyIMSANeyAh6hyMzO4IlrfPk6iqXAxSkHAluBRlbmxCimosxg3EXt3JkA8bu49MpVcMQtTlOA2YozDxtQAxQDDzddiRPN3GboV7dXE6jCW0+MitgBo8KkJhR4J7CAcx5b8CjYGAMo4A7FU0Ls/lm0jK/QQrVe90lNoigSDVNtsO29wcbSrHRK4bZRRtjBHAQQWU5iEhsTOo1lsYwQQ45faWgFEZFwBPn9Z7EiTuhhl00ogBR2j63pPr+Z3Pu7RDTOayrCfBlfkcpLEQLiXItquDDEPwmaSRgaIrucVtDNIWeBoRphJ8GmjakwGBwNiC3Y+3ZS+GQyPXGADRjoKcKbwIxQdNlS1uapZDXU1JsMkIcxYlbUKtNgBGDMJMGmjEytDFtRmCE57+pwAOYQtsNiKGNjGZADGNMmZCRMfZy4UVyp6GJoU1pMJrAZAR5EjwnfiYThe8xpcDEmHq1sA/BimVtS1rmN89rkKqrOL/TDmEUthjdYpw0JNRrMR4jjLq4azH+dOFN5XM3Oyh0g1hC6JAd4o5C8N2M8Cidd2E3YAqPQm+Fd2K3u3ewbKkUYp3QjbrpqfMBBqAxHCji9dS5uhlE02669vhMb3yAKDR6g+PXfYTfQSnM7z81DKKBfh5FvPP9lrhdrbNiAOiBHlEOVRqMfnFKMgWEXx4J/v9/3FLS9ldTCfV//vRF+eOBb+++M31wft0Tc08+nKAf0k8CgEErLpUAvmISOqZ+7smHZvrhKr8+fyaLDVCHXgBAP4VmXAxLqSdhKU5BM8zAQvwzqMAhaEafQQfaNncEPwJL8RlYiu6CjP4IHegLKEHjsBj3gYwVWIiXQzNWoNmSrbL0m2CGz4ABDBJsgBcB0FpbUcWJ3snB8fW0GQxQBwAdcACegCfgMETgAAzCIOyCEdgHMvTBCPwIDsAuSMFe+FoMLQDMPQmudz5+jOPT8EmfqiP0kkbQf1zC6DEdjJGr4McQ4mjfqaRLTNjChyJgj4GsMUdumYCuAENrSAdr5BaEIQwr6MZXcRhF9Wp0pFcl4SPqGmU4qtcRedoEi6GBqMbptcsMbprSgOjwkaF+tGWIag8eeCeA7QZsC02juVFCv6hjiF5lhg0QjQ4AAA==)}@keyframes dashdraw{from{stroke-dashoffset:0}} @media (prefers-reduced-motion:reduce){.d2-3835502038 .animated-connection{animation:none !important}} .d2-3835502038 .text-bold{font-family:d2-3835502038-font-bold}@font-face{font-family:d2-3835502038-font-bold;src:url(data:font/woff2;base64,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)}.d2-3835502038 .text-italic{font-family:d2-3835502038-font-italic}@font-face{font-family:d2-3835502038-font-italic;src:url(data:font/woff2;base64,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)}.sketch-overlay-bright{fill:url(#streaks-bright-d2-3835502038);mix-blend-mode:darken}.sketch-overlay-normal{fill:url(#streaks-normal-d2-3835502038);mix-blend-mode:color-burn}.shape{shape-rendering:geometricPrecision;stroke-linejoin:round}.connection{stroke-linecap:round;stroke-linejoin:round}.d2-3835502038 .fill-N1{fill:#0A0F25}.d2-3835502038 .fill-N2{fill:#676C7E}.d2-3835502038 .fill-N7{fill:#FFFFFF}.d2-3835502038 .fill-B1{fill:#000536}.d2-3835502038 .fill-B4{fill:#87BFF3}.d2-3835502038 .fill-B5{fill:#BCDDFB}.d2-3835502038 .stroke-B1{stroke:#000536}.d2-3835502038 .stroke-B2{stroke:#0F66B7}.appendix text.text{fill:#0A0F25}.sketch-overlay-B4{fill:url(#streaks-normal-d2-3835502038);mix-blend-mode:color-burn}.sketch-overlay-B5{fill:url(#streaks-normal-d2-3835502038);mix-blend-mode:color-burn}</style>
+<defs><path id="streak-path-d2-3835502038" d="M58.1193 0H58.1703L55.4939 2.67644L58.1193 0ZM45.7725 0h.0385L41.2851 4.61498l1.434-1.32173L37.0824 8.92997L35.0554 10.9569L32.0719 13.9404l-2.449 2.5613L27.1738 19.0631L25.8089 20.2034L23.2195 22.6244L18.181 27.6068L23.8178 21.97L27.0615 18.9508L33.8666 11.9773l-.7104.5421L37.0262 8.87383L40.784 5.11602L38.0299 7.64561L45.7725 0ZM23.1079 0h.0001L21.5814 1.66688L20.3126 2.79534L23.1079 0ZM7.53869 0h.00385L7.50005.035944L7.53869 0ZM2.49995 0h.02367L.900245 1.59971L2.49995 0ZM0 3.64398V3.60744l.278386-.24185L0 3.64398ZM0 18.6564V18.5398l.67985-.6982L3.4459 15.0755L1.15701 17.1333L2.78713 15.6022L6.01437 12.507L8.5168 9.87253L5.15803 13.2313L11.0357 7.25453L10.4926 7.89678L13.6868 4.7686L8.54982 9.90555L7.05177 11.5687L4.68087 13.9396L.729379 17.8911L3.01827 15.8333L0 18.6564ZM0 69.2431V69.178l1.64651-1.7017L1.46347 67.7796L5.84063 63.4025L4.42167 64.9016L0 69.4007V69.3408l.247596-.3453L0 69.2431ZM2.51594 100H2.49238l2.70751-2.7075L7.70071 95.0162l5.17059-5.339l-.5619.3935l2.9786-2.754l2.8662-2.8663L16.0269 86.3532L22.8752 79.6172L18.5364 84.0683L19.6435 83.0734L15.3441 87.3728L13.798 88.9189L11.5224 91.1945L9.66768 93.1615L7.81297 95.1285L6.74529 95.9716L4.75024 97.7983L2.51594 100Zm5.02661 0H7.5387l2.27526-2.116L8.46606 99.2189L7.54255 100ZM45.8189 100H45.7807L46.9912 98.8047L45.8189 100ZM58.1784 100H58.1272l4.168-4.2489L66.1408 91.9055L63.0037 94.8115l2.247-2.148L69.7117 88.3346l3.5048-3.6369l-4.6696 4.6696L76.7379 81.0773L75.9634 81.9509L80.3913 77.5889L73.2496 84.7307L71.1346 87.0107L67.8384 90.3069L62.3447 95.8006l3.1371-2.9059L61.2625 96.9159L58.1784 100Zm17.2493 0H75.229L82.1834 92.9039l-.8431.6748l4.666-4.4416L90.5601 84.5833L87.2464 87.6725l10.8473-10.735l-6.9264 7.0386L92.8932 82.3625L86.0625 89.1933L83.6062 91.6496L79.9907 95.265L77.011 98.357L75.4277 100ZM100 18.5398V18.6563L99.9556 18.6979L95.8065 22.847L100 18.5398ZM100 3.60743v.03655l-.3209.32092L99.2094 4.29428L100 3.60743ZM75.4201 0L74.0312 1.4412L72.401 2.84687L69.281 5.79854L63.1812 11.8422L70.0119 5.01151L73.919 1.32893L75.2214 0h.1987ZM100 69.1858v.0651l-1.941 1.941L100 69.1858Zm0 .1628v.0599l-.1586.1613L100 69.3486ZM41.9398 28.8254L53.6223 16.993L52.5215 18.2437L54.7428 16.0575L54.6875 16.0759L54.8008 16.0004L58.842 12.0231L54.9925 15.8726L55.1085 15.7953L54.898 16.0058L54.84 16.0251L48.6523 22.2128L45.6419 25.473l-4.703 4.7029L33.1007 38.0142L37.5866 33.878L31.558 39.6068L23.3278 47.837l9.6979-9.8977l5.4868-5.4868l-4.4859 4.1362L37.2369 33.5283L43.6074 27.3576l4.9949-5.1948L41.9398 28.8254ZM41.0977 17.0531L39.718 18.2925L40.312 17.8388L41.0977 17.0531ZM36.875 20.3106L48.1601 7.88137L42.3438 13.7478L36.875 20.3106Zm-1.1625 5.5003l-1.3797 1.2394L34.9268 26.5966l.7857-.7857ZM17.7022 39.7534L19.0819 38.514l-.2727.2727L36.7575 21.8045L23.1569 35.3051L13.5771 43.7372L18.1448 39.4154L17.7022 39.7534ZM3.48102 28.9281l-1.9454 1.9454L1.22228 31.0465L.0765686 32.3326L1.60579 30.9437l.9727-.9727l.90253-1.0429ZM.953463 26.2027L19.5702 7.58594L9.31575 18.6078L.953463 26.2027ZM23.7175 12.11l-5.7836 5.9775L21.4622 14.5592L20.8074 15.4725l7.3841-7.51332L30.4791 5.54232L23.4224 12.599L23.7175 12.11ZM43.4641 43.1538L40.7872 46.1552L42.4907 44.4517L42.3285 45.0465L45.8166 41.3421L46.8441 40.0983L43.4371 43.5053L43.4641 43.1538ZM1.32715 48.3271L8.0918 41.5625L4.3657 45.5674L1.32715 48.3271ZM11.1479 31.2556L11.5689 30.975L11.3584 31.1855L11.1479 31.2556ZM11.9898 27.4667L12.2003 27.2562L11.7793 27.5369L11.9898 27.4667ZM11.3585 34.5531L11.148 34.7636l-.2105.0702L11.3585 34.5531ZM72.929 28.5457L82.2965 19.0792L81.4043 20.0705L86.4597 15.0811l-8.1614 8.1614L75.8697 25.8362L72.1029 29.603l-6.278 6.278L69.3934 32.5437l-4.8076 4.6094L57.994 43.745L65.7754 35.8314L70.17 31.4369l-3.5685 3.3373l2.5608-2.4617L74.2507 27.3562L78.2653 23.2095L72.929 28.5457ZM82.6674 1.83549L84.3245.31872l-.9521.95216l-.705.56461ZM64.5872 16.1312L62.9301 17.648l.705-.5646L64.5872 16.1312ZM70.868 9.85044L80.0048 1.1214L74.6221 6.47142L70.868 9.85044ZM90.2409 41.9448L70.7578 61.4279l8.7515-7.9484L90.2409 41.9448ZM91.8088 42.5434L95.3963 38.8357l-.1831.3033l4.3772-4.3772L98.1714 36.261L93.5912 40.9214L93.9973 40.3549L91.8088 42.5434ZM94.331 12.8233L89.9853 17.1691L89.2853 17.5555L86.7259 20.4284l3.4161-3.1026L92.3149 15.1529L94.331 12.8233ZM44.7972 62.3259L76.9824 30.1406L59.2542 49.1955L44.7972 62.3259ZM77.1482 40.321l-6.9773 7.2113L70 47.6463l.0895-.0299l-1.8979 1.9615L70.185 47.5846L70.2105 47.5761L70.421 47.3656L70.37 47.3996L73.6557 44.1139L72.6416 45.5283L84.0768 33.893L87.6194 30.1502L76.6913 41.0783l.4569-.7573ZM50.5355 34.3137L72.6617 12.1875L60.4955 25.3084L50.5355 34.3137ZM70.2104 44.0681L70.6314 43.7875L70.4209 43.998L70.2104 44.0681Zm1.0526-3.9994l-.421.2807L71.0525 40.2792L71.263 40.0687ZM55.1084 12.4355L55.3189 12.225l-.421.2806l.2105-.0701ZM48.8718 15.5785L60.2075 4.70496L49.4056 15.4006L48.8718 15.5785ZM23.7636 57.4491L29.9099 51.5854l-3.7443 4.0269l1.0705-.7879L23.435 58.6255L22.0681 59.9924L20.0562 62.0042L18.5082 63.8349L16.9601 65.6656L15.8328 66.2277L13.9315 67.7051L10.4821 71.0132L14.2832 67.2121L16.6775 65.383L21.1113 60.5253l-.6343.2104l2.8167-2.2515l2.534-2.534l-2.0641 1.4989ZM48.3825 74.1824l-3.4993 3.6699L46.9145 75.8211L45.4748 77.4881L43.4493 79.2862L42.4082 80.1568L43.9215 79.0414L42.2487 80.7143l-2.8735 3.1008L41.8844 81.3059L43.8473 79.6842L42.334 80.7995L44.7237 78.4098l1.4339-1.4338L46.9713 75.8779l3.1067-3.1066L48.1093 74.6262L48.3825 74.1824ZM29.2877 62.9906L29.0772 63.2011l-.2105.0702L29.2877 62.9906ZM29.7088 59.4823l.2105-.2104l-.421.2806L29.7088 59.4823Zm-.6316 7.0864L28.8667 66.7792L28.6562 66.8494L29.0772 66.5687ZM22.9729 68.748L23.1834 68.5375l-.421.2806l.2105-.0701ZM.000038147 91.7593L13.2499 79.1355L6.5001 86.2595L.000038147 91.7593ZM16.0685 87.9974L17.1375 87.0687l-.5993.5993L16.0685 87.9974Zm5.7184-8.663L20.7179 80.263l.4697-.3293L21.7869 79.3344ZM12.3607 95.0755L13.4298 94.1469L12.8304 94.7462L12.3607 95.0755ZM42.7176 59.3801l.5613-.5614L43.0684 59.1696L42.7877 59.4502l-.4911.3508l.2806-.4209h.1404ZM26.3124 49.3152L24.3599 51.2676l-.3639.1242L22.8956 52.732L24.4798 51.3875L25.456 50.4113L26.3124 49.3152ZM39.0689 63.3097l-.4912.3509L39.56 62.6782l-.4911.6315ZM20.3574 55.8032L19.3751 56.7856l.4911-.3509L20.3574 55.8032ZM39.9297 64.195L41.5504 62.3779L41.534 62.5907l2.0627-2.0627L42.9746 61.2811l-2.1118 2.2427L40.961 63.1637L39.9297 64.195ZM22.3921 55.457l-.9923 1.1126L22.0313 55.9381L21.9711 56.1587l1.2931-1.3733l.3809-.4611l-1.263 1.263L22.3921 55.457ZM40.6473 92.4498L45.0485 88.0485l-2.0419 2.3594L40.806 92.6085L37.3463 95.7507L39.9384 92.8412l.7089-.3914ZM18.5042 48.7973l-6.9585 6.9585L10.4249 56.3746L6.32684 60.9746L11.7967 56.0067l3.4792-3.4792L18.5042 48.7973ZM32.7113 78.139L31.1131 79.7372l-.2699.1296L29.9145 80.9358L31.1833 79.8074l.799-.7991L32.7113 78.139ZM21.7577 93.9525l9.5278-9.9181l-.4531.8433L42.4999 73.2102L38.7408 77.2295L26.5552 89.6753L27.5914 88.1187l-5.8337 5.8338Zm76.7555-3.8934L89.9224 97.9224L93.5769 94.9953l4.9363-4.9362ZM97.8456 80.2105L99.5027 78.6937L98.5506 79.6459L97.8456 80.2105Zm-9.28-23.7506L78.9205 65.7009L82.1262 63.3036l-3.9849 3.9849l-4.3891 3.5807l.9673-.361L67.717 78.117L63.992 81.0336L58.0146 87.011L63.4289 81.7988l2.9598-2.3534L68.1212 78.5213l2.4545-2.8588L73.0302 72.8038L76.194 69.64l2.1494-2.1494l5.9774-5.9774l-1.6633 1.2591L88.5656 56.4599ZM85.1893 67.0375L83.7304 68.356L84.3561 67.8707l.8332-.8332ZM90.7969 58.2022L99.2725 50.5418L94.4317 55.3826L90.7969 58.2022ZM79.377 76.2172l-1.4588 1.3185L78.5438 77.0504L79.377 76.2172ZM59.4922 91.7253L56.4011 94.1231l3.6038-3.2572L63.6087 87.6087l-4.1165 4.1166ZM63.8833 75.4153L46 92.3896l3.6884-3.2703L53.3767 85.8491L63.8833 75.4153Zm7.723-20.3388L69.6609 57.0219L69.3475 57.1949L68.2018 58.481L69.731 57.0921L70.7037 56.1194L71.6063 55.0765ZM55.1405 71.6857l6.2726-6.2726L57.958 69.1267L55.1405 71.6857ZM65.8396 69.4497L61.7138 73.7138L64.2308 71.1968L63.7637 71.8484L69.0313 66.4886l1.6319-1.7241l-5.034 5.034L65.8396 69.4497ZM53.0034 65.4955L58.2258 59.8914L58.0558 60.4431L64.5517 53.9472L62.5136 56.2398L55.7841 63.2238L56.2513 62.2475L53.0034 65.4955ZM97.0997 71.2032L79.6514 88.6515L86.7697 80.814l10.33-9.6108ZM35.1848 56.2513L31.93 59.9006l2.0712-2.0712L33.804 58.5527L38.0451 54.0485L39.2945 52.5361L35.1519 56.6787L35.1848 56.2513ZM66.8712 26.2471L78.1907 14.3099L77.7244 15.394L91.6784 1.4399L87.233 6.29715L72.7096 21.2323L73.8482 19.2701l-6.977 6.977ZM28.0473 68.2068L20.4355 76.375L25.1695 71.641L24.4884 73.0639L34.297 62.8844l2.9705-3.3415L27.7995 69.0109l.2478-.8041ZM8.94067 39.5658l5.22243-5.6041l-.1701.5517L20.4889 28.0175l-2.038 2.2926L11.7213 37.2941L12.1886 36.3178L8.94067 39.5658ZM99.7403 26L88 37.7404L93.2735 32.9508L99.7403 26ZM1.93388 8.08743L4.77765 5.04974L4.67856 5.34275L8.20743 1.81388L7.09578 3.05481L3.4355 6.84437L3.69832 6.32299L1.93388 8.08743ZM54.4485 44.211L48.5985 50.061L47.6563 50.5813L44.211 54.4485L48.8095 50.272l2.925-2.925L54.4485 44.211Z" fill-rule="evenodd" clip-rule="evenodd"></path><pattern id="streaks-bright-d2-3835502038" patternunits="userSpaceOnUse" width="100" height="100"><use href="#streak-path-d2-3835502038" fill="rgba(0, 0, 0, 0.1)"></use></pattern><pattern id="streaks-normal-d2-3835502038" patternunits="userSpaceOnUse" width="100" height="100"><use href="#streak-path-d2-3835502038" fill="rgba(0, 0, 0, 0.16)"></use></pattern></defs><g class="dGl0bGU="><g class="shape"></g><text x="951" y="-35" fill="#676C7E" class="text-italic fill-N2" style="text-anchor:middle;font-size:60px">Cost Gradient Interpreted</text></g><g class="bGF5ZXItMQ=="><g class="shape"><path d="M8.999854-1.946505C96.25826 5.820879 183.487204 6.253024 331.289466-.834898C338.609059 2.141496 343.758849 3.519445 341.590372 8.050529C343.489307 311.199733 342.753761 615.322573 340.584414 879.155199C339.249504 884.368245 338.948707 892.872632 335.574483 893.074832C232.768713 889.121009 136.534402 892.194932 10.614924 890.110054C2.617131 888.933035-1.856831 887.209532 1.203516 878.16159C-2.770228 610.603898-2.522895 339.561123-.537088 9.966405C-1.17993 7.235607 1.07887-.847442 9.534003-1.313657C10 0 10 0 10 0" transform="translate(0 0)" class="shape stroke-B1 fill-B4" style="stroke-width:1;stroke-opacity:0.3;"></path><path d="M10.59719 .671465C74.178699-.098876 138.412699-2.114444 331.447162 .27331M9.548123 .184325C81.581442-1.369946 152.610801-1.766794 331.595697 .524429M332 0C337.979053 1.536704 340.250566 5.576057 340.350046 9.076556M333.230258 1.79044C336.523089-.726897 342.724025 3.118064 340.11309 11.599129M341.311905 9.41245C336.458902 297.223462 336.718847 583.121301 342.208903 880.791407M341.961394 9.663281C341.109917 317.164161 341.176523 623.89739 341.905169 880.045783M342 880C341.824253 886.050485 339.114693 889.984708 330.113146 889.712535M343.877899 880.083688C341.855991 884.694152 337.199159 891.449881 331.696614 891.669189M332.412262 889.159814C260.895354 891.26091 187.076916 890.707422 11.390773 888.919174M332.30703 890.688285C255.899415 885.758709 181.277823 886.59097 10.088365 889.384905M10 890C2.969005 890.23745 1.975109 886.029964 .925556 881.532483M9.052144 888.064078C2.569659 891.584159-1.447777 887.63767-1.01594 880.152814M.43434 879.630786C4.033429 565.423467 4.469329 250.441354-.662671 9.382023M-.140443 879.828877C-4.866782 610.032735-4.498432 340.958346 .244501 9.91584M0 10C-1.622537 2.982651 3.405342-1.353889 9.596356-.264871M-1.609799 11.352214C2.169137 5.70095 5.23904 .109588 10.858996 .225418M10 0C10 0 10 0 10 0M10 0C10 0 10 0 10 0" transform="translate(0 0)" class="shape stroke-B1 fill-B4" style="stroke-width:1;stroke-opacity:0.3;"></path><rect width="342" height="890" rx="10" transform="translate(0 0)" class=" sketch-overlay-B4"></rect></g><text x="171" y="33" fill="#0A0F25" class="text fill-N1" style="text-anchor:middle;font-size:28px">Layer: L-1 Index-j</text></g><g class="bGF5ZXItMg=="><g class="shape"><path d="M8.999854-1.946505C96.25826 5.820879 183.487204 6.253024 331.289466-.834898C338.609059 2.141496 343.758849 3.519445 341.590372 8.050529C343.489307 311.199733 342.753761 615.322573 340.584414 879.155199C339.249504 884.368245 338.948707 892.872632 335.574483 893.074832C232.768713 889.121009 136.534402 892.194932 10.614924 890.110054C2.617131 888.933035-1.856831 887.209532 1.203516 878.16159C-2.770228 610.603898-2.522895 339.561123-.537088 9.966405C-1.17993 7.235607 1.07887-.847442 9.534003-1.313657C10 0 10 0 10 0" transform="translate(742 0)" class="shape stroke-B1 fill-B4" style="stroke-width:1;stroke-opacity:0.3;"></path><path d="M10.59719 .671465C74.178699-.098876 138.412699-2.114444 331.447162 .27331M9.548123 .184325C81.581442-1.369946 152.610801-1.766794 331.595697 .524429M332 0C337.979053 1.536704 340.250566 5.576057 340.350046 9.076556M333.230258 1.79044C336.523089-.726897 342.724025 3.118064 340.11309 11.599129M341.311905 9.41245C336.458902 297.223462 336.718847 583.121301 342.208903 880.791407M341.961394 9.663281C341.109917 317.164161 341.176523 623.89739 341.905169 880.045783M342 880C341.824253 886.050485 339.114693 889.984708 330.113146 889.712535M343.877899 880.083688C341.855991 884.694152 337.199159 891.449881 331.696614 891.669189M332.412262 889.159814C260.895354 891.26091 187.076916 890.707422 11.390773 888.919174M332.30703 890.688285C255.899415 885.758709 181.277823 886.59097 10.088365 889.384905M10 890C2.969005 890.23745 1.975109 886.029964 .925556 881.532483M9.052144 888.064078C2.569659 891.584159-1.447777 887.63767-1.01594 880.152814M.43434 879.630786C4.033429 565.423467 4.469329 250.441354-.662671 9.382023M-.140443 879.828877C-4.866782 610.032735-4.498432 340.958346 .244501 9.91584M0 10C-1.622537 2.982651 3.405342-1.353889 9.596356-.264871M-1.609799 11.352214C2.169137 5.70095 5.23904 .109588 10.858996 .225418M10 0C10 0 10 0 10 0M10 0C10 0 10 0 10 0" transform="translate(742 0)" class="shape stroke-B1 fill-B4" style="stroke-width:1;stroke-opacity:0.3;"></path><rect width="342" height="890" rx="10" transform="translate(742 0)" class=" sketch-overlay-B4"></rect></g><text x="913" y="33" fill="#0A0F25" class="text fill-N1" style="text-anchor:middle;font-size:28px">Layer: L Index-k</text></g><g class="bGF5ZXItMw==" style="opacity:0"><g class="shape"><path d="M9.181724-1.592545C116.924969 5.64477 224.644109 5.998332 407.418672-.683077C414.609059 2.141496 419.758849 3.519445 417.590372 8.050529C419.489307 311.199733 418.753761 615.322573 416.584414 879.155199C415.249504 884.368245 414.948707 892.872632 411.574483 893.074832C286.275115 889.353521 167.002225 891.868471 10.503103 890.090042C2.617131 888.933035-1.856831 887.209532 1.203516 878.16159C-2.770228 610.603898-2.522895 339.561123-.537088 9.966405C-1.17993 7.235607 1.07887-.847442 9.534003-1.313657C10 0 10 0 10 0" transform="translate(1484 0)" class="shape stroke-B1 fill-B4" style="stroke-width:1;"></path><path d="M10.488595 .549363C89.419546-.256461 168.884337-1.905511 407.547692 .22361M9.630294 .150807C98.348517-1.494834 186.245345-1.819518 407.669217 .429065M408 0C413.979053 1.536704 416.250566 5.576057 416.350046 9.076556M409.230258 1.79044C412.523089-.726897 418.724025 3.118064 416.11309 11.599129M417.311905 9.41245C412.458902 297.223462 412.718847 583.121301 418.208903 880.791407M417.961394 9.663281C417.109917 317.164161 417.176523 623.89739 417.905169 880.045783M418 880C417.824253 886.050485 415.114693 889.984708 406.113146 889.712535M419.877899 880.083688C417.855991 884.694152 413.199159 891.449881 407.696614 891.669189M408.337295 889.312597C319.741647 891.109588 229.262989 890.656749 11.137869 889.115716M408.251199 890.563125C314.170709 885.749848 221.551466 886.430768 10.072297 889.496757M10 890C2.969005 890.23745 1.975109 886.029964 .925556 881.532483M9.052144 888.064078C2.569659 891.584159-1.447777 887.63767-1.01594 880.152814M.43434 879.630786C4.033429 565.423467 4.469329 250.441354-.662671 9.382023M-.140443 879.828877C-4.866782 610.032735-4.498432 340.958346 .244501 9.91584M0 10C-1.622537 2.982651 3.405342-1.353889 9.596356-.264871M-1.609799 11.352214C2.169137 5.70095 5.23904 .109588 10.858996 .225418M10 0C10 0 10 0 10 0M10 0C10 0 10 0 10 0" transform="translate(1484 0)" class="shape stroke-B1 fill-B4" style="stroke-width:1;"></path><rect width="418" height="890" rx="10" transform="translate(1484 0)" class=" sketch-overlay-B4"></rect></g></g><g class="bGF5ZXItMS5q"><g class="shape"><path d="M77.682134 3.080278C86.688282 3.284156 97.250719 8.580439 105.800999 13.701667C114.35128 18.822895 123.665288 25.477028 128.983818 33.807646C134.302349 42.138264 136.602481 53.753891 137.712182 63.685373C138.821884 73.616855 138.933242 84.10597 135.642027 93.396536C132.350812 102.687102 124.863798 112.593531 117.964891 119.42877C111.065983 126.26401 103.278957 131.039837 94.248584 134.407971C85.21821 137.776104 73.565404 140.661375 63.782651 139.637571C53.999899 138.613767 44.009802 133.712993 35.552068 128.265145C27.094335 122.817297 18.284083 115.326666 13.03625 106.950485C7.788417 98.574303 4.912401 87.81633 4.065068 78.008057C3.217735 68.199783 4.617824 57.160282 7.952252 48.100843C11.286679 39.041405 17.40468 30.469537 24.071633 23.651426C30.738586 16.833314 38.248326 10.574632 47.953972 7.192175C57.659618 3.809717 76.128617 3.560815 82.305508 3.35668C88.482399 3.152545 85.171415 4.797359 85.015318 5.967365M44.851831 7.848768C53.033437 3.018456 63.37918 2.030225 72.808615 2.345361C82.23805 2.660497 92.627072 4.834699 101.42844 9.739584C110.229808 14.644468 119.495537 23.756732 125.616821 31.774668C131.738106 39.792605 136.442744 48.437523 138.156146 57.847203C139.869549 67.256883 138.751575 78.852846 135.897237 88.23275C133.042898 97.612654 127.456303 106.78468 121.030115 114.126626C114.603927 121.468571 106.268899 127.967678 97.340108 132.284422C88.411317 136.601166 76.979351 140.174121 67.457369 140.02709C57.935387 139.88006 48.408514 136.013191 40.208218 131.402237C32.007921 126.791282 24.080689 120.276958 18.255588 112.361363C12.430488 104.445768 7.338577 93.755281 5.257616 83.908668C3.176654 74.062054 3.13474 63.047003 5.769819 53.28168C8.404898 43.516357 14.698671 32.994564 21.068089 25.316731C27.437507 17.638898 40.026957 9.783941 43.986329 7.21468C47.945701 4.64542 44.323642 8.826697 44.824322 9.901169" transform="translate(100 100)" fill="orange" class="shape stroke-B1" style="stroke-width:6;"></path><path d="M86.816639 4.047486C96.018513 5.222292 106.085113 12.330558 113.525778 18.700043C120.966442 25.069528 127.236153 33.467896 131.460626 42.264397C135.685098 51.060899 138.859086 61.526642 138.872613 71.479049C138.886141 81.431456 135.855801 93.060557 131.54179 101.978841C127.227779 110.897125 120.718621 119.150405 112.988548 124.988754C105.258474 130.827103 94.716754 135.129987 85.161348 137.008937C75.605942 138.887887 65.247055 138.476572 55.656114 136.262454C46.065173 134.048335 35.13818 129.995869 27.615702 123.724227C20.093224 117.452585 14.439102 107.505402 10.521244 98.632599C6.603386 89.759797 3.925756 80.319478 4.108554 70.487414C4.291351 60.65535 7.216049 48.610958 11.618028 39.640215C16.020006 30.669473 22.995657 22.482082 30.520425 16.66296C38.045193 10.843838 46.06036 6.19716 56.766635 4.725482C67.472911 3.253804 87.259624 6.51379 94.758076 7.83289C102.256528 9.151991 102.208031 11.754357 101.757347 12.640084M70.656178 3.344309C80.082158 2.493726 93.661932 6.429541 102.576561 10.884248C111.49119 15.338956 118.437861 22.636366 124.143951 30.072553C129.850041 37.50874 134.837838 45.775905 136.813102 55.50137C138.788365 65.226835 138.32225 78.460218 135.995534 88.425343C133.668818 98.390468 129.005844 107.88243 122.852807 115.292121C116.69977 122.701811 108.108816 128.960208 99.07731 132.883486C90.045803 136.806764 78.380734 138.928854 68.663768 138.831786C58.946803 138.734718 49.071169 136.658245 40.775516 132.30108C32.479864 127.943916 24.610679 120.522529 18.889852 112.688799C13.169024 104.855069 8.723161 94.740067 6.45055 85.2987C4.17794 75.857334 3.204176 65.706032 5.25419 56.040601C7.304203 46.37517 12.567 34.940584 18.750631 27.306114C24.934262 19.671643 33.685279 14.351652 42.355975 10.233777C51.02667 6.115902 65.827857 3.511592 70.774805 2.598865C75.721754 1.686138 72.01273 3.404916 72.037666 4.757413" transform="translate(100 100)" fill="orange" class="shape stroke-B1" style="stroke-width:6;"></path><ellipse rx="71" ry="71" transform="translate(171 171)" class=" sketch-overlay-normal"></ellipse></g><text x="171" y="193.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:60px">j</text></g><g class="bGF5ZXItMS4y"><g class="shape"><path d="M40.964304 5.132792C48.525767 1.687956 60.562573 1.071499 68.960432 2.547254C77.358292 4.02301 84.951889 8.469739 91.351463 13.987326C97.751037 19.504913 103.585491 27.886108 107.357876 35.652775C111.130261 43.419443 114.403985 51.977847 113.985774 60.587332C113.567564 69.196816 109.282129 79.787831 104.848612 87.309682C100.415096 94.831534 94.790555 101.277323 87.384673 105.718442C79.97879 110.159561 68.956678 113.588029 60.413317 113.956397C51.869956 114.324765 43.739073 111.379954 36.124508 107.928652C28.509942 104.47735 20.071599 99.983923 14.725925 93.248584C9.38025 86.513245 5.76546 76.226443 4.050459 67.516618C2.335458 58.806792 1.923255 49.269323 4.435917 40.989634C6.94858 32.709945 11.720939 24.225532 19.126434 17.838483C26.53193 11.451434 42.747907 4.936411 48.868891 2.667339C54.989876 .398268 55.89742 3.148385 55.852343 4.224053M73.035076 5.466549C81.140301 6.628374 89.530517 10.50777 95.51136 16.262345C101.492203 22.016919 105.926696 31.789205 108.920135 39.993996C111.913575 48.198788 114.647511 57.108744 113.471997 65.491093C112.296483 73.873441 107.242783 83.375253 101.867053 90.288088C96.491322 97.200922 88.726134 102.865045 81.217613 106.968098C73.709092 111.071151 65.040834 115.048081 56.815927 114.906405C48.591021 114.76473 39.431126 110.601683 31.868175 106.118043C24.305224 101.634402 16.431066 95.368784 11.438219 88.004564C6.445373 80.640344 2.770515 70.645011 1.911096 61.932724C1.051676 53.220438 3.016942 43.332623 6.281702 35.730846C9.546462 28.129069 14.717628 21.644404 21.499655 16.322063C28.281682 10.999721 38.192267 5.643678 46.973865 3.796797C55.755463 1.949916 69.855557 4.942699 74.189243 5.240777C78.522929 5.538855 73.463034 4.873484 72.97598 5.585265" transform="translate(113 342)" class="shape stroke-B1 fill-B5" style="stroke-width:1.5;"></path><path d="M70.869356 3.148001C78.898301 4.239463 87.804524 10.746275 94.112889 16.558649C100.421254 22.371023 105.549248 30.112975 108.719545 38.022247C111.889842 45.931519 113.98248 55.353255 113.134672 64.014283C112.286864 72.675311 108.412866 82.775149 103.632696 89.988415C98.852527 97.201682 92.012098 103.456485 84.453654 107.293883C76.89521 111.13128 66.827615 113.158755 58.282034 113.0128C49.736453 112.866846 40.85828 110.280258 33.180168 106.418155C25.502056 102.556053 17.064296 96.932483 12.213361 89.840185C7.362426 82.747887 4.940706 72.34817 4.074558 63.864367C3.208409 55.380565 3.974123 46.98261 7.01647 38.937373C10.058816 30.892135 15.919371 21.483046 22.328635 15.592944C28.737898 9.702842 36.179977 5.083752 45.472049 3.596761C54.764121 2.10977 71.639801 5.445695 78.081065 6.671C84.522329 7.896304 84.540124 10.099987 84.119634 10.94859M35.637735 7.997423C42.641805 3.899212 50.99958 2.37533 59.668507 2.877345C68.337434 3.37936 80.131297 6.543598 87.651297 11.009513C95.171296 15.475428 100.592113 22.677109 104.788502 29.672837C108.984891 36.668564 112.318742 44.290962 112.829631 52.983879C113.340519 61.676797 111.327441 73.551921 107.853834 81.83034C104.380227 90.10876 98.636323 97.495925 91.987989 102.654399C85.339655 107.812873 76.533652 111.394035 67.96383 112.781186C59.394007 114.168338 48.698666 113.443142 40.569055 110.977309C32.439444 108.511476 24.829803 103.997933 19.186164 97.986191C13.542526 91.974448 9.048053 83.16569 6.707224 74.906851C4.366395 66.648013 3.894678 56.731453 5.141191 48.43316C6.387704 40.134868 9.220916 32.034523 14.186302 25.117097C19.151687 18.199671 31.41859 9.543912 34.933502 6.928605C38.448413 4.313297 35.068289 8.551952 35.275771 9.425252" transform="translate(113 342)" class="shape stroke-B1 fill-B5" style="stroke-width:1.5;"></path><ellipse rx="58" ry="58" transform="translate(171 400)" class=" sketch-overlay-B5"></ellipse></g><text x="171" y="416.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:45px">2</text></g><g class="bGF5ZXItMS4z"><g class="shape"><path d="M40.964304 5.132792C48.525767 1.687956 60.562573 1.071499 68.960432 2.547254C77.358292 4.02301 84.951889 8.469739 91.351463 13.987326C97.751037 19.504913 103.585491 27.886108 107.357876 35.652775C111.130261 43.419443 114.403985 51.977847 113.985774 60.587332C113.567564 69.196816 109.282129 79.787831 104.848612 87.309682C100.415096 94.831534 94.790555 101.277323 87.384673 105.718442C79.97879 110.159561 68.956678 113.588029 60.413317 113.956397C51.869956 114.324765 43.739073 111.379954 36.124508 107.928652C28.509942 104.47735 20.071599 99.983923 14.725925 93.248584C9.38025 86.513245 5.76546 76.226443 4.050459 67.516618C2.335458 58.806792 1.923255 49.269323 4.435917 40.989634C6.94858 32.709945 11.720939 24.225532 19.126434 17.838483C26.53193 11.451434 42.747907 4.936411 48.868891 2.667339C54.989876 .398268 55.89742 3.148385 55.852343 4.224053M73.035076 5.466549C81.140301 6.628374 89.530517 10.50777 95.51136 16.262345C101.492203 22.016919 105.926696 31.789205 108.920135 39.993996C111.913575 48.198788 114.647511 57.108744 113.471997 65.491093C112.296483 73.873441 107.242783 83.375253 101.867053 90.288088C96.491322 97.200922 88.726134 102.865045 81.217613 106.968098C73.709092 111.071151 65.040834 115.048081 56.815927 114.906405C48.591021 114.76473 39.431126 110.601683 31.868175 106.118043C24.305224 101.634402 16.431066 95.368784 11.438219 88.004564C6.445373 80.640344 2.770515 70.645011 1.911096 61.932724C1.051676 53.220438 3.016942 43.332623 6.281702 35.730846C9.546462 28.129069 14.717628 21.644404 21.499655 16.322063C28.281682 10.999721 38.192267 5.643678 46.973865 3.796797C55.755463 1.949916 69.855557 4.942699 74.189243 5.240777C78.522929 5.538855 73.463034 4.873484 72.97598 5.585265" transform="translate(113 558)" class="shape stroke-B1 fill-B5" style="stroke-width:1.5;"></path><path d="M70.869356 3.148001C78.898301 4.239463 87.804524 10.746275 94.112889 16.558649C100.421254 22.371023 105.549248 30.112975 108.719545 38.022247C111.889842 45.931519 113.98248 55.353255 113.134672 64.014283C112.286864 72.675311 108.412866 82.775149 103.632696 89.988415C98.852527 97.201682 92.012098 103.456485 84.453654 107.293883C76.89521 111.13128 66.827615 113.158755 58.282034 113.0128C49.736453 112.866846 40.85828 110.280258 33.180168 106.418155C25.502056 102.556053 17.064296 96.932483 12.213361 89.840185C7.362426 82.747887 4.940706 72.34817 4.074558 63.864367C3.208409 55.380565 3.974123 46.98261 7.01647 38.937373C10.058816 30.892135 15.919371 21.483046 22.328635 15.592944C28.737898 9.702842 36.179977 5.083752 45.472049 3.596761C54.764121 2.10977 71.639801 5.445695 78.081065 6.671C84.522329 7.896304 84.540124 10.099987 84.119634 10.94859M35.637735 7.997423C42.641805 3.899212 50.99958 2.37533 59.668507 2.877345C68.337434 3.37936 80.131297 6.543598 87.651297 11.009513C95.171296 15.475428 100.592113 22.677109 104.788502 29.672837C108.984891 36.668564 112.318742 44.290962 112.829631 52.983879C113.340519 61.676797 111.327441 73.551921 107.853834 81.83034C104.380227 90.10876 98.636323 97.495925 91.987989 102.654399C85.339655 107.812873 76.533652 111.394035 67.96383 112.781186C59.394007 114.168338 48.698666 113.443142 40.569055 110.977309C32.439444 108.511476 24.829803 103.997933 19.186164 97.986191C13.542526 91.974448 9.048053 83.16569 6.707224 74.906851C4.366395 66.648013 3.894678 56.731453 5.141191 48.43316C6.387704 40.134868 9.220916 32.034523 14.186302 25.117097C19.151687 18.199671 31.41859 9.543912 34.933502 6.928605C38.448413 4.313297 35.068289 8.551952 35.275771 9.425252" transform="translate(113 558)" class="shape stroke-B1 fill-B5" style="stroke-width:1.5;"></path><ellipse rx="58" ry="58" transform="translate(171 616)" class=" sketch-overlay-B5"></ellipse></g><text x="171" y="632.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:45px">3</text></g><g class="bGF5ZXItMi5oMQ=="><g class="shape"><path d="M40.964304 5.132792C48.525767 1.687956 60.562573 1.071499 68.960432 2.547254C77.358292 4.02301 84.951889 8.469739 91.351463 13.987326C97.751037 19.504913 103.585491 27.886108 107.357876 35.652775C111.130261 43.419443 114.403985 51.977847 113.985774 60.587332C113.567564 69.196816 109.282129 79.787831 104.848612 87.309682C100.415096 94.831534 94.790555 101.277323 87.384673 105.718442C79.97879 110.159561 68.956678 113.588029 60.413317 113.956397C51.869956 114.324765 43.739073 111.379954 36.124508 107.928652C28.509942 104.47735 20.071599 99.983923 14.725925 93.248584C9.38025 86.513245 5.76546 76.226443 4.050459 67.516618C2.335458 58.806792 1.923255 49.269323 4.435917 40.989634C6.94858 32.709945 11.720939 24.225532 19.126434 17.838483C26.53193 11.451434 42.747907 4.936411 48.868891 2.667339C54.989876 .398268 55.89742 3.148385 55.852343 4.224053M73.035076 5.466549C81.140301 6.628374 89.530517 10.50777 95.51136 16.262345C101.492203 22.016919 105.926696 31.789205 108.920135 39.993996C111.913575 48.198788 114.647511 57.108744 113.471997 65.491093C112.296483 73.873441 107.242783 83.375253 101.867053 90.288088C96.491322 97.200922 88.726134 102.865045 81.217613 106.968098C73.709092 111.071151 65.040834 115.048081 56.815927 114.906405C48.591021 114.76473 39.431126 110.601683 31.868175 106.118043C24.305224 101.634402 16.431066 95.368784 11.438219 88.004564C6.445373 80.640344 2.770515 70.645011 1.911096 61.932724C1.051676 53.220438 3.016942 43.332623 6.281702 35.730846C9.546462 28.129069 14.717628 21.644404 21.499655 16.322063C28.281682 10.999721 38.192267 5.643678 46.973865 3.796797C55.755463 1.949916 69.855557 4.942699 74.189243 5.240777C78.522929 5.538855 73.463034 4.873484 72.97598 5.585265" transform="translate(855 100)" class="shape stroke-B1 fill-B5" style="stroke-width:1.5;"></path><path d="M70.869356 3.148001C78.898301 4.239463 87.804524 10.746275 94.112889 16.558649C100.421254 22.371023 105.549248 30.112975 108.719545 38.022247C111.889842 45.931519 113.98248 55.353255 113.134672 64.014283C112.286864 72.675311 108.412866 82.775149 103.632696 89.988415C98.852527 97.201682 92.012098 103.456485 84.453654 107.293883C76.89521 111.13128 66.827615 113.158755 58.282034 113.0128C49.736453 112.866846 40.85828 110.280258 33.180168 106.418155C25.502056 102.556053 17.064296 96.932483 12.213361 89.840185C7.362426 82.747887 4.940706 72.34817 4.074558 63.864367C3.208409 55.380565 3.974123 46.98261 7.01647 38.937373C10.058816 30.892135 15.919371 21.483046 22.328635 15.592944C28.737898 9.702842 36.179977 5.083752 45.472049 3.596761C54.764121 2.10977 71.639801 5.445695 78.081065 6.671C84.522329 7.896304 84.540124 10.099987 84.119634 10.94859M35.637735 7.997423C42.641805 3.899212 50.99958 2.37533 59.668507 2.877345C68.337434 3.37936 80.131297 6.543598 87.651297 11.009513C95.171296 15.475428 100.592113 22.677109 104.788502 29.672837C108.984891 36.668564 112.318742 44.290962 112.829631 52.983879C113.340519 61.676797 111.327441 73.551921 107.853834 81.83034C104.380227 90.10876 98.636323 97.495925 91.987989 102.654399C85.339655 107.812873 76.533652 111.394035 67.96383 112.781186C59.394007 114.168338 48.698666 113.443142 40.569055 110.977309C32.439444 108.511476 24.829803 103.997933 19.186164 97.986191C13.542526 91.974448 9.048053 83.16569 6.707224 74.906851C4.366395 66.648013 3.894678 56.731453 5.141191 48.43316C6.387704 40.134868 9.220916 32.034523 14.186302 25.117097C19.151687 18.199671 31.41859 9.543912 34.933502 6.928605C38.448413 4.313297 35.068289 8.551952 35.275771 9.425252" transform="translate(855 100)" class="shape stroke-B1 fill-B5" style="stroke-width:1.5;"></path><ellipse rx="58" ry="58" transform="translate(913 158)" class=" sketch-overlay-B5"></ellipse></g><text x="913" y="174.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:45px">h1</text></g><g class="bGF5ZXItMi5r"><g class="shape"><path d="M77.682134 3.080278C86.688282 3.284156 97.250719 8.580439 105.800999 13.701667C114.35128 18.822895 123.665288 25.477028 128.983818 33.807646C134.302349 42.138264 136.602481 53.753891 137.712182 63.685373C138.821884 73.616855 138.933242 84.10597 135.642027 93.396536C132.350812 102.687102 124.863798 112.593531 117.964891 119.42877C111.065983 126.26401 103.278957 131.039837 94.248584 134.407971C85.21821 137.776104 73.565404 140.661375 63.782651 139.637571C53.999899 138.613767 44.009802 133.712993 35.552068 128.265145C27.094335 122.817297 18.284083 115.326666 13.03625 106.950485C7.788417 98.574303 4.912401 87.81633 4.065068 78.008057C3.217735 68.199783 4.617824 57.160282 7.952252 48.100843C11.286679 39.041405 17.40468 30.469537 24.071633 23.651426C30.738586 16.833314 38.248326 10.574632 47.953972 7.192175C57.659618 3.809717 76.128617 3.560815 82.305508 3.35668C88.482399 3.152545 85.171415 4.797359 85.015318 5.967365M44.851831 7.848768C53.033437 3.018456 63.37918 2.030225 72.808615 2.345361C82.23805 2.660497 92.627072 4.834699 101.42844 9.739584C110.229808 14.644468 119.495537 23.756732 125.616821 31.774668C131.738106 39.792605 136.442744 48.437523 138.156146 57.847203C139.869549 67.256883 138.751575 78.852846 135.897237 88.23275C133.042898 97.612654 127.456303 106.78468 121.030115 114.126626C114.603927 121.468571 106.268899 127.967678 97.340108 132.284422C88.411317 136.601166 76.979351 140.174121 67.457369 140.02709C57.935387 139.88006 48.408514 136.013191 40.208218 131.402237C32.007921 126.791282 24.080689 120.276958 18.255588 112.361363C12.430488 104.445768 7.338577 93.755281 5.257616 83.908668C3.176654 74.062054 3.13474 63.047003 5.769819 53.28168C8.404898 43.516357 14.698671 32.994564 21.068089 25.316731C27.437507 17.638898 40.026957 9.783941 43.986329 7.21468C47.945701 4.64542 44.323642 8.826697 44.824322 9.901169" transform="translate(842 316)" fill="orange" class="shape stroke-B1" style="stroke-width:6;"></path><path d="M86.816639 4.047486C96.018513 5.222292 106.085113 12.330558 113.525778 18.700043C120.966442 25.069528 127.236153 33.467896 131.460626 42.264397C135.685098 51.060899 138.859086 61.526642 138.872613 71.479049C138.886141 81.431456 135.855801 93.060557 131.54179 101.978841C127.227779 110.897125 120.718621 119.150405 112.988548 124.988754C105.258474 130.827103 94.716754 135.129987 85.161348 137.008937C75.605942 138.887887 65.247055 138.476572 55.656114 136.262454C46.065173 134.048335 35.13818 129.995869 27.615702 123.724227C20.093224 117.452585 14.439102 107.505402 10.521244 98.632599C6.603386 89.759797 3.925756 80.319478 4.108554 70.487414C4.291351 60.65535 7.216049 48.610958 11.618028 39.640215C16.020006 30.669473 22.995657 22.482082 30.520425 16.66296C38.045193 10.843838 46.06036 6.19716 56.766635 4.725482C67.472911 3.253804 87.259624 6.51379 94.758076 7.83289C102.256528 9.151991 102.208031 11.754357 101.757347 12.640084M70.656178 3.344309C80.082158 2.493726 93.661932 6.429541 102.576561 10.884248C111.49119 15.338956 118.437861 22.636366 124.143951 30.072553C129.850041 37.50874 134.837838 45.775905 136.813102 55.50137C138.788365 65.226835 138.32225 78.460218 135.995534 88.425343C133.668818 98.390468 129.005844 107.88243 122.852807 115.292121C116.69977 122.701811 108.108816 128.960208 99.07731 132.883486C90.045803 136.806764 78.380734 138.928854 68.663768 138.831786C58.946803 138.734718 49.071169 136.658245 40.775516 132.30108C32.479864 127.943916 24.610679 120.522529 18.889852 112.688799C13.169024 104.855069 8.723161 94.740067 6.45055 85.2987C4.17794 75.857334 3.204176 65.706032 5.25419 56.040601C7.304203 46.37517 12.567 34.940584 18.750631 27.306114C24.934262 19.671643 33.685279 14.351652 42.355975 10.233777C51.02667 6.115902 65.827857 3.511592 70.774805 2.598865C75.721754 1.686138 72.01273 3.404916 72.037666 4.757413" transform="translate(842 316)" fill="orange" class="shape stroke-B1" style="stroke-width:6;"></path><ellipse rx="71" ry="71" transform="translate(913 387)" class=" sketch-overlay-normal"></ellipse></g><text x="913" y="409.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:60px">k</text></g><g class="bGF5ZXItMi5oMw=="><g class="shape"><path d="M40.964304 5.132792C48.525767 1.687956 60.562573 1.071499 68.960432 2.547254C77.358292 4.02301 84.951889 8.469739 91.351463 13.987326C97.751037 19.504913 103.585491 27.886108 107.357876 35.652775C111.130261 43.419443 114.403985 51.977847 113.985774 60.587332C113.567564 69.196816 109.282129 79.787831 104.848612 87.309682C100.415096 94.831534 94.790555 101.277323 87.384673 105.718442C79.97879 110.159561 68.956678 113.588029 60.413317 113.956397C51.869956 114.324765 43.739073 111.379954 36.124508 107.928652C28.509942 104.47735 20.071599 99.983923 14.725925 93.248584C9.38025 86.513245 5.76546 76.226443 4.050459 67.516618C2.335458 58.806792 1.923255 49.269323 4.435917 40.989634C6.94858 32.709945 11.720939 24.225532 19.126434 17.838483C26.53193 11.451434 42.747907 4.936411 48.868891 2.667339C54.989876 .398268 55.89742 3.148385 55.852343 4.224053M73.035076 5.466549C81.140301 6.628374 89.530517 10.50777 95.51136 16.262345C101.492203 22.016919 105.926696 31.789205 108.920135 39.993996C111.913575 48.198788 114.647511 57.108744 113.471997 65.491093C112.296483 73.873441 107.242783 83.375253 101.867053 90.288088C96.491322 97.200922 88.726134 102.865045 81.217613 106.968098C73.709092 111.071151 65.040834 115.048081 56.815927 114.906405C48.591021 114.76473 39.431126 110.601683 31.868175 106.118043C24.305224 101.634402 16.431066 95.368784 11.438219 88.004564C6.445373 80.640344 2.770515 70.645011 1.911096 61.932724C1.051676 53.220438 3.016942 43.332623 6.281702 35.730846C9.546462 28.129069 14.717628 21.644404 21.499655 16.322063C28.281682 10.999721 38.192267 5.643678 46.973865 3.796797C55.755463 1.949916 69.855557 4.942699 74.189243 5.240777C78.522929 5.538855 73.463034 4.873484 72.97598 5.585265" transform="translate(855 558)" class="shape stroke-B1 fill-B5" style="stroke-width:1.5;"></path><path d="M70.869356 3.148001C78.898301 4.239463 87.804524 10.746275 94.112889 16.558649C100.421254 22.371023 105.549248 30.112975 108.719545 38.022247C111.889842 45.931519 113.98248 55.353255 113.134672 64.014283C112.286864 72.675311 108.412866 82.775149 103.632696 89.988415C98.852527 97.201682 92.012098 103.456485 84.453654 107.293883C76.89521 111.13128 66.827615 113.158755 58.282034 113.0128C49.736453 112.866846 40.85828 110.280258 33.180168 106.418155C25.502056 102.556053 17.064296 96.932483 12.213361 89.840185C7.362426 82.747887 4.940706 72.34817 4.074558 63.864367C3.208409 55.380565 3.974123 46.98261 7.01647 38.937373C10.058816 30.892135 15.919371 21.483046 22.328635 15.592944C28.737898 9.702842 36.179977 5.083752 45.472049 3.596761C54.764121 2.10977 71.639801 5.445695 78.081065 6.671C84.522329 7.896304 84.540124 10.099987 84.119634 10.94859M35.637735 7.997423C42.641805 3.899212 50.99958 2.37533 59.668507 2.877345C68.337434 3.37936 80.131297 6.543598 87.651297 11.009513C95.171296 15.475428 100.592113 22.677109 104.788502 29.672837C108.984891 36.668564 112.318742 44.290962 112.829631 52.983879C113.340519 61.676797 111.327441 73.551921 107.853834 81.83034C104.380227 90.10876 98.636323 97.495925 91.987989 102.654399C85.339655 107.812873 76.533652 111.394035 67.96383 112.781186C59.394007 114.168338 48.698666 113.443142 40.569055 110.977309C32.439444 108.511476 24.829803 103.997933 19.186164 97.986191C13.542526 91.974448 9.048053 83.16569 6.707224 74.906851C4.366395 66.648013 3.894678 56.731453 5.141191 48.43316C6.387704 40.134868 9.220916 32.034523 14.186302 25.117097C19.151687 18.199671 31.41859 9.543912 34.933502 6.928605C38.448413 4.313297 35.068289 8.551952 35.275771 9.425252" transform="translate(855 558)" class="shape stroke-B1 fill-B5" style="stroke-width:1.5;"></path><ellipse rx="58" ry="58" transform="translate(913 616)" class=" sketch-overlay-B5"></ellipse></g><text x="913" y="632.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:45px">h3</text></g><g class="bGF5ZXItMy5lMTI="><g class="shape"><path d="M45.848373 5.268331C54.37984 1.408021 67.765259 .799858 77.248649 2.476954C86.732039 4.154051 95.480688 9.126057 102.748713 15.330908C110.016739 21.535758 116.631996 30.923645 120.856803 39.706056C125.081609 48.488466 128.583016 58.304357 128.097552 68.025369C127.612088 77.746381 122.949056 89.557601 117.944018 98.032127C112.93898 106.506654 106.418065 113.855832 98.067322 118.872527C89.71658 123.889222 77.484665 127.697308 67.839561 128.132296C58.194456 128.567283 48.817493 125.391353 40.196697 121.482452C31.575902 117.573551 22.140663 112.291216 16.114787 104.67889C10.08891 97.066564 5.954786 85.613791 4.041437 75.808498C2.128089 66.003206 1.793086 55.189815 4.634695 45.847136C7.476303 36.504457 12.763691 26.96134 21.091089 19.752426C29.418486 12.543512 47.704973 5.187317 54.59908 2.593651C61.493187-.000015 62.479643 2.996865 62.455729 4.190428M81.945584 5.54103C91.08914 6.884321 100.608121 11.508368 107.392935 18.025903C114.177749 24.543438 119.300568 35.388913 122.654468 44.646239C126.008368 53.903566 128.857475 64.086527 127.516333 73.569862C126.175192 83.053198 120.637123 93.736201 114.60762 101.546251C108.578117 109.356301 99.839983 115.839205 91.339316 120.430161C82.83865 125.021118 72.931758 129.266846 63.603622 129.091988C54.275485 128.91713 43.895027 124.411319 35.370498 119.381014C26.845968 114.350708 18.048933 107.209287 12.456446 98.910153C6.863959 90.611018 2.77533 79.40748 1.815578 69.586207C.855827 59.764935 3.011217 48.613298 6.697938 39.982519C10.384659 31.351739 16.30629 23.837161 23.935906 17.801533C31.565521 11.765905 42.61499 5.849798 52.47563 3.768752C62.336271 1.687706 78.204309 4.977006 83.09975 5.315257C87.995191 5.653508 82.367173 4.971049 81.848277 5.798256" transform="translate(1627 100)" stroke="white" fill="white" class="shape" style="stroke-width:1.5;"></path><path d="M79.569712 3.166935C88.641988 4.40784 98.698954 11.624237 105.83397 18.174487C112.968986 24.724738 118.817414 33.518206 122.379808 42.468437C125.942201 51.418667 128.188421 62.109273 127.20833 71.875871C126.228239 81.642469 121.905788 92.937848 116.499261 101.068023C111.092733 109.198198 103.304551 116.301329 94.769166 120.65692C86.23378 125.012512 74.936249 127.346759 65.286949 127.201573C55.637648 127.056386 45.529122 124.164738 36.87336 119.785802C28.217599 115.406865 18.830926 108.936288 13.35238 100.927954C7.873834 92.919621 5.002027 81.324987 4.002084 71.735801C3.002141 62.146614 3.919703 52.479576 7.352722 43.392835C10.785741 34.306095 17.365292 23.844487 24.600197 17.215359C31.835101 10.586231 40.242412 5.321807 50.76215 3.618068C61.281887 1.914328 80.416716 5.624957 87.718622 6.992923C95.020528 8.360889 95.038033 10.865959 94.573583 11.825864M39.667143 8.46325C47.58043 3.827538 57.276747 2.137465 67.047828 2.698766C76.81891 3.260066 89.825032 6.795863 98.293634 11.831053C106.762236 16.866244 113.085314 24.965329 117.85944 32.909908C122.633566 40.854486 126.352982 49.69455 126.93839 59.498523C127.523797 69.302496 125.291261 82.436594 121.371884 91.733745C117.452506 101.030897 110.934396 109.429928 103.422122 115.281431C95.909848 121.132933 85.952253 125.247047 76.298241 126.842759C66.644228 128.438471 54.683723 127.645221 45.498046 124.855702C36.312369 122.066183 27.613827 116.89917 21.184178 110.105647C14.75453 103.312124 9.596873 93.414181 6.920156 84.094565C4.243439 74.77495 3.686182 63.583009 5.123876 54.187953C6.561571 44.792897 9.906484 35.52315 15.546323 27.72423C21.186161 19.925309 34.993198 10.344843 38.96291 7.394431C42.932621 4.44402 39.107599 9.039559 39.364591 10.021762" transform="translate(1627 100)" stroke="white" fill="white" class="shape" style="stroke-width:1.5;"></path><ellipse rx="65" ry="65" transform="translate(1692 165)" class=" sketch-overlay-bright"></ellipse></g><text x="1692.5" y="182" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:45px">e12</text></g><g class="bGF5ZXItMy5lMjI="><g class="shape"><path d="M116.329449 3.979139C128.420024 3.203675 141.337609 9.828121 152.570186 15.153791C163.802762 20.479461 175.242356 27.12374 183.724911 35.933157C192.207466 44.742575 198.657463 56.475186 203.465514 68.010296C208.273566 79.545407 211.935858 92.599929 212.573219 105.14382C213.210581 117.687711 211.313053 131.174842 207.289683 143.273642C203.266313 155.372441 196.771492 168.033952 188.433 177.736617C180.094509 187.439282 168.317484 195.737948 157.258737 201.48963C146.199989 207.241312 134.340771 210.753592 122.080518 212.246708C109.820265 213.739824 95.760659 213.48882 83.697218 210.448327C71.633777 207.407834 60.024791 201.448823 49.699874 194.00375C39.374957 186.558676 28.713217 176.140398 21.747714 165.777886C14.782211 155.415373 10.50868 144.052544 7.906858 131.828675C5.305035 119.604806 4.289644 105.075974 6.136779 92.434674C7.983914 79.793373 12.752619 66.754999 18.989665 55.980873C25.226712 45.206746 33.610588 35.454518 43.559059 27.789914C53.50753 20.12531 64.124021 13.503183 78.680493 9.993249C93.236965 6.483315 119.79964 6.293234 130.897891 6.730309C141.996141 7.167385 145.727943 10.970252 145.269997 12.615703M75.17671 10.597862C86.252718 5.061849 101.18502 4.992948 113.637312 5.371883C126.089605 5.750818 138.650198 8.14484 149.890466 12.871472C161.130733 17.598104 171.993822 25.222243 181.078919 33.731676C190.164016 42.241109 199.166497 52.697198 204.401047 63.92807C209.635596 75.158942 211.870971 88.328255 212.486217 101.116907C213.101463 113.905559 211.828102 128.636636 208.092523 140.659983C204.356944 152.68333 197.823882 163.518047 190.072743 173.256989C182.321604 182.99593 172.503729 192.401189 161.585689 199.093632C150.667649 205.786074 136.914407 211.357685 124.564505 213.411644C112.214602 215.465602 99.827997 214.074741 87.486273 211.417383C75.144549 208.760024 60.911787 204.620351 50.51416 197.467495C40.116533 190.31464 32.328771 178.95892 25.100509 168.500249C17.872247 158.041578 10.362788 146.708848 7.144589 134.715469C3.926389 122.72209 4.159042 109.168488 5.791311 96.539975C7.42358 83.911461 11.155126 70.168176 16.938202 58.944388C22.721278 47.720599 30.751965 37.329506 40.489767 29.197244C50.227569 21.064981 69.394781 13.017548 75.365013 10.150815C81.335245 7.284082 75.946082 10.332802 76.311159 11.996847" transform="translate(1584 331)" stroke="white" fill="lightblue" class="shape" style="stroke-width:1.5;"></path><path d="M133.431775 6.676748C145.279529 7.887892 157.840544 16.277118 167.972164 23.59607C178.103785 30.915021 187.139715 40.282031 194.221498 50.590455C201.30328 60.898879 207.554092 73.060911 210.462857 85.446615C213.371622 97.83232 213.456136 112.340301 211.674088 124.904683C209.892039 137.469064 205.949732 150.073892 199.770567 160.832907C193.591402 171.591921 184.280939 181.670586 174.599099 189.458771C164.917259 197.246955 153.658586 203.548446 141.679528 207.562013C129.70047 211.57558 115.171384 214.254758 102.724751 213.540174C90.278119 212.825591 78.18688 208.406027 66.999735 203.274512C55.81259 198.142998 44.309218 191.726026 35.601883 182.751086C26.894549 173.776145 19.65388 161.15847 14.755729 149.424872C9.857577 137.691274 6.866478 124.73251 6.212975 112.349499C5.559471 99.966488 6.968875 86.892588 10.834709 75.126805C14.700543 63.361022 21.427548 51.364884 29.407977 41.754801C37.388406 32.144718 47.809092 23.650139 58.717283 17.466308C69.625474 11.282476 80.60812 5.705235 94.857124 4.651811C109.106128 3.598388 134.402438 9.242903 144.211307 11.145767C154.020176 13.048631 154.257767 14.334245 153.710337 16.068994M135.796109 6.858397C147.586927 8.500802 159.659383 18.289444 169.687671 26.129818C179.715958 33.970192 189.221253 43.499216 195.965835 53.900643C202.710417 64.30207 207.878079 76.431409 210.155164 88.538382C212.432249 100.645354 211.710398 114.10773 209.628345 126.542476C207.546292 138.977222 203.642985 152.325048 197.662844 163.146856C191.682703 173.968665 183.335016 183.807603 173.747497 191.473327C164.159978 199.13905 152.31364 205.346 140.137729 209.1412C127.961817 212.9364 113.373005 215.330372 100.692028 214.244526C88.011051 213.158681 75.292474 208.099366 64.051869 202.626127C52.811264 197.152889 41.952193 190.551497 33.248396 181.405093C24.544598 172.258689 16.438 159.497489 11.829084 147.747702C7.220168 135.997914 5.729156 123.267226 5.594898 110.906368C5.46064 98.545511 6.551148 85.618056 11.023535 73.582557C15.495922 61.547058 23.95355 48.018041 32.429221 38.693374C40.904892 29.368706 51.14251 23.394607 61.87756 17.634554C72.61261 11.874501 84.563062 5.943755 96.839522 4.133055C109.115983 2.322356 128.999049 5.522413 135.536324 6.770356C142.073599 8.0183 136.644801 9.786575 136.063174 11.620715" transform="translate(1584 331)" stroke="white" fill="lightblue" class="shape" style="stroke-width:1.5;"></path><ellipse rx="109" ry="109" transform="translate(1693 440)" class=" sketch-overlay-normal"></ellipse></g><text x="1693" y="470" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:80px">ekL</text></g><g class="bGF5ZXItMy5lMzI="><g class="shape"><path d="M76.630472 2.556687C85.570967 2.760557 96.057586 8.02374 104.54958 13.10828C113.041575 18.19282 122.300646 24.791881 127.582439 33.063929C132.864233 41.335977 135.138552 52.877936 136.240341 62.740566C137.342131 72.603196 137.461913 83.014638 134.193179 92.239707C130.924444 101.464777 123.478421 111.304912 116.627934 118.090982C109.777447 124.877051 102.055861 129.611095 93.090257 132.956125C84.124654 136.301155 72.548776 139.177428 62.834314 138.161162C53.119852 137.144897 43.202935 132.269692 34.803487 126.858532C26.40404 121.447372 17.648725 114.011813 12.437629 105.694202C7.226532 97.37659 4.37633 86.692285 3.536909 76.952864C2.697487 67.213442 4.089154 56.251613 7.401101 47.257672C10.713047 38.26373 16.790057 29.758156 23.40859 22.989214C30.027123 16.220272 37.475444 10.003924 47.112298 6.64402C56.749152 3.284116 75.0955 3.0327 81.229715 2.829791C87.36393 2.626882 84.072422 4.264443 83.917588 5.426565M44.042985 7.287499C52.167716 2.490274 62.431392 1.511589 71.79217 1.824325C81.152947 2.137061 91.46711 4.29125 100.207651 9.163916C108.948193 14.036583 118.155083 23.098043 124.235419 31.060325C130.315756 39.022606 134.989229 47.595994 136.689673 56.937606C138.390116 66.279217 137.274824 77.797091 134.438082 87.109994C131.60134 96.422897 126.050742 105.525741 119.66922 112.815024C113.287699 120.104306 105.014855 126.55684 96.148954 130.845691C87.283053 135.134541 75.927139 138.692757 66.473814 138.548126C57.02049 138.403495 47.568477 134.556641 39.429006 129.977904C31.289536 125.399168 23.421143 118.935646 17.63699 111.075706C11.852837 103.215767 6.792092 92.59681 4.724089 82.818265C2.656087 73.03972 2.611492 62.102758 5.228974 52.404436C7.846456 42.706115 14.104232 32.253504 20.428983 24.628333C26.753735 17.003162 39.247039 9.202946 43.177484 6.653412C47.107929 4.103877 43.51416 8.263966 44.011654 9.331126" transform="translate(1622 649)" stroke="white" fill="white" class="shape" style="stroke-width:1.5;"></path><path d="M85.703282 3.51289C94.840076 4.678971 104.835835 11.744357 112.223506 18.069734C119.611177 24.395111 125.833613 32.731591 130.029308 41.465153C134.225003 50.198715 137.383012 60.588004 137.397678 70.471107C137.412343 80.354211 134.400485 91.907433 130.117303 100.763775C125.834121 109.620117 119.374245 117.813123 111.698584 123.60916C104.022923 129.405197 93.551524 133.67535 84.063339 135.539998C74.575153 137.404646 64.293698 136.994626 54.769471 134.797049C45.245243 132.599472 34.387459 128.58207 26.917974 122.354536C19.448489 116.127002 13.841643 106.241707 9.952562 97.431844C6.063481 88.62198 3.401831 79.258116 3.58349 69.495355C3.765148 59.732595 6.671365 47.764082 11.042515 38.855281C15.413665 29.946481 22.340033 21.819364 29.810388 16.042554C37.280743 10.265744 45.235275 5.654875 55.864645 4.194421C66.494014 2.733966 86.141526 5.9701 93.586605 7.279825C101.031683 8.589551 100.982944 11.174495 100.535117 12.052774M69.649691 2.823516C79.010316 1.97923 92.511494 5.889376 101.364641 10.313159C110.217788 14.736943 117.104576 21.984806 122.768571 29.366216C128.432566 36.747627 133.387717 44.943938 135.34861 54.601623C137.309503 64.259308 136.844444 77.414562 134.533929 87.312329C132.223413 97.210095 127.59499 106.632129 121.485515 113.988223C115.37604 121.344318 106.846288 127.554837 97.877078 131.448896C88.907868 135.342955 77.318529 137.4487 67.670255 137.352579C58.021981 137.256458 48.221607 135.19841 39.987437 130.872169C31.753266 126.545929 23.943965 119.174089 18.265232 111.395135C12.5865 103.616182 8.173282 93.572034 5.915043 84.198447C3.656803 74.824861 2.681982 64.751687 4.715795 55.153615C6.749609 45.555542 11.977854 34.190886 18.117923 26.610011C24.257991 19.029137 32.947807 13.757023 41.556206 9.668367C50.164606 5.57971 64.855801 2.98496 69.768319 2.078072C74.680836 1.171183 71.006265 2.882525 71.031309 4.227036" transform="translate(1622 649)" stroke="white" fill="white" class="shape" style="stroke-width:1.5;"></path><ellipse rx="70" ry="70" transform="translate(1692 719)" class=" sketch-overlay-bright"></ellipse></g><text x="1692.5" y="736" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:45px">e32</text></g><g class="KGxheWVyLTEuaiAtJmd0OyBsYXllci0yLmspWzBd"><marker id="mk-3835502038-1ujmgn3_" markerwidth="31" markerheight="40" refx="17.5" refy="20" viewbox="0 0 31 40" orient="auto" markerunits="userSpaceOnUse"><polygon points="0,0 31,20 0,40" fill="FireBrick" class="connection" stroke-width="9"></polygon></marker><path d="M 246.202391 193.091784 L 829.154739 362.398076" stroke="FireBrick" fill="none" class="connection animated-connection" style="stroke-width:9;stroke-dasharray:45,38.610075;stroke-dashoffset:-836.100752;animation: dashdraw 19.305038s linear infinite;" mask="url(#d2-3835502038)"></path><path d="M-8.527627-3.097061L1.74955 .558791L-8.562935 4.521533" stroke="none" fill="FireBrick" class="connection" style="stroke-width:0;" transform="translate(829.154739 362.398076) rotate(16.194831022132746)"></path><path d="M-10.153731-4.038897C-7.293657-2.964754-5.552453-3.126871 .222305-.654474M-10.160117-4.253535C-7.616436-2.677663-5.569656-2.320404-.086565 .272291M.578048-.807164C-2.24046 1.133634-3.845699 1.135504-9.579367 4.140709M-.217907-.322328C-3.660571 .941126-7.003142 2.16705-10.100296 3.840861M-9.957758 4.629247C-9.937438 2.794817-10.508655 .509238-9.330834-3.522818M-10.354741 4.285014C-9.712366 .996453-9.805329-1.235319-9.64884-4.366524" stroke="FireBrick" fill="none" class="connection" style="stroke-width:9;" transform="translate(829.154739 362.398076) rotate(16.194831022132746)"></path><rect x="466" y="227" width="153" height="104" rx="4" fill="orange"></rect><text x="542.5" y="309" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:80px">Wjk</text><rect x="278.941218" y="75.691032" width="274" height="104" rx="52" stroke="#0F66B7" fill="#BCDDFB" class="shape stroke-B2 fill-B5" style="stroke-width:1"></rect><text x="415.941218" y="157.691032" fill="red" class="text" style="text-anchor:middle;font-size:80px">a(L-1)j</text></g><g class="KGxheWVyLTEuMiAtJmd0OyBsYXllci0yLmspWzBd"><path d="M 234.249155 398.905806 L 825.502656 388.296037" stroke="FireBrick" fill="none" class="connection animated-connection" style="stroke-width:9;stroke-dasharray:45,38.610075;stroke-dashoffset:-836.100752;animation: dashdraw 19.305038s linear infinite;" mask="url(#d2-3835502038)"></path><path d="M-8.527627-3.097061L1.74955 .558791L-8.562935 4.521533" stroke="none" fill="FireBrick" class="connection" style="stroke-width:0;" transform="translate(825.502656 388.296037) rotate(-1.02803578436242)"></path><path d="M-10.153731-4.038897C-7.293657-2.964754-5.552453-3.126871 .222305-.654474M-10.160117-4.253535C-7.616436-2.677663-5.569656-2.320404-.086565 .272291M.578048-.807164C-2.24046 1.133634-3.845699 1.135504-9.579367 4.140709M-.217907-.322328C-3.660571 .941126-7.003142 2.16705-10.100296 3.840861M-9.957758 4.629247C-9.937438 2.794817-10.508655 .509238-9.330834-3.522818M-10.354741 4.285014C-9.712366 .996453-9.805329-1.235319-9.64884-4.366524" stroke="FireBrick" fill="none" class="connection" style="stroke-width:9;" transform="translate(825.502656 388.296037) rotate(-1.02803578436242)"></path><rect x="485" y="363" width="101" height="61" rx="4" fill="LightBlue"></rect><text x="535.5" y="410" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:45px">W2k</text><rect x="233.638323" y="312.84471" width="171" height="61" rx="30.5" stroke="#0F66B7" fill="#BCDDFB" class="shape stroke-B2 fill-B5" style="stroke-width:1"></rect><text x="319.138323" y="359.84471" fill="#0A0F25" class="text fill-N1" style="text-anchor:middle;font-size:45px">a(L-1)2</text></g><g class="KGxheWVyLTEuMyAtJmd0OyBsYXllci0yLmspWzBd"><path d="M 231.016612 597.452063 L 829.233506 412.864944" stroke="FireBrick" fill="none" class="connection animated-connection" style="stroke-width:9;stroke-dasharray:45,38.610075;stroke-dashoffset:-836.100752;animation: dashdraw 19.305038s linear infinite;" mask="url(#d2-3835502038)"></path><path d="M-8.527627-3.097061L1.74955 .558791L-8.562935 4.521533" stroke="none" fill="FireBrick" class="connection" style="stroke-width:0;" transform="translate(829.233506 412.864944) rotate(-17.148248590638364)"></path><path d="M-10.153731-4.038897C-7.293657-2.964754-5.552453-3.126871 .222305-.654474M-10.160117-4.253535C-7.616436-2.677663-5.569656-2.320404-.086565 .272291M.578048-.807164C-2.24046 1.133634-3.845699 1.135504-9.579367 4.140709M-.217907-.322328C-3.660571 .941126-7.003142 2.16705-10.100296 3.840861M-9.957758 4.629247C-9.937438 2.794817-10.508655 .509238-9.330834-3.522818M-10.354741 4.285014C-9.712366 .996453-9.805329-1.235319-9.64884-4.366524" stroke="FireBrick" fill="none" class="connection" style="stroke-width:9;" transform="translate(829.233506 412.864944) rotate(-17.148248590638364)"></path><rect x="485" y="473" width="101" height="61" rx="4" fill="LightBlue"></rect><text x="535.5" y="520" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:45px">W3k</text><rect x="210.534845" y="466.675756" width="172" height="61" rx="30.5" stroke="#0F66B7" fill="#BCDDFB" class="shape stroke-B2 fill-B5" style="stroke-width:1"></rect><text x="296.534845" y="513.675756" fill="#0A0F25" class="text fill-N1" style="text-anchor:middle;font-size:45px">a(L-1)3</text></g><g class="KGxheWVyLTIuayAtJmd0OyBsYXllci0zLmUyMilbMF0="><path d="M991.654003 392.704084C1107.015727 400.413168 1222.630373 407.73812 1569.624435 432.106983M991.352817 392.564227C1119.560331 400.921933 1247.497652 409.555207 1569.667079 432.179079" stroke="FireBrick" fill="none" class="connection" style="stroke-width:9;" mask="url(#d2-3835502038)"></path><path d="M-8.527627-3.097061L1.74955 .558791L-8.562935 4.521533" stroke="none" fill="FireBrick" class="connection" style="stroke-width:0;" transform="translate(1569.783154 432.028516) rotate(3.9091345473912686)"></path><path d="M-10.153731-4.038897C-7.293657-2.964754-5.552453-3.126871 .222305-.654474M-10.160117-4.253535C-7.616436-2.677663-5.569656-2.320404-.086565 .272291M.578048-.807164C-2.24046 1.133634-3.845699 1.135504-9.579367 4.140709M-.217907-.322328C-3.660571 .941126-7.003142 2.16705-10.100296 3.840861M-9.957758 4.629247C-9.937438 2.794817-10.508655 .509238-9.330834-3.522818M-10.354741 4.285014C-9.712366 .996453-9.805329-1.235319-9.64884-4.366524" stroke="FireBrick" fill="none" class="connection" style="stroke-width:9;" transform="translate(1569.783154 432.028516) rotate(3.9091345473912686)"></path></g><g class="KGxheWVyLTIuaDEgLSZndDsgbGF5ZXItMy5lMTIpWzBd"><marker id="mk-3835502038-1bs1sx6_" markerwidth="10" markerheight="12" refx="7.75" refy="6" viewbox="0 0 10 12" orient="auto" markerunits="userSpaceOnUse"><polygon points="0,0 10,6 0,12" fill="#000536" class="connection fill-B1" stroke-width="1.5"></polygon></marker><path d="M972.671367 158.208757C1102.927409 159.374591 1233.382319 160.186366 1624.841451 165.046505M972.370181 158.0689C1117.016797 159.154182 1261.378351 160.579099 1624.884095 165.118601" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" mask="url(#d2-3835502038)"></path><path d="M-8.527627-3.097061L1.74955 .558791L-8.562935 4.521533" stroke="none" class="connection fill-B1" style="stroke-width:0;" transform="translate(1625.00017 164.968038) rotate(0.6104342298872851)"></path><path d="M-10.153731-4.038897C-7.293657-2.964754-5.552453-3.126871 .222305-.654474M-10.160117-4.253535C-7.616436-2.677663-5.569656-2.320404-.086565 .272291M.578048-.807164C-2.24046 1.133634-3.845699 1.135504-9.579367 4.140709M-.217907-.322328C-3.660571 .941126-7.003142 2.16705-10.100296 3.840861M-9.957758 4.629247C-9.937438 2.794817-10.508655 .509238-9.330834-3.522818M-10.354741 4.285014C-9.712366 .996453-9.805329-1.235319-9.64884-4.366524" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" transform="translate(1625.00017 164.968038) rotate(0.6104342298872851)"></path></g><g class="KGxheWVyLTIuaDMgLSZndDsgbGF5ZXItMy5lMzIpWzBd"><path d="M972.658274 623.391171C1101.790268 640.449924 1231.253012 657.152608 1619.867637 709.681677M972.357088 623.251314C1115.869363 641.927898 1259.132852 660.939832 1619.910281 709.753773" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" mask="url(#d2-3835502038)"></path><path d="M-8.527627-3.097061L1.74955 .558791L-8.562935 4.521533" stroke="none" class="connection fill-B1" style="stroke-width:0;" transform="translate(1620.026356 709.60321) rotate(7.60039972063747)"></path><path d="M-10.153731-4.038897C-7.293657-2.964754-5.552453-3.126871 .222305-.654474M-10.160117-4.253535C-7.616436-2.677663-5.569656-2.320404-.086565 .272291M.578048-.807164C-2.24046 1.133634-3.845699 1.135504-9.579367 4.140709M-.217907-.322328C-3.660571 .941126-7.003142 2.16705-10.100296 3.840861M-9.957758 4.629247C-9.937438 2.794817-10.508655 .509238-9.330834-3.522818M-10.354741 4.285014C-9.712366 .996453-9.805329-1.235319-9.64884-4.366524" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" transform="translate(1620.026356 709.60321) rotate(7.60039972063747)"></path></g><mask id="d2-3835502038" maskunits="userSpaceOnUse" x="-101" y="-196" width="2104" height="1187"><rect x="-101" y="-196" width="2104" height="1187" fill="white"></rect><rect x="469" y="229" width="147" height="100" fill="black"></rect><rect x="488" y="365" width="95" height="57" fill="black"></rect><rect x="488" y="475" width="95" height="57" fill="black"></rect></mask></svg></svg>
+</div>
+</div>
+<p>Let us take the <em>Weight</em> <span class="math inline">Wjk</span>. It connects neuron <span class="math inline">j^{l-1}</span> with neuron <span class="math inline">k^l</span>, using the activation <span class="math inline">a^{l-1}_j</span>. The relevant output <em>error</em> ( that contributes to the Cost function) is <span class="math inline">e^l_{k}</span>.</p>
+<ul>
+<li>The product <span class="math inline">\large{\color{red}{a^{l-1}_j} ~ * ~ \color{lightblue}{e^l_k}}</span> is <strong>like a correlation product</strong> of the two quanties at the input and output of the neuron <span class="math inline">k</span>. This product contributes to a sense of <em>slope</em>: the larger either of these, larger is the Cost-slope going from neuron <span class="math inline">j</span> to <span class="math inline">k</span>.</li>
+<li>How do we account for the magnitude of the <em>Weight</em> <span class="math inline">Wjk</span> itself? Surely that matters! Yes, but note that <span class="math inline">Wjk</span> is entwined with the remaining inputs and weights via the <span class="math inline">\sigma</span> function term! We must differentiate that and put that differential into the product! That gives is the two other product terms in the formula above which involve the sigmoid function.</li>
+</ul>
+<p>So, monster as it is, the formula is quite intuitive and even beautiful!</p>
+</section><section id="what-does-this-gradient-look-like" class="level3"><h3 class="anchored" data-anchor-id="what-does-this-gradient-look-like">What does this Gradient Look Like?</h3>
+<p>This gradient is calculated (in vector fashion) for <strong>all</strong> weights.</p>
+</section><section id="how-does-the-nn-use-this-gradient" class="level3"><h3 class="anchored" data-anchor-id="how-does-the-nn-use-this-gradient">How Does the NN Use this Gradient?</h3>
+<p>So now that we have the gradient of <em>Cost vs <span class="math inline">W^l_{jk}</span></em>, we can adapt <span class="math inline">W^l_{jk}</span> by moving a small tuning step in the <strong>opposite direction</strong>:</p>
+<p><span id="eq-Wljk-adaptation"><span class="math display">
+W^l_{jk}~|~new = W^l_{jk}~|~old - \alpha * gradient
+\tag{3}</span></span></p>
+<p>and we adapt all weights in opposition to their individual cost gradient. The parameter <span class="math inline">\alpha</span> is called the <strong>learning rate</strong>.</p>
+<p>Yes, but not all neurons have a <em>desired output</em>; so what do we use for error?? Only the output neurons have a desired output!!</p>
+<p>The <strong>backpropagated error</strong>, peasants! Each neuron has already “received” its share of error, which is converted to Cost, whose gradient wrt all input weights of the specific neuron is calculated using <a href="#eq-gradient" class="quarto-xref">Equation&nbsp;2</a>, and each weight thusly adapted using <a href="#eq-Wljk-adaptation" class="quarto-xref">Equation&nbsp;3</a>.</p>
+</section></section><section id="here-comes-the-rain-maths-again" class="level2"><h2 class="anchored" data-anchor-id="here-comes-the-rain-maths-again">Here Comes the <del>Rain</del> Maths Again!</h2>
+<p>Now, we are ready (maybe?) to watch these two very beautifully made videos on Backpropagation. One is of course from Dan Shiffman, and the other from Grant Sanderson a.k.a. 3Blue1Brown.</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/QJoa0JYaX1I?list=PLRqwX-V7Uu6Y7MdSCaIfsxc561QI0U0Tb" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/tIeHLnjs5U8?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+</div>
+</div>
+</section><section id="gradient-descent-in-code" class="level2"><h2 class="anchored" data-anchor-id="gradient-descent-in-code">Gradient Descent in Code</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset nav-pills" style="background: whitesmoke ">
+<ul class="nav nav-tabs" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Using p5.js</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Using R</a></li>
+</ul>
+<div class="tab-content nav-pills" style="background: whitesmoke ">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Using <code>torch</code>.</p>
+</div>
+</div>
+</div>
+</section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Tariq Rashid. <em>Make your own Neural Network</em>. <a href="https://github.com/harshitkgupta/StudyMaterial/blob/master/Make%20Your%20Own%20Neural%20Network%20(Tariq%20Rashid)%20-%20%7BCHB%20Books%7D.pdf">PDF Online</a>
+</li>
+<li>Mathoverflow. <em>Intuitive Crutches for Higher Dimensional Thinking</em>. <a href="https://mathoverflow.net/questions/25983/intuitive-crutches-for-higher-dimensional-thinking" class="uri">https://mathoverflow.net/questions/25983/intuitive-crutches-for-higher-dimensional-thinking</a>
+</li>
+<li>Interactive Backpropagation Explainer <a href="https://xnought.github.io/backprop-explainer/" class="uri">https://xnought.github.io/backprop-explainer/</a>
+</li>
+</ol>
+
+
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mathformakers\.netlify\.app\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation column-body" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/50-GradientDescent/index.html" class="pagination-link" aria-label="Gradient Descent">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Gradient Descent</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../../../../content/courses/MathArtDesign/Modules/40-AI/60-Convnet/index.html" class="pagination-link" aria-label="Convolutional Neural Nets">
+        <span class="nav-page-text">Convolutional Neural Nets</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>License: <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
+</div>   
+    <div class="nav-footer-center">
+<p>Website made with ❤️ and <a href="https://quarto.org/">Quarto</a>, by Arvind V.</p>
+</div>
+    <div class="nav-footer-right">
+<p>Hosted by Netlify <a href="https://www.netlify.com"><iconify-icon inline="" icon="simple-icons:netlify" aria-label="Icon netlify from simple-icons Iconify.design set." title="Icon netlify from simple-icons Iconify.design set."></iconify-icon></a>.</p>
+</div>
+  </div>
+</footer>
+
+
+<script src="../../../../../../site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="../../../../../../site_libs/quarto-contrib/line-highlight-1.0.0/line-highlight.js" defer="true"></script>
+</body></html>

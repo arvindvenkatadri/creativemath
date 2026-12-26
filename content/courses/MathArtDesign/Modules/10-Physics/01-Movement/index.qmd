@@ -10,10 +10,8 @@ categories:
 
 ---
 
-```{r}
-#| label: setup
-#| echo: false
-```
+
+[WORK IN PROGRESS]{style="background-color:yellow;"}
 
 ## Introduction
 
@@ -35,6 +33,13 @@ And here are some more terms from the spacecraft/rocket science domain:
 - pitch
 - yaw
 - jerk
+
+And waves?
+
+- propagation
+- reflection
+- refraction
+- standing waves
 
 Anything else?
 
@@ -58,3 +63,5 @@ Rate of change of distance travelled. So $velocity \sim distance/time$. We can h
 
 How do we model this in code? `p5.js` has a `FrameRate` (60 frames/second. Check this!!); this is the rate at which the code computes and refreshes the display. We can take individual `x` and `y` positions and add something to them each frame, causing the object to move. 
 If the object is a `p5.Vector` object, we manipulate these coordinates using *Vector arithmetic*, which we will peep into shortly. 
+
+[WORK IN PROGRESS]{style="background-color:yellow;"}

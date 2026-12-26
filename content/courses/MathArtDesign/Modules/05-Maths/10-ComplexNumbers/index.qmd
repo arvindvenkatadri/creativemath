@@ -41,7 +41,6 @@ What can we use repeatedly, as a `multiplier`, to arrive at $[-1, 0]$ from $[1,0
 What's the square root of -1?? `r emoji::emoji("scream_cat")`
 `r emoji::emoji("scream_cat")` `r emoji::emoji("scream_cat")`!!
 
-
 ```{r}
 #| label: fig-complex-number-intuition
 #| fig-cap: "Going from (1,0) to (-1,0)"
@@ -183,12 +182,12 @@ Complex Plane Algebra
 
 Let us play briefly with a few complex numbers.
 
-::: {#fig-complex-plane-interactive}
+::: {#fig-complex-plane-interactive style="text-align: center;"}
 
 <center> 
 <iframe 
 data-external="1"
-width="800" height="680"
+width="820" height="680" style="border: 1px solid black;"
 src="https://editor.p5js.org/arvindv/full/DnePrTGzM">
 </iframe>
 </center>
@@ -289,9 +288,11 @@ $$
 $${#eq-inverse}
 
 ###### Complex Division
+
 We perform Division with two `complex` numbers by taking the inverse of one `complex` number and then proceeding with multiplication, as before.
 
 ###### Complex Conjugate
+
 The reflection of a `complex` number $a$ in the X-axis is called the conjugate of $a$, written as follows:
 
 :::: {.columns}
@@ -425,47 +426,89 @@ $${#eq-modulus-squared}
 Multiplying by the `conjugate` gives us the `scalar` `magnitude` of the `complex` number. 
 
 ## Complex Numbers in `p5.js`
+
 So how do we handle `Complex` numbers in `p5.js`?
 
 `p5.js` does not have a built-in complex-number type or complex-arithmetic functions. We can work with complex numbers in JavaScript/p5.js by representing them—usually as a real part and imaginary part, or as a small custom class—and then use `p5.js` only to map and render the results on canvas.
 
 Another powerful method is to import the `math.js` JavaScript library into our `p5.js` environment, and use that instead. (See how to [import a library in p5.js](../../500-Tech/20-AddingLibrariesToP5Js/index.qmd))
 
-Let us add a quick couple of sketches here to show how to use `math.js` to do some operations with `complex` numbers:
+###### Sketch with `math.js`
 
-###### Sketch#1
+Let us look at a quick interactive sketch here to show how to use `math.js` to do some operations with `complex` numbers:
 
-Note: Open up the code panel to appreciate what `math.js` is doing!
-
-::: {#fig-complex-plane-interactive}
+::: {#fig-complex-plane-interactive-2 style="text-align: center;"}
 
 <center> 
 <iframe 
 data-external="1"
-width="840" height="720"
-src="https://editor.p5js.org/arvindv/full/HmqwIzoSa"></iframe>
-</center>
-Using math.js
-
-:::
-
-What it computes: it iterates $w → w² + c$ starting from w = 0, with $c = −0.8 + 0.156i$, and stops early if $|w| >= 2$. The canvas shows how many iterations ran, the final w and its modulus, and the console prints the real and imaginary parts as in your code.
-
-###### Sketch#2
-
-::: {#fig-complex-plane-interactive}
-
-<center> 
-<iframe 
-data-external="1"
-width="840" height="720"
+width="520" height="560" style="border: 1px solid black;"
 src="https://editor.p5js.org/arvindv/full/osxQtwfZZ"></iframe>
 </center>
 Using math.js and Plotting with p5.js
 
 :::
 
-What it computes: The first mouse-click picks a `complex` point $w$, and then the orbit of that point under the function $w → w² + c$ is plotted. The value of $c = math.complex(-0.8, 0.156) = -0.8 + \hat{i}0.156$.
+This sketch is an *orbit explorer*. Instead of colouring every pixel, it follows one point and shows where it goes as you repeat $z → z² + c$. The first mouse-click picks a `complex` point $z$, and then the orbit of that point under the function $z → z² + c$ is plotted. The value of $c = math.complex(-0.8, 0.156) = -0.8 + \hat{i}0.156$. Clicking picks a new starting point, while c stays at $−0.8 + 0.156i$.
+
+##### Program flow
+
+`setup()` runs once → `draw()` repeats, rebuilding and drawing the orbit each frame → `mousePressed()` runs on a click and changes `w0`.
+
+##### Variables
+
+| Variable | Scope | Meaning |
+|:--|:--|:--|
+| `MAX_ITER` | global | step limit (100) |
+| `R` | global | plane runs from −R to R |
+| `c` | global | fixed constant |
+| `w0` | global | starting point |
+| `w` | `draw()` | current point |
+| `orbit` | `draw()` | list of visited points |
+| `i` | `draw()` | loop counter |
+| `n` | `draw()` | number of points |
+| `hue` | `draw()` | colour, blue to red |
+| `x`, `y` | `draw()` | current pixel position |
+| `px`, `py` | `draw()` | previous pixel position |
+| `re`, `im` | `mousePressed()` | clicked complex number |
+
+: Variables {#tbl-variables-1 .sm .striped .hover}
+
+##### Functions
+
+| Function | Job |
+|:--|:--|
+| `setup()` | canvas, colour mode, font |
+| `draw()` | compute and display the orbit |
+| `toPx(re, im)` | **return** pixel position |
+| `toPlane(px, py)` | **return** complex position |
+| `mousePressed()` | set a new start |
+
+: Functions {#tbl-functions-1 .sm .striped .hover}
+
+##### `math.js`library functions
+
+| Function | Job |
+|:--|:--|
+| `math.complex()` | make a complex number |
+| `math.multiply()`, `math.add()` | compute w² + c |
+| `math.abs()` | distance from 0 |
+| `math.re()`, `math.im()` | real, imaginary parts |
+| `math.format()` | number to readable text |
+| `map()`, `max()` | choose the hue |
+| `line()`, `circle()`, `text()` | draw the output |
+
+: `math.js` Functions {#tbl-functions-1 .sm .striped .hover}
+
+##### Code Notes
+
+- **One point more than steps.** `orbit` includes the start, so the readout shows `n - 1` iterations.
+- **Why redraw?** `background()` erases the old trail, so a click shows only the new one.
+- **Safe first colour.** `max(n - 1, 1)` avoids dividing by zero inside `map()`.
+
+##### Your Turn
+
+**Experiment:** click near 0, then near the corner (1.8, 1.8). Predict which orbit will last longer!
 
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
 
@@ -478,7 +521,7 @@ What it computes: The first mouse-click picks a `complex` point $w$, and then th
 - We have understood the basic idea behind `complex` numbers
 - `Complex` numbers allow very similar math operations as "normal"
  numbers
-- We will need these numbers to implement geometries using [iterated functions](../../40-Iteration/100-IteratedFunctions/index.qmd)
+- We will need these numbers to implement geometries using [iterated functions](../../120-Iteration/100-IteratedFunctions/index.qmd)
 
 ## {{< iconify ooui references-ltr >}} References
 

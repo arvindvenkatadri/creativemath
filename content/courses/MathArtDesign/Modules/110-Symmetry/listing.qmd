@@ -1,0 +1,20 @@
+---
+title: "Symmetry"
+subtitle: "Smoke, Mirrors, and Kaleidoscopes"
+date: '2022-12-31'
+date-modified: today
+order: 110
+listing:
+  type: table
+  sort: "order"
+  sort-ui: false
+  filter-ui: false
+  contents: "*/*.qmd"
+  fields: [title,reading-time]
+  table-striped: true
+  table-hover: true
+  categories: numbered
+---
+
+---
+![](featured.jpg){fig-align="center" width="50%" height="50%"}

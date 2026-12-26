@@ -1,0 +1,188 @@
+---
+title: "Rotational Symmetry"
+subtitle: "Rotation Groups — Simple Visual Examples"
+format: 
+  html:
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+code-fold: true
+date: 26/July/2026
+date-modified: today
+order: 20
+categories:
+  - Change
+  - Canonical Movements
+  - Immunity
+  - Groups
+---
+
+---
+
+<center>
+<a href="https://commons.wikimedia.org/wiki/File:The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg" title="See page for author, Public domain, via Wikimedia Commons"><img width="330" height="236" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg/330px-The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg/330px-The_Pandavas%27_nephew_Abhimanyu_battles_the_Kauravas_and_their_allies.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 330w" sizes="auto" loading="lazy" alt="The Pandavas&#039; nephew Abhimanyu battles the Kauravas and their allies"></a>
+</center>
+
+{{< include /_setup_claude_made.qmd >}}
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(ggdiagram)
+
+```
+
+## Introduction
+
+Assume we have a plane 2D geometric shape on the table. How would we rotate it with our hand? Two fingers: the thumb to **anchor** the rotation, and one other finger to rotate the object. 
+
+Where would you place your thumb? On the point where you imagine the **axis of rotation** to be; an imaginary line rising *vertically* from the surface. And the other finger would be placed *on the periphery* of the object. This is your repeatable **canonical movement** in this instance.
+
+How do we describe this with math? Two ways. A `set`, and a `matrix`.
+
+### Cyclic Symmetry Group
+
+A **`cyclic symmetry group`** is a `set` $\mathbb{C}_{𝑛}$ contains the symmetries produced by repeatedly applying one basic rotation. For a 2D object, it has $n$ elements: the identity plus $n−1$ rotations by multiples of $360^\circ /n$. So what does this `set` contain?
+
+$$
+\mathbb{C}_{𝑛} = \{ {e,r,r^2,…,r^{n−1}} \}
+$${#eq-cyclic-symmetric-group}
+
+where:
+
+- $e$ is the identity operator: “do nothing.”
+- $r$ is one basic rotation, usually by $360^\circ /n$
+- $r^k$ means applying that rotation $k$ times, equivalent to rotating by $k \times 360^\circ /n$
+- $r^n = e$ because $n$ repetitions return the object to its starting position.
+
+::: {#fig-rotational-symmetry style="text-align: center;"}
+
+<center> 
+<iframe 
+data-external="1"
+width="420" height="450" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/WPMK_tHGi">
+</iframe>
+</center>
+5-fold Rotational Symmetry
+:::
+
+
+**To recreate it:** Click on the "</>" symbol at the top of the embedded sketch, stop the execution, and copy the code. Open the [p5.js Web Editor](https://editor.p5js.org), replace the contents of `sketch.js` with the code, then click **Play**.
+
+### Rotation as a Matrix Mutiplication
+
+If we had a set of 2D points ${(x,y)}$ then we can write their rotation as a transformation of their coordinates to a new position, representing a rotation **about a notional axis of rotation**. What might such an axis look like?
+
+
+```{r}
+#| label: fig-rotation-matrix-calculations
+#| fig-cap: "Rotation Matrix calculations"
+#| echo: false
+#| 
+
+ggdiagram() +
+  {c1 <- ob_circle(center = ob_point(0, 0), radius = 3)} +
+  {p60 <- c1@point_at(60, size = 4)} +
+  {p0  <- c1@point_at(0,  size = 4)} +
+  # Label for the 60° point: "A(x, y)"
+  p60@label(
+    label      = paste0("B", p60@auto_label),
+    polar_just = ob_polar(60, 1.5),
+    vjust      = 1.2,
+    size       = 16
+  ) +
+  # Label for the 0° point: "B(x, y)"
+  p0@label(
+    label      = paste0("A", p0@auto_label),
+    polar_just = ob_polar(0, 1.5),
+    vjust      = 1.2,
+    size       = 16
+  ) +
+  # Optional: label the center as well
+  c1@center@label(
+    label = paste0("O", c1@center@auto_label),
+    vjust = 1.2,
+    size  = 16
+  ) + 
+  ob_segment(
+    c1@center,c1@point_at(0),
+    color = "black",
+    label = ob_label(paste0("*r* = ", c1@radius), angle = 0, vjust = 0.5)
+  ) +
+  ob_segment(
+    c1@center,
+    c1@point_at(60),
+    color = "black"
+  ) +
+  ob_arc(radius = 1, start = degree(0), end = 60, label = degree(60), 
+      arrow_head = arrowhead(),
+      arrow_fins = arrowhead(), 
+      arrowhead_length = 8)
+
+```
+
+[We rotate point $A$ about the origin $O$ and obtain $B$]{style="background-color:yellow;"}. And we transform the original coordinates of A to those of B, using a matrix multiplication:
+
+$$
+\begin{pmatrix}
+x_B \\
+y_B
+\end{pmatrix}
+=
+\begin{pmatrix}
+\cos 60^\circ & -\sin 60^\circ \\
+\sin 60^\circ & \cos 60^\circ
+\end{pmatrix}
+\begin{pmatrix}
+x_A \\
+y_A
+\end{pmatrix}
+$${#eq-rotation-matrix}
+
+so:
+
+$$
+x_B = x_A \cos 60^\circ - y_A \sin 60^\circ, \qquad
+y_B = x_A \sin 60^\circ + y_A \cos 60^\circ
+$$
+
+### Rotation in `p5.js`
+
+In the `p5.js` sketch above, we have used functions such as:
+
+    push();
+    rotate(angle + (i * TWO_PI) / n);
+    fill(100, 150, 220, 180);
+    noStroke();
+    ellipse(80, 0, 30, 30);
+    pop();
+    
+This allows us to draw a circle at a given angle, return to the origin, rotate the entire canvas by a given angle, and draw another one and so on. The angle of rotation progressively increases, as desired. 
+
+The *return to origin* is accomplished by the `push()`/`pop()` combo-functions. Every time we call `push()`, we save the current transformation state, and every time we call `pop()`, we restore the previous transformation state, which is our `origin`, at ${(200,200)}$. This is useful for creating complex shapes and patterns that require multiple transformations.
+
+The combination sequence of `push()`, `rotate()` and `pop()` helps us to create shapes that have rotational symmetry.
+
+## {{< iconify mingcute thought-line >}} Wait, But Why?
+
+- Rotational Symmetry is one of the most-easily identified, and aesthetically pleasing symmetries
+- Being able to use the `push()`, `rotate()` and `pop()` functions in `p5.js` helps us to simply and iteratively create complex rotationally-symmetric designs. 
+
+
+::: {.content-hidden}
+## Design Notes 
+
+- **Rotational only** ($\mathbb{Z}_{n}$): swirling, pinwheel-like, no mirror lines.
+- **Reflection only** ($\mathbb{R}_{𝑛} = \{ {e,m} \}$: bilateral balance (faces, logos, architecture).
+- **Dihedral** ($\mathbb{D}_{n}$ ): the most common decorative symmetry (snowflakes, flowers, rose windows, tiles).
+
+These geometric ideas become the constraints we later impose on iterative and random processes.
+:::
+
+## References
+
+1. [p5.js Reference `rotate`](https://p5js.org/reference/p5/rotate/)
+

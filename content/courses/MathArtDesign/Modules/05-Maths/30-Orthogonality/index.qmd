@@ -68,7 +68,7 @@ What if they weren't?  Are there any visualizations where the variables are not 
 
 ### Machine Learning and Deep Learning
 
-- In a [Perceptron](../../100-AI/20-Perceptron/index.qmd), we have a `vector dot product` between the input and the weight vectors. 
+- In a [Perceptron](../../40-AI/20-Perceptron/index.qmd), we have a `vector dot product` between the input and the weight vectors. 
 - In an ML-Classification problem, we consider a dataset of points containing say two classes. Each row in the data is a vector, with $length = n(columns)$. We take a `vector` of ***weights*** of the same length, and take the vector dot-product of this fixed weight vector with each of the rwo-observations. The result of this operation is one dot-product number per observation in the data.\
 - Now consider the values of these dot products. Is the dot product negative, or positive in value? Can we use that polarity to decide on which observation belongs to which class? This is at the heart of an ML algorithm called *Support Vector Machines*. 
 

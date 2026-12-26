@@ -3,6 +3,11 @@ title: "Phasor Diagrams"
 subtitle: ""
 subject: ""
 abstract: ""
+format:
+  html:
+    include-in-header:
+      text: |
+        <script src="https://cdn.jsdelivr.net/gh/paulmasson/mathcell@1.10.1/build/mathcell.js"></script>
 date: 20/Feb/2026
 date-modified: today
 order: 15
@@ -14,6 +19,10 @@ categories:
 ---
 
 ---
+
+[WORK IN PROGRESS]{style="background-color:yellow;"}
+
+
 
 {{< include /_setup_claude_made.qmd >}}
 
@@ -29,7 +38,7 @@ library(ggdiagram)
 
 ```
 
-
+```{=html}
 <div class="mathcell" style="height: 6in">
 <script>
 
@@ -76,6 +85,8 @@ parent.update( id );
 
 </script>
 </div>
+```
+
 
 ## What is a Phasor?
 
@@ -89,11 +100,16 @@ Why do we need them??
 
 Look at the figure below:
 
+::: {#fig-roughness style="text-align: center;"}
+
 <center>
-<iframe width = 500 height = 500
+<iframe width = 410 height = 450 style="border: 1px solid black;"
 src="https://editor.p5js.org/arvindv/full/zco4vJ3Pl">
 </iframe>
 </center>
+Rotating Vector and its Components
+
+:::
 
 We have the white-pointed line rotating CC, generating two `projections` on the x and y axes. These are the `cosine` and `sine` components respectively. 
 
