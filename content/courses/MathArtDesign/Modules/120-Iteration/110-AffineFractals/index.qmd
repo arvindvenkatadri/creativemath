@@ -30,14 +30,16 @@ d2:
 
 library(tidyverse)
 library(ggformula)
-library(matlib)
+library(ggdiagram)
+library(Ryacas)
 
 ```
 
-
-## {{< iconify icons8 idea >}} Inspiration
+## {{< iconify icons8 idea >}} Barnsley Fractal: Using Affine Transformations
 
 ```{r}
+#| label: fig-barnsley
+#| fig-cap: Barnsley Fraction Using Affine Transformations
 #| echo: false
 # Iteratively build the fern
 #
@@ -83,80 +85,29 @@ This is a mathematically created fern! It uses, (gasp!) repeated matrix multipli
 
 We'll see.
 
-## Introduction
-
-The *self-similarity* of fractals suggests that we could create new
-fractals from a basic shape using the following procedure:
-
-1.  Start with a basic shape, e.g. a rectangle
-2.  Define a set of transformations: scaling / mirroring / translation /
-    combination (say n scaled+rotated replicates)
-3.  Run these transformations on the basic shape
-4.  Feed the output back to the input ( Classic IFR )
-5.  Wait for the pattern to emerge.
-
-See the figure below to get an idea of this process.
-
-![](../../../../../materials/images/Emerging-Barnesly.png)
-
-```{r}
-#| label: fig-emerging-fractal
-#| fig-cap: "Emerging Fractal"
-#| out-width: "150%"
-#| out-height: "150%"
-#| echo: false
-#| eval: false
-#| 
-
-knitr::include_graphics("../../../../../materials/images/Emerging-Barnesly.png")
-
-```
-
-
-Well, this works, provided the transformations include significant
-amounts of scaling (i.e. **reduction in size**). You can imagine that
-if the basic shape does not shrink fast enough, the pattern converges
-very slowly and would remain ***chunky*** even after a large number of
-iterations.
-
-Secondly, the number of operations quickly becomes exponentially high,
-as each stage creates n-fold computation increase. Indeed, if we run $d$
-iterations, then the computations scale as $n^d$, which can very quickly
-become out of hand!!
-
-So what to do? Just like with the
-[DeepSeek-R1](https://arxiv.org/abs/2501.12948) algorithm that
-simplified a great deal of AI algorithms, we have recourse to what is
-called the [**Barnsley
-Algorithm**](https://mathematica.stackexchange.com/questions/124919/construction-steps-of-barnsleys-fern).
-NOTE: especially note the terrific pictures on this stackexchange page!
-
 ## What is a Transformation?
 
-If 2D-space were a sheet of rubber...what could you do with it? 
-Well, you could stretch in any direction, and rotate it too. 
+We became acquainted with [Spatial Transformations](../../05-Maths/65-LinTrans/index.qmd) earlier. If 2D-space were a sheet of rubber...what could you do with it? Well, you could stretch in any direction, and rotate it too. How do these transformations work? Let us review the basic ideas once again: 
 
-How do these transformations work? 
+::: {#fig-matrix-transformation style="text-align: center;"}
 
-::: {}
+{{< video https://www.youtube-nocookie.com/embed/kYB8IZa5AuE width="560" height="400" title="Linear Transformations using Matrices" >}}
 
-<center>
-{{< video https://www.youtube-nocookie.com/embed/kYB8IZa5AuE width="560" height="400" align="center" title="" >}}
-</center>
-Linear Transformations
+Linear transformations using matrices.
 
 :::
 
-First let us understand what are ***Affine Transformations*** and then
-build our fractals.
+Several space-transformations, such as `scale-X`, `rotate`, and `shear` as *matrices* that changed the nature of the two `basis vectors` in the un-transformed 2D space. Effectively, the transformation matrix is a *map* between the original to the transformed space. 
 
 ## What is an Affine Transformation?
 
-Affine Transformations are defined as a transformations of a space that
-are:
+So: 
 
--   linear (no nonlinear functions of an x-coordinate, say $e^x$)
--   reversible.
+> In geometry, an affine transformation or affine map (from the Latin, affinis, "connected with") between two vector spaces consists of a **linear transformation** followed by a translation. In a geometric setting, these are precisely the functions that map straight lines to straight lines.
+
+The main point here is *linearity* : transformations are not multiplicative, or non-linear. ( e.g using $sin(X)$ or $exp(X)$).
+
+Metaphorically, these transformations are like *stretching*, *compressing*, or rotating of a rubber sheet representing 2D space. No folding or curving, unlike that used in [Neural Nets](../../40-AI/10-NeuralNets/index.qmd).
 
 Affine transformations can be represented by matrices which multiply the
 coordinates of a shape in space. Multiple transformations can be
@@ -219,13 +170,395 @@ Translation Along Y
 :::
 :::
 
+## A Block Diagram for a Simple IFS
 
-## Designing with Affine Transformations
+Here is a diagram based on Gary William Flake's book:
+
+```{r}
+#| label: fig-simple-ifs-system
+#| fig-cap: "Iterated Function System Block Diagram"
+#| echo: false
+#| 
+
+fy <- function(y) 191 - y          # SVG y runs downward; flip it
+lw <- 0.5
+
+# ---- Boxes ----------------------------------------------------------------
+seed <- ob_rectangle(center = ob_point(60.6, fy(36.7)), width = 50.8, height = 50.8,
+                     fill = "white", color = "black", linewidth = lw)
+
+mrcm <- ob_rectangle(center = ob_point(179.15, fy(36.7)), width = 84.7, height = 42.4,
+                     label = "Any Affine Linear<br>Transformation",
+                     fill = "white", color = "black", linewidth = lw, label.size = 0)
+
+# Next image: three reduced copies arranged as a triangle
+nxt <- ob_rectangle(center = ob_point(c(285.0, 310.45, 297.7),
+                                      fy(c(49.4, 49.4, 24.0))),
+                    width = 25.4, height = 25.4,
+                    fill = "white", color = "black", linewidth = lw)
+
+# ---- The "L" glyph drawn inside each image --------------------------------
+# each L = vertical stroke + horizontal stroke (x0, y_top, y_bottom, x_end)
+L_defs <- data.frame(
+  x0 = c(39.4, 274.9, 300.3, 287.6),
+  yt = c(15.5, 39.2,  39.2,  13.8),
+  yb = c(57.9, 60.4,  60.4,  35.0),
+  x1 = c(60.6, 285.0, 310.4, 297.7)
+)
+L_vert  <- ob_segment(ob_point(L_defs$x0, fy(L_defs$yt)),
+                      ob_point(L_defs$x0, fy(L_defs$yb)), linewidth = lw)
+L_horiz <- ob_segment(ob_point(L_defs$x0, fy(L_defs$yb)),
+                      ob_point(L_defs$x1, fy(L_defs$yb)), linewidth = lw)
+
+# ---- Forward arrows (open "vee" heads) ------------------------------------
+fwd <- ob_segment(ob_point(c(90.2, 225.7), fy(36.7)),
+                  ob_point(c(132.6, 268.1), fy(36.7)),
+                  arrow_head = arrowhead(), linewidth = lw)
+
+# ---- Recursion loop: down from Next Image, left, up into Seed Image -------
+loop_lines <- ob_segment(
+  ob_point(c(297.7, 297.7), fy(c(66.3, 96.0))),
+  ob_point(c(297.7, 60.6),  fy(c(96.0, 96.0))),
+  linewidth = lw
+)
+loop_up <- ob_segment(ob_point(60.6, fy(96.0)), ob_point(60.6, fy(66.3)),
+                      arrow_head = arrowhead(), linewidth = lw)
+
+# ---- Text labels -----------------------------------------------------------
+lab_seed <- ob_label("Seed Image",  center = ob_point(60.6,  fy(0.5)), label.size = 0, size = 10)
+lab_mrcm <- ob_label("MRCM",        center = ob_point(176.0, fy(5.0)), label.size = 0, size = 10)
+lab_next <- ob_label("Next Image",  center = ob_point(297.0, fy(0.5)), label.size = 0, size = 10)
+lab_rec  <- ob_label("Recursion",   center = ob_point(178.5, fy(108.5)), label.size = 0, size = 10)
+
+caption <- ob_label(
+  "A schematic of the MRCM algorithm. The whole input image is simultaneously<br>transformed by each of the affine linear rules.",
+  center = ob_point(180, fy(135)), label.size = 0, size = 10
+)
+
+# ---- Assemble --------------------------------------------------------------
+ggdiagram() +
+  seed + mrcm + nxt +
+  L_vert + L_horiz +
+  fwd + loop_lines + loop_up +
+  lab_seed + 
+  # lab_mrcm + 
+  lab_next + lab_rec +
+  # caption +
+  theme_void()
+
+```
+
+It shows a *seed image* that undergoes repeated transformation by one of more *affine transformations*. So how does this work?
+
+Look at the set of figures below:
+
+::: {#fig-ifs-stages style="text-align: center;"}
+:::::: {.columns}
+:::{.column width="32%"}
+```{r}
+#| echo: false
+
+fy <- function(y) 136 - y          # SVG y runs downward; flip it
+lw_thin <- 0.25                    # the image frames and L glyphs are hairlines
+lw      <- 0.5
+
+# ---- Seed image (left) -----------------------------------------------------
+seed <- ob_rectangle(center = ob_point((60.7 + 131.2) / 2, fy((0.3 + 70.8) / 2)),
+                     width = 131.2 - 60.7, height = 70.8 - 0.3,
+                     fill = "white", color = "black", linewidth = lw_thin)
+
+# ---- MRCM box ---------------------------------------------------------------
+aifs <- ob_rectangle(center = ob_point((158.0 + 201.2) / 2, fy((27.9 + 49.5) / 2)),
+                     width = 201.2 - 158.0, height = 49.5 - 27.9,
+                     label = "Affine IFS",
+                     fill = "white", color = "black", linewidth = lw, label.size = 0)
+
+# ---- Next image: three reduced copies ---------------------------------------
+nxt <- ob_rectangle(
+  center = ob_point(c((228.7 + 264.0) / 2, (264.0 + 299.2) / 2, (246.4 + 281.6) / 2),
+                    fy(c((35.5 + 70.8) / 2, (35.5 + 70.8) / 2, (0.3 + 35.5) / 2))),
+  width  = c(264.0 - 228.7, 299.2 - 264.0, 281.6 - 246.4),
+  height = 35.3,
+  fill = "white", color = "black", linewidth = lw_thin
+)
+
+# ---- The "L" glyph inside each image ----------------------------------------
+# x0 = x of the vertical stroke, yt/yb = its top/bottom (SVG y), x1 = end of the foot
+L_defs <- data.frame(
+  x0 = c(67.7, 232.2, 267.5, 249.9),
+  yt = c(7.3,  39.1,  39.1,  3.8),
+  yb = c(63.7, 67.3,  67.3,  32.0),
+  x1 = c(96.0, 246.4, 281.6, 264.0)
+)
+L_vert  <- ob_segment(ob_point(L_defs$x0, fy(L_defs$yt)),
+                      ob_point(L_defs$x0, fy(L_defs$yb)), linewidth = lw_thin)
+L_horiz <- ob_segment(ob_point(L_defs$x0, fy(L_defs$yb)),
+                      ob_point(L_defs$x1, fy(L_defs$yb)), linewidth = lw_thin)
+
+# ---- Arrows (open "vee" heads) ----------------------------------------------
+arrows <- ob_segment(ob_point(c(143.6, 201.2), fy(38.7)),
+                     ob_point(c(158.0, 215.6), fy(38.7)),
+                     arrow_head = arrowhead(), linewidth = lw)
+
+# ---- Bottom annotation (larger font) ----------------------------------------
+caption <- ob_label("The first step of the MRCM algorithm",
+                    center = ob_point(180, fy(100)),
+                    label.size = 0, size = 4.5)
+
+# ---- Assemble ----------------------------------------------------------------
+ggdiagram() +
+  seed + aifs + nxt +
+  L_vert + L_horiz +
+  arrows +
+  # caption +
+  theme_void()
+
+```
+
+:::
+:::{.column width="2%"}
+:::
+:::{.column width="32%"}
+```{r}
+#| echo: false
+#| 
+
+fy <- function(y) 136 - y          # SVG y runs downward; flip it
+lw_thin <- 0.25                    # image frames and L glyphs are hairlines
+lw      <- 0.5
+
+# helper: build rectangles from SVG corner coordinates
+rects <- function(x0, x1, y0, y1) {
+  ob_rectangle(center = ob_point((x0 + x1) / 2, fy((y0 + y1) / 2)),
+               width = x1 - x0, height = y1 - y0,
+               fill = "white", color = "black", linewidth = lw_thin)
+}
+
+# ---- Left image: result of step 1 (three copies) ----------------------------
+left <- rects(x0 = c(60.7, 96.0, 78.4),
+              x1 = c(96.0, 131.2, 113.6),
+              y0 = c(35.5, 35.5, 0.3),
+              y1 = c(70.8, 70.8, 35.5))
+
+# ---- Right image: nine copies in a triangle (centre cell of row 3 is empty) --
+right <- rects(
+  x0 = c(228.7, 246.4, 264.0, 281.6,   # bottom row
+         237.5, 272.8,                  # third row (middle gap left empty)
+         246.4, 264.0,                  # second row
+         255.1),                        # top
+  x1 = c(246.4, 264.0, 281.6, 299.2,
+         255.1, 290.4,
+         264.0, 281.6,
+         272.8),
+  y0 = c(rep(53.1, 4), rep(35.5, 2), rep(17.9, 2), 0.3),
+  y1 = c(rep(70.8, 4), rep(53.1, 2), rep(35.5, 2), 17.9)
+)
+
+# ---- MRCM box ---------------------------------------------------------------
+aifs <- ob_rectangle(center = ob_point((158.0 + 201.2) / 2, fy((27.9 + 49.5) / 2)),
+                     width = 201.2 - 158.0, height = 49.5 - 27.9,
+                     label = "Affine IFS",
+                     fill = "white", color = "black", linewidth = lw, label.size = 0)
+
+# ---- The "L" glyph inside each copy ------------------------------------------
+# x0 = vertical stroke x, yt/yb = its top/bottom (SVG y), x1 = end of the foot
+L_defs <- data.frame(
+  x0 = c(64.2, 99.5, 81.9,                                     # left image
+         230.5, 248.1, 265.8, 283.3, 239.2, 274.5,             # right: rows 1-2 (bottom, third)
+         248.1, 265.8, 256.9),                                 # right: rows 3-4
+  yt = c(39.1, 39.1, 3.8,
+         rep(54.9, 4), 37.3, 37.3,
+         19.7, 19.7, 2.0),
+  yb = c(67.3, 67.3, 32.0,
+         rep(69.0, 4), 51.4, 51.4,
+         33.7, 33.7, 16.1),
+  x1 = c(78.4, 113.6, 96.0,
+         237.5, 255.1, 272.8, 290.4, 246.4, 281.6,
+         255.1, 272.8, 264.0)
+)
+L_vert  <- ob_segment(ob_point(L_defs$x0, fy(L_defs$yt)),
+                      ob_point(L_defs$x0, fy(L_defs$yb)), linewidth = lw_thin)
+L_horiz <- ob_segment(ob_point(L_defs$x0, fy(L_defs$yb)),
+                      ob_point(L_defs$x1, fy(L_defs$yb)), linewidth = lw_thin)
+
+# ---- Arrows (open "vee" heads) ------------------------------------------------
+arrows <- ob_segment(ob_point(c(143.6, 201.2), fy(38.7)),
+                     ob_point(c(158.0, 215.6), fy(38.7)),
+                     arrow_head = arrowhead(), linewidth = lw)
+
+# ---- Bottom annotation (larger font) -------------------------------------------
+caption <- ob_label("The second step of the MRCM algorithm",
+                    center = ob_point(180, fy(100)),
+                    label.size = 0, size = 4.5)
+
+# ---- Assemble ---------------------------------------------------------------------
+ggdiagram() +
+  left + right + aifs +
+  L_vert + L_horiz +
+  arrows +
+  # caption +
+  theme_void()
+```
+
+:::
+:::{.column width="2%"}
+:::
+:::{.column width="32%"}
+
+```{r}
+#| echo: false
+#| 
+
+H  <- 212                          # SVG height; SVG y runs downward, so flip it
+fy <- function(y) H - y
+lw <- 0.5
+
+# ---- Panel layout: 3 columns x 2 rows, each panel 70.5 wide ------------------
+# Top row: levels 2, 3, 4.  Bottom row starts from the last top-row image
+# (level 4) and continues with levels 5 and 6.
+W <- 70.5
+panels <- data.frame(
+  level = c(2, 3, 4, 4, 5, 6),
+  x0    = c(0.5, 168.4, 336.3, 0.5, 168.4, 336.3),
+  y0    = c(0.3, 0.3,   0.3,   76.1, 76.1, 76.1),
+  lwd   = c(0.30, 0.25, 0.20, 0.20, 0.15, 0.10)   # thinner lines as cells shrink
+)
+
+# ---- Cells of a Sierpinski triangle at a given level ------------------------
+# row r (from the top) has r+1 cells; cell k is filled if C(r,k) is odd,
+# which holds exactly when bitwAnd(k, r - k) == 0.
+sierpinski_cells <- function(level, x0, y0, W) {
+  N <- 2^level
+  s <- W / N
+  cells <- do.call(rbind, lapply(0:(N - 1), function(r) {
+    k <- 0:r
+    k <- k[bitwAnd(k, r - k) == 0]
+    data.frame(left = x0 + (N - 1 - r) / 2 * s + k * s,
+               top  = y0 + r * s)
+  }))
+  cells$s <- s
+  cells
+}
+
+# ---- Build rectangles and "L" glyphs for every panel ------------------------
+objs <- list()
+for (i in seq_len(nrow(panels))) {
+  pn    <- panels[i, ]
+  cells <- sierpinski_cells(pn$level, pn$x0, pn$y0, W)
+
+  objs[[length(objs) + 1]] <- ob_rectangle(
+    center = ob_point(cells$left + cells$s / 2, fy(cells$top + cells$s / 2)),
+    width = cells$s, height = cells$s,
+    fill = "white", color = "black", linewidth = pn$lwd
+  )
+
+  # L glyph: vertical stroke at 0.1 s, foot along the bottom to the cell middle
+  xv <- cells$left + 0.1 * cells$s
+  yt <- cells$top  + 0.1 * cells$s
+  yb <- cells$top  + 0.9 * cells$s
+  xe <- cells$left + 0.5 * cells$s
+  objs[[length(objs) + 1]] <- ob_segment(ob_point(xv, fy(yt)), ob_point(xv, fy(yb)),
+                                         linewidth = pn$lwd)
+  objs[[length(objs) + 1]] <- ob_segment(ob_point(xv, fy(yb)), ob_point(xe, fy(yb)),
+                                         linewidth = pn$lwd)
+}
+
+# ---- MRCM boxes and arrows (two per row) --------------------------------------
+row_y  <- c(38.9, 114.5)                      # arrow / box centre line in each row
+mrcm_x <- c(119.3, 287.2)
+
+aifs <- ob_rectangle(
+  center = ob_point(rep(mrcm_x, 2), fy(rep(row_y, each = 2))),
+  width = 43.2, height = 21.6,
+  label = "Affine IFS", fill = "white", color = "black",
+  linewidth = lw, label.size = 0
+)
+
+arrows <- ob_segment(
+  ob_point(rep(c(83.3, 140.9, 251.2, 308.8), 2), fy(rep(row_y, each = 4))),
+  ob_point(rep(c(97.7, 155.3, 265.6, 323.2), 2), fy(rep(row_y, each = 4))),
+  arrow_head = arrowhead(), linewidth = lw
+)
+
+# ---- Bottom annotation (larger font) -------------------------------------------
+caption <- ob_label("Many steps of the MRCM algorithm",
+                    center = ob_point(156.3, fy(170)),
+                    label.size = 0, size = 4.5)
+
+# ---- Assemble ------------------------------------------------------------------
+fig <- ggdiagram()
+for (o in objs) fig <- fig + o
+fig <- fig + aifs + arrows + 
+  # caption + 
+  theme_void()
+fig
+
+# Render large so the smallest cells (1.1 units wide) stay visible:
+# ggsave("mrcm_steps.png", fig, width = 14, height = 7.1, dpi = 300, bg = "white")
+# 
+```
+
+:::
+::::::
+Sierpinski Triangle using Affine IFS system
+:::
+
+The original `affine transformation` shows a 3X mapping at each stage: the original *element* is replaced by three identical copies, *scaled* and *stacked* up in a triangle form. Hence, at each stage, each *element* in the current figure is replaced by *three copies* to obtain the next iteration! With the scaling, each subsequent iterating gives more and more fine-grain structure. 
+
+So how did the fern emerge? See the figure below to get an idea of this process.
+
+::: {#fig-fern-stages style="text-align: center;"}
+
+![](../../../../../materials/images/Emerging-Barnesly.png)
+
+Barnsley Fern emerges over multiple iterations
+:::
+
+
+The *self-similarity* of these fractals suggests that we could create new fractals from a basic shape using the following procedure:
+
+1.  Start with a basic shape, e.g. a rectangle
+2.  Define a set of transformations: scaling / mirroring / translation / rotation / or combination
+3.  Run these transformations on the basic shape
+4.  Feed the output back to the input 
+5.  Wait for the pattern to emerge.
+
+
+```{r}
+#| label: fig-emerging-fractal-2
+#| fig-cap: "Emerging Fractal"
+#| out-width: "150%"
+#| out-height: "150%"
+#| echo: false
+#| eval: false
+#| 
+
+knitr::include_graphics("../../../../../materials/images/Emerging-Barnesly.png")
+
+```
+
+
+Well, this works, provided the transformations include significant
+amounts of scaling (i.e. **reduction in size**). You can imagine that
+if the basic shape does not shrink fast enough, the pattern converges
+very slowly and would remain ***chunky*** even after a large number of
+iterations.
+
+Secondly, the number of operations quickly becomes exponentially high,
+as each stage creates n-fold computation increase. Indeed, if we run $d$
+iterations, then the computations scale as $n^d$, which can very quickly
+become out of hand!!
+
+So what to do? Just like with the
+[DeepSeek-R1](https://arxiv.org/abs/2501.12948) algorithm that
+simplified a great deal of AI algorithms, we have recourse to what is
+called the [**Barnsley Algorithm**](https://mathematica.stackexchange.com/questions/124919/construction-steps-of-barnsleys-fern).
+NOTE: especially note the terrific pictures on [this stackexchange page!](https://mathematica.stackexchange.com/questions/124919/construction-steps-of-barnsleys-fern)
+
+## Adding Randomness: The Barnsley Algorithm of Designing with Affine Transformations
 
 So how do we use these Affine Transformations? Let us paraphrase what
-[Gary William
-Flake](https://mitpress.mit.edu/9780262561273/the-computational-beauty-of-nature/)
-says in his book *The Computational Beauty of Nature*:
+[Gary William Flake](https://flake.org/site/) says in his book *The Computational Beauty of Nature*:
 
 If $p$ is a point in space, and its *affine transformation(s)* is
 $L(p$), then:
@@ -250,10 +583,13 @@ With this approach, the points rapidly land up on the fractal which
 builds up over multiple iterations. We can start anywhere in space and
 it will still converge.
 
+::: callout-important
+### Adding ~~Salt~~ Randomness
 The additional feature of the Barnsley algorithm is the **randomness**:
 since most fractals use not one but several affine transformations to
 create a multiplicity of forms, at each iteration we can randomly choose
 between them!
+:::
 
 The block diagram of the Barnsley Algorithm looks like this:
 
@@ -428,27 +764,106 @@ explanation: |md
 
 ```
 
-::: {.panel-tabset .nav-pills style="background: whitesmoke;"}
+:::::: {.panel-tabset .nav-pills style="background: whitesmoke;"}
 
 ### Using p5.js
 
-<iframe width="780px" height="600px"
-src="https://editor.p5js.org/codingtrain/full/G4V940Y8V">
+::::::{.columns}
+
+:::{.column width="48%"}
+
+::: {#fig-barnsley style="text-align: center;"}
+
+<iframe width="400px" height="400px" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/_g1rWIT3_">
 </iframe>
+Barnsley Fractal in p5.js
+
+:::
+:::
+
+:::{.column width="4%"}
+:::
+
+:::{.column width="48%"}
+::: {style="font-size: 70%;"}
+#### Variables
+
+| Variable | Description |
+|---|---|
+| `x`, `y` | The current point of the fern, in the fern's own mathematical coordinates. Both start at 0. `nextPoint()` updates them on every call, so each new point is computed from the previous one. |
+
+#### Functions
+
+**`setup()`** runs once at the start. It creates a 640×360 canvas and fills it with black. Nothing else clears the canvas later, so points accumulate and the fern gradually appears.
+
+**`draw()`** runs every frame (about 60 times per second). Each frame it repeats 300 times:
+1. `drawPoint()` plots the current `(x, y)`.
+2. `nextPoint()` computes the next point.
+
+Drawing 300 points per frame makes the fern build up quickly. The first point plotted is always the origin `(0, 0)`, because the point is drawn before it is updated.
+
+**`drawPoint()`** converts the current `(x, y)` to canvas pixels and draws one dot.
+- `stroke(255)` and `strokeWeight(2)` give white dots 2 pixels wide.
+- `px = map(x, -2.182, 2.6558, 0, width)` stretches the fern's horizontal range across the canvas width.
+- `py = map(y, 0, 9.9983, height, 0)` does the same vertically. The output range is reversed (`height` to `0`) because canvas y increases downward, while the fern's y increases upward, so this flips it right side up.
+- The numbers `-2.182`, `2.6558` and `9.9983` are the fern's bounding box, so it exactly fills the canvas. The horizontal and vertical scales differ (about 132 px per unit against 36 px per unit), so the fern comes out wider than a true-proportion fern would.
+- The two commented-out lines (`colorMode(HSB, 1.0)` and `stroke(y/9.9983, 255, 255)`) are an optional rainbow colouring by height, which is currently disabled.
+
+**`nextPoint()`** applies one of four affine transformations to `(x, y)`, chosen at random, which is the "chaos game" way of drawing the fern.
+- $r = random(1)$ is a random number between 0 and 1. It picks the rule.
+- `nextX` and `nextY` are local variables. They hold the new coordinates, so the old `x` is still available when computing `nextY`. Without them, `nextY` would use an already-updated `x`.
+- At the end, `x = nextX` and `y = nextY` store the result in the globals.
+
+::: {#tbl-barnsley}
+| Probability | Condition | What it draws |
+|---|---|---|
+| 1% | $r < 0.01$ | Collapses every point to the stem: `nextX = 0`, `nextY = 0.16·y`. |
+| 85% | $r < 0.86$ | Slightly shrinks and rotates the point, then lifts it by 1.6. It generates the main frond and its ever-smaller copies. |
+| 7% | $r < 0.93$ | The large left-hand leaflet. |
+| 7% | otherwise | The large right-hand leaflet. |
+
+: Affine Function Usage Probabilities {.sm .hover .striped}
+:::
+
+Each rule is a linear map plus a constant offset. The offsets (`1.6` and `0.44`) shift the copies upward. Repeating these four maps with these probabilities converges to the fern shape. The rule with probability 0.85 is the most frequent, so most dots land along the main frond.
+
+:::
+:::
+
+::::::
+
 
 How to understand this sketch? Here is Dan Shiffman again!
 
-::: {}
+::: {#fig-understanding-barnsley style="text-align: center;"}
 
 <center>
 {{< video https://www.youtube-nocookie.com/embed/JFugGF1URNo width="560" height="400" align="center" title="" >}}
 </center>
-Barnsley Fern
+Barnsley Fern Explanation
 
 :::
 
-
 ### Using R
+
+```{r}
+#| label: fig-barnsley-setup
+#| include: false
+
+# LaTeX for a matrix via Yacas, using square brackets
+bmatrix_tex <- function(M) {
+  out <- tex(ysym(M))
+  out <- sub("\\\\left\\( \\\\begin\\{array\\}\\{c+\\}", "\\\\begin{bmatrix}", out)
+  sub("\\\\end\\{array\\} \\\\right\\)", "\\\\end{bmatrix}", out)
+}
+
+# Print a display equation, with an optional Quarto cross-reference label
+show_eqn <- function(latex, label = NULL) {
+  tag <- if (is.null(label)) "" else paste0(" {#", label, "}")
+  cat("\n$$\n", latex, "\n$$", tag, "\n\n", sep = "")
+}
+```
 
 In the code below, the Affine transformations $Af_i$ are of the form
 
@@ -456,80 +871,260 @@ $$
 AF_i = A_i * X + B_i, ~ i = 1...4
 $${#eq-barnsley-fern-affine-transformation}
 
-
-with four options each for matrix $A$ and matrix $B$, and $X = (x,y)$, the current point coordinates (seed input, then output feedback for recursion). There are 50000 iterations performed and at each interation, a random A and a random B are picked to provide the Affine Transformation for that iteration. 
+with four options each for matrix $A$ and matrix $B$, and $X = (x,y)$, the current point coordinates (seed input, then output feedback for recursion). There are 50000 iterations performed and at each interation, a random A and a random B are picked to provide the Affine Transformation for that iteration.
 
 The starting "seed point" is simply $X = (0,0)$.
 
-The probabilities with which each affine transformation is chosen are not all equal; these can be tweaked to see the effect on the fractal. 
+The probabilities with which each affine transformation is chosen are not all equal; these can be tweaked to see the effect on the fractal.
 
-The four options for the $A_i$ matrices are:
+```{r}
+#| label: fig-r-barnsley
+#| fig-cap: "Barnsley Fractal with R"
+#| code-fold: true
+# Iteratively build the fern
+# Numeric base R on purpose: calling Yacas 50000 times would be very slow
+#
+n <- 50000
+x <- numeric(n)
+y <- numeric(n)
+x[1] <- 0
+y[1] <- 0 # Starting point (0,0). Can be anything!
+# Four Affine translation Matrices
+A <- vector(mode = "list", length = 4)
+A[[1]] <- matrix(c(0,0,0,0.18), nrow=2)
+A[[2]] <- matrix(c(0.85,-0.04,0.04,0.85), nrow=2)
+A[[3]] <- matrix(c(0.2,0.23,-0.26,0.22), nrow=2)
+A[[4]] <- matrix(c(-0.15,0.36,0.28,0.24), nrow=2)
 
-::: {layout-nrow="2"}
+# Four Simple translation Matrices
+b <- vector(mode = "list", length = 4)
+b[[1]] <- matrix(c(0,0))
+b[[2]] <- matrix(c(0,1.6))
+b[[3]] <- matrix(c(0,1.6))
+b[[4]] <- matrix(c(0,0.44))
+
+
+for (i in 1:(n-1)) {
+  # Randomly sample the 4 + 4 translations based on a probability
+  # Change these to try different kinds of ferns
+  trans <- sample(1:4, prob=c(.02, .9, .09, .08), size=1)
+
+  # Translate **current** xy based on the selected translation
+  # Apply one of 16 possible affine transformations
+  xy <- A[[trans]] %*% c(x[i],y[i]) + b[[trans]]
+  x[i+1] <- xy[1] # Save x component
+  y[i+1] <- xy[2] # Save y component
+}
+# Plot this baby
+#plot(y,x,col= "pink",cex=0.1)
+gf_point(y ~ x, colour = "lightgreen", size = 0.02,
+         title = "Barnsley Fern with R")
+```
+
+::::::
+
+## {{< iconify mingcute thought-line >}} Wait, But Why?
+
+OK, so **why** did this become a fern??
+
+If we look at the list of affine transformations, we see that there are essentially 4 movements possible: <https://en.wikipedia.org/wiki/Barnsley_fern>.
+
+The four options for the $A_i$ matrices are tabulated below.
+
+
 ```{r}
 #| code-fold: true
-#| results: hold
+#| results: hide
+#| 
 A <- vector(mode = "list", length = 4)
 # Four Affine translation Matrices
 A[[1]] <- matrix(c(0,0,0,0.18), nrow=2)
 A[[2]] <- matrix(c(0.85,-0.04,0.04,0.85), nrow=2)
 A[[3]] <- matrix(c(0.2,0.23,-0.26,0.22), nrow=2)
 A[[4]] <- matrix(c(-0.15,0.36,0.28,0.24), nrow=2)
-as_sym(A[[1]])
-as_sym(A[[2]])
-as_sym(A[[3]])
-as_sym(A[[4]])
+ysym(A[[1]])
+ysym(A[[2]])
+ysym(A[[3]])
+ysym(A[[4]])
 
 ```
-:::
+
 
 ```{r}
 #| echo: false
+#| eval: false
+#| 
+
+## Printing out the four matrices in four columns!
+## Mad Hatter Zindabad!
+
+show_eqn(bmatrix_tex(A[[1]]), label = "eq-A1")
+show_eqn(bmatrix_tex(A[[2]]))
+show_eqn(bmatrix_tex(A[[3]]))
+show_eqn(bmatrix_tex(A[[4]]))
+
+```
+
+:::: {layout="[15,15,15,15]"}
+
+::: {#first-column}
+Matrix A1
+```{r}
+#| echo: false
 #| results: asis
-latexMatrix(A[[1]],matrix = "bmatrix") %>% Eqn(quarto = TRUE,label = "eq-A1")
-latexMatrix(A[[2]],matrix = "bmatrix") %>% Eqn()
-latexMatrix(A[[3]],matrix = "bmatrix") %>% Eqn()
-latexMatrix(A[[4]],matrix = "bmatrix") %>% Eqn()
-
+show_eqn(bmatrix_tex(A[[1]]))
 ```
-
-
-```{r results = "asis", echo = FALSE}
-Eqn(r"{\mathbf{X} = \mathbf{U} \mathbf{\Lambda} \mathbf{V}}", label = 'eq-svn')
+:::
+::: {#second-column}
+Matrix A2
+```{r}
+#| echo: false
+#| results: asis
+show_eqn(bmatrix_tex(A[[2]]))
 ```
-
-
-```{r results = "asis", echo = FALSE}
-latexMatrix(A[[1]], matrix = "bmatrix") %>% 
-  Eqn(label = 'eq-A1', quarto = TRUE, preview = F)
-
+:::
+::: {#third-column}
+Matrix A3
+```{r}
+#| echo: false
+#| results: asis
+show_eqn(bmatrix_tex(A[[3]]))
 ```
+:::
+::: {#fourth-column}
+Matrix A4
+```{r}
+#| echo: false
+#| results: asis
+show_eqn(bmatrix_tex(A[[4]]))
+```
+:::
+::::
 
 
-And the four options for the $B_i$ matrices are: 
+And the four options for the $B_i$ matrices are:
 
 ```{r}
-#| code-fold: true
-#| results: hold
+#| echo: false
+#| results: hide
 # Four Simple translation Matrices
 b <- vector(mode = "list", length = 4)
 b[[1]] <- matrix(c(0,0))
 b[[2]] <- matrix(c(0,1.6))
 b[[3]] <- matrix(c(0,1.6))
-b[[4]] <- matrix(c(0,0.54))
-as_sym(b[[1]])
-as_sym(b[[2]])
-as_sym(b[[3]])
-as_sym(b[[4]])
+b[[4]] <- matrix(c(0,0.44))
+ysym(b[[1]])
+ysym(b[[2]])
+ysym(b[[3]])
+ysym(b[[4]])
 
 ```
 
-By randomly choosing any of the $16$ resulting transformations, with different but fixed probablilities, we compute and render the Barnsley fern:
+```{r}
+#| echo: false
+#| eval: false
+#| 
+
+## Printing out the four matrices in four columns!
+## Mad Hatter Zindabad!
+show_eqn(bmatrix_tex(b[[1]]), label = "eq-b1")
+show_eqn(bmatrix_tex(b[[2]]))
+show_eqn(bmatrix_tex(b[[3]]))
+show_eqn(bmatrix_tex(b[[4]]))
+
+```
+
+:::: {layout="[15,15,15,15]"}
+
+::: {#first-column}
+Matrix b1
+```{r}
+#| echo: false
+#| results: asis
+show_eqn(bmatrix_tex(b[[1]]))
+```
+:::
+::: {#second-column}
+Matrix b2
+```{r}
+#| echo: false
+#| results: asis
+show_eqn(bmatrix_tex(b[[2]]))
+```
+:::
+::: {#third-column}
+Matrix b3
+```{r}
+#| echo: false
+#| results: asis
+show_eqn(bmatrix_tex(b[[3]]))
+```
+:::
+::: {#fourth-column}
+Matrix b4
+```{r}
+#| echo: false
+#| results: asis
+show_eqn(bmatrix_tex(b[[4]]))
+```
+:::
+::::
+
+And therefore the 4 Affine Transformations are:
+
+$$
+f_1:\quad
+\begin{bmatrix} x_{n+1} \\ y_{n+1} \end{bmatrix}
+=
+\begin{bmatrix} 0 & 0 \\ 0 & 0.16 \end{bmatrix}
+\begin{bmatrix} x_n \\ y_n \end{bmatrix}
++
+\begin{bmatrix} 0 \\ 0 \end{bmatrix},
+\qquad p_1 = 0.01
+$${#eq-f1}
+
+$$
+f_2:\quad
+\begin{bmatrix} x_{n+1} \\ y_{n+1} \end{bmatrix}
+=
+\begin{bmatrix} 0.85 & 0.04 \\ -0.04 & 0.85 \end{bmatrix}
+\begin{bmatrix} x_n \\ y_n \end{bmatrix}
++
+\begin{bmatrix} 0 \\ 1.60 \end{bmatrix},
+\qquad p_2 = 0.85
+$${#eq-f2}
+
+$$
+f_3:\quad
+\begin{bmatrix} x_{n+1} \\ y_{n+1} \end{bmatrix}
+=
+\begin{bmatrix} 0.20 & -0.26 \\ 0.23 & 0.22 \end{bmatrix}
+\begin{bmatrix} x_n \\ y_n \end{bmatrix}
++
+\begin{bmatrix} 0 \\ 1.60 \end{bmatrix},
+\qquad p_3 = 0.07
+$${#eq-f3}
+
+$$
+f_4:\quad
+\begin{bmatrix} x_{n+1} \\ y_{n+1} \end{bmatrix}
+=
+\begin{bmatrix} -0.15 & 0.28 \\ 0.26 & 0.24 \end{bmatrix}
+\begin{bmatrix} x_n \\ y_n \end{bmatrix}
++
+\begin{bmatrix} 0 \\ 0.44 \end{bmatrix},
+\qquad p_4 = 0.07
+$${#eq-f4}
+
+
+By randomly choosing any of the $4$ resulting transformations, with different but fixed probabilities, we compute and render the Barnsley fern:
 
 ```{r}
+#| label: fig-r-barnsley-repeat
+#| fig-cap: "Barnsley Fractal with R"
 #| code-fold: true
 # Iteratively build the fern
-theme_set(theme_custom())
+# Numeric base R on purpose: calling Yacas 50000 times would be very slow
 #
 n <- 50000
 x <- numeric(n)
@@ -537,90 +1132,130 @@ y <- numeric(n)
 x[1] <- 0
 y[1] <- 0 # Starting point (0,0). Can be anything!
 
-for (i in 1:(n-1)) {
-# Randomly sample the 4 + 4 translations based on a probability
-# Change these to try different kinds of ferns
-trans <- sample(1:4, prob=c(.02, .9, .09, .08), size=1)
+# Four Affine translation Matrices
+A <- vector(mode = "list", length = 4)
+A[[1]] <- matrix(c(0,0,0,0.18), nrow=2)
+A[[2]] <- matrix(c(0.85,-0.04,0.04,0.85), nrow=2)
+A[[3]] <- matrix(c(0.2,0.23,-0.26,0.22), nrow=2)
+A[[4]] <- matrix(c(-0.15,0.36,0.28,0.24), nrow=2)
 
-# Translate **current** xy based on the selected translation
-# Apply one of 16 possible affine transformations
-xy <- A[[trans]] %*% c(x[i],y[i]) + b[[trans]]
-x[i+1] <- xy[1] # Save x component
-y[i+1] <- xy[2] # Save y component
+# Four Simple translation Matrices
+b <- vector(mode = "list", length = 4)
+b[[1]] <- matrix(c(0,0))
+b[[2]] <- matrix(c(0,1.6))
+b[[3]] <- matrix(c(0,1.6))
+b[[4]] <- matrix(c(0,0.44))
+
+for (i in 1:(n-1)) {
+  # Randomly sample the 4 + 4 translations based on a probability
+  # Change these to try different kinds of ferns
+  trans <- sample(1:4, prob=c(.02, .9, .09, .08), size=1)
+
+  # Translate **current** xy based on the selected translation
+  # Apply one of 16 possible affine transformations
+  xy <- A[[trans]] %*% c(x[i],y[i]) + b[[trans]]
+  x[i+1] <- xy[1] # Save x component
+  y[i+1] <- xy[2] # Save y component
 }
 # Plot this baby
 #plot(y,x,col= "pink",cex=0.1)
 gf_point(y ~ x, colour = "lightgreen", size = 0.02,
-         title = "Barnsley Fern") 
-
+         title = "Barnsley Fern with R")
 ```
 
+How does each of the 4 matrices work?? If we take a sample point ( as a column vector: $X = [5,5]^T$, then each matrix transforms this point as follows:
+
+::: {.content-hidden}
 ```{r}
 #| code-fold: true
-#| results: hold
+#| eval: false
 #| fig-cap: "Vertical movement with Shrinkage"
 #| fig-subcap: 
 #|   - "Vertical movement with Shrinkage"
 X <- matrix(c(5,5), nrow=2)
-as_sym(A[[1]])
-as_sym(X)
-as_sym(A[[1]]) %*% as_sym(X)
+ysym(A[[1]])
+ysym(X)
+ysym(A[[1]]) %*% ysym(X)
+
 ```
 
 ```{r}
 #| code-fold: true
-#| results: hold
+#| eval: false
 #| fig-cap: "Modest Shrinkage of Both X and Y, X more than Y"
 #| fig-subcap: 
 #|   - "Modest Shrinkage of Both X and Y, X more than Y"
 X <- matrix(c(5,5), nrow=2)
-as_sym(A[[2]])
-as_sym(X)
-as_sym(A[[2]]) %*% as_sym(X)
+ysym(A[[2]])
+ysym(X)
+ysym(A[[2]]) %*% ysym(X)
+
 ```
 
 ```{r}
 #| code-fold: true
-#| results: hold
+#| eval: false
 #| fig-cap: "Large Shrinkage of Both X and Y, Y more than X"
 #| fig-subcap: 
 #|   - "Large Shrinkage of Both X and Y, Y more than X"
 X <- matrix(c(5,5), nrow=2)
-as_sym(A[[3]])
-as_sym(X)
-as_sym(A[[3]]) %*% as_sym(X)
+ysym(A[[3]])
+ysym(X)
+ysym(A[[3]]) %*% ysym(X)
 
 ```
 
 ```{r}
 #| code-fold: true
-#| results: hold
+#| eval: false
 #| fig-cap: "Shrinkage of Both X and Y, X more than Y"
 #| fig-subcap: 
 #|   - "Shrinkage of Both X and Y, X more than Y"
 X <- matrix(c(5,5), nrow=2)
-as_sym(A[[4]])
-as_sym(X)
-as_sym(A[[4]]) %*% as_sym(X)
-```
+ysym(A[[4]])
+ysym(X)
+ysym(A[[4]]) %*% ysym(X)
 
+```
 :::
 
 
-## {{< iconify mingcute thought-line >}} Wait, But Why?
+**$A_1$: collapse onto the Y-axis.** $X$ is wiped out and $Y$ shrinks to 18%. With $B_1 = 0$, this draws the stem.
 
-OK, so **why** did this become a fern??
+$$
+A_1 X = \begin{bmatrix} 0 & 0 \\ 0 & 0.18 \end{bmatrix}
+\begin{bmatrix} 5 \\ 5 \end{bmatrix}
+= \begin{bmatrix} 0 \\ 0.9 \end{bmatrix}
+$${#eq-A1-action}
 
-If we look at the list of affine transformations, we see that there are essentially 4 movements possible: <https://en.wikipedia.org/wiki/Barnsley_fern>
+**$A_2$: slight shrinkage with a slight rotation.** All lengths scale by about 0.85, with a clockwise turn of about 2.7°. This builds the successively smaller leaflets up the fern.
 
-- a simple ***vertical*** y-axis movement, with shrinkage
-- a gentle rotation with very little shrinkage
-- a rotation to the right with shrinkage
-- a rotation to the left with shrinkage
+$$
+A_2 X = \begin{bmatrix} 0.85 & 0.04 \\ -0.04 & 0.85 \end{bmatrix}
+\begin{bmatrix} 5 \\ 5 \end{bmatrix}
+= \begin{bmatrix} 4.45 \\ 4.05 \end{bmatrix}
+$${#eq-A2-action}
 
-The second transformation is the one most commonly used!! The others are relatively rarely used! So the points slowly slope to the right and do now get squashed up close to the start: they retain sufficient size in (x,y) coordinates for the fern to slowly spread to the right. 
+**$A_3$: large shrinkage with an anticlockwise rotation.** Lengths shrink to roughly a third, with a turn of roughly 50°. This makes the lower left leaflet.
 
-So we can design the affine transformations based on an intuition of how  **we might draw** the fractal by hand, say larger strokes to the right, smaller to the left etc, and and decide on the frequency of strokes based on how often these strokes might be used in drawing.
+$$
+A_3 X = \begin{bmatrix} 0.2 & -0.26 \\ 0.23 & 0.22 \end{bmatrix}
+\begin{bmatrix} 5 \\ 5 \end{bmatrix}
+= \begin{bmatrix} -0.3 \\ 2.25 \end{bmatrix}
+$${#eq-A3-action}
+
+**$A_4$: large shrinkage with a reflection.** The shape is flipped as well as shrunk and turned. This makes the lower right leaflet.
+
+$$
+A_4 X = \begin{bmatrix} -0.15 & 0.28 \\ 0.36 & 0.24 \end{bmatrix}
+\begin{bmatrix} 5 \\ 5 \end{bmatrix}
+= \begin{bmatrix} 0.65 \\ 3 \end{bmatrix}
+$${#eq-A4-action}
+
+
+The second transformation is the one most commonly used!! The others are relatively rarely used! So the points slowly slope to the right and do not get squashed up close to the start: they retain sufficient size in (x,y) coordinates for the fern to slowly spread to the right. 
+
+[So we can design the affine transformations based on an intuition of how  *we might draw the fractal by hand*]{.black .bg-gold}, say larger strokes to the right, smaller to the left etc, and and decide on the frequency of strokes based on how often these strokes might be used in drawing. Each stroke with your hand represents a *matrix multiplication*!
 
 
 ## {{< iconify ooui references-ltr >}} References
@@ -633,4 +1268,6 @@ So we can design the affine transformations based on an intuition of how  **we m
 1. p5.js Tutorial: Coordinates and Transformations. <https://p5js.org/tutorials/coordinates-and-transformations/>
 1. The Coding Train: Algorithmic Botany. <https://thecodingtrain.com/tracks/algorithmic-botany>
 1. Barnsley Fern @ Wikipedia <https://en.wikipedia.org/wiki/Barnsley_fern>
+1. Other Fractal Ferns! <https://www.dcnicholls.com/byzantium/ferns/fractal.html> 
+1. 
 

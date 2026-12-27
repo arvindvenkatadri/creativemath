@@ -12,6 +12,7 @@ categories:
 - Matrices
 - Matrix Multiplication
 - Linear Transformations
+- Affine Function
 ---
 
 {{< include /_setup_claude_made.qmd >}}
@@ -423,6 +424,16 @@ Linear transformations using matrices.
 
 :::
 
+## What do the Transformations look like?
+
+All that is very well, but we need to see things...so here is a figure from [The Computational Beauty of Nature by Gary William Flake.](https://flake.org/)
+
+::: {#fig-visual-transformation style="text-align: center;"}
+
+![](https://flake.org/figures/svg/29.svg)
+
+Visual Transformations
+:::
 
 ## Wait,  But Why?
 
