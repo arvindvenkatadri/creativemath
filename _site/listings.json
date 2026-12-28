@@ -103,12 +103,13 @@
     "listing": "/content/courses/MathArtDesign/Modules/120-Iteration/listing.html",
     "items": [
       "/content/courses/MathArtDesign/Modules/120-Iteration/100-IteratedFunctions/index.html",
-      "/content/courses/MathArtDesign/Modules/120-Iteration/110-AffineFractals/index.html",
-      "/content/courses/MathArtDesign/Modules/120-Iteration/120-ChaosGames/index.html",
-      "/content/courses/MathArtDesign/Modules/120-Iteration/130-SymmetryOnAverage/index.html",
-      "/content/courses/MathArtDesign/Modules/120-Iteration/140-Fractals/index.html",
-      "/content/courses/MathArtDesign/Modules/120-Iteration/150-LSystems/index.html",
-      "/content/courses/MathArtDesign/Modules/120-Iteration/120-ChaosGames/02-randomness-chaos-games.html"
+      "/content/courses/MathArtDesign/Modules/120-Iteration/110-Fractals/index.html",
+      "/content/courses/MathArtDesign/Modules/120-Iteration/130-AffineFractals/index.html",
+      "/content/courses/MathArtDesign/Modules/120-Iteration/120-LSystems/index.html",
+      "/content/courses/MathArtDesign/Modules/120-Iteration/150-ChaosGames/index.html",
+      "/content/courses/MathArtDesign/Modules/120-Iteration/150-ChaosGames/02-randomness-chaos-games.html",
+      "/content/courses/MathArtDesign/Modules/120-Iteration/160-SymmetryOnAverage/03-symmetry-on-average.html",
+      "/content/courses/MathArtDesign/Modules/120-Iteration/160-SymmetryOnAverage/04-symmetry-on-average.html"
     ]
   },
   {

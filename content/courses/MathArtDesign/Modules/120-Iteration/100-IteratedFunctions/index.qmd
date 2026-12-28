@@ -11,10 +11,11 @@ format:
     embed-resources: true
     include-in-header:
       - text: |
-          <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.1/p5.min.js"></script>
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.4.0/p5.min.js" integrity="sha512-Ed2mIq/WtQK+wkmdY7Nxt5U7uh4bE6nD+aNgJIZtc7GSaFlRaE4xH36GyX2531jxWL5DfcbdZ6YMMMSHLSzq8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 categories:
 - Iterated Functions
 - Trajectories
+- Attractor
 bibliography: 
   - grateful-refs.bib
 
@@ -34,16 +35,6 @@ library(ggdiagram)
 
 ```
 
-## Introduction
-
-Topics that may be covered here:\
-
-- Iterated Function Systems and Fractals\
-- Symmetries in Space\
-- L Systems, Mandalas and Kolams\
-- Logistic Functions\
-- Projections\
-
 ## {{< iconify icons8 idea >}} Inspiration
 
 This equation will change how you see the world.  It's about the Logistic Map, bifurcation diagrams, the Mandelbrot set, animal populations, dripping faucets, neuron firing rates and more.
@@ -57,118 +48,94 @@ The Logistic Equation
 
 So let us see how we can construct this algorithmically, the different parts of it. And of course why we should bother!
 
-## What is an Iterated Function?
+## What is an Iterated Function System (IFS)?
 
 Well, we know what a `function` is don't we? A relationship between numbers. One varies as the others, and the relationship is specified by the function. E.g. $y = \sin(x)$.
 
 So what is `iteration` then, and how do you do that to a function? It is applying the same function over and over again, by piping the results of the previous step i.e. iteration back into the function.
 
+An IFS is a finite set of contractive transformations (usually affine maps). Iterating them randomly produces a fractal attractor. When the set of maps is closed under a symmetry group, the attractor inherits that symmetry.
 
-Let us hear from Ron Eglash, the author of *African Fractals: Modern Computing and Indigenous Design*.
+This connects directly to the fractal constructions you may have seen in the Fractals module (self-similar shapes built by repeatedly replacing a figure with smaller copies of itself).
 
 Let us go off to [TED](https://www.ted.com/talks/ron_eglash_the_fractals_at_the_heart_of_african_designs?utm_campaign=tedspread&utm_medium=referral&utm_source=tedcomshare) and hear from Ron Eglash, the author of *African Fractals: Modern Computing and Indigenous Design*.
 
+:::::: {.panel-tabset .nav-pills style="background: whitesmoke;"}
 
-## Some Examples of Iterated Functions
+### IFS in p5.js
 
-Here is a figure from [The Computational Beauty of Nature by Gary William Flake](https://flake.org):
+Let us re-visit this `p5.js` sketch from long ago, when we were contemplating [Complex Numbers](../../05-Maths/10-ComplexNumbers/index.qmd):
 
-![]()
+::: {#fig-complex-plane-interactive style="text-align: center;"}
 
-## A concrete example
-
-Let $f$ be the `map`:
-
-$$
-f(x,y)=(x^2-y^2,\;2xy)
-$$
-
-This is the *complex squaring* `map`: if $z=x+iy$, then $f(x,y)$ represents $z^2$. 
-
-And if we let $g(x,y)$ be rotation by 120 degrees, a symmetry of an equilateral triangle. Then $f$ commutes with $g$: rotating a point *before* squaring it produces the same point as squaring it and then rotating.
-
-
-::: {.content-hidden}
-## R code
-
-```{r}
-#| echo: false
-#| 
-# A 2D point
-
-x <- c(1, 0)
-x
-# f(x, y) = (x^2 - y^2, 2xy)
-# This is equivalent to squaring the complex number x + iy
-f <- function(p) {
-  a <- p[1]
-  b <- p[2]
-  c(a^2 - b^2, 2 * a * b)
-}
-
-# Rotate a point by 120 degrees counterclockwise
-rotate_120 <- function(p) {
-  theta <- 120 * pi / 180
-  R <- matrix(c(cos(theta), -sin(theta),
-                sin(theta),  cos(theta)),
-              nrow = 2, byrow = TRUE)
-  R %*% p
-}
-
-# Left side: f(gx)
-left <- f(rotate_120(x))
-
-# Right side: g(fx)
-right <- rotate_120(f(x))
-
-left
-right
-
-# Check that they agree
-all.equal(as.vector(left), as.vector(right))
-
-```
-
-Expected result:
-
-```r
--0.5 -0.8660254
-
-```
-
-A simple way to see \(f(gx)=g(fx)\) is: **rotate the input first, then apply \(f\)** gives the same result as **apply \(f\) first, then rotate the output**. In other words, \(f\) treats every symmetric direction in the same way. Function composition \(f(g(x))\) means “apply \(g\), then \(f\).”
-
-## What the result means
-
-Starting with \(x=(1,0)\):
-
-- Rotate it by 120 degrees, then apply \(f\): \(f(gx)\).
-- Apply \(f\), then rotate the result by 120 degrees: \(g(fx)\).
-
-Both routes give approximately \((-0.5,-0.866)\). Therefore,
-
-\[
-f(gx)=g(fx).
-\]
-
-This is what “\(f\) commutes with \(g\)” means. The map \(f\) does not favor one of the three 120-degree-symmetric directions over another; it preserves the symmetry.
-
-## Connection to the paper
-
-In the paper, \(\Gamma\) is a whole collection of such symmetry operations—for example, rotations by 0, 120, and 240 degrees. If \(f(gx)=g(fx)\) holds for every \(g\) in that collection, then any attractor generated by repeatedly applying \(f\) can inherit the same symmetry: rotating the final chaotic picture by 120 degrees leaves it unchanged. 
-
-One caution: this does **not** mean that \(g\) and \(f\) are interchangeable as functions in every setting. It means specifically that, for this \(f\) and this symmetry \(g\), the order of “rotate” and “apply \(f\)” does not matter.
-
+<center> 
+<iframe 
+data-external="1"
+width="520" height="560" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/osxQtwfZZ"></iframe>
+</center>
+An Iterated Function in the Complex Plane
 
 :::
 
+What it computes: The first mouse-click picks a `complex` point $z$, and then the orbit of that point under the function $z \leftarrow ~ z^2 + C$ is plotted. The value of $c = math.complex(-0.8, 0.156) = -0.8 + \hat{i}0.156$.
+
+Note that some *starting points* disappear off the grid (i.e. to infinity) whereas others stay *bounded*, also on at least two ways: they either go around in small limited circles, or they converge to a point and stay put. 
+
+Let us also briefly reinforce these idea by playing at Mathigon <https://mathigon.org/course/fractals/mandelbrot> and
+play with some iterated functions in the Complex Plane. This will lead us into an intuitive understanding of Julia and Mandelbrot Fractals.
+
+### Simple symmetric IFS in R
+
+The following code generate a symmetric Sierpinski-like gasket with rotational symmetry of order 3.
+
+```{r}
+#| label: fig-sierpinsli
+#| fig-cap: "Sierpinski Gasket using IFS"
+#| fig-height: 5
+#| fig-width: 5
+#| fig-subcap: "IFS attractor"
+#| code-fold: true
+
+# Three contractive maps (scale 0.5 toward the vertices)
+maps <- list(
+  function(p) 0.5 * p + c(0, 0),
+  function(p) 0.5 * p + c(0.5, 0),
+  function(p) 0.5 * p + c(0.25, sqrt(3)/4)
+)
+
+n <- 25000 # iterations
+pts <- matrix(0, n, 2) # A matrix to store all 25000 points
+pts[1,] <- c(0.3, 0.3) # Starting point
+
+for (i in 2:n) {
+  f <- sample(maps, 1)[[1]]
+  pts[i,] <- f(pts[i-1,])
+}
+
+df <- as.data.frame(pts)
+names(df) <- c("x","y")
+ggplot(df, aes(x,y)) +
+  geom_point(size = 0.2, alpha = 0.4, color = "purple") +
+  coord_fixed() + theme_void()
+
+```
+
+::::::
+
 
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
-TBWU
+
+- An IFS is like a mathematical *feedback* mechanism, that feeds its own output back to the input
+- It can be imagined that such a system is very likely to *converge* to a very definite *outcome / shape / state* over multiple iterations
+- And that if we change the nature of the *math in the forward loop*, we are likely to get a very different *outcome / shape / state*
+- Such a *outcome / shape / state* is known as an `attractor`; the system converges towards the `attractor`. 
+- Fractals, Natural Shapes, and Natural Phenomena tend to have such feedback structures, at least in the way we *model them*.
+
 
 ## {{< iconify ooui references-ltr >}} References
-1.
 
-1.
+1. Gary William Flake. *The Computational Beauty of Nature*.<https://flake.org/site/>
+
 
 

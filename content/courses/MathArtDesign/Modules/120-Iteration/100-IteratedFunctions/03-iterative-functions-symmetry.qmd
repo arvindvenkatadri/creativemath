@@ -2,10 +2,12 @@
 title: "Iterative Functions and Symmetry"
 subtitle: "How Contractive Maps Can Carry the Symmetries "
 order: 500
-format: 
+format:
   html:
     embed-resources: true
-    theme: cosmo
+    include-in-header:
+      - text: |
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.4.0/p5.min.js" integrity="sha512-Ed2mIq/WtQK+wkmdY7Nxt5U7uh4bE6nD+aNgJIZtc7GSaFlRaE4xH36GyX2531jxWL5DfcbdZ6YMMMSHLSzq8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 execute:
   echo: true
   warning: false

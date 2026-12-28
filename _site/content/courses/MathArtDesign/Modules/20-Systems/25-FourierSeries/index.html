@@ -24,6 +24,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 <script src="../../../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -125,10 +160,14 @@ window.Quarto = {
 </script>
 <meta property="og:title" content="Fourier Series and Fourier Transform – Applied Math for Makers and Artists">
 <meta property="og:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
+<meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/zlatko-duric-U4QkDQW84sg-unsplash.jpg">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
+<meta property="og:image:height" content="481">
+<meta property="og:image:width" content="640">
 <meta name="twitter:title" content="Fourier Series and Fourier Transform – Applied Math for Makers and Artists">
 <meta name="twitter:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/zlatko-duric-U4QkDQW84sg-unsplash.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
@@ -588,32 +627,26 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/110-AffineFractals/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/130-AffineFractals/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Affine Transformation Fractals</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/120-ChaosGames/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/130-SymmetryOnAverage/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Symmetry on Average</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/140-Fractals/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/110-Fractals/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Fractals</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/150-LSystems/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/120-LSystems/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">L-Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/150-ChaosGames/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
   </div>
 </li>
       </ul>
@@ -809,7 +842,7 @@ window.Quarto = {
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/listing.html">Systems</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html">Fourier Series and Fourier Transform</a></li></ol></nav><div class="quarto-title">
+<main class="content page-columns page-full column-body" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/listing.html">Systems</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html">Fourier Series and Fourier Transform</a></li></ol></nav><div class="quarto-title">
 <h1 class="title">Fourier Series and Fourier Transform</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Euler Formula</div>
@@ -833,7 +866,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 27, 2026</p>
+      <p class="date-modified">December 28, 2026</p>
     </div>
   </div>
     
@@ -842,8 +875,15 @@ window.Quarto = {
 
 
 </header><hr>
+<div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="zlatko-duric-U4QkDQW84sg-unsplash.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="zlatko-duric-U4QkDQW84sg-unsplash.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
+</figure>
+</div>
+<p>Photo by <a href="https://unsplash.com/@zladuric?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Zlatko Đurić</a> on <a href="https://unsplash.com/photos/fresh-fruit-and-vegetable-juice-breakfast-U4QkDQW84sg?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></p>
+</div>
 <section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Can <a href="../../25-Geometry/10-Circles/index.qmd">Circles</a> do more for us than draw these lovely patterns? Can they give us an <em>alphabet</em>, a universal way of generating and representing many forms of interest? Can we treat them like a bunch of kitchen ingredients, that we throw into a recipe to conjure up new dishes that look different?</p>
+<p>Can <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/10-Circles/index.html">Circles</a> do more for us than draw these lovely patterns? Can they give us an <em>alphabet</em>, a universal way of generating and representing many forms of interest? Can we treat them like a bunch of kitchen ingredients, that we throw into a recipe to conjure up new dishes that look different?</p>
 </section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e73382069646561203e7d7d-inspiration" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e73382069646561203e7d7d-inspiration">
 <iconify-icon inline="" icon="icons8:idea" aria-label="Icon idea from icons8 Iconify.design set." title="Icon idea from icons8 Iconify.design set."></iconify-icon> Inspiration</h2>
 <p>Take a look at these paintings:</p>
@@ -866,7 +906,7 @@ Important
 <p>A Fourier Series is a way of composing/decomposing a continuous complex waveform into a set of harmonically related sine Oscillations, which are summed up to create the original waveform.</p>
 </div>
 </div>
-<p>In <a href="../../25-Geometry/10-Circles/index.qmd">Circles</a>, we saw how we could make symmetric patterns from rotating circles. We did not have a pattern in mind, except for the symmetry order. So, when we <em>chose</em> number of circles <span class="math inline">M</span> and their complex amplitudes <span class="math inline">a_j</span>, <span class="math inline">j={1..M}</span> relying on our (hopefully growing) intuition, we could systematically generate symmetric patterns based on the idea of rolling circles. By trial and error, we can design both the value of <span class="math inline">M</span> and the values for <span class="math inline">a_j</span>, <span class="math inline">j={1..M}</span>. So far, so good.</p>
+<p>In <a href="../../../../../../content/courses/MathArtDesign/Modules/110-Symmetry/10-Circles/index.html">Circles</a>, we saw how we could make symmetric patterns from rotating circles. We did not have a pattern in mind, except for the symmetry order. So, when we <em>chose</em> number of circles <span class="math inline">M</span> and their complex amplitudes <span class="math inline">a_j</span>, <span class="math inline">j={1..M}</span> relying on our (hopefully growing) intuition, we could systematically generate symmetric patterns based on the idea of rolling circles. By trial and error, we can design both the value of <span class="math inline">M</span> and the values for <span class="math inline">a_j</span>, <span class="math inline">j={1..M}</span>. So far, so good.</p>
 <p>But how about the other way around? What if we had a <strong>pattern</strong> in mind, and wanted to compute the circles, their number and amplitudes, that would generate that pattern? This is where the Fourier Series comes in.</p>
 <section id="fourier-series-intuitive" class="level3"><h3 class="anchored" data-anchor-id="fourier-series-intuitive">Fourier Series: Intuitive</h3>
 <p>Take a look at this picture below:</p>
@@ -874,7 +914,7 @@ Important
 <div class="cell-output-display">
 <div id="fig-Fourier-smoothie" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-Fourier-smoothie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="https://betterexplained.com/wp-content/webp-express/webp-images/uploads/images/smoothie-to-recipe-20121030-223058.png.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fourier Series as a Smoothie Recipe. Source: Better Explained"><img src="https://betterexplained.com/wp-content/webp-express/webp-images/uploads/images/smoothie-to-recipe-20121030-223058.png.webp" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a>
+<a href="https://betterexplained.com/wp-content/webp-express/webp-images/uploads/images/smoothie-to-recipe-20121030-223058.png.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Fourier Series as a Smoothie Recipe. Source: Better Explained"><img src="https://betterexplained.com/wp-content/webp-express/webp-images/uploads/images/smoothie-to-recipe-20121030-223058.png.webp" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Fourier-smoothie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Fourier Series as a Smoothie Recipe. Source: <a href="https://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/">Better Explained</a>
@@ -940,21 +980,335 @@ target~waveform \sim \sum_{i=1}^{M} corr(i) \times sin/cos(2\pi*i*f_c*t)
 </span></p>
 </section><section id="videos" class="level2"><h2 class="anchored" data-anchor-id="videos">Videos</h2>
 <p>Let us now hear from Dan Schiffman, and also from 3Blue1Brown!</p>
-<p></p>
-<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/Mm2eYfj0SgA" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> <br><div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/r6sGWTCMz2k" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
-</section><section id="fourier-series-in-code" class="level2"><h2 class="anchored" data-anchor-id="fourier-series-in-code">Fourier Series in Code</h2>
+<div id="fig-mandelbrot" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-mandelbrot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video"><iframe data-external="1" src="https://www.youtube.com/embed/Mm2eYfj0SgA" width="680" height="480" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mandelbrot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Dan Shiffman: The Fourier Series
+</figcaption></figure>
+</div>
+<div id="fig-mandelbrot" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-mandelbrot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video"><iframe data-external="1" src="https://www.youtube.com/embed/r6sGWTCMz2k" width="680" height="480" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mandelbrot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: 3Blue1Brown: The Fourier Series
+</figcaption></figure>
+</div>
+</section><section id="fourier-series-in-code" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="fourier-series-in-code">Fourier Series in Code</h2>
 <p>How if we just enter a series of numbers, <strong><em>representing our waveform</em></strong>, or pick up sounds off the micrphone, and then make up a Fourier Series for that? We will use pretty much the techique used in creating the rolling circles for the drawing that we saw at first.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset nav-pills" style="background: whitesmoke; ">
+<div class="tabset-margin-container"></div><div class="panel-tabset nav-pills page-columns page-full" style="background: whitesmoke; ">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><iconify-icon inline="" icon="skill-icons:p5js" aria-label="Icon p5js from skill-icons Iconify.design set." title="Icon p5js from skill-icons Iconify.design set."></iconify-icon> p5.js</a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href=""><iconify-icon inline="" icon="la:r-project" aria-label="Icon r-project from la Iconify.design set." title="Icon r-project from la Iconify.design set."></iconify-icon> R</a></li>
 </ul>
-<div class="tab-content nav-pills" style="background: whitesmoke; ">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-
+<div class="tab-content nav-pills page-columns page-full" style="background: whitesmoke; ">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="column-page-inset-right">
+<div class="columns">
+<div class="column" style="width:48%;">
+<div id="fig-fourier-square" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-fourier-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe height="640" width="520" style="border: 1px solid black;" src="https://editor.p5js.org/arvindv/full/BK_hYKutn">
+</iframe>
 </div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fourier-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Fourier Series in p5.js
+</figcaption></figure>
+</div>
+</div><div class="column" style="width:4%;">
 
+</div><div class="column" style="width:48%;">
+<div style="font-size: 50%;">
+<section id="variables" class="level5"><h5 class="anchored" data-anchor-id="variables">Variables</h5>
+<div id="tbl-variables-1" class="sm hover striped quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><div aria-describedby="tbl-variables-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-sm table-hover table-striped small table">
+<thead><tr class="header">
+<th>Name</th>
+<th>What it holds</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>N</code></td>
+<td>Number of samples in one period (1000)</td>
+</tr>
+<tr class="even">
+<td><code>K</code></td>
+<td>Number of harmonics computed (9)</td>
+</tr>
+<tr class="odd">
+<td><code>x</code></td>
+<td>The square wave samples, +1 or −1</td>
+</tr>
+<tr class="even">
+<td>
+<code>a</code>, <code>b</code>
+</td>
+<td>Cosine and sine coefficients, indexed by harmonic <code>k</code>
+</td>
+</tr>
+<tr class="odd">
+<td>
+<code>i</code>, <code>k</code>
+</td>
+<td>Loop counters for sample and harmonic</td>
+</tr>
+<tr class="even">
+<td><code>amp</code></td>
+<td>Harmonic amplitude, √(aₖ² + bₖ²)</td>
+</tr>
+<tr class="odd">
+<td>
+<code>px</code>, <code>py</code>
+</td>
+<td>Screen position of the top of each spectrum line</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-variables-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Variables
+</figcaption></figure>
+</div>
+</section><section id="functions" class="level5"><h5 class="anchored" data-anchor-id="functions">Functions</h5>
+<ul>
+<li>
+<code>setup()</code> runs once: it creates the canvas, builds the wave and computes the coefficients, then calls <code>noLoop()</code> since nothing moves.</li>
+<li>
+<code>draw()</code> paints the table, the waveform and the spectrum. Because of <code>noLoop()</code>, it also runs only once.</li>
+</ul>
+<p><strong>p5.js functions used</strong></p>
+<div id="tbl-functions-1" class="sm hover striped quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><div aria-describedby="tbl-functions-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-sm table-hover table-striped small table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>createCanvas</code>, <code>background</code>
+</td>
+<td>Make the drawing area and paint it white</td>
+</tr>
+<tr class="even">
+<td>
+<code>cos</code>, <code>sin</code>, <code>sqrt</code>, <code>TWO_PI</code>
+</td>
+<td>Maths helpers and the constant 2π</td>
+</tr>
+<tr class="odd">
+<td>
+<code>text</code>, <code>textSize</code>, <code>textAlign</code>
+</td>
+<td>Write labels and values</td>
+</tr>
+<tr class="even">
+<td>
+<code>line</code>, <code>circle</code>
+</td>
+<td>Draw the axes, spectrum lines and dots</td>
+</tr>
+<tr class="odd">
+<td>
+<code>beginShape</code>, <code>vertex</code>, <code>endShape</code>
+</td>
+<td>Join the samples into the waveform</td>
+</tr>
+<tr class="even">
+<td>
+<code>fill</code>, <code>noFill</code>, <code>stroke</code>, <code>noStroke</code>, <code>strokeWeight</code>
+</td>
+<td>Set colours and line thickness</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-functions-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Functions
+</figcaption></figure>
+</div>
+<p><code>toFixed(3)</code> is plain JavaScript rather than p5.js, and formats a number to three decimals.</p>
+<p>Note always that on the screen <strong>y increases downwards</strong>, which is why the code subtracts: <code>110 - 60 * x[i]</code>.</p>
+</section>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="page-columns page-full">
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gjmvanboxtel/gsignal">gsignal</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># one period of a square wave, endpoint excluded</span></span>
+<span><span class="va">N</span> <span class="op">&lt;-</span> <span class="fl">1000</span></span>
+<span><span class="va">t</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="op">(</span><span class="va">N</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="va">N</span> <span class="op">*</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">pi</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">gsignal</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/gsignal/man/square.html">square</a></span><span class="op">(</span><span class="va">t</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Fourier series coefficients from the FFT</span></span>
+<span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/fft.html">fft</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">/</span> <span class="va">N</span></span>
+<span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fl">9</span></span>
+<span><span class="va">a0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/complex.html">Re</a></span><span class="op">(</span><span class="va">X</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="co"># mean value</span></span>
+<span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/complex.html">Re</a></span><span class="op">(</span><span class="va">X</span><span class="op">[</span><span class="va">k</span> <span class="op">+</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="co"># cosine coefficients</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/complex.html">Im</a></span><span class="op">(</span><span class="va">X</span><span class="op">[</span><span class="va">k</span> <span class="op">+</span> <span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="co"># sine coefficients</span></span>
+<span></span>
+<span><span class="co"># print(round(data.frame(k, a, b), 3))</span></span>
+<span></span>
+<span><span class="co"># amplitude of each harmonic, with the mean at k = 0</span></span>
+<span><span class="va">amp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">a0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">a</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="va">b</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">harmonic</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">k</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># op &lt;- par(mfrow = c(2, 1), mar = c(4, 4, 2.5, 1))</span></span>
+<span></span>
+<span><span class="co"># panel 1: the waveform</span></span>
+<span><span class="co"># plot(t, x, type = "l", lwd = 2, col = "#000000",</span></span>
+<span><span class="co">#      xlab = "t (radians)", ylab = "x(t)",</span></span>
+<span><span class="co">#      main = "Square wave, one period",</span></span>
+<span><span class="co">#      ylim = c(-1.3, 1.3), xaxt = "n")</span></span>
+<span><span class="co"># axis(1, at = c(0, pi/2, pi, 3*pi/2, 2*pi),</span></span>
+<span><span class="co">#      labels = c("0", "π/2", "π", "3π/2", "2π"))</span></span>
+<span><span class="co"># abline(h = 0, lty = 2, col = "grey60")</span></span>
+<span></span>
+<span><span class="co"># panel 2: the spectrum</span></span>
+<span><span class="co"># plot(harmonic, amp,</span></span>
+<span><span class="co">#      type = "h", lwd = 3, col = "#377eb8",</span></span>
+<span><span class="co">#      xlab = "Harmonic number k",</span></span>
+<span><span class="co">#      ylab = "Amplitude",</span></span>
+<span><span class="co">#      main = "Line spectrum",</span></span>
+<span><span class="co">#      ylim = c(0, 1.4), xaxt = "n")</span></span>
+<span><span class="co"># axis(1, at = harmonic)</span></span>
+<span><span class="co"># points(harmonic, amp, pch = 19, col = "#377eb8")</span></span>
+<span></span>
+<span><span class="co"># theoretical values 4/(pi k) at the odd harmonics</span></span>
+<span><span class="co"># odd &lt;- k[k %% 2 == 1]</span></span>
+<span><span class="co"># points(odd, 4 / (pi * odd), pch = 1, cex = 2, col = "#e41a1c")</span></span>
+<span><span class="co">#</span></span>
+<span><span class="co"># legend("topright",</span></span>
+<span><span class="co">#        legend = c("From fft()", "Theory: 4/(πk)"),</span></span>
+<span><span class="co">#        pch = c(19, 1), col = c("#377eb8", "#e41a1c"), bty = "n")</span></span>
+<span></span>
+<span><span class="co"># par(op)   # restore plot settings</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fig-square" class="quarto-layout-panel page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<div class="quarto-layout-row quarto-layout-valign-center column-page-inset-right">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-square" style="flex-basis: 24.0%;justify-content: center;">
+<div id="fig-coefs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: center;">k</th>
+<th style="text-align: center;">a</th>
+<th style="text-align: center;">b</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">1.273</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0.000</td>
+<td style="text-align: center;">0.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.424</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.000</td>
+<td style="text-align: center;">0.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.255</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0.000</td>
+<td style="text-align: center;">0.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.182</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0.000</td>
+<td style="text-align: center;">0.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.141</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Fourier coefficients
+</figcaption></figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-square" style="flex-basis: 38.0%;justify-content: flex-start;">
+<div id="fig-wave" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-wave-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="fig-square" title="Figure&nbsp;5&nbsp;(b): Square wave"><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%" data-ref-parent="fig-square"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-wave-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Square wave
+</figcaption></figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-square" style="flex-basis: 38.0%;justify-content: flex-start;">
+<div id="fig-spectrum" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="fig-square" title="Figure&nbsp;5&nbsp;(c): Line spectrum"><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%" data-ref-parent="fig-square"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(c) Line spectrum
+</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-square-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: A square wave and its Fourier series
+</figcaption></figure>
+</div>
+</div>
 </div>
 </div>
 </div>

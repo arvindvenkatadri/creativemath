@@ -12,6 +12,9 @@ date: 20/Feb/2026
 date-modified: today
 order: 15
 categories:
+  - Modulation
+  - AM
+  - FM
   - Phasors
   - Sidebands
   - Rotation
@@ -37,6 +40,9 @@ library(ggformula)
 library(ggdiagram)
 
 ```
+
+::: {#fig-rolling style="text-align: center;"}
+
 
 ```{=html}
 <div class="mathcell" style="height: 6in">
@@ -86,6 +92,8 @@ parent.update( id );
 </script>
 </div>
 ```
+The Mystery Curve, Again
+:::
 
 
 ## What is a Phasor?
@@ -100,7 +108,7 @@ Why do we need them??
 
 Look at the figure below:
 
-::: {#fig-roughness style="text-align: center;"}
+::: {#fig-vector style="text-align: center;"}
 
 <center>
 <iframe width = 410 height = 450 style="border: 1px solid black;"
@@ -123,7 +131,10 @@ In sound synthesis projects, we need to generate sounds with multiple frequencie
 ::: callout-important
 ### Frames of Reference under Rotation
 
-Sometimes, when we have several components represented as `phasors`, it is useful to freeze one of the important ones, and let the others rotate ***relative*** to this frozen component. See for example the figure below:
+Sometimes, when we have several components represented as `phasors`, it is useful to freeze one of the important ones, and let the others rotate ***relative*** to this frozen component. 
+:::
+
+See for example the figure below:
 
 ```{r}
 #| label: fig-amp-modulation
@@ -133,13 +144,14 @@ Sometimes, when we have several components represented as `phasors`, it is usefu
 
 wc <-  440
 wm <- 200
-n <- -2:2
+n <- -4:4
+# and inside tibble():
+#amps = besselJ(nu = abs(n), x = 2) * oddneg
 my_data <- tibble(
   order = as_factor(n * sign(n)),
   freqs = wc + n*wm,
   oddneg = ifelse(n %% 2 == 1 & n < 0, -1, 1),
-  #amps = besselJ(nu = abs(n), x = 2) * oddneg
-  amps = c(0.2, 0.4, 1, 0.4, 0.2))
+  amps = besselJ(nu = abs(n), x = 2) * oddneg)
 
 my_data %>%
   ggplot(aes(x = freqs, y = amps, label = paste0("J_", order, " = ", round(amps,3)))) +
@@ -156,7 +168,41 @@ my_data %>%
   scale_colour_brewer(palette = "Set1") 
 
 ```
-In a phasor diagram representation, we would "freeze" the main [red]{style="color: red;"} component, and then observe the others rotate around it.
+We are getting ahead of ourselves..but this is the spectrum of a [*carrier wave FM-modulated by a single modulation tone*](../../30-Media/60-FMSynth/index.qmd). It shows the carrier in [red]{style="color: red;"}, and the symmetrically located sidebands in paired-colours. 
+
+In the phasor diagram representation, we would "freeze" the main [red]{style="color: red;"} component, and then observe the others rotate around it.
+
 It should become obvious that keeping the [red]{style="color: red;"} component steady is tantamount to reducing **all frequencies** by the [red]{style="color: red;"} component's frequency! This means that components at frequencies *lower* than the [red]{style="color: red;"} component will effectively have negative frequencies and will rotate CW, with the others will rotate CCW. (Angle increases CCW)
 
+::: {#fig-fm-phasor style="text-align: center;"}
+
+<iframe height="800" width="800" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/_gT9CBHme">
+</iframe>
+FM Phasor Diagram
+
+:::
+
+Reminds you of the first diagram at the top of the page? 
+
+
+## Wait,  But Why?
+
+- Phasor diagram are a neat way of looking at *relative rotation speeds* of vectors
+- By freezing the *frame of reference*, we can see the carrier steady and see the sideband-vectors rotate in either direction, showing the effect of the *modulation* on the carrier
+
+## Conclusion
+
+- Modulation is a structured way of messing with the parameters of a *carrier*, usually a [sine wave](../05-SineWaves/index.qmd)
+- Radio Broadcasting uses one of *two methods of modulation*:
+- We can mess with `amplitude` (AM), `frequency`(FM). ( And also `phase` directly, in PM. This is used more in technical situations, in my experience, and not so much in radio broadcasting.)
+- Phasor Diagrams are powerful visual methods for both analysis and design of modulation
+- The link to rolling circles and geometric rangoli-s is obvious.
+
+So: does *each song have a rangoli*, then, even one that varies with note, tempo, and even *emotion*??
+
+## References
+
+
+## Additional Reading
 

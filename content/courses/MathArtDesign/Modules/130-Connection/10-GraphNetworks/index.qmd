@@ -12,9 +12,10 @@ categories:
 image: featured.jpg
 ---
 
-```{r,echo = FALSE,fig.alt="Petr Slováček on Unsplash", fig.align='center'}
-knitr::include_graphics("featured.jpg")
-```
+---
+
+![Petr Slováček on Unsplash](featured.jpg){fig-align="center" height="60%" width="60%"}
+
 
 {{< include /_setup_claude_made.qmd >}}
 
@@ -41,18 +42,16 @@ How can you possibly be friends with someone who **does not say** `anyways` or `
 
 :::: {.columns}
 ::: {.column width=48%}
-```{r,echo = FALSE, fig.align='center'}
-knitr::include_graphics("../../../../../materials/images/Image-Koenigsberg,_Map_by_Merian-Erben_1652.jpg")
-```
+![](../../../../../materials/images/Image-Koenigsberg,_Map_by_Merian-Erben_1652.jpg)
 :::
+
 ::: {.column width=4%}
 :::
-::: {.column width=48%}
-```{r,echo = FALSE, fig.align='center'}
-knitr::include_graphics("../../../../../materials/images/Bridges_of_Konigsberg.png")
 
-```
+::: {.column width=48%}
+![](../../../../../materials/images/Bridges_of_Konigsberg.png)
 :::
+
 ::::
 
 
@@ -149,25 +148,9 @@ ggraph(g, layout = "manual", x = x, y = y) +
 
 ```
 
-
-
-
-
-
- +
-  geom_node_text(aes(label = paste0(land, "\ndegree = ", degree))) + 
-  scale_fill_manual(values = pal, name = NULL) +
-  scale_size_continuous(range = c(4, 8), guide = "none") +
-  coord_equal() + 
-  labs(
-    title    = "The Seven Bridges of Königsberg as a graph",
-    subtitle = "Land masses become nodes, bridges become edges (a-g)",
-    caption  = paste0("Degrees: A = 5, B = C = D = 3  ->  four odd nodes.\n", "Euler (1736): a walk using every edge exactly once needs 0 or 2 odd nodes.")) +
-    theme_graph(base_family = "sans")  + 
-  theme(legend.position = "bottom", plot.title = element_text(face = "bold", size = 16))
-
-# ggsave("konigsberg_static.png", p, width = 8, height = 6, dpi = 300, bg = "white")
-
+```{r}
+#| echo: false
+#| 
 # ---- 4. Interactive version with visNetwork ------------------------
 vis_nodes <- g |> activate(nodes) |> as_tibble() |>
   transmute(
@@ -231,12 +214,6 @@ vn
 ```
 
 
-
-
-
-
-
-
 ```{r}
 #| label: fig-teaser
 #| 
@@ -254,45 +231,30 @@ g8 <- g |>
 ggraph(g8, layout = "manual", x = x, y = y) +
   geom_edge_fan(aes(label = bridge), colour = "grey30", 
                 edge_width = 1.1,
-                strength = 1.2, angle_calc = "along", label_dodge = unit(2.5, "mm"),
+                strength = 1.2, angle_calc = "along", 
+                label_dodge = unit(2.5, "mm"),
                 label_size = 4, fontface = "bold") +
   geom_node_point(aes(fill = parity, size = degree),
                   shape = 21, colour = "black", stroke = 1.2) +
   geom_node_text(aes(label = name), colour = "white",
-                 fontface = "bold", size = 6) +
+                 fontface = "bold", size = 4) +
   scale_fill_manual(values = pal, name = NULL) +
-  scale_size_continuous(range = c(10, 17), guide = "none") + 
+  scale_size_continuous(range = c(6, 12), guide = "none") + 
 
-
-
-# +
-#   coord_equal(
-#       clip = "off",
-#               xlim = c(-6, 12), ylim = c(-20, 20)
-#             ) +
+  # coord_equal(
+  #     clip = "off",
+  #             xlim = c(-6, 12), ylim = c(-20, 20)
+  #           ) +
   labs(
     title    = "The Seven Bridges of Königsberg with an added bridge B-C",
     subtitle = "Now only A and D are odd-degree nodes: a walk exists from A to D (or D to A)",
     caption  = paste0("Degrees: A=5, B=4, C=4, D=3 -> two odd nodes.\n",
                       "Euler (1736): a walk using every edge exactly once needs 0 or 2 odd nodes.")
-  ) +
-  theme_void(base_family = "Roboto Condensed", base_size = 12) +  theme(plot.title.position = "plot")
+  ) + 
+  theme_graph(base_family = "Roboto Condensed") +
+  theme(legend.position = "",
+        plot.title = element_text(face = "bold", size = 16))
 
-#   theme(legend.position = "bottom",
-#         plot.title   = element_text(face="bold", size=16))
-
-# cat("\nWith a bridge B-C added:", euler_status(g8), "\n")
-# -> Now A and D are the only odd nodes: a walk exists, but only from A to D (or D to A).
-
-# ---- 6. Bridge to Kolam / Lusona (teaser) --------------------------
-# Kolam and Lusona are single-stroke drawings around a lattice of dots.
-# Same question, new picture: dots + lines = a graph; does a one-stroke
-# tracing exist? Start students here:
-# lattice <- create_lattice(c(3, 3), directed = FALSE) |>
-#   mutate(degree = centrality_degree())
-# lattice |> as_tibble() |> count(degree, name = "n_nodes")
-# cat("Odd nodes in a 3x3 dot-grid graph:",
-#     sum(as_tibble(lattice)$degree %% 2 == 1), "\n")
 
 ```
 

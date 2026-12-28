@@ -24,6 +24,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 <script src="../../../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -83,7 +118,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
-<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+<link href="../../../../../../site_libs/htmltools-fill-0.5.9.9000/fill.css" rel="stylesheet">
+<script src="../../../../../../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="../../../../../../site_libs/vis-9.1.0/vis-network.min.css" rel="stylesheet">
+<script src="../../../../../../site_libs/vis-9.1.0/vis-network.min.js"></script><script src="../../../../../../site_libs/visNetwork-binding-2.1.4/visNetwork.js"></script><script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
  for (var i = 0; i < mathElements.length; i++) {
@@ -592,32 +629,26 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/110-AffineFractals/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/130-AffineFractals/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Affine Transformation Fractals</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/120-ChaosGames/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/130-SymmetryOnAverage/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Symmetry on Average</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/140-Fractals/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/110-Fractals/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Fractals</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/150-LSystems/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/120-LSystems/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">L-Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/150-ChaosGames/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
   </div>
 </li>
       </ul>
@@ -786,14 +817,7 @@ window.Quarto = {
   <ul>
 <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#inspiration" id="toc-inspiration" class="nav-link" data-scroll-target="#inspiration">Inspiration</a></li>
-  <li><a href="#ggsavekonigsberg_static.png-p-width-8-height-6-dpi-300-bg-white" id="toc-ggsavekonigsberg_static.png-p-width-8-height-6-dpi-300-bg-white" class="nav-link" data-scroll-target="#ggsavekonigsberg_static.png-p-width-8-height-6-dpi-300-bg-white">ggsave(“konigsberg_static.png”, p, width = 8, height = 6, dpi = 300, bg = “white”)</a></li>
-  <li><a href="#interactive-version-with-visnetwork" id="toc-interactive-version-with-visnetwork" class="nav-link" data-scroll-target="#interactive-version-with-visnetwork">—- 4. Interactive version with visNetwork ————————</a></li>
-  <li><a href="#parallel-bridges-same-pair-of-lands-get-opposite-curvature" id="toc-parallel-bridges-same-pair-of-lands-get-opposite-curvature" class="nav-link" data-scroll-target="#parallel-bridges-same-pair-of-lands-get-opposite-curvature">Parallel bridges (same pair of lands) get opposite curvature</a></li>
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section">|&gt;</a></li>
   <li>
-<a href="#vislegendusegroups-true-position-right" id="toc-vislegendusegroups-true-position-right" class="nav-link" data-scroll-target="#vislegendusegroups-true-position-right">visLegend(useGroups = TRUE, position = “right”)</a>
-  <ul class="collapse">
-<li>
 <a href="#activities" id="toc-activities" class="nav-link" data-scroll-target="#activities">Activities</a>
   <ul class="collapse">
 <li><a href="#activity-1-secret-santa-game" id="toc-activity-1-secret-santa-game" class="nav-link" data-scroll-target="#activity-1-secret-santa-game">Activity-1: Secret Santa Game</a></li>
@@ -808,8 +832,6 @@ window.Quarto = {
 <a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a>
   <ul class="collapse">
 <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix">Appendix</a></li>
-  </ul>
-</li>
   </ul>
 </li>
   </ul></nav>
@@ -841,7 +863,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 27, 2026</p>
+      <p class="date-modified">December 28, 2026</p>
     </div>
   </div>
     
@@ -849,11 +871,13 @@ window.Quarto = {
   
 
 
-</header><div class="cell" data-layout-align="center">
-<div class="cell-output cell-output-error">
-<pre data-code-line-numbers=""><code>Error in `knitr::include_graphics()`:
-! Cannot find the file(s): "featured.jpg"</code></pre>
+</header><hr>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="featured.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Petr Slováček on Unsplash"><img src="featured.jpg" class="quarto-figure quarto-figure-center figure-img" style="width:60.0%;height:60.0%" alt="Petr Slováček on Unsplash"></a></p>
+</figure>
 </div>
+<figcaption>Petr Slováček on Unsplash</figcaption></figure>
 </div>
 <section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Do you think your friends have more friends than you have? Do you think that you are <strong>outside the herd</strong>, and that what you think or do is from your own mind?</p>
@@ -861,21 +885,11 @@ window.Quarto = {
 </section><section id="inspiration" class="level2"><h2 class="anchored" data-anchor-id="inspiration">Inspiration</h2>
 <div class="columns">
 <div class="column" style="width:48%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output cell-output-error">
-<pre data-code-line-numbers=""><code>Error in `knitr::include_graphics()`:
-! Cannot find the file(s): "../../../../../materials/images/Image-Koenigsberg,_Map_by_Merian-Erben_1652.jpg"</code></pre>
-</div>
-</div>
+<p><a href="../../../../../materials/images/Image-Koenigsberg,_Map_by_Merian-Erben_1652.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../../../../../materials/images/Image-Koenigsberg,_Map_by_Merian-Erben_1652.jpg" class="img-fluid"></a></p>
 </div><div class="column" style="width:4%;">
 
 </div><div class="column" style="width:48%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output cell-output-error">
-<pre data-code-line-numbers=""><code>Error in `knitr::include_graphics()`:
-! Cannot find the file(s): "../../../../../materials/images/Bridges_of_Konigsberg.png"</code></pre>
-</div>
-</div>
+<p><a href="../../../../../materials/images/Bridges_of_Konigsberg.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../../../../../materials/images/Bridges_of_Konigsberg.png" class="img-fluid"></a></p>
 </div>
 </div>
 <div id="tbl-bridges" class="quarto-layout-panel anchored">
@@ -885,16 +899,16 @@ window.Quarto = {
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
       // The table is complete without scripts. Only adapt rules to live theme changes.
       if (window.TinyTableRules) {
-        window.TinyTableRules.tables.add("tinytable_rt0w494b35hkqeo42mt9");
+        window.TinyTableRules.tables.add("tinytable_ug1vjo96wa2ctg2x95bt");
         window.addEventListener("load", window.TinyTableRules.watch, { once: true });
       }
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    #tinytable_rt0w494b35hkqeo42mt9 td.tinytable_css_1, #tinytable_rt0w494b35hkqeo42mt9 th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_rt0w494b35hkqeo42mt9 td.tinytable_css_2, #tinytable_rt0w494b35hkqeo42mt9 th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_ug1vjo96wa2ctg2x95bt td.tinytable_css_1, #tinytable_ug1vjo96wa2ctg2x95bt th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_ug1vjo96wa2ctg2x95bt td.tinytable_css_2, #tinytable_ug1vjo96wa2ctg2x95bt th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="tinytable" id="tinytable_rt0w494b35hkqeo42mt9" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_ug1vjo96wa2ctg2x95bt" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1" class="tinytable_css_2">name</th>
                 <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">land</th>
@@ -955,7 +969,7 @@ window.Quarto = {
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="index_files/figure-html/tbl-bridges-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Table&nbsp;1: "><img src="index_files/figure-html/tbl-bridges-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/tbl-bridges-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Table&nbsp;1: "><img src="index_files/figure-html/tbl-bridges-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></a></p>
 </figure>
 </div>
 </div>
@@ -965,107 +979,75 @@ window.Quarto = {
 Table&nbsp;1
 </figcaption></figure>
 </div>
-<ul>
-<li>geom_node_text(aes(label = paste0(land, “=”, degree))) + scale_fill_manual(values = pal, name = NULL) + scale_size_continuous(range = c(4, 8), guide = “none”) + coord_equal() + labs( title = “The Seven Bridges of Königsberg as a graph”, subtitle = “Land masses become nodes, bridges become edges (a-g)”, caption = paste0(“Degrees: A = 5, B = C = D = 3 -&gt; four odd nodes.”, “Euler (1736): a walk using every edge exactly once needs 0 or 2 odd nodes.”)) + theme_graph(base_family = “sans”) + theme(legend.position = “bottom”, plot.title = element_text(face = “bold”, size = 16))</li>
-</ul></section><section id="ggsavekonigsberg_static.png-p-width-8-height-6-dpi-300-bg-white" class="level1"><h1>ggsave(“konigsberg_static.png”, p, width = 8, height = 6, dpi = 300, bg = “white”)</h1>
-</section><section id="interactive-version-with-visnetwork" class="level1"><h1>—- 4. Interactive version with visNetwork ————————</h1>
-<p>vis_nodes &lt;- g |&gt; activate(nodes) |&gt; as_tibble() |&gt; transmute( id = name, label = paste0(name, “(deg”, degree, “)”), group = parity, value = degree, x = x * 220, y = -y * 220, # vis.js y-axis points DOWN title = paste0(“<b>”, gsub(“”, ” “, land),”</b><br>“,”Bridges touching it: “, degree,”<br>“,”Parity: “, parity) )</p>
-</section><section id="parallel-bridges-same-pair-of-lands-get-opposite-curvature" class="level1"><h1>Parallel bridges (same pair of lands) get opposite curvature</h1>
-<p>vis_edges &lt;- g |&gt; activate(edges) |&gt; as_tibble() |&gt; mutate(from = nodes<span class="math inline">name[from], to = nodes</span>name[to]) |&gt; group_by(from, to) |&gt; mutate(k = row_number(), n = n()) |&gt; ungroup() |&gt; transmute( from, to, label = bridge, title = paste0(“Bridge <b>”, bridge, “</b>:”, from, ” 194 “, to), smooth.enabled = TRUE, smooth.type = case_when(n == 1 ~”continuous”, k == 1 ~ “curvedCW”, TRUE ~ “curvedCCW”), smooth.roundness = if_else(n == 1, 0, 0.25), width = 4 )</p>
-<p>vn &lt;- visNetwork( vis_nodes, vis_edges, main = “Can you cross every bridge exactly once?”, submain = “Drag nodes, hover for details, click a node to light up its bridges”, footer = euler_status(g) ) |&gt; visGroups(groupname = “odd degree”, color = list(background = “#d1495b”, border = “#7a1f2b”), font = list(color = “white”)) |&gt;</p>
-<p>visGroups(groupname = “even degree”, color = list(background = “#66a182”, border = “#2f5d46”), font = list(color = “white”)) |&gt;</p>
-<p>visNodes(shape = “dot”, scaling = list(min = 28, max = 50), font = list(size = 18, vadjust = 0, face = “sans-serif”)) |&gt;</p>
-<p>visEdges(color = list(color = “grey40”, highlight = “#edae49”, width = 40), font = list(size = 18, color = “white”, align = “top”), selectionWidth = 3) |&gt; visPhysics(enabled = FALSE) |&gt; # keep the map-like layout visInteraction(hover = TRUE, dragNodes = TRUE, tooltipDelay = 100) |&gt; visOptions(highlightNearest = list(enabled = TRUE, degree = 1, hover = FALSE), nodesIdSelection = list(enabled = TRUE, main = “Pick a land mass”))</p>
-</section><section id="section" class="level1"><h1>|&gt;</h1>
-</section><section id="vislegendusegroups-true-position-right" class="level1"><h1>visLegend(useGroups = TRUE, position = “right”)</h1>
-<p>vn # htmlwidgets::saveWidget(vn, “konigsberg_interactive.html”, selfcontained = TRUE)</p>
-<pre data-code-line-numbers=""><code>
-
-
-
-
-
-
-
-
-::: {.cell layout-align="center"}
-
-```{.r .cell-code}
-# ---- 5. Classroom extension: "Which bridge would you add?" ----------
-# Add an 8th bridge B-C and ask students what changes.
-g8 &lt;- g |&gt;
-  activate(edges) |&gt;
-  bind_edges(tibble(
-    from = which(nodes$name == "B"),
-    to = which(nodes$name == "C"),
-    bridge = "h"
-  )) |&gt;
-  activate(nodes) |&gt;
-  mutate(
-    degree = centrality_degree(),
-    parity = if_else(degree %% 2 == 1, "odd degree", "even degree")
-  )
-
-ggraph(g8, layout = "manual", x = x, y = y) +
-  geom_edge_fan(aes(label = bridge),
-    colour = "grey30",
-    edge_width = 1.1,
-    strength = 1.2, angle_calc = "along", label_dodge = unit(2.5, "mm"),
-    label_size = 4, fontface = "bold"
-  ) +
-  geom_node_point(aes(fill = parity, size = degree),
-    shape = 21, colour = "black", stroke = 1.2
-  ) +
-  geom_node_text(aes(label = name),
-    colour = "white",
-    fontface = "bold", size = 6
-  ) +
-  scale_fill_manual(values = pal, name = NULL) +
-  scale_size_continuous(range = c(10, 17), guide = "none") +
-
-
-  # +
-  #   coord_equal(
-  #       clip = "off",
-  #               xlim = c(-6, 12), ylim = c(-20, 20)
-  #             ) +
-  labs(
-    title = "The Seven Bridges of Königsberg with an added bridge B-C",
-    subtitle = "Now only A and D are odd-degree nodes: a walk exists from A to D (or D to A)",
-    caption = paste0(
-      "Degrees: A=5, B=4, C=4, D=3 -&gt; two odd nodes.\n",
-      "Euler (1736): a walk using every edge exactly once needs 0 or 2 odd nodes."
-    )
-  ) +
-  theme_void(base_family = "Roboto Condensed", base_size = 12) + theme(plot.title.position = "plot")
-
-#   theme(legend.position = "bottom",
-#         plot.title   = element_text(face="bold", size=16))
-
-# cat("\nWith a bridge B-C added:", euler_status(g8), "\n")
-# -&gt; Now A and D are the only odd nodes: a walk exists, but only from A to D (or D to A).
-
-# ---- 6. Bridge to Kolam / Lusona (teaser) --------------------------
-# Kolam and Lusona are single-stroke drawings around a lattice of dots.
-# Same question, new picture: dots + lines = a graph; does a one-stroke
-# tracing exist? Start students here:
-# lattice &lt;- create_lattice(c(3, 3), directed = FALSE) |&gt;
-#   mutate(degree = centrality_degree())
-# lattice |&gt; as_tibble() |&gt; count(degree, name = "n_nodes")
-# cat("Odd nodes in a 3x3 dot-grid graph:",
-#     sum(as_tibble(lattice)$degree %% 2 == 1), "\n")</code></pre>
+<div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-teaser" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="75%">
+<div class="visNetwork html-widget html-fill-item" id="htmlwidget-dcce499f94e43dcc5d06" style="width:75%;height:415.296px;"></div>
+<script type="application/json" data-for="htmlwidget-dcce499f94e43dcc5d06">{"x":{"nodes":{"id":["A","B","C","D"],"label":["A\n(deg 5)","B\n(deg 3)","C\n(deg 3)","D\n(deg 3)"],"group":["odd degree","odd degree","odd degree","odd degree"],"value":[5,3,3,3],"x":[0,0,0,3300],"y":[-0,-2200,2200,-0],"title":["<b>Kneiphof (island)<\/b><br>Bridges touching it: 5<br>Parity: odd degree","<b>North bank<\/b><br>Bridges touching it: 3<br>Parity: odd degree","<b>South bank<\/b><br>Bridges touching it: 3<br>Parity: odd degree","<b>Lomse (east)<\/b><br>Bridges touching it: 3<br>Parity: odd degree"]},"edges":{"from":["A","A","A","A","A","B","C"],"to":["B","B","C","C","D","D","D"],"label":["a","b","c","d","e","f","g"],"title":["Bridge <b>a<\/b>: A ↔ B","Bridge <b>b<\/b>: A ↔ B","Bridge <b>c<\/b>: A ↔ C","Bridge <b>d<\/b>: A ↔ C","Bridge <b>e<\/b>: A ↔ D","Bridge <b>f<\/b>: B ↔ D","Bridge <b>g<\/b>: C ↔ D"],"smooth.enabled":[true,true,true,true,true,true,true],"smooth.type":["curvedCW","curvedCCW","curvedCW","curvedCCW","continuous","continuous","continuous"],"smooth.roundness":[0.25,0.25,0.25,0.25,0,0,0],"width":[4,4,4,4,4,4,4]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot","font":{"size":18,"vadjust":0,"face":"sans-serif"},"scaling":{"min":28,"max":50}},"manipulation":{"enabled":false},"groups":{"odd degree":{"color":{"background":"#d1495b","border":"#7a1f2b"},"font":{"color":"white"}},"useDefaultGroups":true,"even degree":{"color":{"background":"#66a182","border":"#2f5d46"},"font":{"color":"white"}}},"edges":{"selectionWidth":3,"color":{"color":"grey40","highlight":"#edae49","width":40},"font":{"size":18,"color":"white","align":"top"}},"physics":{"enabled":false},"interaction":{"dragNodes":true,"hover":true,"tooltipDelay":100,"zoomSpeed":1}},"groups":["odd degree"],"width":null,"height":null,"idselection":{"enabled":true,"style":"width: 150px; height: 26px","useLabels":true,"main":"Pick a land mass"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":{"text":"Can you cross every bridge exactly once?","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:20px;text-align:center;"},"submain":{"text":"Drag nodes, hover for details, click a node to light up its bridges","style":"font-family:Georgia, Times New Roman, Times, serif;font-size:12px;text-align:center;"},"footer":{"text":"NO Euler path: 4 odd-degree nodes (need 0 or 2)","style":"font-family:Georgia, Times New Roman, Times, serif;font-size:12px;text-align:center;"},"background":"rgba(0, 0, 0, 0)","tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);","highlight":{"enabled":true,"hoverNearest":false,"degree":1,"algorithm":"all","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":false,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<details class="code-fold"><summary>Show the Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-source-line-numbers="nil" data-code-line-numbers="nil"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># ---- 5. Classroom extension: "Which bridge would you add?" ----------</span></span>
+<span><span class="co"># Add an 8th bridge B-C and ask students what changes.</span></span>
+<span><span class="va">g8</span> <span class="op">&lt;-</span> <span class="va">g</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">activate</span><span class="op">(</span><span class="va">edges</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">bind_edges</span><span class="op">(</span><span class="fu">tibble</span><span class="op">(</span></span>
+<span>    from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">nodes</span><span class="op">$</span><span class="va">name</span> <span class="op">==</span> <span class="st">"B"</span><span class="op">)</span>,</span>
+<span>    to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">nodes</span><span class="op">$</span><span class="va">name</span> <span class="op">==</span> <span class="st">"C"</span><span class="op">)</span>,</span>
+<span>    bridge <span class="op">=</span> <span class="st">"h"</span></span>
+<span>  <span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">activate</span><span class="op">(</span><span class="va">nodes</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span></span>
+<span>    degree <span class="op">=</span> <span class="fu">centrality_degree</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    parity <span class="op">=</span> <span class="fu">if_else</span><span class="op">(</span><span class="va">degree</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html">%%</a></span> <span class="fl">2</span> <span class="op">==</span> <span class="fl">1</span>, <span class="st">"odd degree"</span>, <span class="st">"even degree"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="fu">ggraph</span><span class="op">(</span><span class="va">g8</span>, layout <span class="op">=</span> <span class="st">"manual"</span>, x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_edge_fan</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>label <span class="op">=</span> <span class="va">bridge</span><span class="op">)</span>,</span>
+<span>    colour <span class="op">=</span> <span class="st">"grey30"</span>,</span>
+<span>    edge_width <span class="op">=</span> <span class="fl">1.1</span>,</span>
+<span>    strength <span class="op">=</span> <span class="fl">1.2</span>, angle_calc <span class="op">=</span> <span class="st">"along"</span>,</span>
+<span>    label_dodge <span class="op">=</span> <span class="fu">unit</span><span class="op">(</span><span class="fl">2.5</span>, <span class="st">"mm"</span><span class="op">)</span>,</span>
+<span>    label_size <span class="op">=</span> <span class="fl">4</span>, fontface <span class="op">=</span> <span class="st">"bold"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_node_point</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>fill <span class="op">=</span> <span class="va">parity</span>, size <span class="op">=</span> <span class="va">degree</span><span class="op">)</span>,</span>
+<span>    shape <span class="op">=</span> <span class="fl">21</span>, colour <span class="op">=</span> <span class="st">"black"</span>, stroke <span class="op">=</span> <span class="fl">1.2</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_node_text</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>label <span class="op">=</span> <span class="va">name</span><span class="op">)</span>,</span>
+<span>    colour <span class="op">=</span> <span class="st">"white"</span>,</span>
+<span>    fontface <span class="op">=</span> <span class="st">"bold"</span>, size <span class="op">=</span> <span class="fl">4</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">scale_fill_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="va">pal</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">scale_size_continuous</span><span class="op">(</span>range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">12</span><span class="op">)</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span></span>
+<span>  <span class="co"># coord_equal(</span></span>
+<span>  <span class="co">#     clip = "off",</span></span>
+<span>  <span class="co">#             xlim = c(-6, 12), ylim = c(-20, 20)</span></span>
+<span>  <span class="co">#           ) +</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"The Seven Bridges of Königsberg with an added bridge B-C"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Now only A and D are odd-degree nodes: a walk exists from A to D (or D to A)"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span></span>
+<span>      <span class="st">"Degrees: A=5, B=4, C=4, D=3 -&gt; two odd nodes.\n"</span>,</span>
+<span>      <span class="st">"Euler (1736): a walk using every edge exactly once needs 0 or 2 odd nodes."</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">theme_graph</span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Roboto Condensed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">theme</span><span class="op">(</span></span>
+<span>    legend.position <span class="op">=</span> <span class="st">""</span>,</span>
+<span>    plot.title <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span>, size <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-teaser" class="quarto-float quarto-figure quarto-figure-center anchored" width="75%" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-teaser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-teaser-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: "><img src="index_files/figure-html/fig-teaser-1.png" id="fig-teaser" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" style="width:75.0%"></a>
+<a href="index_files/figure-html/fig-teaser-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;1: "><img src="index_files/figure-html/fig-teaser-1.png" id="fig-teaser" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" style="width:75.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-teaser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1
 </figcaption></figure>
 </div>
 </div>
-<p>:::</p>
-<section id="activities" class="level2"><h2 class="anchored" data-anchor-id="activities">Activities</h2>
+</div>
+</section><section id="activities" class="level2"><h2 class="anchored" data-anchor-id="activities">Activities</h2>
 <section id="activity-1-secret-santa-game" class="level3"><h3 class="anchored" data-anchor-id="activity-1-secret-santa-game">Activity-1: Secret Santa Game</h3>
 <p>Let us play this in the vanilla way: Paper chits with names in a bin and drawing them in turn. What can go wrong with this? Ask <a href="https://www.linkedin.com/in/avni-gupta-551014267/">Avni Gupta</a>.</p>
 <p>Should we use this instead? <a href="https://www.drawnames.in/secret-santa-generator" class="uri">https://www.drawnames.in/secret-santa-generator</a></p>
@@ -1091,7 +1073,7 @@ Figure&nbsp;1
 <li>Each of us will now look at each surname and recollect how many people they know with that surname.</li>
 <li>Write down the score for each surname.</li>
 <li>Let’s plot this on (yet another) network!!</li>
-<li>AND: let us plot a count of tallies for each one of us, and see who knows the most number of surnamed-people! 😂</li>
+<li>AND: let us plot a count of tallies for each one of us, and see who knows the most number of surnamed-people! 🤣</li>
 </ol>
 <p>Discussion: <code>Node Degree</code>, <code>Degree Distribution</code>, <code>Heavy Tail/Scale Free</code>, <code>(Network) Configuration Model</code></p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1344,7 +1326,7 @@ Figure&nbsp;4: Connect the Dots
   
 
 
-</section></section></section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();

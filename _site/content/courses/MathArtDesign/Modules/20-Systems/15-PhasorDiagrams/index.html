@@ -553,32 +553,26 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/110-AffineFractals/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/130-AffineFractals/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Affine Transformation Fractals</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/120-ChaosGames/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/130-SymmetryOnAverage/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Symmetry on Average</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/140-Fractals/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/110-Fractals/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Fractals</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/150-LSystems/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/120-LSystems/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">L-Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../../../content/courses/MathArtDesign/Modules/120-Iteration/150-ChaosGames/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon><iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games</span></a>
   </div>
 </li>
       </ul>
@@ -748,12 +742,19 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="#what-is-a-phasor" id="toc-what-is-a-phasor" class="nav-link active" data-scroll-target="#what-is-a-phasor">What is a Phasor?</a></li>
   <li><a href="#the-famous-rotating-vector" id="toc-the-famous-rotating-vector" class="nav-link" data-scroll-target="#the-famous-rotating-vector">The Famous Rotating Vector</a></li>
   <li><a href="#why-is-this-useful" id="toc-why-is-this-useful" class="nav-link" data-scroll-target="#why-is-this-useful">Why is this Useful?</a></li>
+  <li><a href="#wait-but-why" id="toc-wait-but-why" class="nav-link" data-scroll-target="#wait-but-why">Wait, But Why?</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#additional-reading" id="toc-additional-reading" class="nav-link" data-scroll-target="#additional-reading">Additional Reading</a></li>
   </ul></nav>
     </div>
 <!-- main -->
 <main class="content column-body" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/listing.html">Course Modules</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/listing.html">Systems</a></li><li class="breadcrumb-item"><a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/15-PhasorDiagrams/index.html">Phasor Diagrams</a></li></ol></nav><div class="quarto-title">
 <h1 class="title">Phasor Diagrams</h1>
   <div class="quarto-categories">
+    <div class="quarto-category">Modulation</div>
+    <div class="quarto-category">AM</div>
+    <div class="quarto-category">FM</div>
     <div class="quarto-category">Phasors</div>
     <div class="quarto-category">Sidebands</div>
     <div class="quarto-category">Rotation</div>
@@ -775,7 +776,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 27, 2026</p>
+      <p class="date-modified">December 28, 2026</p>
     </div>
   </div>
     
@@ -785,6 +786,8 @@ ul.task-list li input[type="checkbox"] {
 
 </header><hr>
 <p><span style="background-color:yellow;">WORK IN PROGRESS</span></p>
+<div id="fig-rolling" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rolling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="mathcell" style="height: 6in">
 <script>
 
@@ -831,21 +834,26 @@ parent.update( id );
 
 </script>
 </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rolling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The Mystery Curve, Again
+</figcaption></figure>
+</div>
 <section id="what-is-a-phasor" class="level2"><h2 class="anchored" data-anchor-id="what-is-a-phasor">What is a Phasor?</h2>
 <p>Recall our discussion on vectors: they are quantities with <code>magnitude</code> and <code>direction</code>.</p>
 <p>A <code>phasor</code> is another useful mathematical concept, and in like fashion as with vectors, it has <code>magnitude</code> and…<code>rotation</code>!</p>
 <p>Why do we need them??</p>
 </section><section id="the-famous-rotating-vector" class="level2"><h2 class="anchored" data-anchor-id="the-famous-rotating-vector">The Famous Rotating Vector</h2>
 <p>Look at the figure below:</p>
-<div id="fig-roughness" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-roughness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="fig-vector" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-vector-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <center>
 <iframe width="410" height="450" style="border: 1px solid black;" src="https://editor.p5js.org/arvindv/full/zco4vJ3Pl">
 </iframe>
 </center>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-roughness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Rotating Vector and its Components
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vector-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Rotating Vector and its Components
 </figcaption></figure>
 </div>
 <p>We have the white-pointed line rotating CC, generating two <code>projections</code> on the x and y axes. These are the <code>cosine</code> and <code>sine</code> components respectively.</p>
@@ -862,24 +870,53 @@ Figure&nbsp;1: Rotating Vector and its Components
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Sometimes, when we have several components represented as <code>phasors</code>, it is useful to freeze one of the important ones, and let the others rotate <strong><em>relative</em></strong> to this frozen component. See for example the figure below:</p>
+<p>Sometimes, when we have several components represented as <code>phasors</code>, it is useful to freeze one of the important ones, and let the others rotate <strong><em>relative</em></strong> to this frozen component.</p>
+</div>
+</div>
+<p>See for example the figure below:</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-amp-modulation" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-amp-modulation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-amp-modulation-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;2: FM Spectrum"><img src="index_files/figure-html/fig-amp-modulation-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
+<a href="index_files/figure-html/fig-amp-modulation-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;3: FM Spectrum"><img src="index_files/figure-html/fig-amp-modulation-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-amp-modulation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: FM Spectrum
+Figure&nbsp;3: FM Spectrum
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>In a phasor diagram representation, we would “freeze” the main <span style="color: red;">red</span> component, and then observe the others rotate around it. It should become obvious that keeping the <span style="color: red;">red</span> component steady is tantamount to reducing <strong>all frequencies</strong> by the <span style="color: red;">red</span> component’s frequency! This means that components at frequencies <em>lower</em> than the <span style="color: red;">red</span> component will effectively have negative frequencies and will rotate CW, with the others will rotate CCW. (Angle increases CCW)</p>
+<p>We are getting ahead of ourselves..but this is the spectrum of a <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/60-FMSynth/index.html"><em>carrier wave FM-modulated by a single modulation tone</em></a>. It shows the carrier in <span style="color: red;">red</span>, and the symmetrically located sidebands in paired-colours.</p>
+<p>In the phasor diagram representation, we would “freeze” the main <span style="color: red;">red</span> component, and then observe the others rotate around it.</p>
+<p>It should become obvious that keeping the <span style="color: red;">red</span> component steady is tantamount to reducing <strong>all frequencies</strong> by the <span style="color: red;">red</span> component’s frequency! This means that components at frequencies <em>lower</em> than the <span style="color: red;">red</span> component will effectively have negative frequencies and will rotate CW, with the others will rotate CCW. (Angle increases CCW)</p>
+<div id="fig-fm-phasor" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-fm-phasor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe height="800" width="800" style="border: 1px solid black;" src="https://editor.p5js.org/arvindv/full/_gT9CBHme">
+</iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-phasor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: FM Phasor Diagram
+</figcaption></figure>
+</div>
+<p>Reminds you of the first diagram at the top of the page?</p>
+</section><section id="wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="wait-but-why">Wait, But Why?</h2>
+<ul>
+<li>Phasor diagram are a neat way of looking at <em>relative rotation speeds</em> of vectors</li>
+<li>By freezing the <em>frame of reference</em>, we can see the carrier steady and see the sideband-vectors rotate in either direction, showing the effect of the <em>modulation</em> on the carrier</li>
+</ul></section><section id="conclusion" class="level2"><h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<ul>
+<li>Modulation is a structured way of messing with the parameters of a <em>carrier</em>, usually a <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html">sine wave</a>
+</li>
+<li>Radio Broadcasting uses one of <em>two methods of modulation</em>:</li>
+<li>We can mess with <code>amplitude</code> (AM), <code>frequency</code>(FM). ( And also <code>phase</code> directly, in PM. This is used more in technical situations, in my experience, and not so much in radio broadcasting.)</li>
+<li>Phasor Diagrams are powerful visual methods for both analysis and design of modulation</li>
+<li>The link to rolling circles and geometric rangoli-s is obvious.</li>
+</ul>
+<p>So: does <em>each song have a rangoli</em>, then, even one that varies with note, tempo, and even <em>emotion</em>??</p>
+</section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
+</section><section id="additional-reading" class="level2"><h2 class="anchored" data-anchor-id="additional-reading">Additional Reading</h2>
 
 
-</div>
-</div>
 </section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

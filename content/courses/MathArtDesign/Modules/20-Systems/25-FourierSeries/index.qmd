@@ -15,6 +15,13 @@ categories:
 
 ---
 
+:::{}
+![](zlatko-duric-U4QkDQW84sg-unsplash.jpg){fig-align="center"}
+
+Photo by <a href="https://unsplash.com/@zladuric?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Zlatko Đurić</a> on <a href="https://unsplash.com/photos/fresh-fruit-and-vegetable-juice-breakfast-U4QkDQW84sg?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+:::
+
+
 {{< include /_setup_claude_made.qmd >}}
 
 ```{r setup, include=FALSE}
@@ -28,7 +35,7 @@ library(ggdiagram)
 
 ## Introduction
 
-Can [Circles](../../25-Geometry/10-Circles/index.qmd) do more for us than draw these lovely patterns? Can they give us an *alphabet*, a universal way of generating and representing many forms of interest? Can we treat them like a bunch of kitchen ingredients, that we throw into a recipe to conjure up new dishes that look different?
+Can [Circles](../../110-Symmetry/10-Circles/index.qmd) do more for us than draw these lovely patterns? Can they give us an *alphabet*, a universal way of generating and representing many forms of interest? Can we treat them like a bunch of kitchen ingredients, that we throw into a recipe to conjure up new dishes that look different?
 
 
 ## {{< iconify icons8 idea >}} Inspiration
@@ -51,7 +58,7 @@ Also see:
 A Fourier Series is a way of composing/decomposing a continuous complex waveform into a set of harmonically related sine Oscillations, which are summed up to create the original waveform.
 :::
 
-In [Circles](../../25-Geometry/10-Circles/index.qmd), we saw how we could make symmetric patterns from rotating circles. We did not have a pattern in mind, except for the symmetry order. So, when we *chose* number of circles $M$ and their complex amplitudes $a_j$, $j={1..M}$ relying on our (hopefully growing) intuition, we could systematically generate symmetric patterns based on the idea of rolling circles. By trial and error, we can design both the value of $M$ and the values for $a_j$, $j={1..M}$. So far, so good.
+In [Circles](../../110-Symmetry/10-Circles/index.qmd), we saw how we could make symmetric patterns from rotating circles. We did not have a pattern in mind, except for the symmetry order. So, when we *chose* number of circles $M$ and their complex amplitudes $a_j$, $j={1..M}$ relying on our (hopefully growing) intuition, we could systematically generate symmetric patterns based on the idea of rolling circles. By trial and error, we can design both the value of $M$ and the values for $a_j$, $j={1..M}$. So far, so good.
 
 But how about the other way around? What if we had a **pattern** in mind,
 and wanted to compute the circles, their number and amplitudes, that
@@ -151,22 +158,220 @@ $$
 
 Let us now hear from Dan Schiffman, and also from 3Blue1Brown!
 
-{{< video https://youtu.be/Mm2eYfj0SgA >}}
-<br>
-{{< video https://youtu.be/r6sGWTCMz2k >}}
+::: {#fig-mandelbrot style="text-align: center;"}
+
+{{< video https://youtu.be/Mm2eYfj0SgA width="680" height="480" >}}
+
+Dan Shiffman: The Fourier Series
+:::
+
+
+::: {#fig-mandelbrot style="text-align: center;"}
+
+{{< video https://youtu.be/r6sGWTCMz2k width="680" height="480" >}}
+
+3Blue1Brown: The Fourier Series
+:::
+
 
 ## Fourier Series in Code
 
 How if we just enter a series of numbers, ***representing our waveform***, or pick up sounds off the micrphone, and then make up a Fourier Series for that? We will use pretty much the techique used in creating the rolling circles for the drawing that we saw at first. 
 
-::: {.panel-tabset .nav-pills style="background: whitesmoke; "}
+
+
+:::::{.panel-tabset .nav-pills style="background: whitesmoke; "}
 
 ### {{< iconify skill-icons p5js >}} p5.js
 
-### {{< iconify la r-project >}} R
+::::::{.column-page-inset-right}
 
+::::{.columns}
+
+:::{.column width="48%"}
+
+::: {#fig-fourier-square style="text-align: center;"}
+<iframe height="640" width="520" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/BK_hYKutn"></iframe>
+Fourier Series in p5.js
+:::
 
 :::
+
+:::{.column width="4%"}
+:::
+
+:::{.column width="48%"}
+
+::: {style="font-size: 50%;"}
+##### Variables
+
+| Name | What it holds |
+|---|---|
+| `N` | Number of samples in one period (1000) |
+| `K` | Number of harmonics computed (9) |
+| `x` | The square wave samples, +1 or −1 |
+| `a`, `b` | Cosine and sine coefficients, indexed by harmonic `k` |
+| `i`, `k` | Loop counters for sample and harmonic |
+| `amp` | Harmonic amplitude, √(aₖ² + bₖ²) |
+| `px`, `py` | Screen position of the top of each spectrum line |
+
+: Variables {#tbl-variables-1 .sm .hover .striped}
+
+##### Functions
+
+- `setup()` runs once: it creates the canvas, builds the wave and computes the coefficients, then calls `noLoop()` since nothing moves.
+- `draw()` paints the table, the waveform and the spectrum. Because of `noLoop()`, it also runs only once.
+
+**p5.js functions used**
+
+| Function | What it does |
+|---|---|
+| `createCanvas`, `background` | Make the drawing area and paint it white |
+| `cos`, `sin`, `sqrt`, `TWO_PI` | Maths helpers and the constant 2π |
+| `text`, `textSize`, `textAlign` | Write labels and values |
+| `line`, `circle` | Draw the axes, spectrum lines and dots |
+| `beginShape`, `vertex`, `endShape` | Join the samples into the waveform |
+| `fill`, `noFill`, `stroke`, `noStroke`, `strokeWeight` | Set colours and line thickness |
+
+: Functions {#tbl-functions-1 .sm .hover .striped}
+
+`toFixed(3)` is plain JavaScript rather than p5.js, and formats a number to three decimals.
+
+Note always that on the screen **y increases downwards**, which is why the code subtracts: `110 - 60 * x[i]`.
+:::
+
+:::
+
+::::
+::::::
+
+
+### {{< iconify la r-project >}} R
+
+::::::{.column-page-inset-right}
+
+```{r}
+#| label: square-spectrum
+#| code-fold: true
+#| 
+
+library(gsignal)
+
+# one period of a square wave, endpoint excluded
+N <- 1000
+t <- (0:(N - 1)) / N * 2 * pi
+x <- gsignal::square(t)
+
+# Fourier series coefficients from the FFT
+X <- stats::fft(x) / N
+k <- 1:9
+a0 <- Re(X[1])            # mean value
+a  <-  2 * Re(X[k + 1])   # cosine coefficients
+b  <- -2 * Im(X[k + 1])   # sine coefficients
+
+# print(round(data.frame(k, a, b), 3))
+
+# amplitude of each harmonic, with the mean at k = 0
+amp <- c(abs(a0), sqrt(a^2 + b^2))
+harmonic <- c(0, k)
+
+#op <- par(mfrow = c(2, 1), mar = c(4, 4, 2.5, 1))
+
+# panel 1: the waveform
+# plot(t, x, type = "l", lwd = 2, col = "#000000",
+#      xlab = "t (radians)", ylab = "x(t)",
+#      main = "Square wave, one period",
+#      ylim = c(-1.3, 1.3), xaxt = "n")
+# axis(1, at = c(0, pi/2, pi, 3*pi/2, 2*pi),
+#      labels = c("0", "π/2", "π", "3π/2", "2π"))
+# abline(h = 0, lty = 2, col = "grey60")
+
+# panel 2: the spectrum
+# plot(harmonic, amp,
+#      type = "h", lwd = 3, col = "#377eb8",
+#      xlab = "Harmonic number k",
+#      ylab = "Amplitude",
+#      main = "Line spectrum",
+#      ylim = c(0, 1.4), xaxt = "n")
+# axis(1, at = harmonic)
+# points(harmonic, amp, pch = 19, col = "#377eb8")
+
+# theoretical values 4/(pi k) at the odd harmonics
+# odd <- k[k %% 2 == 1]
+# points(odd, 4 / (pi * odd), pch = 1, cex = 2, col = "#e41a1c")
+# 
+# legend("topright",
+#        legend = c("From fft()", "Theory: 4/(πk)"),
+#        pch = c(19, 1), col = c("#377eb8", "#e41a1c"), bty = "n")
+
+#par(op)   # restore plot settings
+
+       
+```
+
+::: {#fig-square layout="[24,38,38]" layout-valign="center" .column-page}
+
+::: {#fig-coefs}
+
+```{r}
+#| echo: false
+knitr::kable(data.frame(k, a, b), digits = 3, align = "ccc")
+```
+
+Fourier coefficients
+:::
+
+::: {#fig-wave}
+
+```{r}
+#| echo: false
+#| fig-width: 4
+#| fig-asp: 1.4
+#| 
+plot(t, x, type = "l", lwd = 2,
+     xlab = "t (radians)", ylab = "x(t)")
+```
+
+Square wave
+:::
+
+::: {#fig-spectrum}
+
+```{r}
+#| echo: false
+#| fig-width: 4
+#| fig-asp: 1.4
+#|  
+plot(harmonic, amp, type = "h", lwd = 3, col = "#377eb8",
+     xlab = "Harmonic number k", ylab = "Amplitude")
+points(harmonic, amp, pch = 19, col = "#377eb8")
+
+#theoretical values 4/(pi k) at the odd harmonics
+odd <- k[k %% 2 == 1]
+points(odd, 4 / (pi * odd), pch = 1, cex = 2, col = "#e41a1c")
+
+legend("topright",
+       legend = c("From fft()", "Theory: 4/(πk)"),
+       pch = c(19, 1), col = c("#377eb8", "#e41a1c"), bty = "n")
+
+```
+
+Line spectrum
+:::
+
+A square wave and its Fourier series
+:::
+::::::
+
+
+
+
+
+:::::
+
+
+
 
 
 ## And what of the Fourier **Transform**?

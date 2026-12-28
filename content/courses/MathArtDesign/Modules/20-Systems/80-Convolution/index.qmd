@@ -11,6 +11,11 @@ tags:
 
 ---
 
+![](robert-vasquez-9-k1JUmn07k-unsplash.jpg){fig-align="center"}
+
+Photo by <a href="https://unsplash.com/@robertvasquez?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Robert Vasquez</a> on <a href="https://unsplash.com/photos/a-long-table-is-set-with-white-linens-and-flowers-9-k1JUmn07k?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+
+
 {{< include /_setup_claude_made.qmd >}}
 
 ```{r setup, include=FALSE}
@@ -106,15 +111,79 @@ Now we are ready for the Code!!
 
 ## Convolution in Code
 
-::: {.panel-tabset .nav-pills style="background: whitesmoke;"}
+:::::{.panel-tabset .nav-pills style="background: whitesmoke; "}
 
-### Using p5.js
+### {{< iconify skill-icons p5js >}} p5.js
+
+::::::{.column-page-inset-right}
+
+::::{.columns}
+
+:::{.column width="48%"}
+
+::: {#fig-lp-conv style="text-align: center;"}
+<iframe height="820" width="560" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/siijAUdOK"></iframe>
+LPF Convolution in p5.js
+:::
+
+:::
+
+:::{.column width="4%"}
+:::
+
+:::{.column width="48%"}
+::: {style="font-size: 50%;"}
+#### Variables
+
+| Name | What it holds |
+|---|---|
+| `fs` | Sampling frequency (4096 Hz) |
+| `fc` | Filter cutoff frequency (10 Hz) |
+| `M` | Number of impulse response samples kept (1500) |
+| `STEP` | Output samples computed per frame (64) |
+| `x` | Input: 2.3 Hz sine plus noise |
+| `h` | Impulse response of the filter |
+| `z` | Output, which grows frame by frame |
+| `K` | Prewarped cutoff, tan(π·fc/fs) |
+
+: Variables {#tbl-variables .sm .hover .striped}
+
+Inside the panels, `p` holds a panel's axis limits and its two scaling functions, `px` and `py`. `freq` and `db` hold the frequency response points.
+
+#### Functions
+
+| Function | What it does |
+|---|---|
+| `setup()` | Runs once: builds `x`, then gets `h` by filtering a unit impulse |
+| `draw()` | Runs every frame: adds to `z`, then redraws all three plots |
+| `butter5(u)` | Passes `u` through the three stages of the 5th order filter |
+| `stage(u, b0, b1, b2, a1, a2)` | Applies one difference equation to `u` |
+| `convolveStep()` | Computes the next `STEP` values of the convolution sum, and calls `noLoop()` when done |
+| `panel(...)` | Draws a frame, ticks and labels, and returns the scales |
+| `curve(p, xs, ys, col)` | Plots the points that lie within a panel's y-limits |
+| `randomSeed`, `randomGaussian` | Make repeatable noise, like `set.seed()` and `rnorm()` |
+| `map`, `lerp` | Rescale a value between ranges, or interpolate between two values |
+| `rect` | Draws each panel's frame |
+| `push`, `translate`, `rotate`, `pop` | Turn the y-axis label sideways without affecting anything else |
+
+: p5.js Functions {#tbl-functions .sm .hover .striped}
+
+The key lines are in `convolveStep()`: for each output sample n, it multiplies past inputs `x[n - k]` by the weights `h[k]` and adds them up.
+
+:::
+:::
+
+::::
+::::::
+
 
 
 ### Using R
+
 In R, we can use a terrific package called `gsignal` that allows us to a lot of Signal Processing stuff.
 
-In the following, we will generate a [Butterworth Lowpass filter] that filters out everything that is above 10Hz. We will plot its `Impulse Response` and then give it an iput of a 2.3Hz sinewave + Noise. 
+In the following, we will generate a [Butterworth Lowpass filter] that filters out everything that is above 10Hz. We will plot its `Impulse Response` and then give it an input of a 2.3Hz sinewave + Noise. 
 
 We will then observe the input and the output and compare them. 
 
@@ -162,9 +231,9 @@ legend("topright", legend=c('Input', 'Output'),
 
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
 
-- [Perceptrons](../../100-AI/30-MLP/index.qmd) are a standard convolution operation. 
-- Convolution is an operation that is crucial to the operation of [Convolutional Neural Networks](../../100-AI/60-Convnet/index.qmd). The early *(spatial) filter layers* in a CNN implement a convolution with impulse responses that learn to look for edges, curves and similar *canonical* pieces in an input image. 
-- When we generate guitar-like sounds using the [Karplus-Strong Guitar Algorithm](../../35-Media/99-KarplusStrong/index.qmd), we are using a set of filters (with low-pass/band-pass impulse responses) in the feedback loop of a delay-line primed with random noise. 
+- [Perceptrons](../../40-AI/30-MLP/index.qmd) are a standard convolution operation. 
+- Convolution is an operation that is crucial to the operation of [Convolutional Neural Networks](../../40-AI/60-Convnet/index.qmd). The early *(spatial) filter layers* in a CNN implement a convolution with impulse responses that learn to look for edges, curves and similar *canonical* pieces in an input image. 
+- When we generate guitar-like sounds using the [Karplus-Strong Guitar Algorithm](../../30-Media/100-KarplusStrong/index.qmd), we are using a set of filters (with low-pass/band-pass impulse responses) in the feedback loop of a delay-line primed with random noise. 
 - Convolution can be seen as a series of [Vector Dot Products](../../05-Maths/20-Vectors/index.qmd#what-is-the-inner-product) between two vectors sliding past each other. 
 
 ## {{< iconify ooui references-ltr >}} References

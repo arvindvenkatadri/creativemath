@@ -1,0 +1,15 @@
+{
+  "hash": "1c3acf603620b9e5bc20f2cbdcfc822d",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: <iconify-icon icon=\"mdi:reiterate\" width=\"1.2em\" height=\"1.2em\"></iconify-icon> <iconify-icon icon=\"gravity-ui:function\" width=\"1.2em\" height=\"1.2em\"></iconify-icon> Chaos Games\nsubtitle: \"Random Functions and Surprising Shapes\"\nsubject: \"\"\nabstract: \"\"\nformat:\n  html:\n    include-in-header:\n      - text: |\n          <script src=\"https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.4.0/p5.min.js\" integrity=\"sha512-Ed2mIq/WtQK+wkmdY7Nxt5U7uh4bE6nD+aNgJIZtc7GSaFlRaE4xH36GyX2531jxWL5DfcbdZ6YMMMSHLSzq8A==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\"></script>\ndate: 28/Jan/2025\ndate-modified: today\norder: 120\ncategories:\n- Iterated Functions\n- Fractals\n- Sierpinski\n- Koch Snowflake\n- Menger Sponge\nbibliography: \n  - grateful-refs.bib\n---\n\n---\n\n## [WORK IN PROGRESS]{style=\"background-color:gold;\"}\n\n\n---\n# Course-wide knitr / Quarto defaults.\n# Pages should include this file and then load only the packages that lesson needs.\nknitr:\n  opts_chunk:\n    echo: true\n    warning: false\n    message: false\n    fig-align: center\n    # fig-width: 5\n    # fig-asp: 0.618\n    # dpi: 96\n    # out-width: \"75%\"\n    # ragg is fine for points/lines; fonts are registered with systemfonts below\n    # so ggrepel can see the same families. Do not pair ragg with showtext-only fonts.\n    dev: \"ragg_png\"\n---\n\n\n::: {.cell layout-align=\"center\"}\n\n:::\n\n\n\n\n\n\n## {{< iconify icons8 idea >}} Inspiration\n\n::: {#fig-sierpinski-gif style=\"text-align: center;\"}\n<a href=\"https://commons.wikimedia.org/wiki/File:Sierpinski_chaos_animated.gif\" title=\"Zoharby, Public domain, via Wikimedia Commons\"><img width=\"330\" height=\"286\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sierpinski_chaos_animated.gif/330px-Sierpinski_chaos_animated.gif?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sierpinski_chaos_animated.gif/330px-Sierpinski_chaos_animated.gif?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 330w\" sizes=\"auto\" loading=\"lazy\" alt=\"Sierpinski chaos animated\"></a>\n\n: Animated Sierpinski Gasket\n:::\n\nAnd how about this? Click anywhere on the canvas to restart the graphic and see what happens!\n\n::: {#fig-chaos-game style=\"text-align: center;\"}\n<iframe width=\"820px\" height=\"860px\" style=\"border: 1px solid black;\"\nsrc=\"https://editor.p5js.org/arvindv/full/lqZCfzxz-\">\n</iframe>\nChaos Game!\n:::\n\nSo let us see how we can construct this algorithmically, the different parts of it. And of course why we should bother!\n\n\n## How does this Work?\nTBWU\n\n\n## {{< iconify mingcute thought-line >}} Wait, But Why?\nTBWU\n\n## {{< iconify ooui references-ltr >}} References\n1.\n\n1.\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

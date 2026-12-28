@@ -1,0 +1,69 @@
+---
+title: <iconify-icon icon="mdi:reiterate" width="1.2em" height="1.2em"></iconify-icon> <iconify-icon icon="gravity-ui:function" width="1.2em" height="1.2em"></iconify-icon> Chaos Games
+subtitle: "Random Functions and Surprising Shapes"
+subject: ""
+abstract: ""
+format:
+  html:
+    include-in-header:
+      - text: |
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.4.0/p5.min.js" integrity="sha512-Ed2mIq/WtQK+wkmdY7Nxt5U7uh4bE6nD+aNgJIZtc7GSaFlRaE4xH36GyX2531jxWL5DfcbdZ6YMMMSHLSzq8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+date: 28/Jan/2025
+date-modified: today
+order: 120
+categories:
+- Iterated Functions
+- Fractals
+- Sierpinski
+- Koch Snowflake
+- Menger Sponge
+bibliography: 
+  - grateful-refs.bib
+---
+
+---
+
+## [WORK IN PROGRESS]{style="background-color:gold;"}
+
+
+{{< include /_setup_claude_made.qmd >}}
+
+```{r setup, include=FALSE}
+
+library(tidyverse)
+library(ggformula)
+library(ggdiagram)
+```
+
+## {{< iconify icons8 idea >}} Inspiration
+
+::: {#fig-sierpinski-gif style="text-align: center;"}
+<a href="https://commons.wikimedia.org/wiki/File:Sierpinski_chaos_animated.gif" title="Zoharby, Public domain, via Wikimedia Commons"><img width="330" height="286" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sierpinski_chaos_animated.gif/330px-Sierpinski_chaos_animated.gif?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sierpinski_chaos_animated.gif/330px-Sierpinski_chaos_animated.gif?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 330w" sizes="auto" loading="lazy" alt="Sierpinski chaos animated"></a>
+
+: Animated Sierpinski Gasket
+:::
+
+And how about this? Click anywhere on the canvas to restart the graphic and see what happens!
+
+::: {#fig-chaos-game style="text-align: center;"}
+<iframe width="820px" height="860px" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/lqZCfzxz-">
+</iframe>
+Chaos Game!
+:::
+
+So let us see how we can construct this algorithmically, the different parts of it. And of course why we should bother!
+
+
+## How does this Work?
+TBWU
+
+
+## {{< iconify mingcute thought-line >}} Wait, But Why?
+TBWU
+
+## {{< iconify ooui references-ltr >}} References
+1.
+
+1.
+

@@ -449,7 +449,7 @@ Visual Transformations
 
 - Understanding `matrix multiplication` as a morphing of `unit basis vectors` provides a powerful visualization method.
 - As artists and designers, we can **design** transformations by imagining 2D space as a rubber sheet, and then stretching, compressing, shearing, or rotating it to see how vectors change.
-- The idea of *changing basis vectors* also applies to space in higher dimensions, which is what is done inside [neural networks](../../100-AI/10-NeuralNets/index.qmd) and other machine learning algorithms.
+- The idea of *changing basis vectors* also applies to space in higher dimensions, which is what is done inside [neural networks](../../40-AI/10-NeuralNets/index.qmd) and other machine learning algorithms.
 
 ## References
 
