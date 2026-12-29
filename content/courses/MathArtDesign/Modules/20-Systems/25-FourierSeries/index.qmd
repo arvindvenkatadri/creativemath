@@ -16,7 +16,7 @@ categories:
 ---
 
 :::{}
-![](zlatko-duric-U4QkDQW84sg-unsplash.jpg){fig-align="center"}
+![](zlatko-duric-U4QkDQW84sg-unsplash.jpg){fig-align="center" width="60%"}
 
 Photo by <a href="https://unsplash.com/@zladuric?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Zlatko Đurić</a> on <a href="https://unsplash.com/photos/fresh-fruit-and-vegetable-juice-breakfast-U4QkDQW84sg?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
 :::
@@ -35,7 +35,7 @@ library(ggdiagram)
 
 ## Introduction
 
-Can [Circles](../../110-Symmetry/10-Circles/index.qmd) do more for us than draw these lovely patterns? Can they give us an *alphabet*, a universal way of generating and representing many forms of interest? Can we treat them like a bunch of kitchen ingredients, that we throw into a recipe to conjure up new dishes that look different?
+Can [Sine Waves](../05-SineWaves/index.qmd) and [Circles](../../110-Symmetry/10-Circles/index.qmd) do more for us than draw these lovely patterns and waves? Can they give us an [*alphabet*](../../05-Maths/20-Vectors/index.qmd#vector-spaces), a universal way of *generating* and *representing* many forms of interest? Can we treat them like a bunch of kitchen ingredients, that we throw into a recipe to conjure up new dishes that look different?
 
 
 ## {{< iconify icons8 idea >}} Inspiration
@@ -158,7 +158,7 @@ $$
 
 Let us now hear from Dan Schiffman, and also from 3Blue1Brown!
 
-::: {#fig-mandelbrot style="text-align: center;"}
+::: {#fig-schiffman style="text-align: center;"}
 
 {{< video https://youtu.be/Mm2eYfj0SgA width="680" height="480" >}}
 
@@ -166,7 +166,7 @@ Dan Shiffman: The Fourier Series
 :::
 
 
-::: {#fig-mandelbrot style="text-align: center;"}
+::: {#fig-3b1B style="text-align: center;"}
 
 {{< video https://youtu.be/r6sGWTCMz2k width="680" height="480" >}}
 

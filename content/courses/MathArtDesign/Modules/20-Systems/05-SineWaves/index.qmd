@@ -7,6 +7,8 @@ date-modified: today
 
 ---
 
+![Copacabana Sidewalk. © Donatas Dabravolskas, CC BY-SA 4.0 , via Wikimedia Commons](a-historia-do-calcadao-de-copacabana_3.jpg){fig-align="center" width="60%"}
+
 [WORK IN PROGRESS]{style="background-color:yellow;"}
 
 
@@ -30,52 +32,263 @@ library(ggdiagram)
 
 Why does the world seem full of sine waves? Or is it just our fevered imagination that we see what we feared in high school??
 
-We have seen what is the `amplitude` and `period` of a waveform or signal. 
+Many things in real life, many phenomena have this particular ( not to say peculiar, though it may seem to some alien from The Orion Constellation): *when we consider position or displacement as a function of time*, then
 
-Now, there is more than one way of looking at  waveform. Depending upon the problem of interest (more shortly), we can look at the signal in two main ways:
+- objects / things that otherwise move, tend to have a well-appreciated *equilibrium* position, usually $0$
+- The further away these objects are from the equilibrium position, the harder is the pull back towards it. 
 
-- Amplitude vs Time
-- Amplitude vs Frequency
+Think of the following examples:
 
-These two ways of looking at the same signal are called the **Time Domain** and the **Frequency Domain** representations of the signal.
+- A [plucked guitar string](../../30-Media/100-KarplusStrong/index.qmd) tends to produce a note that slowly dissipates with time and stops altogether
+- A park swing slowly assumes the standstill vertical position after swinging forward and back...
+- A marble in a bowl slowly swings to both sides of the curved surface and then settles at the bottom
+- YOU want to go home after a long day at college
+- ET wanted to go home...
+- [I want to go home](https://www.youtube.com/watch?v=2oANV6SQhwI)...
 
-## Time Domain
+Etc. 
+
+Most equilibrium-seeking phenomena have a *mathematical model* that looks roughly like:
+
+$$
+\boxed{\text{force}~F \sim -k\times x ~~ \text{where x is distance from equilibrium}}
+$${#eq-slope-s-distance}
+
+*So the further away something is from home, the stronger is the force pulling in the backwards direction*!
+
+Shall we take just another couple of steps? Here is Mr. Newton with his Second Law:
+
+$$
+\begin{align}
+F &= Mass \times acceleration\\
+&= M * \frac{d^2x}{dt^2}
+\end{align}
+$${#eq-newton-2}
+
+And so:
+
+$$
+M * \frac{d^2x}{dt^2} = -k*x
+$${#eq-second-order}
+
+This, peasants, is called a [second order differential equation]() and the variable $x$ is a *function of time, $t$. What it says, in *plain English*, is :
+
+> X is a function of time, which when differentiated twice is similar to its inverted self ;-0. 
+
+So what might $x$, a function of t, $x = f(t)$ look like, such that it satisfies that equation? As maths teachers are fond of saying, it is straightforward to show that this is a function of the type $sin(t)$, $cos(t)$, or sums of these. 
+
+::: {.callout-note}
+### Why `periodic` functions?
+
+Note that both `sin(t)` and `cos(t)` are `periodic` functions: they repeat endlessly! What this behaviour suggests is that if the nature of the phenomenon is as we assumed (the "homing" instinct) then the object would *overshoot* the `equilibrium` position and then be pulled back in the opposite direction and so on. Unless: there is `friction` or `damping` which ensures that the object moves back and forth to lesser and lesser extents before settling at the equilibrium. 
+
+Hence, the movement is a `periodic oscillation`, which the `sin(t)` and `cos(t)` model fully.
+
+:::
+
+
+## Where can We see...
+
+1. Urban and architectural form
+
+The most famous real-world example is Roberto Burle Marx’s Copacabana sidewalk in Rio—kilometres of black-and-white Portuguese pavement laid in long, flowing sinusoidal waves parallel to the sea. The original Portuguese “Mar Largo” pattern already used the motif; Burle Marx scaled, reoriented, and integrated it into a larger abstract composition.
+
+2. Sound and visual music
+
+A pure tone is a sinusoid. [Every complex musical sound (or any periodic signal) can be decomposed into a sum of them](../25-FourierSeries/index.qmd). This is why [additive synthesis](../../30-Media/50-AdditiveSynth/index.qmd), oscilloscope art (e.g. Lissajous Figures), and pure-sine sound installations exist. Artists from [La Monte Young](https://lamonteyoung.bandcamp.com/music) and [Alvin Lucier](https://www.npr.org/2021/12/01/1060591230/alvin-lucier-inquisitive-and-innovative-composer-has-died-at-90) to contemporary sound artists treat the sine as both a physical phenomenon and an aesthetic object—clean, minimal, spatial, and immersive.
+
+3. Nature (as approximation)
+
+Ocean waves, sand ripples, dune forms, and many biological oscillations approximate sinusoids under simple conditions. The mathematical ideal is cleaner than reality, but the resemblance is what makes the form feel familiar and “right” in design.
+
 
 ::: {.panel-tabset .nav-pills style="background: whitesmoke; "}
 
 ### {{< iconify skill-icons p5js >}} p5.js
 
+::::::{.column-page-inset-right}
+
+:::::{.columns}
+
+::::{.column width="50%"}
+
+:::{#fig-pendulum-sound}
+<iframe height=820 width=580
+src="https://editor.p5js.org/arvindv/full/ccW3-8R54">
+</iframe>
+Pendulum, Sine Wave and Sound
+:::
+
+::::
+
+::::{.column width="10%"}
+
+::::
+
+::::{.column width="40%"}
+
+::: {style="font-size: 50%;"}
+##### Program flow
+
+1. **Load:** constants and state variables are declared.
+2. **`setup()` (once):** creates the canvas, the length slider and the two buttons, and attaches their event handlers.
+3. **`draw()` (every frame, about 60 per second):**
+   - Clear the canvas and read the length `L`.
+   - Advance the physics in 10 small steps.
+   - Draw the string and bob.
+   - Add the new angle to `trace` and draw the vertical waveform.
+   - Show the length, period and tone.
+   - Update the sound's pitch and loudness.
+4. **Events:** moving the slider or pressing **Release** calls `restart()`. The sound button calls `toggleSound()`.
+
+##### Constants
+
+| Name | Value | Meaning |
+|---|---|---|
+| `g` | 9.81 | Gravity (m/s²) |
+| `mass` | 1 | Bob mass (kg) |
+| `drag` | 0.08 | Air resistance (kg/s) |
+| `theta0` | π/6 | Release angle (30°) |
+| `speedUp` | 400 | Converts swing frequency to an audible one |
+| `scalePx` | 90 | Pixels per metre |
+| `waveTop` | 330 | Top of the waveform (pixels) |
+
+: Constants {#tbl-constants .sm .striped .hover}
+
+##### Variables
+
+| Name | Meaning |
+|---|---|
+| `lengthSlider`, `releaseButton`, `soundButton` | Screen controls |
+| `theta`, `omega` | Angle (rad) and angular velocity (rad/s) |
+| `trace` | Recent angles, at most 320 (about 5 s at 60 frames per second) |
+| `audioCtx` | The browser's audio system |
+| `osc`, `vol` | Tone generator and volume control |
+| `soundOn` | Whether sound is switched on |
+
+: Variables {#tbl-constants .sm .striped .hover}
+
+##### Local variables in `draw()`
+
+- `L`: length from the slider.
+- `dt`: physics time step, capped so a stalled frame can't cause a big jump.
+- `px`, `py`: pivot position.
+- `x`, `y`: bob position.
+- `age`: how many frames old a trace point is, which sets how far down it's drawn.
+- `period`, `tone`: small-angle period and audible frequency.
+- `swing`: estimated current amplitude of the oscillation.
+- `loudness`: volume, proportional to `swing`, or zero when sound is off.
+
+##### Functions
+
+- **`setup()`:** builds the interface.
+- **`restart()`:** puts the bob back at 30° at rest and clears the trace. It leaves the sound on or off as it was.
+- **`toggleSound()`:** builds the chain `osc → vol → speakers` on the first click, then flips `soundOn` and the button label.
+- **`draw()`:** runs the simulation, graphics and sound updates.
+
+The key link for students is that `px + L * scalePx * sin(angle)` gives both the bob's horizontal position and each waveform point, which is why the two stay in sync.
+:::
+
+::::
+
+:::::
+
+::::::
+
 ### {{< iconify la r-project >}} R
+
+```{r}
+#| label: sound
+#| message: false
+#|
+
+library(audio)
+
+sine_demo <- function(freq, duration = 2, amplitude = 0.5, fs = 44100) {
+  t <- seq(0, duration, by = 1 / fs)
+  y <- amplitude * sin(2 * pi * freq * t)
+
+  # Waveform: first 10 ms
+  idx <- t <= 0.01
+  plot(t[idx] * 1000, y[idx], type = "l", lwd = 2, col = "steelblue",
+       xlab = "Time (ms)", ylab = "Amplitude",
+       main = paste(freq, "Hz sine wave"))
+  abline(h = 0, lty = 2, col = "grey60")
+}
+
+sine_player <- function(freq, duration = 2, amplitude = 0.5, fs = 44100) {
+  t <- seq(0, duration, by = 1 / fs)
+  y <- amplitude * sin(2 * pi * freq * t) *
+    gsignal::tukeywin(length(t), r = 0.05)   # fade in and out
+
+  # Write a WAV file and embed it in the page
+  wav <- tempfile(fileext = ".wav")
+  save.wave(audioSample(y, rate = fs), wav)
+  htmltools::tags$audio(
+    controls = NA,
+    src = base64enc::dataURI(file = wav, mime = "audio/wav")
+  )
+}
+```
+
+## 220 Hz
+
+```{r}
+#| label: fig-sine-220
+#| fig-cap: "A 220 Hz sine wave"
+#|
+
+sine_demo(220)
+```
+
+```{r}
+#| echo: false
+#|
+
+sine_player(220)
+```
+
+## 440 Hz
+
+```{r}
+#| label: fig-sine-440
+#| fig-cap: "A 440 Hz sine wave"
+#|
+
+sine_demo(440)
+```
+
+```{r}
+#| echo: false
+#|
+
+sine_player(440)
+
+```
 
 
 :::
 
 
-## Frequency Domain
-
-::: {.panel-tabset .nav-pills style="background: whitesmoke; "}
-
-### {{< iconify skill-icons p5js >}} p5.js
-
-### {{< iconify la r-project >}} R
-
-
-:::
-
-
-## How are these Useful?
 
 
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
 
-
+- All the media work we will do will involve sine/cosine waves
+- As we will see, these waveforms are like an alphabet that allow us to construct sound
+- Sine and Cosine waves are also known as *eigen functions*: they retain their identity after *Linear Transformations* / [*Convolutions and Filters*](../30-Filters/index.qmd). It would be a strange world if they didn't !!!
 
 ## {{< iconify fluent-mdl2 decision-solid >}} Conclusion
+
+- Sine and Cosine waves are *canonical*: they are basic to so many phenomena in nature
+- And being designers and artists even when we are being engineers, we bio-mimic nature and *generate sine waves* to suit our purposes, in electronic circuitry and in code. 
+- All audio and radio engineering work involves a profound working knowledge of sine waves in various forms. 
+- We will see more when we try our hand at [Media](../../30-Media/listing.qmd).
 
 
 
 ## {{< iconify ooui references-ltr >}} References
 
-1. NEXUS/Physics. *Physics for Life Science Students*.<https://www.compadre.org/nexusph/course/TOC.cfm>
+1. NEXUS/Physics. *Physics for Life Science Students*. <https://www.compadre.org/nexusph/course/TOC.cfm>
 
 

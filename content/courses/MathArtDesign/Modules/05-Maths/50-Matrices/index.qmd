@@ -20,7 +20,7 @@ categories:
 library(tidyverse)
 library(ggformula)
 library(ggdiagram)
-library(matlib) # Matrix Functions for Teaching and Learning Linear Algebra
+# library(matlib) # Matrix Functions for Teaching and Learning Linear Algebra
 library(symengine) # Maths Engine that does not depend upon Python!
 # pak::pak("seankross/p5")
 library(p5)
@@ -270,7 +270,7 @@ Suppose there are three SMI peasants who bought two kinds of food and drink:
 
 - Peasant A: 2 samosas and 1 chai
 - Peasant B: 3 samosas and 0 chai
-- Peasant C: 0 samosa and 2 chai-s (Just before Arvind's R class.)
+- Peasant C: 0 samosa and 2 chai-s (Just before [Arvind's R class.](https://madhatterguide.netlify.app))
 
 Samosas cost 20 and chai costs 10. How much do they pay?
 

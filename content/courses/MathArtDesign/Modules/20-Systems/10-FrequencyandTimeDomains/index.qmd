@@ -7,7 +7,7 @@ date-modified: today
 
 ---
 
-[WORK IN PROGRESS]{style="background-color:yellow;"}
+![Photo by <a href="https://unsplash.com/@denisseleon?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Denisse Leon</a> on <a href="https://unsplash.com/photos/closeup-photo-of-audio-mixer-n4BDkIEls78?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>](denisse-leon-n4BDkIEls78-unsplash.jpg){fig-align="center" width="60%"}
 
 {{< include /_setup_claude_made.qmd >}}
 
@@ -31,49 +31,51 @@ We have seen what is the `amplitude` and `period` of a waveform or signal.
 
 Now, there is more than one way of looking at  waveform. Depending upon the problem of interest (more shortly), we can look at the signal in two main ways:
 
-- Amplitude vs Time
-- Amplitude vs Frequency
-
-These two ways of looking at the same signal are called the **Time Domain** and the **Frequency Domain** representations of the signal.
-
-## Time Domain
-
-::: {.panel-tabset .nav-pills style="background: whitesmoke; "}
-
-### {{< iconify skill-icons p5js >}} p5.js
-
-### {{< iconify la r-project >}} R
-
-
-:::
-
+- Waveform / Time Domain: Amplitude vs *Time*, which we have seen already
+- Spectrum / Frequency Domain: Amplitude vs *Frequency*, which is what we will see now
 
 ## Frequency Domain
 
+So what does a frequency domain representation show? 
+
 ::: {.panel-tabset .nav-pills style="background: whitesmoke; "}
 
 ### {{< iconify skill-icons p5js >}} p5.js
 
-### {{< iconify la r-project >}} R
+:::{#fig-time-frequency}
+<iframe height=600 width=600
+src="https://editor.p5js.org/arvindv/full/pENf4S3Dk">
+</iframe>
+Time and Frequency Domain
+:::
 
+We see two displays: a *time waveform*, and a new display showing *amplitude vs frequency*. Our waveform has fixed amplitude, and that is shown by the (fixed) height of the upright arrow. However the location of the arrow changes along the `frequency` axis, as we make our waveform vary faster! 
+This is called the `frequency domain` display, or `spectrum`. We will use this directly when we study the [Fourier Series and Fourier Transform](../25-FourierSeries/index.qmd), on our way to [Additive Sound Synthesis](../../30-Media/50-AdditiveSynth/index.qmd).
+
+### {{< iconify la r-project >}} R
+TBC. 
 
 :::
 
 
-## How are these Useful?
-
-
-
-## Your Turn
-
-
-
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
+
+- We need mutliple ways of looking especially at sound: both *waveform*, and *spectrum* provide unique insights into the nature of the sound we are interested in analyzing, or generating. 
 
 
 
 ## {{< iconify fluent-mdl2 decision-solid >}} Conclusion
 
+- Waveforms and Spectra are *dual* views to a natural time-oriented phenomenon
+- Both views add to our understanding of the phenomenon
+
+::: {.callout-note}
+## For the Curious: Is there a *third* domain ?
+- We have plotted $amplitude \sim time$ and $amplitude \sim frequency$. 
+- Can we plot a $frequency \sim time$ graph? Would it be useful?
+- Yes; it is called a *modulation domain* display and was used first (to my knowledge ) in Test & Measurement Instrumentation by Hewlett-Packard, in the 1990s.
+- Want to know more about it? Ask me in class!!
+:::
 
 
 ## {{< iconify ooui references-ltr >}} References

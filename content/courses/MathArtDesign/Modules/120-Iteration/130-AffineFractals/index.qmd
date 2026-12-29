@@ -803,14 +803,13 @@ Barnsley Fractal in p5.js
 
 Drawing 300 points per frame makes the fern build up quickly. The first point plotted is always the origin `(0, 0)`, because the point is drawn before it is updated.
 
-**`drawPoint()`** converts the current `(x, y)` to canvas pixels and draws one dot.
+- **`drawPoint()`** converts the current `(x, y)` to canvas pixels and draws one dot.
 - `stroke(255)` and `strokeWeight(2)` give white dots 2 pixels wide.
 - `px = map(x, -2.182, 2.6558, 0, width)` stretches the fern's horizontal range across the canvas width.
 - `py = map(y, 0, 9.9983, height, 0)` does the same vertically. The output range is reversed (`height` to `0`) because canvas y increases downward, while the fern's y increases upward, so this flips it right side up.
 - The numbers `-2.182`, `2.6558` and `9.9983` are the fern's bounding box, so it exactly fills the canvas. The horizontal and vertical scales differ (about 132 px per unit against 36 px per unit), so the fern comes out wider than a true-proportion fern would.
 - The two commented-out lines (`colorMode(HSB, 1.0)` and `stroke(y/9.9983, 255, 255)`) are an optional rainbow colouring by height, which is currently disabled.
-
-**`nextPoint()`** applies one of four affine transformations to `(x, y)`, chosen at random, which is the "chaos game" way of drawing the fern.
+- **`nextPoint()`** applies one of four affine transformations to `(x, y)`, chosen at random, which is the "chaos game" way of drawing the fern.
 - $r = random(1)$ is a random number between 0 and 1. It picks the rule.
 - `nextX` and `nextY` are local variables. They hold the new coordinates, so the old `x` is still available when computing `nextY`. Without them, `nextY` would use an already-updated `x`.
 - At the end, `x = nextX` and `y = nextY` store the result in the globals.

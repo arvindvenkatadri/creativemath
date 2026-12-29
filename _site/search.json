@@ -18,7 +18,7 @@
     "href": "index.html#introduction",
     "title": "Applied Maths for Makers and Artists",
     "section": "Introduction",
-    "text": "Introduction\nWe will study several Mathematical Ideas and engage with them as material to manipulate, to play and build with in Art and Design. Their concepts and methods will be examined and then coded in p5.js to implement projects of interest. Other open source tools (FOSS) and Javascript libraries may also be introduced as and when needed and as and when I learn and get excited about them.\nThis course stands on “three legs”: Maths, Code + Tech, and Artifacts, as shown below. As this course grows and hopefully becomes more un-popular ;-D, more and more of these modules below will become reality!\n( We might on a later occasion try to use q5.js / p5play.js )\n\nMath Experiments with Code\n\n\nMaths\nCode + Tech\nArtifacts\n\n\n\n\nComplex NumbersEuler’s FormulaRandom NumbersVector AlgebraIterated FunctionsNon-Euclidean Geometry\np5.js / q5.js / p5play.jsShapesStack, Push and Pull, TranslateVectorsAnimationRecursionConstructors and OOP\nFractalsL-Systems SymmetriesTexturesPerlin NoiseFriezesWallPaper PatternsPaper Clothing\n\n\nGraphsNetworksAdjacency MatricesVoronoi DiagramsKnotsEuler PathsHamiltonian Paths\nDitto\nSouth Indian KolamsAngolan Sona PatternsRangoliFriendship Graphs Illustrations\n\n\nLinear Systems  Impulse ResponsesConvolutionElectrical System Theory (poles; zeroes; resonance…)?DSP basics?AM/FM/PM Modulation?Fourier SeriesBessel Functions? Waves; Echoes ?Non-linearities; Saturation; Hysteresis ?\nAdding External Physics and Sound Librariesp5.soundq5playCamera, Sound and MicHandphone based InteractionsOSP Protocol based interactions with external hardware over WiFi / BT\nSoundVideoTextCrowd-Sourced actsJam session Flash-techno mobMouse - Touchpad Orchestra\n\n\nNeural Net Basics Matrix AlgebraTrainingBackpropagationGradient DescentClassification, Regression, Clustering\nml5.js libraries\nMulti-Layer PerceptronsConvolutional Neural NetworksPose, Gesture, and Face Detection\n\n\nComplexity and Emergent Phenomena?\nInterfacing p5.js with Makey-Makey / Arduino / Raspberry Pi?SensorsActuators\nGamesPublic Space InstallationsSimulationsRemote Education with Gesture tracking and live Coding?“Literary” Events with Tech?Working with other materials like sand, water, paper, wood, cloth, balloons ?“Action at a Distance” using say quantum entanglement IFTTT?\n\n\nI’ll\nBe\nBack\n\n\n\n\nTo get started, you can check out this course using the menu on the left. Or click the button below:\n\nStart Here →"
+    "text": "Introduction\nWe will study several Mathematical Ideas and engage with them as material to manipulate, to play and build with in Art and Design. Their concepts and methods will be examined and then coded in p5.js to implement projects of interest. Other open source tools (FOSS) and Javascript libraries may also be introduced as and when needed and as and when I learn and get excited about them.\nThis course stands on “three legs”: Maths, Code + Tech, and Artifacts, as shown below. As this course grows and hopefully becomes more un-popular ;-D, more and more of these modules below will become reality!\n( We might on a later occasion try to use q5.js / p5play.js )\n\n\n\n\n\n\nMaths\nCode + Tech\nArtifacts\n\n\n\n\nComplex NumbersEuler’s FormulaRandom NumbersVector AlgebraIterated FunctionsNon-Euclidean Geometry\np5.js / q5.js / p5play.jsShapesStack, Push and Pull, TranslateVectorsAnimationRecursionConstructors and OOP\nFractalsL-Systems SymmetriesTexturesPerlin NoiseFriezesWallPaper PatternsPaper Clothing\n\n\nGraphsNetworksAdjacency MatricesVoronoi DiagramsKnotsEuler PathsHamiltonian Paths\nDitto\nSouth Indian KolamsAngolan Sona PatternsRangoliFriendship Graphs Illustrations\n\n\nLinear Systems  Impulse ResponsesConvolutionElectrical System Theory (poles; zeroes; resonance…)?DSP basics?AM/FM/PM Modulation?Fourier SeriesBessel Functions? Waves; Echoes ?Non-linearities; Saturation; Hysteresis ?\nAdding External Physics and Sound Librariesp5.soundq5playCamera, Sound and MicHandphone based InteractionsOSP Protocol based interactions with external hardware over WiFi / BT\nSoundVideoTextCrowd-Sourced actsJam session Flash-techno mobMouse - Touchpad Orchestra\n\n\nNeural Net Basics Matrix AlgebraTrainingBackpropagationGradient DescentClassification, Regression, Clustering\nml5.js libraries\nMulti-Layer PerceptronsConvolutional Neural NetworksPose, Gesture, and Face Detection\n\n\nComplexity and Emergent Phenomena?\nInterfacing p5.js with Makey-Makey / Arduino / Raspberry Pi?SensorsActuators\nGamesPublic Space InstallationsSimulationsRemote Education with Gesture tracking and live Coding?“Literary” Events with Tech?Working with other materials like sand, water, paper, wood, cloth, balloons ?“Action at a Distance” using say quantum entanglement IFTTT?\n\n\nI’ll\nBe\nBack\n\n\n\n\n\nTable 1: Math Experiments with Code\n\n\n\n\nTo get started, you can check out this course using the menu on the left. Or click the button below:\n\nStart Here →"
   },
   {
     "objectID": "index.html#student-portfolios",
@@ -897,7 +897,7 @@
     "href": "content/courses/MathArtDesign/Modules/05-Maths/55-MatMult/index.html",
     "title": "Matrix Multiplication",
     "section": "",
-    "text": "This is a re-creating of this article, 3 Ways to Understand Matrix Multiplication, by Glenn Henshaw on Medium. And I have added content of my own, based on Grant Sanderson’s immensely helpful Linear Algebra videos.",
+    "text": "Matrix Multiplication tends be a confounding piece of work for most people! Here we will understand it in multiple ways, and then offer a Spatial Transoformation view of this operation to tie it up together.\n\n\n\n\n\n\nNote\n\n\n\nThis is a re-creating of this article, 3 Ways to Understand Matrix Multiplication, by Glenn Henshaw on Medium. And I have added content of my own, based on Grant Sanderson’s immensely helpful Linear Algebra videos.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -910,7 +910,7 @@
     "href": "content/courses/MathArtDesign/Modules/05-Maths/55-MatMult/index.html#introduction",
     "title": "Matrix Multiplication",
     "section": "",
-    "text": "This is a re-creating of this article, 3 Ways to Understand Matrix Multiplication, by Glenn Henshaw on Medium. And I have added content of my own, based on Grant Sanderson’s immensely helpful Linear Algebra videos.",
+    "text": "Matrix Multiplication tends be a confounding piece of work for most people! Here we will understand it in multiple ways, and then offer a Spatial Transoformation view of this operation to tie it up together.\n\n\n\n\n\n\nNote\n\n\n\nThis is a re-creating of this article, 3 Ways to Understand Matrix Multiplication, by Glenn Henshaw on Medium. And I have added content of my own, based on Grant Sanderson’s immensely helpful Linear Algebra videos.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -988,7 +988,7 @@
     "href": "content/courses/MathArtDesign/Modules/05-Maths/55-MatMult/index.html#wait-but-why",
     "title": "Matrix Multiplication",
     "section": "Wait, But Why?",
-    "text": "Wait, But Why?\n\nMatrix Multiplication is perhaps the most fundamental operation in Linear Algebra\nIn our work, we will use it in Linear Regression, Deep Learning; we can also model much of our Computational Geometry work in the language of Matrix Multiplication! We will re-visit this material again as we make progress through this course.",
+    "text": "Wait, But Why?\n\nMatrix Multiplication is perhaps the most fundamental operation in Linear Algebra\nMost of or Mathematical World-building will involve matrix multiplication in some way.\nIn our work, we will use it in Linear Regression, Deep Learning; we can also model much of our Computational Geometry work in the language of Matrix Multiplication! We will re-visit this material again as we make progress through this course.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -1040,7 +1040,7 @@
     "href": "content/courses/MathArtDesign/Modules/05-Maths/30-Orthogonality/index.html#uses-of-orthogonality",
     "title": "\n Things at Right Angles",
     "section": "Uses of Orthogonality",
-    "text": "Uses of Orthogonality\nFourier Series and Laplace Transforms\nTBWU.\nData Visualization\nWhy are axes in data visualization at right angles?\nWhat if they weren’t? Are there any visualizations where the variables are not mapped to ( a set of) orthogonal axes?\nMachine Learning and Deep Learning\n\nIn a Perceptron, we have a vector dot product between the input and the weight vectors.\nIn an ML-Classification problem, we consider a dataset of points containing say two classes. Each row in the data is a vector, with length = n(columns). We take a vector of weights of the same length, and take the vector dot-product of this fixed weight vector with each of the rwo-observations. The result of this operation is one dot-product number per observation in the data.\n\nNow consider the values of these dot products. Is the dot product negative, or positive in value? Can we use that polarity to decide on which observation belongs to which class? This is at the heart of an ML algorithm called Support Vector Machines.\nTechnology\n\nGPS / CDMA: See here for a quick intro to GPS. The codes used in GPS are a family of digital sequences called Gold codes. These are also an orthogonal set with near-zero cross-correlation between any pair of sequences from the set.\nBluetooth\n\nFor more information see my other website(yeah!), Model of the Story.\nHR\n\nBrainstorming: If all members of a team sit together to brainstorm, GroupThink ensues very quickly, and people will be aligning themselves with each other, by way of opinion or ideas.\nIn a team, we need to have people who are orthogonal to each other, in the sense that they have different skill sets, and different ways of looking at the same problem. This is what makes a team effective.",
+    "text": "Uses of Orthogonality\nFourier Series and Laplace Transforms\nTBWU.\nData Visualization\nWhy are axes in data visualization at right angles?\nWhat if they weren’t? Are there any visualizations where the variables are not mapped to ( a set of) orthogonal axes?\nMachine Learning and Deep Learning\n\nIn a Perceptron, we have a vector dot product between the input and the weight vectors.\nIn an ML-Classification problem, we consider a dataset of points containing say two classes. Each row in the data is a vector, with length = n(columns). We take a vector of weights of the same length, and take the vector dot-product of this fixed weight vector with each of the rwo-observations. The result of this operation is one dot-product number per observation in the data.\n\nNow consider the values of these dot products. Is the dot product negative, or positive in value? Can we use that polarity to decide on which observation belongs to which class? This is at the heart of an ML algorithm called Support Vector Machines.\nTechnology\n\nGPS / CDMA: See here for a quick intro to GPS. The codes used in GPS are a family of digital sequences called Gold codes. These are also an orthogonal set with near-zero cross-correlation between any pair of sequences from the set.\nBluetooth\n\nFor more information see my other website(yeah!), The Model of the Story.\nHR\n\nBrainstorming: If all members of a team sit together to brainstorm, GroupThink ensues very quickly, and people will be aligning themselves with each other, by way of opinion or ideas.\nIn a team, we need to have people who are orthogonal to each other, in the sense that they have different skill sets, and different ways of looking at the same problem. This is what makes a team effective.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -1883,7 +1883,7 @@
     "href": "content/courses/MathArtDesign/Modules/120-Iteration/130-AffineFractals/index.html#adding-randomness-the-barnsley-algorithm-of-designing-with-affine-transformations",
     "title": "\n Affine Transformation Fractals",
     "section": "Adding Randomness: The Barnsley Algorithm of Designing with Affine Transformations",
-    "text": "Adding Randomness: The Barnsley Algorithm of Designing with Affine Transformations\nSo how do we use these Affine Transformations? Let us paraphrase what Gary William Flake says in his book The Computational Beauty of Nature:\nIf p is a point in space, and its affine transformation(s) is L(p), then:\n\nIf p is on the final fractal, then so is L(p);\nIf p is not part of the final fractal, then L(p) will be atleast closer to the final fractal than p itself.\n\nThese ideas give us our final algorithm for designing a fractal with affine transformations.\n\nStart with any point p\n\nPick a (set of) Affine transformations L_i(p) that allow us to imagine the final shape\nTake the affine transformation L_i(p) of point p. Choose i at random!\nUse an IFR: pipe the result back into the input\nMake a large number of iterations\nPlot all intermediate points that come out of the IFR\n\nWith this approach, the points rapidly land up on the fractal which builds up over multiple iterations. We can start anywhere in space and it will still converge.\n\n\n\n\n\n\nImportantAdding Salt Randomness\n\n\n\nThe additional feature of the Barnsley algorithm is the randomness: since most fractals use not one but several affine transformations to create a multiplicity of forms, at each iteration we can randomly choose between them!\n\n\nThe block diagram of the Barnsley Algorithm looks like this:\n\n\n\nBarnsley Fractal AlgorithmRandom ChoiceAf1Af2Af3Af4OutputAffine TransformationsThe Affine Transformations areof the form AX + B and arerandomly chosen at each iteration.Probabilities can be assigned by the user.inputRecursion:\n\n\n\n\nUsing p5.js\nUsing R\n\n\n\n\n\n\n\n\n\n\n\nFigure 12: Barnsley Fractal in p5.js\n\n\n\n\n\n\nVariables\n\n\n\n\n\n\nVariable\nDescription\n\n\n\nx, y\n\nThe current point of the fern, in the fern’s own mathematical coordinates. Both start at 0. nextPoint() updates them on every call, so each new point is computed from the previous one.\n\nFunctions\nsetup() runs once at the start. It creates a 640×360 canvas and fills it with black. Nothing else clears the canvas later, so points accumulate and the fern gradually appears.\ndraw() runs every frame (about 60 times per second). Each frame it repeats 300 times: 1. drawPoint() plots the current (x, y). 2. nextPoint() computes the next point.\nDrawing 300 points per frame makes the fern build up quickly. The first point plotted is always the origin (0, 0), because the point is drawn before it is updated.\ndrawPoint() converts the current (x, y) to canvas pixels and draws one dot. - stroke(255) and strokeWeight(2) give white dots 2 pixels wide. - px = map(x, -2.182, 2.6558, 0, width) stretches the fern’s horizontal range across the canvas width. - py = map(y, 0, 9.9983, height, 0) does the same vertically. The output range is reversed (height to 0) because canvas y increases downward, while the fern’s y increases upward, so this flips it right side up. - The numbers -2.182, 2.6558 and 9.9983 are the fern’s bounding box, so it exactly fills the canvas. The horizontal and vertical scales differ (about 132 px per unit against 36 px per unit), so the fern comes out wider than a true-proportion fern would. - The two commented-out lines (colorMode(HSB, 1.0) and stroke(y/9.9983, 255, 255)) are an optional rainbow colouring by height, which is currently disabled.\nnextPoint() applies one of four affine transformations to (x, y), chosen at random, which is the “chaos game” way of drawing the fern. - r = random(1) is a random number between 0 and 1. It picks the rule. - nextX and nextY are local variables. They hold the new coordinates, so the old x is still available when computing nextY. Without them, nextY would use an already-updated x. - At the end, x = nextX and y = nextY store the result in the globals.\n\n\n\n\n\n\n\n\n\nProbability\nCondition\nWhat it draws\n\n\n\n1%\nr &lt; 0.01\nCollapses every point to the stem: nextX = 0, nextY = 0.16·y.\n\n\n85%\nr &lt; 0.86\nSlightly shrinks and rotates the point, then lifts it by 1.6. It generates the main frond and its ever-smaller copies.\n\n\n7%\nr &lt; 0.93\nThe large left-hand leaflet.\n\n\n7%\notherwise\nThe large right-hand leaflet.\n\n\n\n\n\nTable 1: Affine Function Usage Probabilities\n\n\nEach rule is a linear map plus a constant offset. The offsets (1.6 and 0.44) shift the copies upward. Repeating these four maps with these probabilities converges to the fern shape. The rule with probability 0.85 is the most frequent, so most dots land along the main frond.\n\n\n\n\nHow to understand this sketch? Here is Dan Shiffman again!\n\n\n\n\n\n\n\nFigure 13: Barnsley Fern Explanation\n\n\n\n\nIn the code below, the Affine transformations Af_i are of the form\n\nAF_i = A_i * X + B_i, ~ i = 1...4\n\\tag{1}\nwith four options each for matrix A and matrix B, and X = (x,y), the current point coordinates (seed input, then output feedback for recursion). There are 50000 iterations performed and at each interation, a random A and a random B are picked to provide the Affine Transformation for that iteration.\nThe starting “seed point” is simply X = (0,0).\nThe probabilities with which each affine transformation is chosen are not all equal; these can be tweaked to see the effect on the fractal.\n\nShow the Code# Iteratively build the fern\n# Numeric base R on purpose: calling Yacas 50000 times would be very slow\n#\nn &lt;- 50000\nx &lt;- numeric(n)\ny &lt;- numeric(n)\nx[1] &lt;- 0\ny[1] &lt;- 0 # Starting point (0,0). Can be anything!\n# Four Affine translation Matrices\nA &lt;- vector(mode = \"list\", length = 4)\nA[[1]] &lt;- matrix(c(0, 0, 0, 0.18), nrow = 2)\nA[[2]] &lt;- matrix(c(0.85, -0.04, 0.04, 0.85), nrow = 2)\nA[[3]] &lt;- matrix(c(0.2, 0.23, -0.26, 0.22), nrow = 2)\nA[[4]] &lt;- matrix(c(-0.15, 0.36, 0.28, 0.24), nrow = 2)\n\n# Four Simple translation Matrices\nb &lt;- vector(mode = \"list\", length = 4)\nb[[1]] &lt;- matrix(c(0, 0))\nb[[2]] &lt;- matrix(c(0, 1.6))\nb[[3]] &lt;- matrix(c(0, 1.6))\nb[[4]] &lt;- matrix(c(0, 0.44))\n\n\nfor (i in 1:(n - 1)) {\n  # Randomly sample the 4 + 4 translations based on a probability\n  # Change these to try different kinds of ferns\n  trans &lt;- sample(1:4, prob = c(.02, .9, .09, .08), size = 1)\n\n  # Translate **current** xy based on the selected translation\n  # Apply one of 16 possible affine transformations\n  xy &lt;- A[[trans]] %*% c(x[i], y[i]) + b[[trans]]\n  x[i + 1] &lt;- xy[1] # Save x component\n  y[i + 1] &lt;- xy[2] # Save y component\n}\n# Plot this baby\n# plot(y,x,col= \"pink\",cex=0.1)\ngf_point(y ~ x,\n  colour = \"lightgreen\", size = 0.02,\n  title = \"Barnsley Fern with R\"\n)\n\n\n\n\n\n\nFigure 14: Barnsley Fractal with R",
+    "text": "Adding Randomness: The Barnsley Algorithm of Designing with Affine Transformations\nSo how do we use these Affine Transformations? Let us paraphrase what Gary William Flake says in his book The Computational Beauty of Nature:\nIf p is a point in space, and its affine transformation(s) is L(p), then:\n\nIf p is on the final fractal, then so is L(p);\nIf p is not part of the final fractal, then L(p) will be atleast closer to the final fractal than p itself.\n\nThese ideas give us our final algorithm for designing a fractal with affine transformations.\n\nStart with any point p\n\nPick a (set of) Affine transformations L_i(p) that allow us to imagine the final shape\nTake the affine transformation L_i(p) of point p. Choose i at random!\nUse an IFR: pipe the result back into the input\nMake a large number of iterations\nPlot all intermediate points that come out of the IFR\n\nWith this approach, the points rapidly land up on the fractal which builds up over multiple iterations. We can start anywhere in space and it will still converge.\n\n\n\n\n\n\nImportantAdding Salt Randomness\n\n\n\nThe additional feature of the Barnsley algorithm is the randomness: since most fractals use not one but several affine transformations to create a multiplicity of forms, at each iteration we can randomly choose between them!\n\n\nThe block diagram of the Barnsley Algorithm looks like this:\n\n\n\nBarnsley Fractal AlgorithmRandom ChoiceAf1Af2Af3Af4OutputAffine TransformationsThe Affine Transformations areof the form AX + B and arerandomly chosen at each iteration.Probabilities can be assigned by the user.inputRecursion:\n\n\n\n\nUsing p5.js\nUsing R\n\n\n\n\n\n\n\n\n\n\n\nFigure 12: Barnsley Fractal in p5.js\n\n\n\n\n\n\nVariables\n\n\n\n\n\n\nVariable\nDescription\n\n\n\nx, y\n\nThe current point of the fern, in the fern’s own mathematical coordinates. Both start at 0. nextPoint() updates them on every call, so each new point is computed from the previous one.\n\nFunctions\nsetup() runs once at the start. It creates a 640×360 canvas and fills it with black. Nothing else clears the canvas later, so points accumulate and the fern gradually appears.\ndraw() runs every frame (about 60 times per second). Each frame it repeats 300 times: 1. drawPoint() plots the current (x, y). 2. nextPoint() computes the next point.\nDrawing 300 points per frame makes the fern build up quickly. The first point plotted is always the origin (0, 0), because the point is drawn before it is updated.\n\n\ndrawPoint() converts the current (x, y) to canvas pixels and draws one dot.\n\nstroke(255) and strokeWeight(2) give white dots 2 pixels wide.\n\npx = map(x, -2.182, 2.6558, 0, width) stretches the fern’s horizontal range across the canvas width.\n\npy = map(y, 0, 9.9983, height, 0) does the same vertically. The output range is reversed (height to 0) because canvas y increases downward, while the fern’s y increases upward, so this flips it right side up.\nThe numbers -2.182, 2.6558 and 9.9983 are the fern’s bounding box, so it exactly fills the canvas. The horizontal and vertical scales differ (about 132 px per unit against 36 px per unit), so the fern comes out wider than a true-proportion fern would.\nThe two commented-out lines (colorMode(HSB, 1.0) and stroke(y/9.9983, 255, 255)) are an optional rainbow colouring by height, which is currently disabled.\n\nnextPoint() applies one of four affine transformations to (x, y), chosen at random, which is the “chaos game” way of drawing the fern.\n\nr = random(1) is a random number between 0 and 1. It picks the rule.\n\nnextX and nextY are local variables. They hold the new coordinates, so the old x is still available when computing nextY. Without them, nextY would use an already-updated x.\nAt the end, x = nextX and y = nextY store the result in the globals.\n\n\n\n\n\n\n\n\n\n\nProbability\nCondition\nWhat it draws\n\n\n\n1%\nr &lt; 0.01\nCollapses every point to the stem: nextX = 0, nextY = 0.16·y.\n\n\n85%\nr &lt; 0.86\nSlightly shrinks and rotates the point, then lifts it by 1.6. It generates the main frond and its ever-smaller copies.\n\n\n7%\nr &lt; 0.93\nThe large left-hand leaflet.\n\n\n7%\notherwise\nThe large right-hand leaflet.\n\n\n\n\n\nTable 1: Affine Function Usage Probabilities\n\n\nEach rule is a linear map plus a constant offset. The offsets (1.6 and 0.44) shift the copies upward. Repeating these four maps with these probabilities converges to the fern shape. The rule with probability 0.85 is the most frequent, so most dots land along the main frond.\n\n\n\n\nHow to understand this sketch? Here is Dan Shiffman again!\n\n\n\n\n\n\n\nFigure 13: Barnsley Fern Explanation\n\n\n\n\nIn the code below, the Affine transformations Af_i are of the form\n\nAF_i = A_i * X + B_i, ~ i = 1...4\n\\tag{1}\nwith four options each for matrix A and matrix B, and X = (x,y), the current point coordinates (seed input, then output feedback for recursion). There are 50000 iterations performed and at each interation, a random A and a random B are picked to provide the Affine Transformation for that iteration.\nThe starting “seed point” is simply X = (0,0).\nThe probabilities with which each affine transformation is chosen are not all equal; these can be tweaked to see the effect on the fractal.\n\nShow the Code# Iteratively build the fern\n# Numeric base R on purpose: calling Yacas 50000 times would be very slow\n#\nn &lt;- 50000\nx &lt;- numeric(n)\ny &lt;- numeric(n)\nx[1] &lt;- 0\ny[1] &lt;- 0 # Starting point (0,0). Can be anything!\n# Four Affine translation Matrices\nA &lt;- vector(mode = \"list\", length = 4)\nA[[1]] &lt;- matrix(c(0, 0, 0, 0.18), nrow = 2)\nA[[2]] &lt;- matrix(c(0.85, -0.04, 0.04, 0.85), nrow = 2)\nA[[3]] &lt;- matrix(c(0.2, 0.23, -0.26, 0.22), nrow = 2)\nA[[4]] &lt;- matrix(c(-0.15, 0.36, 0.28, 0.24), nrow = 2)\n\n# Four Simple translation Matrices\nb &lt;- vector(mode = \"list\", length = 4)\nb[[1]] &lt;- matrix(c(0, 0))\nb[[2]] &lt;- matrix(c(0, 1.6))\nb[[3]] &lt;- matrix(c(0, 1.6))\nb[[4]] &lt;- matrix(c(0, 0.44))\n\n\nfor (i in 1:(n - 1)) {\n  # Randomly sample the 4 + 4 translations based on a probability\n  # Change these to try different kinds of ferns\n  trans &lt;- sample(1:4, prob = c(.02, .9, .09, .08), size = 1)\n\n  # Translate **current** xy based on the selected translation\n  # Apply one of 16 possible affine transformations\n  xy &lt;- A[[trans]] %*% c(x[i], y[i]) + b[[trans]]\n  x[i + 1] &lt;- xy[1] # Save x component\n  y[i + 1] &lt;- xy[2] # Save y component\n}\n# Plot this baby\n# plot(y,x,col= \"pink\",cex=0.1)\ngf_point(y ~ x,\n  colour = \"lightgreen\", size = 0.02,\n  title = \"Barnsley Fern with R\"\n)\n\n\n\n\n\n\nFigure 14: Barnsley Fractal with R",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -1918,37 +1918,11 @@
     ]
   },
   {
-    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html",
-    "href": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html",
-    "title": "Frequency and Time Domains",
-    "section": "",
-    "text": "WORK IN PROGRESS",
-    "crumbs": [
-      "Arvind V.",
-      "Course Modules",
-      "Systems",
-      "Frequency and Time Domains"
-    ]
-  },
-  {
     "objectID": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#introduction",
     "href": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#introduction",
     "title": "Frequency and Time Domains",
     "section": "Introduction",
-    "text": "Introduction\nWe have seen what is the amplitude and period of a waveform or signal.\nNow, there is more than one way of looking at waveform. Depending upon the problem of interest (more shortly), we can look at the signal in two main ways:\n\nAmplitude vs Time\nAmplitude vs Frequency\n\nThese two ways of looking at the same signal are called the Time Domain and the Frequency Domain representations of the signal.",
-    "crumbs": [
-      "Arvind V.",
-      "Course Modules",
-      "Systems",
-      "Frequency and Time Domains"
-    ]
-  },
-  {
-    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#time-domain",
-    "href": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#time-domain",
-    "title": "Frequency and Time Domains",
-    "section": "Time Domain",
-    "text": "Time Domain\n\n\n p5.js\n R",
+    "text": "Introduction\nWe have seen what is the amplitude and period of a waveform or signal.\nNow, there is more than one way of looking at waveform. Depending upon the problem of interest (more shortly), we can look at the signal in two main ways:\n\nWaveform / Time Domain: Amplitude vs Time, which we have seen already\nSpectrum / Frequency Domain: Amplitude vs Frequency, which is what we will see now",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -1961,33 +1935,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#frequency-domain",
     "title": "Frequency and Time Domains",
     "section": "Frequency Domain",
-    "text": "Frequency Domain\n\n\n p5.js\n R",
-    "crumbs": [
-      "Arvind V.",
-      "Course Modules",
-      "Systems",
-      "Frequency and Time Domains"
-    ]
-  },
-  {
-    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#how-are-these-useful",
-    "href": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#how-are-these-useful",
-    "title": "Frequency and Time Domains",
-    "section": "How are these Useful?",
-    "text": "How are these Useful?",
-    "crumbs": [
-      "Arvind V.",
-      "Course Modules",
-      "Systems",
-      "Frequency and Time Domains"
-    ]
-  },
-  {
-    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#your-turn",
-    "href": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#your-turn",
-    "title": "Frequency and Time Domains",
-    "section": "Your Turn",
-    "text": "Your Turn",
+    "text": "Frequency Domain\nSo what does a frequency domain representation show?\n\n\n p5.js\n R\n\n\n\n\n\n\n\n\n\nFigure 1: Time and Frequency Domain\n\n\nWe see two displays: a time waveform, and a new display showing amplitude vs frequency. Our waveform has fixed amplitude, and that is shown by the (fixed) height of the upright arrow. However the location of the arrow changes along the frequency axis, as we make our waveform vary faster! This is called the frequency domain display, or spectrum. We will use this directly when we study the Fourier Series and Fourier Transform, on our way to Additive Sound Synthesis.\n\n\nTBC.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -2000,7 +1948,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why",
     "title": "Frequency and Time Domains",
     "section": "\n Wait, But Why?",
-    "text": "Wait, But Why?",
+    "text": "Wait, But Why?\n\nWe need mutliple ways of looking especially at sound: both waveform, and spectrum provide unique insights into the nature of the sound we are interested in analyzing, or generating.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -2013,7 +1961,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion",
     "title": "Frequency and Time Domains",
     "section": "\n Conclusion",
-    "text": "Conclusion",
+    "text": "Conclusion\n\nWaveforms and Spectra are dual views to a natural time-oriented phenomenon\nBoth views add to our understanding of the phenomenon\n\n\n\n\n\n\n\nNoteFor the Curious: Is there a third domain ?\n\n\n\n\nWe have plotted amplitude \\sim time and amplitude \\sim frequency.\nCan we plot a frequency \\sim time graph? Would it be useful?\nYes; it is called a modulation domain display and was used first (to my knowledge ) in Test & Measurement Instrumentation by Hewlett-Packard, in the 1990s.\nWant to know more about it? Ask me in class!!",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -2091,7 +2039,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html#introduction",
     "title": "Fourier Series and Fourier Transform",
     "section": "Introduction",
-    "text": "Introduction\nCan Circles do more for us than draw these lovely patterns? Can they give us an alphabet, a universal way of generating and representing many forms of interest? Can we treat them like a bunch of kitchen ingredients, that we throw into a recipe to conjure up new dishes that look different?",
+    "text": "Introduction\nCan Sine Waves and Circles do more for us than draw these lovely patterns and waves? Can they give us an alphabet, a universal way of generating and representing many forms of interest? Can we treat them like a bunch of kitchen ingredients, that we throw into a recipe to conjure up new dishes that look different?",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -2637,7 +2585,7 @@
     "href": "content/courses/MathArtDesign/Modules/200-Randomness/100-Gaussian/index.html#how-did-the-bell-curve-originate",
     "title": "Bell Curve Stuff",
     "section": "How did the Bell Curve originate?",
-    "text": "How did the Bell Curve originate?\n\nRandom Variables; Probability. An Intro paragraph\nGauss and his work\nWhere does this show up?",
+    "text": "How did the Bell Curve originate?\n\nRandom Variables; Probability. An Intro paragraph\nGauss and his work\nWhere does this show up?\nHow to pick a Random Number generator! ( Purpose meets Math)",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -2676,7 +2624,7 @@
     "href": "content/courses/MathArtDesign/Modules/200-Randomness/100-Gaussian/index.html#references",
     "title": "Bell Curve Stuff",
     "section": "References",
-    "text": "References\n\nbzarg blog. How a Kalman Filter Works, in Pictures. https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/\n\nRamsey Faragher. Understanding the Basis of the Kalman Filter Via a Simple and Intuitive Derivation.\n\nFile not found: ../../../../../materials/pdfs/UnderstandingtheBasisoftheKalmanFilter.pdf\n\n\nTim Babb.The Kalman Filter in Pictures.https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/\nThe Kalman Filter Website for Students. https://thekalmanfilter.com/\nChapter 6. The Kalman Filter. https://bookdown.org/probability/bookdown-demo/kalman-filters.html in Stochastic Processes! An interactive introduction.\nKalman Filter in Julia. https://github.com/wkearn/Kalman.jl\nChuong B. Do. (October 10, 2008). The Multivariate Gaussian Distribution. https://cs229.stanford.edu/section/gaussians.pdf\nhttps://ccrma.stanford.edu/~jos/filters/",
+    "text": "References\n\nRamsey Faragher. Understanding the Basis of the Kalman Filter Via a Simple and Intuitive Derivation.  Download PDF File\n   \n    Unable to display PDF file. Download instead.\n  \n  \nTim Babb.The Kalman Filter in Pictures.https://www.bzarg.com/p/how-a-kalman-filter-works-in-pictures/\n\nThe Kalman Filter Website for Students. https://thekalmanfilter.com/\n\nChapter 6. The Kalman Filter. https://bookdown.org/probability/bookdown-demo/kalman-filters.html in Stochastic Processes! An interactive introduction.\n\nKalman Filter in Julia. https://github.com/wkearn/Kalman.jl\n\nChuong B. Do. (October 10, 2008). The Multivariate Gaussian Distribution. https://cs229.stanford.edu/section/gaussians.pdf\n\nhttps://ccrma.stanford.edu/~jos/filters/",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -2754,7 +2702,7 @@
     "href": "content/courses/MathArtDesign/Modules/200-Randomness/120-Kalman/index.html#idea-of-state-space",
     "title": "The Kalman Filter",
     "section": "Idea of State Space",
-    "text": "Idea of State Space",
+    "text": "Idea of State Space\nTBWU.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3062,7 +3010,7 @@
     "href": "content/courses/MathArtDesign/Modules/200-Randomness/listing.html",
     "title": "Randomness and Uncertainty",
     "section": "",
-    "text": "Title\n\n\n\nReading Time\n\n\n\n\n\n\n\n\n\n\n\nWorking with Chance\n\n\n1 min\n\n\n\n\n\n\n\n\n\nBell Curve Stuff\n\n\n3 min\n\n\n\n\n\n\n\n\n\nThe Kalman Filter\n\n\n1 min\n\n\n\n\n\n\n\n\n\nWorking With Thoughts\n\n\n6 min\n\n\n\n\n\n\n\n\n\nWorking With Chaos\n\n\n2 min\n\n\n\n\n\n\n\n\n\nWorking with Agents\n\n\n1 min\n\n\n\n\n\n\n\n\n\nWorking with Time\n\n\n1 min\n\n\n\n\n\n\nNo matching items\n Back to top",
+    "text": "Title\n\n\n\nReading Time\n\n\n\n\n\n\n\n\nWorking with Chance\n\n\n1 min\n\n\n\n\n\n\nBell Curve Stuff\n\n\n3 min\n\n\n\n\n\n\nThe Kalman Filter\n\n\n1 min\n\n\n\n\n\n\nWorking With Thoughts\n\n\n6 min\n\n\n\n\n\n\nWorking With Chaos\n\n\n2 min\n\n\n\n\n\n\nWorking with Agents\n\n\n1 min\n\n\n\n\n\n\nWorking with Time\n\n\n1 min\n\n\n\n\n\n\nNo matching items\n Back to top",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3398,7 +3346,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/listing.html",
     "title": "Signals, Waveforms, and Electronics Systems",
     "section": "",
-    "text": "Title\n\n\n\nReading Time\n\n\n\n\n\n\n\n\nWhy Sine Waves?\n\n\n1 min\n\n\n\n\n\n\nFrequency and Time Domains\n\n\n1 min\n\n\n\n\n\n\nPhasor Diagrams\n\n\n6 min\n\n\n\n\n\n\nSampling And Aliasing\n\n\n1 min\n\n\n\n\n\n\nFourier Series and Fourier Transform\n\n\n13 min\n\n\n\n\n\n\nFilters\n\n\n1 min\n\n\n\n\n\n\nConvolution\n\n\n9 min\n\n\n\n\n\n\n  Modulation\n\n\n6 min\n\n\n\n\n\n\nNo matching items\n Back to top",
+    "text": "Title\n\n\n\nReading Time\n\n\n\n\n\n\n\n\nWhy Sine Waves?\n\n\n8 min\n\n\n\n\n\n\nFrequency and Time Domains\n\n\n2 min\n\n\n\n\n\n\nPhasor Diagrams\n\n\n6 min\n\n\n\n\n\n\nSampling And Aliasing\n\n\n1 min\n\n\n\n\n\n\nFourier Series and Fourier Transform\n\n\n13 min\n\n\n\n\n\n\nFilters\n\n\n1 min\n\n\n\n\n\n\nConvolution\n\n\n9 min\n\n\n\n\n\n\n  Modulation\n\n\n6 min\n\n\n\n\n\n\nNo matching items\n Back to top",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3618,7 +3566,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#introduction",
     "title": "Why Sine Waves?",
     "section": "Introduction",
-    "text": "Introduction\nWhy does the world seem full of sine waves? Or is it just our fevered imagination that we see what we feared in high school??\nWe have seen what is the amplitude and period of a waveform or signal.\nNow, there is more than one way of looking at waveform. Depending upon the problem of interest (more shortly), we can look at the signal in two main ways:\n\nAmplitude vs Time\nAmplitude vs Frequency\n\nThese two ways of looking at the same signal are called the Time Domain and the Frequency Domain representations of the signal.",
+    "text": "Introduction\nWhy does the world seem full of sine waves? Or is it just our fevered imagination that we see what we feared in high school??\nMany things in real life, many phenomena have this particular ( not to say peculiar, though it may seem to some alien from The Orion Constellation): when we consider position or displacement as a function of time, then\n\nobjects / things that otherwise move, tend to have a well-appreciated equilibrium position, usually 0\n\nThe further away these objects are from the equilibrium position, the harder is the pull back towards it.\n\nThink of the following examples:\n\nA plucked guitar string tends to produce a note that slowly dissipates with time and stops altogether\nA park swing slowly assumes the standstill vertical position after swinging forward and back…\nA marble in a bowl slowly swings to both sides of the curved surface and then settles at the bottom\nYOU want to go home after a long day at college\nET wanted to go home…\n\nI want to go home…\n\nEtc.\nMost equilibrium-seeking phenomena have a mathematical model that looks roughly like:\n\n\\boxed{\\text{force}~F \\sim -k\\times x ~~ \\text{where x is distance from equilibrium}}\n\\tag{1}\nSo the further away something is from home, the stronger is the force pulling in the backwards direction!\nShall we take just another couple of steps? Here is Mr. Newton with his Second Law:\n\n\\begin{align}\nF &= Mass \\times acceleration\\\\\n&= M * \\frac{d^2x}{dt^2}\n\\end{align}\n\\tag{2}\nAnd so:\n\nM * \\frac{d^2x}{dt^2} = -k*x\n\\tag{3}\nThis, peasants, is called a second order differential equation and the variable x is a function of time, t. What it says, in plain English*, is :\n\nX is a function of time, which when differentiated twice is similar to its inverted self ;-0.\n\nSo what might x, a function of t, x = f(t) look like, such that it satisfies that equation? As maths teachers are fond of saying, it is straightforward to show that this is a function of the type sin(t), cos(t), or sums of these.\n\n\n\n\n\n\nNoteWhy periodic functions?\n\n\n\nNote that both sin(t) and cos(t) are periodic functions: they repeat endlessly! What this behaviour suggests is that if the nature of the phenomenon is as we assumed (the “homing” instinct) then the object would overshoot the equilibrium position and then be pulled back in the opposite direction and so on. Unless: there is friction or damping which ensures that the object moves back and forth to lesser and lesser extents before settling at the equilibrium.\nHence, the movement is a periodic oscillation, which the sin(t) and cos(t) model fully.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3627,11 +3575,11 @@
     ]
   },
   {
-    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#time-domain",
-    "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#time-domain",
+    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#where-can-we-see",
+    "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#where-can-we-see",
     "title": "Why Sine Waves?",
-    "section": "Time Domain",
-    "text": "Time Domain\n\n\n p5.js\n R",
+    "section": "Where can We see…",
+    "text": "Where can We see…\n\nUrban and architectural form\n\nThe most famous real-world example is Roberto Burle Marx’s Copacabana sidewalk in Rio—kilometres of black-and-white Portuguese pavement laid in long, flowing sinusoidal waves parallel to the sea. The original Portuguese “Mar Largo” pattern already used the motif; Burle Marx scaled, reoriented, and integrated it into a larger abstract composition.\n\nSound and visual music\n\nA pure tone is a sinusoid. Every complex musical sound (or any periodic signal) can be decomposed into a sum of them. This is why additive synthesis, oscilloscope art (e.g. Lissajous Figures), and pure-sine sound installations exist. Artists from La Monte Young and Alvin Lucier to contemporary sound artists treat the sine as both a physical phenomenon and an aesthetic object—clean, minimal, spatial, and immersive.\n\nNature (as approximation)\n\nOcean waves, sand ripples, dune forms, and many biological oscillations approximate sinusoids under simple conditions. The mathematical ideal is cleaner than reality, but the resemblance is what makes the form feel familiar and “right” in design.\n\n\n p5.js\n R\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: Pendulum, Sine Wave and Sound\n\n\n\n\n\n\nProgram flow\n\n\nLoad: constants and state variables are declared.\n\nsetup() (once): creates the canvas, the length slider and the two buttons, and attaches their event handlers.\n\ndraw() (every frame, about 60 per second):\n\nClear the canvas and read the length L.\nAdvance the physics in 10 small steps.\nDraw the string and bob.\nAdd the new angle to trace and draw the vertical waveform.\nShow the length, period and tone.\nUpdate the sound’s pitch and loudness.\n\n\n\nEvents: moving the slider or pressing Release calls restart(). The sound button calls toggleSound().\nConstants\n\n\n\n\nName\nValue\nMeaning\n\n\n\ng\n9.81\nGravity (m/s²)\n\n\nmass\n1\nBob mass (kg)\n\n\ndrag\n0.08\nAir resistance (kg/s)\n\n\ntheta0\nπ/6\nRelease angle (30°)\n\n\nspeedUp\n400\nConverts swing frequency to an audible one\n\n\nscalePx\n90\nPixels per metre\n\n\nwaveTop\n330\nTop of the waveform (pixels)\n\n\n\n\n\nTable 1: Constants\n\n\nVariables\n\n\n\n\n\n\n\n\nName\nMeaning\n\n\n\n\nlengthSlider, releaseButton, soundButton\n\nScreen controls\n\n\n\ntheta, omega\n\nAngle (rad) and angular velocity (rad/s)\n\n\ntrace\nRecent angles, at most 320 (about 5 s at 60 frames per second)\n\n\naudioCtx\nThe browser’s audio system\n\n\n\nosc, vol\n\nTone generator and volume control\n\n\nsoundOn\nWhether sound is switched on\n\n\n\n\n\nTable 2: Variables\n\n\nLocal variables in draw()\n\n\n\nL: length from the slider.\n\ndt: physics time step, capped so a stalled frame can’t cause a big jump.\n\npx, py: pivot position.\n\nx, y: bob position.\n\nage: how many frames old a trace point is, which sets how far down it’s drawn.\n\nperiod, tone: small-angle period and audible frequency.\n\nswing: estimated current amplitude of the oscillation.\n\nloudness: volume, proportional to swing, or zero when sound is off.\nFunctions\n\n\nsetup(): builds the interface.\n\nrestart(): puts the bob back at 30° at rest and clears the trace. It leaves the sound on or off as it was.\n\ntoggleSound(): builds the chain osc → vol → speakers on the first click, then flips soundOn and the button label.\n\ndraw(): runs the simulation, graphics and sound updates.\n\nThe key link for students is that px + L * scalePx * sin(angle) gives both the bob’s horizontal position and each waveform point, which is why the two stay in sync.\n\n\n\n\n\n\n\n\nShow the Code#|\n\nlibrary(audio)\n\nsine_demo &lt;- function(freq, duration = 2, amplitude = 0.5, fs = 44100) {\n  t &lt;- seq(0, duration, by = 1 / fs)\n  y &lt;- amplitude * sin(2 * pi * freq * t)\n\n  # Waveform: first 10 ms\n  idx &lt;- t &lt;= 0.01\n  plot(t[idx] * 1000, y[idx],\n    type = \"l\", lwd = 2, col = \"steelblue\",\n    xlab = \"Time (ms)\", ylab = \"Amplitude\",\n    main = paste(freq, \"Hz sine wave\")\n  )\n  abline(h = 0, lty = 2, col = \"grey60\")\n}\n\nsine_player &lt;- function(freq, duration = 2, amplitude = 0.5, fs = 44100) {\n  t &lt;- seq(0, duration, by = 1 / fs)\n  y &lt;- amplitude * sin(2 * pi * freq * t) *\n    gsignal::tukeywin(length(t), r = 0.05) # fade in and out\n\n  # Write a WAV file and embed it in the page\n  wav &lt;- tempfile(fileext = \".wav\")\n  save.wave(audioSample(y, rate = fs), wav)\n  htmltools::tags$audio(\n    controls = NA,\n    src = base64enc::dataURI(file = wav, mime = \"audio/wav\")\n  )\n}\n\n\n220 Hz\n\nShow the Code#|\n\nsine_demo(220)\n\n\n\n\n\n\nFigure 2: A 220 Hz sine wave\n\n\n\n\n\n\n\n\n\n440 Hz\n\nShow the Code#|\n\nsine_demo(440)\n\n\n\n\n\n\nFigure 3: A 440 Hz sine wave",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3640,11 +3588,11 @@
     ]
   },
   {
-    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#frequency-domain",
-    "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#frequency-domain",
+    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#hz",
+    "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#hz",
     "title": "Why Sine Waves?",
-    "section": "Frequency Domain",
-    "text": "Frequency Domain\n\n\n p5.js\n R",
+    "section": "220 Hz",
+    "text": "220 Hz\n\nShow the Code#|\n\nsine_demo(220)\n\n\n\n\n\n\nFigure 2: A 220 Hz sine wave",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3653,11 +3601,11 @@
     ]
   },
   {
-    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#how-are-these-useful",
-    "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#how-are-these-useful",
+    "objectID": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#hz-1",
+    "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#hz-1",
     "title": "Why Sine Waves?",
-    "section": "How are these Useful?",
-    "text": "How are these Useful?",
+    "section": "440 Hz",
+    "text": "440 Hz\n\nShow the Code#|\n\nsine_demo(440)\n\n\n\n\n\n\nFigure 3: A 440 Hz sine wave",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3670,7 +3618,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why",
     "title": "Why Sine Waves?",
     "section": "\n Wait, But Why?",
-    "text": "Wait, But Why?",
+    "text": "Wait, But Why?\n\nAll the media work we will do will involve sine/cosine waves\nAs we will see, these waveforms are like an alphabet that allow us to construct sound\nSine and Cosine waves are also known as eigen functions: they retain their identity after Linear Transformations / Convolutions and Filters. It would be a strange world if they didn’t !!!",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3683,7 +3631,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion",
     "title": "Why Sine Waves?",
     "section": "\n Conclusion",
-    "text": "Conclusion",
+    "text": "Conclusion\n\nSine and Cosine waves are canonical: they are basic to so many phenomena in nature\nAnd being designers and artists even when we are being engineers, we bio-mimic nature and generate sine waves to suit our purposes, in electronic circuitry and in code.\nAll audio and radio engineering work involves a profound working knowledge of sine waves in various forms.\nWe will see more when we try our hand at Media.",
     "crumbs": [
       "Arvind V.",
       "Course Modules",
@@ -3696,7 +3644,7 @@
     "href": "content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references",
     "title": "Why Sine Waves?",
     "section": "\n References",
-    "text": "References\n\nNEXUS/Physics. Physics for Life Science Students.https://www.compadre.org/nexusph/course/TOC.cfm",
+    "text": "References\n\nNEXUS/Physics. Physics for Life Science Students. https://www.compadre.org/nexusph/course/TOC.cfm",
     "crumbs": [
       "Arvind V.",
       "Course Modules",

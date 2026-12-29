@@ -75,10 +75,10 @@ What if they weren't?  Are there any visualizations where the variables are not 
 
 ### Technology
 
-- GPS / CDMA: See here for a quick intro to [GPS](https://arvindvenkatadri.com/teaching/3-order-and-chaos/modules/5b-voronoi/#proximities-in-the-gps-system-1). The codes used in GPS are a *family* of digital sequences called **Gold codes**. These are also an orthogonal set with near-zero cross-correlation between any pair of sequences from the set. 
+- GPS / CDMA: See here for a quick intro to [GPS](https://old-tortoise-taught-us.netlify.app/content/courses/modelstory/modules/30-proximity/90-voronoi/#proximities-in-the-gps-system). The codes used in GPS are a *family* of digital sequences called **Gold codes**. These are also an orthogonal set with near-zero cross-correlation between any pair of sequences from the set. 
 - Bluetooth
 
-For more information see my other website(yeah!), [Model of the Story](https://old-tortoise-taught-us.netlify.app/content/courses/modelstory/modules/30-proximity/90-voronoi/#so-where-are-all-these-proximities-used).
+For more information see my other website(yeah!), [The Model of the Story](https://old-tortoise-taught-us.netlify.app/).
 
 ### HR
 

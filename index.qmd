@@ -45,7 +45,7 @@ Graphs<br>Networks<br>Adjacency Matrices<br>Voronoi Diagrams<br>Knots<br>Euler P
 | Complexity and Emergent Phenomena? | Interfacing `p5.js` with Makey-Makey / Arduino / Raspberry Pi?<br>Sensors<br>Actuators | Games<br>Public Space Installations<br>Simulations<br>Remote Education with Gesture tracking and live Coding?<br>“Literary” Events with Tech?<br>Working with other materials like sand, water, paper, wood, cloth, balloons ?<br>“Action at a Distance” using say ~~quantum~~ ~~entanglement~~ [IFTTT](https://ifttt.com)? |
 | I’ll | Be | Back |
 
-: Math Experiments with Code
+: Math Experiments with Code {#tbl-math .sm .striped .hover}
 
 ---
 

@@ -4,7 +4,9 @@ title: "Working With Chaos"
 ```{r}
 #| label: setup
 #| include: false
-
+#| 
+library(tidyverse)
+library(ggdiagram)
 # devtools::install_github("seankross/p5")
 library(p5)
 

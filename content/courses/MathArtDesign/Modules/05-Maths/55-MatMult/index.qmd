@@ -8,8 +8,11 @@ date-modified: today
 ---
 
 ## Introduction
+Matrix Multiplication tends be a confounding piece of work for most people! Here we will understand it in multiple ways, and then offer a [Spatial Transoformation view](../65-LinTrans/index.qmd) of this operation to tie it up together. 
 
+:::{.callout-note}
 This is a re-creating of this article, *3 Ways to Understand Matrix Multiplication*, by Glenn Henshaw on [Medium](https://ghenshaw-work.medium.com/3-ways-to-understand-matrix-multiplication-fe8a007d7b26). And I have added content of my own, based on Grant Sanderson's immensely helpful Linear Algebra videos.
+:::
 
 ---
 
@@ -331,6 +334,7 @@ You can interchange two columns of A and get the same product AB as long as you 
 ## Wait, But Why?
 
 - Matrix Multiplication is perhaps the most fundamental operation in Linear Algebra
+- Most of or Mathematical World-building will involve matrix multiplication in some way. 
 - In our work, we will use it in *Linear Regression*, *Deep Learning*; we can also model much of our *Computational Geometry* work in the language of Matrix Multiplication! We will re-visit this material again as we make progress through this course. 
 
 ## Conclusion

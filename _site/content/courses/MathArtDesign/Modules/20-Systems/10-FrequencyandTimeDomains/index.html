@@ -53,6 +53,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../../../site_libs/bootstrap/bootstrap-46b1d9f78eda5972f90ff7e595492021.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../../../../../site_libs/quarto-contrib/line-highlight-1.0.0/line-highlight.css" rel="stylesheet">
 <script src="../../../../../../site_libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
+<script src="../../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <link href="../../../../../../site_libs/quarto-contrib/tachyons-4.12.0/tachyons.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,12 +83,58 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script><style>html{ scroll-behavior: smooth; }</style>
+<script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script><script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 <meta property="og:title" content="Frequency and Time Domains – Applied Math for Makers and Artists">
 <meta property="og:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
+<meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/denisse-leon-n4BDkIEls78-unsplash.jpg">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
+<meta property="og:image:alt" content="Photo by Denisse Leon on Unsplash">
+<meta property="og:image:height" content="427">
+<meta property="og:image:width" content="640">
 <meta name="twitter:title" content="Frequency and Time Domains – Applied Math for Makers and Artists">
 <meta name="twitter:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/denisse-leon-n4BDkIEls78-unsplash.jpg">
+<meta name="twitter:image:alt" content="Photo by Denisse Leon on Unsplash">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
@@ -732,10 +781,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
 <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#time-domain" id="toc-time-domain" class="nav-link" data-scroll-target="#time-domain">Time Domain</a></li>
   <li><a href="#frequency-domain" id="toc-frequency-domain" class="nav-link" data-scroll-target="#frequency-domain">Frequency Domain</a></li>
-  <li><a href="#how-are-these-useful" id="toc-how-are-these-useful" class="nav-link" data-scroll-target="#how-are-these-useful">How are these Useful?</a></li>
-  <li><a href="#your-turn" id="toc-your-turn" class="nav-link" data-scroll-target="#your-turn">Your Turn</a></li>
   <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why"><iconify-icon inline="" icon="mingcute:thought-line" aria-label="Icon thought-line from mingcute Iconify.design set." title="Icon thought-line from mingcute Iconify.design set."></iconify-icon> Wait, But Why?</a></li>
   <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion"><iconify-icon inline="" icon="fluent-mdl2:decision-solid" aria-label="Icon decision-solid from fluent-mdl2 Iconify.design set." title="Icon decision-solid from fluent-mdl2 Iconify.design set."></iconify-icon> Conclusion</a></li>
   <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references"><iconify-icon inline="" icon="ooui:references-ltr" aria-label="Icon references-ltr from ooui Iconify.design set." title="Icon references-ltr from ooui Iconify.design set."></iconify-icon> References</a></li>
@@ -761,7 +807,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 28, 2026</p>
+      <p class="date-modified">December 29, 2026</p>
     </div>
   </div>
     
@@ -770,16 +816,21 @@ ul.task-list li input[type="checkbox"] {
 
 
 </header><hr>
-<p><span style="background-color:yellow;">WORK IN PROGRESS</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="denisse-leon-n4BDkIEls78-unsplash.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Photo by Denisse Leon on Unsplash"><img src="denisse-leon-n4BDkIEls78-unsplash.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Photo by Denisse Leon on Unsplash"></a></p>
+</figure>
+</div>
+<figcaption>Photo by <a href="https://unsplash.com/@denisseleon?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Denisse Leon</a> on <a href="https://unsplash.com/photos/closeup-photo-of-audio-mixer-n4BDkIEls78?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></figcaption></figure>
+</div>
 <section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>We have seen what is the <code>amplitude</code> and <code>period</code> of a waveform or signal.</p>
 <p>Now, there is more than one way of looking at waveform. Depending upon the problem of interest (more shortly), we can look at the signal in two main ways:</p>
 <ul>
-<li>Amplitude vs Time</li>
-<li>Amplitude vs Frequency</li>
-</ul>
-<p>These two ways of looking at the same signal are called the <strong>Time Domain</strong> and the <strong>Frequency Domain</strong> representations of the signal.</p>
-</section><section id="time-domain" class="level2"><h2 class="anchored" data-anchor-id="time-domain">Time Domain</h2>
+<li>Waveform / Time Domain: Amplitude vs <em>Time</em>, which we have seen already</li>
+<li>Spectrum / Frequency Domain: Amplitude vs <em>Frequency</em>, which is what we will see now</li>
+</ul></section><section id="frequency-domain" class="level2"><h2 class="anchored" data-anchor-id="frequency-domain">Frequency Domain</h2>
+<p>So what does a frequency domain representation show?</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset nav-pills" style="background: whitesmoke; ">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><iconify-icon inline="" icon="skill-icons:p5js" aria-label="Icon p5js from skill-icons Iconify.design set." title="Icon p5js from skill-icons Iconify.design set."></iconify-icon> p5.js</a></li>
@@ -787,34 +838,50 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <div class="tab-content nav-pills" style="background: whitesmoke; ">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-
+<div id="fig-time-frequency" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-time-frequency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe height="600" width="600" src="https://editor.p5js.org/arvindv/full/pENf4S3Dk">
+</iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-time-frequency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Time and Frequency Domain
+</figcaption></figure>
+</div>
+<p>We see two displays: a <em>time waveform</em>, and a new display showing <em>amplitude vs frequency</em>. Our waveform has fixed amplitude, and that is shown by the (fixed) height of the upright arrow. However the location of the arrow changes along the <code>frequency</code> axis, as we make our waveform vary faster! This is called the <code>frequency domain</code> display, or <code>spectrum</code>. We will use this directly when we study the <a href="../../../../../../content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html">Fourier Series and Fourier Transform</a>, on our way to <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/50-AdditiveSynth/index.html">Additive Sound Synthesis</a>.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-
+<p>TBC.</p>
 </div>
 </div>
 </div>
-</section><section id="frequency-domain" class="level2"><h2 class="anchored" data-anchor-id="frequency-domain">Frequency Domain</h2>
-<div class="tabset-margin-container"></div><div class="panel-tabset nav-pills" style="background: whitesmoke; ">
-<ul class="nav nav-tabs" role="tablist">
-<li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href=""><iconify-icon inline="" icon="skill-icons:p5js" aria-label="Icon p5js from skill-icons Iconify.design set." title="Icon p5js from skill-icons Iconify.design set."></iconify-icon> p5.js</a></li>
-<li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href=""><iconify-icon inline="" icon="la:r-project" aria-label="Icon r-project from la Iconify.design set." title="Icon r-project from la Iconify.design set."></iconify-icon> R</a></li>
-</ul>
-<div class="tab-content nav-pills" style="background: whitesmoke; ">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-
-</div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-
-</div>
-</div>
-</div>
-</section><section id="how-are-these-useful" class="level2"><h2 class="anchored" data-anchor-id="how-are-these-useful">How are these Useful?</h2>
-</section><section id="your-turn" class="level2"><h2 class="anchored" data-anchor-id="your-turn">Your Turn</h2>
 </section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206d696e67637574652074686f756768742d6c696e65203e7d7d-wait-but-why">
 <iconify-icon inline="" icon="mingcute:thought-line" aria-label="Icon thought-line from mingcute Iconify.design set." title="Icon thought-line from mingcute Iconify.design set."></iconify-icon> Wait, But Why?</h2>
-</section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion">
+<ul>
+<li>We need mutliple ways of looking especially at sound: both <em>waveform</em>, and <em>spectrum</em> provide unique insights into the nature of the sound we are interested in analyzing, or generating.</li>
+</ul></section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920666c75656e742d6d646c32206465636973696f6e2d736f6c6964203e7d7d-conclusion">
 <iconify-icon inline="" icon="fluent-mdl2:decision-solid" aria-label="Icon decision-solid from fluent-mdl2 Iconify.design set." title="Icon decision-solid from fluent-mdl2 Iconify.design set."></iconify-icon> Conclusion</h2>
+<ul>
+<li>Waveforms and Spectra are <em>dual</em> views to a natural time-oriented phenomenon</li>
+<li>Both views add to our understanding of the phenomenon</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For the Curious: Is there a <em>third</em> domain ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>We have plotted <span class="math inline">amplitude \sim time</span> and <span class="math inline">amplitude \sim frequency</span>.</li>
+<li>Can we plot a <span class="math inline">frequency \sim time</span> graph? Would it be useful?</li>
+<li>Yes; it is called a <em>modulation domain</em> display and was used first (to my knowledge ) in Test &amp; Measurement Instrumentation by Hewlett-Packard, in the 1990s.</li>
+<li>Want to know more about it? Ask me in class!!</li>
+</ul>
+</div>
+</div>
 </section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206f6f7569207265666572656e6365732d6c7472203e7d7d-references">
 <iconify-icon inline="" icon="ooui:references-ltr" aria-label="Icon references-ltr from ooui Iconify.design set." title="Icon references-ltr from ooui Iconify.design set."></iconify-icon> References</h2>
 <ol type="1">
@@ -1345,7 +1412,38 @@ ul.task-list li input[type="checkbox"] {
 <p>Hosted by Netlify <a href="https://www.netlify.com"><iconify-icon inline="" icon="simple-icons:netlify" aria-label="Icon netlify from simple-icons Iconify.design set." title="Icon netlify from simple-icons Iconify.design set."></iconify-icon></a>.</p>
 </div>
   </div>
-</footer>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"right","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 <script src="../../../../../../site_libs/quarto-html/zenscroll-min.js"></script>
