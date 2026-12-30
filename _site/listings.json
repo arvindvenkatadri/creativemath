@@ -33,35 +33,26 @@
     ]
   },
   {
-    "listing": "/content/courses/MathArtDesign/listing.html",
+    "listing": "/content/courses/MathArtDesign/Modules/20-Systems/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/05-Maths/listing.html",
-      "/content/courses/MathArtDesign/Modules/10-Physics/listing.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/listing.html",
-      "/content/courses/MathArtDesign/Modules/30-Media/listing.html",
-      "/content/courses/MathArtDesign/Modules/40-AI/listing.html",
-      "/content/courses/MathArtDesign/Modules/100-Spaces/listing.html",
-      "/content/courses/MathArtDesign/Modules/110-Symmetry/listing.html",
-      "/content/courses/MathArtDesign/Modules/120-Iteration/listing.html",
-      "/content/courses/MathArtDesign/Modules/130-Connection/listing.html",
-      "/content/courses/MathArtDesign/Modules/200-Randomness/listing.html",
-      "/content/courses/MathArtDesign/Modules/500-Tech/listing.html",
-      "/content/courses/MathArtDesign/Modules/2000-Extras/listing.html",
-      "/content/courses/MathArtDesign/Modules/1000-Projects/index.html"
+      "/content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/15-PhasorDiagrams/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/20-SamplingAliasing/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/30-Filters/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/80-Convolution/index.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/90-Modulation/index.html"
     ]
   },
   {
-    "listing": "/content/courses/listing.html",
-    "items": []
-  },
-  {
-    "listing": "/content/courses/ComputationalWorlds/listing.html",
-    "items": []
-  },
-  {
-    "listing": "/content/courses/MathArtDesign/Modules/2000-Extras/listing.html",
+    "listing": "/content/courses/MathArtDesign/Modules/30-Media/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html"
+      "/content/courses/MathArtDesign/Modules/30-Media/50-AdditiveSynth/index.html",
+      "/content/courses/MathArtDesign/Modules/30-Media/60-FMSynth/index.html",
+      "/content/courses/MathArtDesign/Modules/30-Media/70-MakingNoise/index.html",
+      "/content/courses/MathArtDesign/Modules/30-Media/100-KarplusStrong/index.html",
+      "/content/courses/MathArtDesign/Modules/30-Media/1000-SoundGlossary/index.html"
     ]
   },
   {
@@ -77,26 +68,35 @@
     ]
   },
   {
-    "listing": "/content/courses/MathArtDesign/Modules/30-Media/listing.html",
+    "listing": "/content/courses/MathArtDesign/Modules/2000-Extras/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/30-Media/50-AdditiveSynth/index.html",
-      "/content/courses/MathArtDesign/Modules/30-Media/60-FMSynth/index.html",
-      "/content/courses/MathArtDesign/Modules/30-Media/70-MakingNoise/index.html",
-      "/content/courses/MathArtDesign/Modules/30-Media/100-KarplusStrong/index.html",
-      "/content/courses/MathArtDesign/Modules/30-Media/1000-SoundGlossary/index.html"
+      "/content/courses/MathArtDesign/Modules/2000-Extras/10-Quadratic/index.html"
     ]
   },
   {
-    "listing": "/content/courses/MathArtDesign/Modules/20-Systems/listing.html",
+    "listing": "/content/courses/ComputationalWorlds/listing.html",
+    "items": []
+  },
+  {
+    "listing": "/content/courses/listing.html",
+    "items": []
+  },
+  {
+    "listing": "/content/courses/MathArtDesign/listing.html",
     "items": [
-      "/content/courses/MathArtDesign/Modules/20-Systems/05-SineWaves/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/10-FrequencyandTimeDomains/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/15-PhasorDiagrams/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/20-SamplingAliasing/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/25-FourierSeries/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/30-Filters/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/80-Convolution/index.html",
-      "/content/courses/MathArtDesign/Modules/20-Systems/90-Modulation/index.html"
+      "/content/courses/MathArtDesign/Modules/05-Maths/listing.html",
+      "/content/courses/MathArtDesign/Modules/10-Physics/listing.html",
+      "/content/courses/MathArtDesign/Modules/20-Systems/listing.html",
+      "/content/courses/MathArtDesign/Modules/30-Media/listing.html",
+      "/content/courses/MathArtDesign/Modules/40-AI/listing.html",
+      "/content/courses/MathArtDesign/Modules/100-Spaces/listing.html",
+      "/content/courses/MathArtDesign/Modules/110-Symmetry/listing.html",
+      "/content/courses/MathArtDesign/Modules/120-Iteration/listing.html",
+      "/content/courses/MathArtDesign/Modules/130-Connection/listing.html",
+      "/content/courses/MathArtDesign/Modules/200-Randomness/listing.html",
+      "/content/courses/MathArtDesign/Modules/500-Tech/listing.html",
+      "/content/courses/MathArtDesign/Modules/2000-Extras/listing.html",
+      "/content/courses/MathArtDesign/Modules/1000-Projects/index.html"
     ]
   },
   {

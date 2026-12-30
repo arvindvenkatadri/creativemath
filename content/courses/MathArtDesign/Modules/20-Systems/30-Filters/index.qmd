@@ -9,6 +9,8 @@ description: "Filters are mathematical tools used to process signals and data, o
 
 ---
 
+## [WORK IN PROGRESS]{style="background-color:yellow;"}
+
 {{< include /_setup_claude_made.qmd >}}
 
 ```{r}

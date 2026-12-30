@@ -16,6 +16,10 @@ categories:
 
 ---
 
+---
+
+![Photo by <a href="https://unsplash.com/@adamvalstar?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Adam Valstar</a> on <a href="https://unsplash.com/photos/red-and-yellow-round-light-tvuFYFSyv2A?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>](adam-valstar-tvuFYFSyv2A-unsplash.jpg){fig-align="center" width="60%"}
+
 {{< include /_setup_claude_made.qmd >}}
 
 
@@ -25,13 +29,6 @@ library(ggformula)
 library(ggdiagram)
 library(ggrepel)
 library(marquee)
-```
-
-```{r}
-#| label: course-setup
-#| include: false
-#| 
-source(here::here("R", "course-setup.R"))
 ```
 
 
@@ -292,9 +289,9 @@ What we *hear* is more easily understood using the frequency spectrum. To unders
 $$
 x_{\mathrm{fm}}(t) = A_c \Bigg[
 \cos(\omega_c t)\cdot
-{\color{orange}{\cos\!\big(I\sin(\omega_m t)\big)}}
+{\color{orange}{\cos\!\bigg(I\sin(\omega_m t)\bigg)}}
 -
-{\color{red}{\sin\!\big(I\sin(\omega_m t)\big)}}
+{\color{red}{\sin\!\bigg(I\sin(\omega_m t)\bigg)}}
 \sin(\omega_c t)
 \Bigg]
 $${#eq-simple-trig-expansion}
@@ -306,13 +303,13 @@ $${#eq-simple-trig-expansion}
 Well, we have two identities:
 
 $$
-\boxed{\Large\color{orange}{cos(Isin(\omega_mt))} = {J_0(I) + 2 \sum_{n=1}^{\infty} J_{2n}(I)~ * ~ cos(2n \omega_m t)}\Large}
+\boxed{\Large\color{orange}{\cos\!\bigg(I\sin(\omega_m t)\bigg)} = {J_0(I) + 2 \sum_{n=1}^{\infty} J_{2n}(I)~ * ~ cos(2n \omega_m t)}\Large}
 $$ {#eq-bessel-expansion-1}
 
 and
 
 $$
-\boxed{\Large\color{red}{sin(Isin(\omega_mt))} = {2 \sum_{n=0}^{\infty} J_{2n+1}(I)~ * ~ sin((2n+1) \omega_m t)}\Large}
+\boxed{\Large\color{red}{\sin\!\bigg(I\sin(\omega_m t)\bigg)} = {2 \sum_{n=0}^{\infty} J_{2n+1}(I)~ * ~ sin((2n+1) \omega_m t)}\Large}
 $$ {#eq-bessel-expansion-2}
 
 where the $\color{blue}{J_n(I)}$ are the [Bessel functions of the first kind of order n.]{style="background-color: yellow;"} (More on these beautiful creatures shortly!)
@@ -737,10 +734,118 @@ Result: An inharmonic, bell‑like tone whose energy is centered around 600 Hz b
 ## FM Synthesis with Code
 
 ::: {.panel-tabset .nav-pills style="background: whitesmoke; "}
+
 ### Using p5.js
 
-### Using R
+::::::{.column-page-inset-right}
+
+:::::{.columns}
+
+:::{.column width="55%"}
+
+:::{#fig-fm style="text-align: center;"}
+<iframe height="820" width="620" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/wtsj9xtXI"></iframe>
+FM Generation
 :::
+---
+::: {style="font-size: 50%;"}
+
+The sketch has three jobs: **read the sliders, draw the pictures, and make the sound**. The sliders feed the other two, which work independently.
+
+#### Program flow
+
+1. `setup()` runs once and creates the canvas, two sliders and a button.
+2. `draw()` then repeats about 60 times a second. It reads the sliders, clears the screen, and redraws the three waveforms and the spectrum.
+3. Moving a slider also calls `updateAudio()`.
+4. Clicking the button calls `toggleSound()`, which builds the audio circuit on the first click. Browsers generally block sound until the user interacts with the page.
+It still works: the program flow, FM theory, function roles and audio wiring haven't changed. It only needs this short addition about the layout.
+
+##### The Concept
+
+The instantaneous frequency of the output swings around the carrier:
+
+$$
+f(t) = FC + β · fm · sin(2π · fm · t)
+$$
+
+So `fm` sets **how fast** the pitch wobbles, and $β · fm$ sets **how far** it swings (the peak deviation). Integrating the frequency gives the phase, which is why the drawing code uses `sin(TWO_PI*FC*t - beta*cos(TWO_PI*fm*t))`.
+
+The audio wiring is:
+
+`modOsc → modDepth → car.frequency`, then `car → amp → speakers`
+
+
+##### Your Turn
+
+Fix `fm`, and predict what happens to the 440 Hz line as β goes from 0 to 5. What happens? Does the 440 Hz line simply shrink steadily? See how it nearly vanishes around 2.4 and then returns, as long as no folded sideband lands on it. Why does this happen?
+
+:::
+
+:::
+
+:::{.column width="5%"}
+:::
+
+:::{.column width="40%"}
+::: {style="font-size: 50%;"}
+
+##### Main variables
+
+| Name | Meaning |
+|---|---|
+| `FC` | Carrier frequency, fixed at 440 Hz |
+| `fm` | Modulation frequency (Hz) |
+| `beta` | Modulation index β = peak deviation / `fm` |
+| `T` | Time span shown in the waveform plots (seconds) |
+| `fMax` | Right-hand limit of the spectrum (Hz) |
+| `audio` | The browser's audio engine |
+| `modOsc`, `car` | Modulating and carrier oscillators |
+| `modDepth` | Scales the modulator to a swing of β · `fm` Hz |
+| `amp`, `playing` | Volume control and on/off state |
+|---|---|
+| `W`, `H` | Canvas width and height, the two values you edit |
+| `PAD` | Outer margin, 1.5% of `W` |
+| `U` | Scale factor for text and line weights: the smaller of `W / 600` and `H / 720` |
+
+: Variables {#tbl-variables .sm .hover .striped}
+
+##### Functions
+
+| Function | What it does |
+|---|---|
+| `drawPanel` | Draws a white box with a title |
+| `drawWave` | Plots any function of time that you pass to it |
+| `drawSpectrum` | Draws the axes and one vertical line per frequency |
+| `besselJ(n, β)` | Gives the strength of the *n*th sideband |
+| `spectrum` | Lists each frequency with its amplitude |
+| `startAudio`, `updateAudio`, `toggleSound` | Build, adjust and mute the sound |
+
+: Functions {#tbl-functions .sm .hover .striped}
+
+##### Points to note
+
+- **The pictures are calculated, not measured.** They come from the formulas, so they aren't an oscilloscope view of the sound, though both use the same parameters.
+- **Sidebands** sit at FC ± n·`fm`. β controls their relative strengths, and `fm` controls their spacing.
+- **Folding:** a sideband below 0 Hz *reflects back as a positive frequency with its phase flipped. It can then add to or cancel another line*. ( This is exactly what we are going to use in Chowning's Method!!!)
+- **Bandwidth:** Carson's rule, 2(β + 1)·`fm`, estimates the range holding most of the signal's power.
+- **The time window changes** with `fm`. Below 40 Hz you see fewer than two modulation cycles...see that?
+- **Smoothing:** `setTargetAtTime` changes audio values gradually, which avoids clicks.
+- **Layout is proportional.** Positions are written as fractions, so `0.145 * H` means "14.5% of the way down". Inside each panel, a local `h` (the panel's height) places the zero line and sets the wave's height.
+- **Controls are separate from the drawing.** The sliders and button are HTML elements laid over the canvas, so they are positioned once in `setup()`. The canvas contents are redrawn on every frame in `draw()`.
+- A neat point here is why `U` takes the **smaller** ratio: text then shrinks enough to suit whichever dimension is tighter.
+
+
+
+:::
+:::
+:::::
+::::::
+
+### Using R
+TO BE CODED LATER.
+:::
+
 
 ## {{< iconify mingcute thought-line >}} Wait, But Why?
 

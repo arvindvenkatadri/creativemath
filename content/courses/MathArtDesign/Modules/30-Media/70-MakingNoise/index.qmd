@@ -11,9 +11,7 @@ categories:
 - Noise Generation
 - Perlin Noise
 - Simplex Noise
-editor: 
-  markdown: 
-    wrap: 72
+
 ---
 
 {{< include /_setup_claude_made.qmd >}}
@@ -49,48 +47,55 @@ Close](https://raw.githubusercontent.com/sighack/perlin-noise-fields/refs/heads/
 Perlin Noise based Textures
 :::
 
+
 ## {{< iconify mdi food-processor-outline >}} What is Perlin Noise?
 
-Ok, this is going to be a long explanation!!!
+Since we are (going to be) in the mood for metaphors, let us produce one now. How do we imagine Perlin noise in 2D space? Let us imagine 2D space as a landscape, whose *height* at each location $(x,y)$ is a *random number*. 
+In generating Perlin Noise in 2D, we are generating that set of *random numbers* and using them as *heights* in the landscape, either positive or negative, at each point in 2D space. Thus Perlin Noise creates *hills and valleys* in 2D space and that is a good image to have!
 
-#### A. The Bed of Arrows
+## {{< iconify fluent-mdl2 edit-create >}} How is Perlin Noise Generated?
 
-Let us take some inspiration from the Mahabharata first: Here is an evocative picture of an event from the great epic, where Bheeshma is lying on a bed of arrows, and the arrows are piercing his body in random directions. The arrows are like the gradient vectors in Perlin Noise, and the point of interest is like Bheeshma's body. 
+OK, this is going to be a long explanation!!!
 
+#### A. Bheeshma's Bed of Arrows
+
+Let us take some inspiration from the Mahabharata first: Here is an evocative picture of an event from the great epic, where Bheeshma is lying on a bed of arrows, and the arrows are piercing his body in random directions.
+
+::: {#fig-bheeshma}
 ![](../../../../../materials/images/Bheeshma.jpeg){fig-align="center"}
+
+Bheeshma on his bed of Arrows
+
+:::
 
 
 Let us start by dividing up 2D space ( for now!!) into square-shaped
-cells. At each vertex we place a **[unit gradient
-vector]{.purple}** labelled $\pmb{\color{purple}{r_{i}}}$ that points in a random direction.
-
+cells. At each vertex we place a **[**unit gradient
+vector**]{.green}** labelled $\pmb{gij}$ that points in a random direction. The bed of arrows in the picture is like the gradient vectors in Perlin Noise, and the points of interest are like Bheeshma's body. 
 
 #### B. The Four Dot Products
 
-
 See the figure below:
 
-<center>
-<iframe width="680px" height="500px"
-src="https://editor.p5js.org/arvindv/full/J4djkb9_n">
+:::{#fig-dot-products style="text-align: center;"}
+<iframe height="820" width="650" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/JrFPgC9wK">
 </iframe>
-</center>
 
-We wish to calculate the Perlin Noise amount at [any point of
-interest]{.green} inside the cell.
+Grid Vectors + Dot Products + Darth Vader Cape Weights = Perlin Noise
+:::
 
--   We draw [difference vectors to the point]{.red} from each of the 4
-    vertices.
+-   We wish to calculate the Perlin Noise amount at *any point of
+interest* $P$ inside the cell.
+-   We draw *difference vectors* to the point $P$ ( shown in blue and orange ) from each of the 4 vertices.
 -   We compute the [**vector dot product**](https://www.youtube.com/watch?v=DHPfoqiE4yQ&pp=ygUaaW5uZXIgcHJvZHVjdCBjb2RpbmcgdHJhaW4%3D)
-    with each of the $\pmb{\color{purple}{r_{i}}}$ and the above difference vectors. ( 4 dot products )
--   These are shown in the text print at the side of the figure.
+    with each of the $\pmb{\color{lightgreen}{r_{i}}}$ and the above difference vectors. ( 4 dot products )
+-   These are shown in the text print at each vertex of the figure (one cell view).
 
 ::: callout-note
 ### [Dot Products](https://www.math.hkust.edu.hk/~machas/vector-calculus-for-engineers.pdf) are Scalars with Polarity
 
-Note how the 4 dot products change as you move the mouse/touchpad. This
-changes the location of the POI and hence the scalar dot products change
-in amplitude **and** polarity.
+Note how the 4 dot products change as you move the mouse/touchpad and shift the point $P$.  This changes the location of the POI and hence the scalar dot products change in amplitude **and** polarity.
 
 In a typical Perlin Noise implementation, the gradient vectors are
 **fixed** after an initial setup. 
@@ -100,11 +105,11 @@ In a typical Perlin Noise implementation, the gradient vectors are
 
 With the ***4 scalar dot products***, we are now ready to compute the Perlin Noise value at the point of interest. There are several ways of doing this:
 
--   Simply take their average.
+-   Simply take their average.("Fade Off" mode in the @fig-dot-products)
 -   Take a **weighted** average, with fixed weights.
 -   Use a *weighting/interpolating function*: The closer a point of
     interest is to one or other of the cell vertices, the higher is the
-    contribution of the corresponding dot-product.
+    contribution of the corresponding dot-product.("Fade On" mode in the @fig-dot-products)
 
 The third approach is the one embedded within (all?) Perlin Noise
 implementations. The interpolating function is:
@@ -113,11 +118,12 @@ $$
 f(t) = 6t^5-15t^4+10t^3
 $$ {#eq-interpolation-function}
 
-and looks like this Darth Vader cape, one from each vertex :
+and looks like this *Darth Vader cape*, one from each vertex :
+
 
 ```{r}
 #| label: fig-interpolating-function
-#| fig-cap: :Interpolating Function for Perlin Noise
+#| fig-cap: Interpolating Function for Perlin Noise
 #| echo: false
 #| out-width: "75%"
 #| out-height: "75%"
@@ -194,20 +200,26 @@ gf_polygon(c(0,0.25, 0.25,0) ~ c(0,0.25, 0.75,1),
 
 ```
 
-
-
 ```{r}
 #| label: fig-3D-interpolation-plot
 #| fig-cap: "3D view of Interpolation Function"
 #| echo: false
+#| out-width: "100%"
+#| fig-width: 8
+#| fig-asp: 0.75
+#|
 
 x <- (0:25) / 25
 y <- (0:25) / 25
+s <- function(t) 6*t^5 - 15*t^4 + 10*t^3
 
 my_data2 <- expand_grid(x, y) %>%
-  mutate(
-    z = 6*(1-x)^5*(1-y)^5 - 15*(1-x)^4*(1-y)^4 + 10*(1-x)^3*(1-y)^3
-  )
+  mutate(z = s(1 - x) * s(1 - y))
+
+# my_data2 <- expand_grid(x, y) %>%
+#   mutate(
+#     z = 6*(1-x)^5*(1-y)^5 - 15*(1-x)^4*(1-y)^4 + 10*(1-x)^3*(1-y)^3
+#   )
 
 my_points <- tibble(
   x = c(0, 0, 1, 1, 0.6),
@@ -278,26 +290,44 @@ ends of the range of the function (t = 0 and t = 1).
 $$
 \begin{array}{lcl}
 \Large f'(t) & \Large = & \Large \dfrac{d}{dt}\left[6t^5 - 15t^4 + 10t^3\right] \\
- & = & 30\left(t^4 - 2t^3 + t^2\right) \\
+\\
+ & = & 30*\left(t^4 - 2t^3 + t^2\right) \\
  & = & 0 \quad \text{at } t = 0 \text{ and } t = 1
 \end{array}
 $$
 $$
 \begin{array}{lcl}
 \Large f''(t) & \Large = & \Large \dfrac{d^2}{dt^2}\left[6t^5 - 15t^4 + 10t^3\right] \\
- & = & 60\left(2t^3 - 3t^2 + t\right) \\
+\\
+ & = & 60 *\left(2t^3 - 3t^2 + t\right) \\
  & = & 0 \quad \text{at } t = 0 \text{ and } t = 1
 \end{array}
 $$
 
 This ensures that there are no sudden changes in the noise function
-near about the vertices.
+near about the vertices. (No sudden cliffs or canyons in the landscape)
 :::
 
 So how is this interpolation function used in practice? 
 
 The variable $t$ is the **distance of the point of interest from any/each vertex**, normalized to the range [0,1]. If we imagine the point of interest moving around inside the cell, then there are *four overlapping interpolating Darth Vader capes*, one from each of the vertices. 
 These capes, shaped as the function $f(t)$, are weights for each vertex's dot product. The closer the point is to a vertex, the higher the weight for that vertex's dot product in the final noise value. If a point of interest is **at** one of the vertices, the other three dot products make no contribution to the Perlin Noise value there. 
+
+$$
+value~at~P = cape₁ × dot₁ + cape₂ × dot₂ + cape₃ × dot₃ + cape₄ × dot₄
+$$
+
+:::{.callout-note}
+### What does all this mean??
+
+- Each grid point has an arrow that says "*uphill is this way.*" The ground at the grid point itself is at zero.
+- If two neighbouring arrows point towards each other (→ ←), you get a hill between them.
+- If they point away from each other (← →), you get a valley.
+- If they point the same way (→ →), the ground goes up from one point, comes back down, dips, and returns to zero at the next, like a ripple.
+
+So Perlin noise never picks the heights directly. It picks random slopes, then smoothly joins them up.
+:::
+
 
 #### D. Fractal Overlay and Combining
 
@@ -309,7 +339,7 @@ be a good idea?
 This multiple layer overlay creates a very natural-looking
 **fractal-ness** in the resulting noise function. Most natural looking
 shapes like landscapes, mountains, vegetables, flames...all have this
-*self-similar* structure where when one zooms in, the magnified function
+[*self-similar* structure where when one zooms in](../../120-Iteration/110-Fractals/index.qmd), the magnified function
 looks pretty much like the un-zoomed version!!
 
 So how we create and merge overlays? We create [several
@@ -337,7 +367,7 @@ the linear function with gradient G which is zero at grid point Q.<br>
 Now you have 2n of these values. Interpolate between them down to your
 point, using an S-shaped cross-fade curve (eg: 3t2-2t3) to weight the
 interpolant in each dimension. This step will require computing n
-S-curves, followed by 2n-1 linear interpolations. "]{.f5 .f4-m .f3-l
+S-curves, followed by 2n-1 linear interpolations. "]{.f6 .f6-m .f4-l
 .lh-copy .measure .mt0}
 
 [--- Ken Perlin]{.f6 .ttu .tracked .fs-normal}
@@ -352,14 +382,18 @@ S-curves, followed by 2n-1 linear interpolations. "]{.f5 .f4-m .f3-l
 
 Here is a landscape generated using Perlin Noise:
 
-<center>
-<iframe width="680px" height="500px"
-src="https://editor.p5js.org/arvindv/full/ahb-6cJey">
+:::{#fig-perlin style="text-align: center;"}
+<iframe height="650" width="620" style="border: 1px solid black;"
+src="https://editor.p5js.org/arvindv/full/X91f_L8tr">
 </iframe>
-</center>
+Perlin Landscape in p5.js
+:::
+
+I am not going to break open this sketch, because it is meant to just explain things. You will most likely use the built-in function `noise(x, [y], [z])` for Perlin noise in `p5.js. 
 
 ### Using R
 
+::: {style="font-size: 60%;"}
 The `ambient` package allows us to create a variety of noise patterns,
 including Perlin Noise. The commands are: `gen_perlin()` and
 `noise_perlin()`, whose arguments are:
@@ -397,6 +431,9 @@ including Perlin Noise. The commands are: `gen_perlin()` and
 #| fig-cap: Perlin Noise Example
 #| code-fold: true
 #| warning: false
+#| out-width: "100%"
+#| fig-width: 8
+#| fig-asp: 0.75
 
 noise2 <- noise_perlin(
   dim = c(500, 500), # height/width
@@ -419,18 +456,39 @@ plot(as.raster(normalise(noise2)))
 ```{r}
 #| label: fig-perlin-noise-r-3
 #| fig-cap: Perlin Noise Example (500 x 500)
+#| fig-subcap:
+#|  - No Fractal overlay
+#|  - 5 Fractal overlays
 #| code-fold: true
+#| out-width: "100%"
+#| fig-width: 8
+#| fig-asp: 0.75
+#| layout-ncol: 2
 #| 
 # Using the generator
 grid <- long_grid(seq(1, 10, length.out = 500), seq(1, 10, length.out = 500))
-grid$noise <- gen_perlin(grid$x, grid$y, 
+grid$noise1 <- gen_perlin(grid$x, grid$y, 
                          octaves = 5, 
                          frequency = 1.2)
+grid$noise2 <- gen_perlin %>%
+  ambient::fracture(fractal = ambient::fbm,
+                    octaves = 5,
+                    freq_init = 1.2,
+                    x = grid$x, y = grid$y)
+
 # plot(grid, noise)
 # grid
 ##
 grid %>% 
-  gf_point(y ~ x, colour = ~ noise, 
+  gf_point(y ~ x, colour = ~ noise1, 
+           size = 0.01, show.legend = F) %>%
+  gf_refine(scale_color_gradient(low = "orangered", 
+                               high = "black"),
+  coord_fixed()) %>%
+  gf_theme(theme_void())
+
+grid %>% 
+  gf_point(y ~ x, colour = ~ noise2, 
            size = 0.01, show.legend = F) %>%
   gf_refine(scale_color_gradient(low = "orangered", 
                                high = "black"),
@@ -439,13 +497,68 @@ grid %>%
 
 ```
 
+```{r}
+#| label: fig-perlin-noise-r-4
+#| fig-cap: Perlin X and Perlin Y!
+#| fig-subcap:
+#| - Noise Plotted with shift in coordinates
+#| - Noise Plotted with no shift
+#| code-fold: true
+#| out-width: "100%"
+#| fig-width: 8
+#| fig-asp: 0.75
+#| layout-ncol: 2
+
+# A recipe for layered noise: 5 layers, each finer and fainter
+layered_noise <- function(x, y, seed) {
+  fracture(gen_perlin, fractal = fbm, octaves = 5,
+           freq_init = 0.35, seed = seed, x = x, y = y)
+}
+
+# Step 1: make a grid of points
+grid <- long_grid(x = seq(1, 10, length.out = 600),
+                  y = seq(1, 10, length.out = 600))
+
+# Step 2: use noise to push each point sideways and up or down
+grid$new_x <- grid$x + 1.5 * layered_noise(grid$x, grid$y, seed = 1)
+grid$new_y <- grid$y + 1.5 * layered_noise(grid$x, grid$y, seed = 2)
+
+# Step 3: calculate the noise at the pushed positions, and paint it at the original positions.
+grid$noise1 <- layered_noise(grid$new_x, grid$new_y, seed = 3) #pushed
+grid$noise2 <- layered_noise(grid$x, grid$y, seed = 3) #original
+
+# Step 4: paint them both
+gf_raster(y ~ x, fill = ~ noise1, data = grid, show.legend = FALSE) %>%
+  gf_refine(
+    scale_fill_gradientn(colours = c("#143c82", "#f0e8d2", "#cd501e", "#4a1c10")),
+    coord_fixed(expand = FALSE)) %>%
+  gf_theme(theme_void())
+
+gf_raster(y ~ x, fill = ~ noise2, data = grid, show.legend = FALSE) %>%
+  gf_refine(
+    scale_fill_gradientn(colours = c("#143c82", "#f0e8d2", "#cd501e", "#4a1c10")),
+    coord_fixed(expand = FALSE)) %>%
+  gf_theme(theme_void())
+
+steepness <- function(noise) {
+  z <- matrix(noise, 600)
+  slope <- sqrt(diff(z)[, -600]^2 + t(diff(t(z)))[-600, ]^2)
+  quantile(slope, c(0.5, 0.95))
+}
+
+# steepness(grid$noise2)  # no shift
+# steepness(grid$noise1)  # with shift
+```
+
 It seems the `ambient` package cannot generate 1D-Perlin noise, so we
 cannot generate say time waveforms based on this idea. `p5.js` of course
 can do 1D.
 :::
 
+:::
+
 There is also another new package called `[opensimplex2]` that can generate *simplex* noise, that is said to be computationally less intense compared to Perlin Noise. 
-We will discuss that in the next section. TBD. 
+We will discuss that ...some time !! 
 
 ## Videos
 

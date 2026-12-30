@@ -125,13 +125,15 @@ window.Quarto = {
 </script>
 <meta property="og:title" content=" FM based Sound Synthesis – Applied Math for Makers and Artists">
 <meta property="og:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
-<meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/30-Media/60-FMSynth/index_files/figure-html/fig-fm-mod-1.png">
+<meta property="og:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/30-Media/60-FMSynth/adam-valstar-tvuFYFSyv2A-unsplash.jpg">
 <meta property="og:site_name" content="Applied Math for Makers and Artists">
-<meta property="og:image:height" content="830">
-<meta property="og:image:width" content="1344">
+<meta property="og:image:alt" content="Photo by Adam Valstar on Unsplash">
+<meta property="og:image:height" content="481">
+<meta property="og:image:width" content="640">
 <meta name="twitter:title" content=" FM based Sound Synthesis – Applied Math for Makers and Artists">
 <meta name="twitter:description" content="Arvind V.’s website for teaching mathematics and systems to artists and designers who want to use mathematics as a tool for making artifacts and experiences.">
-<meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/30-Media/60-FMSynth/index_files/figure-html/fig-fm-mod-1.png">
+<meta name="twitter:image" content="https://mathformakers.netlify.app/content/courses/MathArtDesign/Modules/30-Media/60-FMSynth/adam-valstar-tvuFYFSyv2A-unsplash.jpg">
+<meta name="twitter:image:alt" content="Photo by Adam Valstar on Unsplash">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -840,7 +842,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 29, 2026</p>
+      <p class="date-modified">December 30, 2026</p>
     </div>
   </div>
     
@@ -848,7 +850,15 @@ window.Quarto = {
   
 
 
-</header><section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+</header><hr>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="adam-valstar-tvuFYFSyv2A-unsplash.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Photo by Adam Valstar on Unsplash"><img src="adam-valstar-tvuFYFSyv2A-unsplash.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Photo by Adam Valstar on Unsplash"></a></p>
+</figure>
+</div>
+<figcaption>Photo by <a href="https://unsplash.com/@adamvalstar?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Adam Valstar</a> on <a href="https://unsplash.com/photos/red-and-yellow-round-light-tvuFYFSyv2A?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></figcaption></figure>
+</div>
+<section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>So we understand the Fourier Transform: we can express any waveform as a sum of sinusoids that are appropriately weighted and are at discrete multiples of a chosen “fundamental frequency”.</p>
 <p>In the module <a href="../../../../../../content/courses/MathArtDesign/Modules/30-Media/50-AdditiveSynth/index.html">Additive Synthesis</a>, we learnt about how a sum of properly tuned and weighted frequency components can be used to synthesize sounds. Here is another approach: of <strong>frequency-modulation</strong>, or changing the <em>frequency</em> of a base <em>carrier</em> wave to generate a large multiple of <code>harmonic</code> and <code>in-harmonic</code> sidetones to synthesize sound.</p>
 </section><section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e73382069646561203e7d7d-inspiration" class="level2"><h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e73382069646561203e7d7d-inspiration">
@@ -881,7 +891,7 @@ cos(\omega_mt)\Large
 <div class="cell-output-display">
 <div id="fig-fm-mod" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-fm-mod-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-fm-mod-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: FM Modulation Block Diagram"><img src="index_files/figure-html/fig-fm-mod-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
+<a href="index_files/figure-html/fig-fm-mod-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: FM Modulation Block Diagram"><img src="index_files/figure-html/fig-fm-mod-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-mod-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: FM Modulation Block Diagram
@@ -954,7 +964,7 @@ x_{fm}(t) &amp;= A_c \cos \left(\omega_c t + \frac{\Delta_{\omega}}{\omega_m} \s
 <div class="cell-output-display">
 <div id="fig-fm-phase" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-fm-phase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-fm-phase-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: FM Wave Instantaneous Phase"><img src="index_files/figure-html/fig-fm-phase-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
+<a href="index_files/figure-html/fig-fm-phase-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: FM Wave Instantaneous Phase"><img src="index_files/figure-html/fig-fm-phase-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-phase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: FM Wave Instantaneous Phase
@@ -984,20 +994,20 @@ Figure&nbsp;3: FM Wave Instantaneous Phase
 <p><span id="eq-simple-trig-expansion"><span class="math display">
 x_{\mathrm{fm}}(t) = A_c \Bigg[
 \cos(\omega_c t)\cdot
-{\color{orange}{\cos\!\big(I\sin(\omega_m t)\big)}}
+{\color{orange}{\cos\!\bigg(I\sin(\omega_m t)\bigg)}}
 -
-{\color{red}{\sin\!\big(I\sin(\omega_m t)\big)}}
+{\color{red}{\sin\!\bigg(I\sin(\omega_m t)\bigg)}}
 \sin(\omega_c t)
 \Bigg]
 \tag{4}</span></span></p>
 <p><span style="background-color: yellow;">A <span class="math inline">sin</span> and a <span class="math inline">cos</span> <strong><em>inside</em></strong> a <span class="math inline">sin</span> and a <span class="math inline">cos</span></span> ??!! How do we expand that??</p>
 <p>Well, we have two identities:</p>
 <p><span id="eq-bessel-expansion-1"><span class="math display">
-\boxed{\Large\color{orange}{cos(Isin(\omega_mt))} = {J_0(I) + 2 \sum_{n=1}^{\infty} J_{2n}(I)~ * ~ cos(2n \omega_m t)}\Large}
+\boxed{\Large\color{orange}{\cos\!\bigg(I\sin(\omega_m t)\bigg)} = {J_0(I) + 2 \sum_{n=1}^{\infty} J_{2n}(I)~ * ~ cos(2n \omega_m t)}\Large}
 \tag{5}</span></span></p>
 <p>and</p>
 <p><span id="eq-bessel-expansion-2"><span class="math display">
-\boxed{\Large\color{red}{sin(Isin(\omega_mt))} = {2 \sum_{n=0}^{\infty} J_{2n+1}(I)~ * ~ sin((2n+1) \omega_m t)}\Large}
+\boxed{\Large\color{red}{\sin\!\bigg(I\sin(\omega_m t)\bigg)} = {2 \sum_{n=0}^{\infty} J_{2n+1}(I)~ * ~ sin((2n+1) \omega_m t)}\Large}
 \tag{6}</span></span></p>
 <p>where the <span class="math inline">\color{blue}{J_n(I)}</span> are the <span style="background-color: yellow;">Bessel functions of the first kind of order n.</span> (More on these beautiful creatures shortly!)</p>
 <p>Plugging these into the <a href="#eq-simple-trig-expansion" class="quarto-xref">Equation&nbsp;4</a>, we get:</p>
@@ -1067,7 +1077,7 @@ J_0(I)\cos(\omega_c t)
 <div class="cell-output-display">
 <div id="fig-fm-spectrum" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-fm-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-fm-spectrum-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4: FM Spectrum"><img src="index_files/figure-html/fig-fm-spectrum-1.png" class="quarto-figure quarto-figure-center figure-img" style="width:75.0%;height:75.0%"></a>
+<a href="index_files/figure-html/fig-fm-spectrum-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;4: FM Spectrum"><img src="index_files/figure-html/fig-fm-spectrum-1.png" class="quarto-figure quarto-figure-center figure-img" style="width:75.0%;height:75.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: FM Spectrum
@@ -1190,7 +1200,7 @@ Figure&nbsp;5: FM synthesis harmonic sidebands for modulation indices from 0 to 
 <div class="cell-output-display">
 <div id="fig-chowning-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-chowning-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-chowning-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;6: Reflecting negative frequency sidebands"><img src="index_files/figure-html/fig-chowning-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
+<a href="index_files/figure-html/fig-chowning-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;6: Reflecting negative frequency sidebands"><img src="index_files/figure-html/fig-chowning-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chowning-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: Reflecting negative frequency sidebands
@@ -1202,7 +1212,7 @@ Figure&nbsp;6: Reflecting negative frequency sidebands
 <div class="cell-output-display">
 <div id="fig-chowning-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-chowning-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-chowning-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;7: Reflecting negative frequency sidebands"><img src="index_files/figure-html/fig-chowning-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
+<a href="index_files/figure-html/fig-chowning-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;7: Reflecting negative frequency sidebands"><img src="index_files/figure-html/fig-chowning-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chowning-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: Reflecting negative frequency sidebands
@@ -1322,18 +1332,208 @@ Figure&nbsp;7: Reflecting negative frequency sidebands
 </li>
 </ul>
 <p>Result: An inharmonic, bell‑like tone whose energy is centered around 600 Hz but whose partials form a non‑integer pattern determined by the irrational carrier–modulator ratio and relatively high index.[3][1]</p>
-</section><section id="fm-synthesis-with-code" class="level2"><h2 class="anchored" data-anchor-id="fm-synthesis-with-code">FM Synthesis with Code</h2>
-<div class="tabset-margin-container"></div><div class="panel-tabset nav-pills" style="background: whitesmoke; ">
+</section><section id="fm-synthesis-with-code" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="fm-synthesis-with-code">FM Synthesis with Code</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset nav-pills page-columns page-full" style="background: whitesmoke; ">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Using p5.js</a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Using R</a></li>
 </ul>
-<div class="tab-content nav-pills" style="background: whitesmoke; ">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="tab-content nav-pills page-columns page-full" style="background: whitesmoke; ">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="column-page-inset-right">
+<div class="columns">
+<div class="column" style="width:55%;">
+<div id="fig-fm" class="quarto-float quarto-figure quarto-figure-center anchored" style="text-align: center;">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-fm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe height="820" width="620" style="border: 1px solid black;" src="https://editor.p5js.org/arvindv/full/wtsj9xtXI">
+</iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: FM Generation
+</figcaption></figure>
+</div>
+<hr>
+<div style="font-size: 50%;">
+<p>The sketch has three jobs: <strong>read the sliders, draw the pictures, and make the sound</strong>. The sliders feed the other two, which work independently.</p>
+<section id="program-flow" class="level4"><h4 class="anchored" data-anchor-id="program-flow">Program flow</h4>
+<ol type="1">
+<li>
+<code>setup()</code> runs once and creates the canvas, two sliders and a button.</li>
+<li>
+<code>draw()</code> then repeats about 60 times a second. It reads the sliders, clears the screen, and redraws the three waveforms and the spectrum.</li>
+<li>Moving a slider also calls <code>updateAudio()</code>.</li>
+<li>Clicking the button calls <code>toggleSound()</code>, which builds the audio circuit on the first click. Browsers generally block sound until the user interacts with the page. It still works: the program flow, FM theory, function roles and audio wiring haven’t changed. It only needs this short addition about the layout.</li>
+</ol>
+<section id="the-concept" class="level5"><h5 class="anchored" data-anchor-id="the-concept">The Concept</h5>
+<p>The instantaneous frequency of the output swings around the carrier:</p>
+<p><span class="math display">
+f(t) = FC + β · fm · sin(2π · fm · t)
+</span></p>
+<p>So <code>fm</code> sets <strong>how fast</strong> the pitch wobbles, and <span class="math inline">β · fm</span> sets <strong>how far</strong> it swings (the peak deviation). Integrating the frequency gives the phase, which is why the drawing code uses <code>sin(TWO_PI*FC*t - beta*cos(TWO_PI*fm*t))</code>.</p>
+<p>The audio wiring is:</p>
+<p><code>modOsc → modDepth → car.frequency</code>, then <code>car → amp → speakers</code></p>
+</section><section id="your-turn" class="level5"><h5 class="anchored" data-anchor-id="your-turn">Your Turn</h5>
+<p>Fix <code>fm</code>, and predict what happens to the 440 Hz line as β goes from 0 to 5. What happens? Does the 440 Hz line simply shrink steadily? See how it nearly vanishes around 2.4 and then returns, as long as no folded sideband lands on it. Why does this happen?</p>
+</section></section>
+</div>
+</div><div class="column" style="width:5%;">
 
+</div><div class="column" style="width:40%;">
+<div style="font-size: 50%;">
+<section id="main-variables" class="level5"><h5 class="anchored" data-anchor-id="main-variables">Main variables</h5>
+<div id="tbl-variables" class="sm hover striped quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><div aria-describedby="tbl-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-sm table-hover table-striped small table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Name</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>FC</code></td>
+<td>Carrier frequency, fixed at 440 Hz</td>
+</tr>
+<tr class="even">
+<td><code>fm</code></td>
+<td>Modulation frequency (Hz)</td>
+</tr>
+<tr class="odd">
+<td><code>beta</code></td>
+<td>Modulation index β = peak deviation / <code>fm</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>T</code></td>
+<td>Time span shown in the waveform plots (seconds)</td>
+</tr>
+<tr class="odd">
+<td><code>fMax</code></td>
+<td>Right-hand limit of the spectrum (Hz)</td>
+</tr>
+<tr class="even">
+<td><code>audio</code></td>
+<td>The browser’s audio engine</td>
+</tr>
+<tr class="odd">
+<td>
+<code>modOsc</code>, <code>car</code>
+</td>
+<td>Modulating and carrier oscillators</td>
+</tr>
+<tr class="even">
+<td><code>modDepth</code></td>
+<td>Scales the modulator to a swing of β · <code>fm</code> Hz</td>
+</tr>
+<tr class="odd">
+<td>
+<code>amp</code>, <code>playing</code>
+</td>
+<td>Volume control and on/off state</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>
+<code>W</code>, <code>H</code>
+</td>
+<td>Canvas width and height, the two values you edit</td>
+</tr>
+<tr class="even">
+<td><code>PAD</code></td>
+<td>Outer margin, 1.5% of <code>W</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>U</code></td>
+<td>Scale factor for text and line weights: the smaller of <code>W / 600</code> and <code>H / 720</code>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Variables
+</figcaption></figure>
+</div>
+</section><section id="functions" class="level5"><h5 class="anchored" data-anchor-id="functions">Functions</h5>
+<div id="tbl-functions" class="sm hover striped quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><div aria-describedby="tbl-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-sm table-hover table-striped small table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>drawPanel</code></td>
+<td>Draws a white box with a title</td>
+</tr>
+<tr class="even">
+<td><code>drawWave</code></td>
+<td>Plots any function of time that you pass to it</td>
+</tr>
+<tr class="odd">
+<td><code>drawSpectrum</code></td>
+<td>Draws the axes and one vertical line per frequency</td>
+</tr>
+<tr class="even">
+<td><code>besselJ(n, β)</code></td>
+<td>Gives the strength of the <em>n</em>th sideband</td>
+</tr>
+<tr class="odd">
+<td><code>spectrum</code></td>
+<td>Lists each frequency with its amplitude</td>
+</tr>
+<tr class="even">
+<td>
+<code>startAudio</code>, <code>updateAudio</code>, <code>toggleSound</code>
+</td>
+<td>Build, adjust and mute the sound</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Functions
+</figcaption></figure>
+</div>
+</section><section id="points-to-note" class="level5"><h5 class="anchored" data-anchor-id="points-to-note">Points to note</h5>
+<ul>
+<li>
+<strong>The pictures are calculated, not measured.</strong> They come from the formulas, so they aren’t an oscilloscope view of the sound, though both use the same parameters.</li>
+<li>
+<strong>Sidebands</strong> sit at FC ± n·<code>fm</code>. β controls their relative strengths, and <code>fm</code> controls their spacing.</li>
+<li>
+<strong>Folding:</strong> a sideband below 0 Hz <em>reflects back as a positive frequency with its phase flipped. It can then add to or cancel another line</em>. ( This is exactly what we are going to use in Chowning’s Method!!!)</li>
+<li>
+<strong>Bandwidth:</strong> Carson’s rule, 2(β + 1)·<code>fm</code>, estimates the range holding most of the signal’s power.</li>
+<li>
+<strong>The time window changes</strong> with <code>fm</code>. Below 40 Hz you see fewer than two modulation cycles…see that?</li>
+<li>
+<strong>Smoothing:</strong> <code>setTargetAtTime</code> changes audio values gradually, which avoids clicks.</li>
+<li>
+<strong>Layout is proportional.</strong> Positions are written as fractions, so <code>0.145 * H</code> means “14.5% of the way down”. Inside each panel, a local <code>h</code> (the panel’s height) places the zero line and sets the wave’s height.</li>
+<li>
+<strong>Controls are separate from the drawing.</strong> The sliders and button are HTML elements laid over the canvas, so they are positioned once in <code>setup()</code>. The canvas contents are redrawn on every frame in <code>draw()</code>.</li>
+<li>A neat point here is why <code>U</code> takes the <strong>smaller</strong> ratio: text then shrinks enough to suit whichever dimension is tighter.</li>
+</ul></section>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-
+<p>TO BE CODED LATER.</p>
 </div>
 </div>
 </div>
@@ -1378,15 +1578,15 @@ Figure&nbsp;7: Reflecting negative frequency sidebands
 <p>So, for a given frequency deviation <span class="math inline">\Delta</span> , if the modulation frequency <span class="math inline">f_m</span> is high, then the distance gained or lost (i.e the effect of modulation) is small. If the modulation frequency <span class="math inline">f_m</span> is low, then the distance gained or lost (i.e the effect of modulation) is large.</p>
 <p>Hence the FM modulation index is <em>inversely proportional</em> to the modulation frequency.</p>
 </section><section id="what-are-bessel-functions" class="level3"><h3 class="anchored" data-anchor-id="what-are-bessel-functions">What are Bessel Functions?</h3>
-<p>Let us plot them: Bessel functions ( the ones we want anyway ) are written as <span class="math inline">J_{order}(parameter)</span>. So for the <code>carrier</code> we need <span class="math inline">J_0(I)</span> and for any <code>n-order</code> sidebands at spacing <span class="math inline">n*\omega_m</span> we need <span class="math inline">J_n(I)</span>. In the <a href="#fig-bessel-functions" class="quarto-xref">Figure&nbsp;8</a> below, we plot Bessel function <em>amplitude</em> vs <em>modulation index</em>, for orders 0 to 6. The vertical black line shows the <em>chosen</em> modulation index <span class="math inline">I = 2</span> in <a href="#fig-fm-spectrum" class="quarto-xref">Figure&nbsp;4</a>. We can read off the values of the different Bessel functions at this value of <span class="math inline">I</span> to obtain the sideband amplitudes. Note here that these are all positive; if <span class="math inline">I</span> were larger, then the amplitudes can go to <span class="math inline">0</span> or even <span class="math inline">negative</span>. What would that mean??</p>
+<p>Let us plot them: Bessel functions ( the ones we want anyway ) are written as <span class="math inline">J_{order}(parameter)</span>. So for the <code>carrier</code> we need <span class="math inline">J_0(I)</span> and for any <code>n-order</code> sidebands at spacing <span class="math inline">n*\omega_m</span> we need <span class="math inline">J_n(I)</span>. In the <a href="#fig-bessel-functions" class="quarto-xref">Figure&nbsp;9</a> below, we plot Bessel function <em>amplitude</em> vs <em>modulation index</em>, for orders 0 to 6. The vertical black line shows the <em>chosen</em> modulation index <span class="math inline">I = 2</span> in <a href="#fig-fm-spectrum" class="quarto-xref">Figure&nbsp;4</a>. We can read off the values of the different Bessel functions at this value of <span class="math inline">I</span> to obtain the sideband amplitudes. Note here that these are all positive; if <span class="math inline">I</span> were larger, then the amplitudes can go to <span class="math inline">0</span> or even <span class="math inline">negative</span>. What would that mean??</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-bessel-functions" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bessel-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-bessel-functions-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;8: Bessel Functions"><img src="index_files/figure-html/fig-bessel-functions-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
+<a href="index_files/figure-html/fig-bessel-functions-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;9: Bessel Functions"><img src="index_files/figure-html/fig-bessel-functions-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bessel-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Bessel Functions
+Figure&nbsp;9: Bessel Functions
 </figcaption></figure>
 </div>
 </div>
